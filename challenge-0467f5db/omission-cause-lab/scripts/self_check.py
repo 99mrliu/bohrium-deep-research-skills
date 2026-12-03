@@ -15,13 +15,15 @@ SKILL = Path(__file__).resolve().parents[1]
 SCRIPT = SKILL / "scripts" / "counterfactual_audit.py"
 EXAMPLE_INPUT = SKILL / "examples" / "input"
 EXPECTED = {
-    "result.json", "coverage_report.md", "omission_attributions.jsonl",
-    "repair_trials.jsonl", "repair_evaluation.json", "query_evidence.csv",
+    "result.json", "coverage_report.md", "omission_attributions.json",
+    "repair_trials.json", "repair_evaluation.json", "query_evidence.csv",
 }
 
 
-def read_jsonl(path):
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+def read_json_array(path):
+    value = json.loads(path.read_text(encoding="utf-8"))
+    assert isinstance(value, list), path
+    return value
 
 
 def invoke(input_dir, root, expected):
@@ -49,7 +51,7 @@ def synthetic_check(root):
     assert evaluation["residual_omissions"] == ["R04"]
     assert evaluation["accepted_probe_count"] >= 1 and evaluation["rejected_probe_count"] >= 1
     assert evaluation["unique_repaired_reference_count"] == 6
-    omissions = read_jsonl(output / "omission_attributions.jsonl")
+    omissions = read_json_array(output / "omission_attributions.json")
     assert len(omissions) == 7
     assert all(len(x["query_attributions"]) == 8 for x in omissions)
     causes = {c["label"] for x in omissions for a in x["query_attributions"] for c in a["causes"]}
@@ -68,7 +70,7 @@ def synthetic_check(root):
     assert next(a for a in r01["query_attributions"] if a["query_id"] == "Q01")["evidence_strength"] == "observed"
     r06 = next(x for x in omissions if x["reference_id"] == "R06")
     assert next(a for a in r06["query_attributions"] if a["query_id"] == "Q06")["primary_cause"] == "unknown"
-    trials = read_jsonl(output / "repair_trials.jsonl")
+    trials = read_json_array(output / "repair_trials.json")
     assert all(x["validation_scope"] == "organizer_local_snapshot" and not x["live_remote_retrieval"] for x in trials)
     assert any(x["accepted"] and x["matched_local_record_ids"] for x in trials)
     assert any(x["accepted"] and x["probe_type"] == "expanded_fields" and x["target_ref"]["reference_id"] == "R02" for x in trials)
@@ -105,7 +107,7 @@ def no_snapshot_csv_jsonl_check(root):
     assert result["baseline_coverage"]["coverage_rate"] == 0.0
     for name in result["output_contract"]["required_fields"]:
         assert name in result and result[name] is not None
-    omission = read_jsonl(output / "omission_attributions.jsonl")[0]
+    omission = read_json_array(output / "omission_attributions.json")[0]
     causes = {c["label"] for a in omission["query_attributions"] for c in a["causes"]}
     assert "source_absent" not in causes
     assert causes == {"unknown"}
@@ -133,7 +135,7 @@ def time_and_contract_check(root):
         inputs.mkdir(parents=True)
         (inputs / "material.json").write_text(json.dumps(case), encoding="utf-8")
         result, output, _ = invoke(inputs, root / ("run_%d" % index), expected)
-        omission = read_jsonl(output / "omission_attributions.jsonl")[0]
+        omission = read_json_array(output / "omission_attributions.json")[0]
         attr = omission["query_attributions"][0]
         assert attr["primary_cause"] == "time_window" and attr["evidence_strength"] == "observed"
         specs = []
@@ -201,12 +203,12 @@ def identity_conflict_check(root):
     candidate = result["candidates"][0]
     assert candidate["matched_reference_ids"] == [] and candidate["identity_conflict_reference_ids"] == ["R1"]
     assert candidate["identity_review_only"] is True
-    omissions = read_jsonl(output / "omission_attributions.jsonl")
+    omissions = read_json_array(output / "omission_attributions.json")
     assert len(omissions) == 1 and omissions[0]["identity_review_required"] is True
     evaluation = json.loads((output / "repair_evaluation.json").read_text(encoding="utf-8"))
     assert evaluation["after"]["covered_count"] == 0 and evaluation["accepted_probe_count"] == 0
     assert evaluation["unique_repaired_reference_count"] == 0
-    trials = read_jsonl(output / "repair_trials.jsonl")
+    trials = read_json_array(output / "repair_trials.json")
     assert trials and all(x["rejected"] and not x["matched_local_record_ids"] for x in trials)
     manifest = json.loads((work / "input_snapshot_manifest.json").read_text(encoding="utf-8"))
     assert manifest["counts"]["raw_reference_records"] == 2 and manifest["counts"]["canonical_references"] == 1
@@ -260,8 +262,8 @@ def early_checkpoint_check(root):
     assert result["baseline_coverage"] is None
     assert any("尚未完成" in x["message"] for x in result["uncertainty"])
     assert {p.name for p in output.iterdir()} == EXPECTED
-    assert read_jsonl(output / "omission_attributions.jsonl") == []
-    assert read_jsonl(output / "repair_trials.jsonl") == []
+    assert read_json_array(output / "omission_attributions.json") == []
+    assert read_json_array(output / "repair_trials.json") == []
     early_eval = json.loads((output / "repair_evaluation.json").read_text(encoding="utf-8"))
     assert early_eval["processing_incomplete"] is True
     manifest = json.loads((work / "input_snapshot_manifest.json").read_text(encoding="utf-8"))

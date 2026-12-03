@@ -70,8 +70,8 @@ def main():
         assert data["manifest"]["counts"]["unresolved"] == 2
         assert data["result"]["coverage"]["after"]["strict"]["numerator"] == 0
         assert any(d["type"] == "identity_conflict" for d in data["identity"]["decisions"])
-        assert all(len(ledger_row["provenance"]) == 1 for ledger_row in
-                   [json.loads(line) for line in (root / "same_doi_title_conflict" / "output" / "reference_ledger.jsonl").read_text(encoding="utf-8").splitlines()])
+        ledger_rows = load_json(root / "same_doi_title_conflict" / "output" / "reference_ledger.json")
+        assert all(len(ledger_row["provenance"]) == 1 for ledger_row in ledger_rows)
         checks.append("same DOI + conflicting titles: kept separate, unresolved, zero strict hits")
 
         title_conflict = {

@@ -17,8 +17,8 @@ python3 skill/scripts/counterfactual_audit.py \
 
 - `examples/run/output/result.json`
 - `examples/run/output/coverage_report.md`
-- `examples/run/output/omission_attributions.jsonl`
-- `examples/run/output/repair_trials.jsonl`
+- `examples/run/output/omission_attributions.json`
+- `examples/run/output/repair_trials.json`
 - `examples/run/output/repair_evaluation.json`
 - `examples/run/output/query_evidence.csv`
 - `examples/run/work/input_snapshot_manifest.json`

@@ -40,7 +40,7 @@ code=$?
 
 随后按此顺序人工核阅：
 
-1. 打开 `denominator_manifest.json` 和 `reference_ledger.jsonl`，确认每条参考都有已知相关上下文与来源定位，候选没有进入分母。
+1. 打开 `denominator_manifest.json` 和 `reference_ledger.json`，确认每条参考都有已知相关上下文与来源定位，候选没有进入分母。
 2. 打开 `identity_decisions.json`，逐条检查冲突、未决、版本和重复合并；重复项的全部 provenance 必须仍在。
 3. 在 `hit_matrix.csv` 抽查 strict、candidate 和 no match；特别检查近似标题没有变成 verified hit。
 4. 在 `repair_register.json` 核对每条 delta 的 before=false、after=true、query_id、match_rule 和响应定位。
@@ -64,7 +64,7 @@ python3 /skills/weekly-skill/scripts/freeze_reference_set.py \
 
 ## 3. 输入与 canonical schema
 
-递归解析 `.json`、`.jsonl`、`.csv`，每个来源计算 SHA-256。JSON 证据定位使用 `$...` 路径，JSONL 增加行号，CSV 使用含表头的实际行号。支持材料中已有 Crossref `message.items`、Europe PMC `resultList.result`、publisher response、reference graph、queries/iterations 和 local import states；依据内容路径识别，不依据文件名。
+递归解析 `.json`、`.jsonl`、`.csv`，每个来源计算 SHA-256。JSON 证据定位使用 `$...` 路径，JSONL 增加行号，CSV 使用含表头的实际行号。支持材料中已有 Crossref `message.items`、Europe PMC `resultList.result`、publisher response、reference graph、queries/iterations 和 local import states；依据内容路径识别，不依据文件名。JSONL 仅是运行时输入兼容能力；为通过 Skill 资源预检，随包示例和脚本生成的 ledger 均使用 `.json`。
 
 推荐的参考记录 canonical 字段：
 
@@ -114,7 +114,7 @@ PDF 只登记来源哈希；脚本**不解析 PDF、不假装阅读全文**。�
 |---|---|
 | `result.json` | `case_id`、`status`、coverage、逐条 missed/unresolved、sources、uncertainty、change_log、查询/候选与原始合同全部字段 |
 | `coverage_report.md` | 严格 before/after、raw_naive 对照、逐条状态、补检登记、限制和复核入口 |
-| `reference_ledger.jsonl` | 每行一个冻结唯一 work；身份、eligibility、usability flags、全部 provenance |
+| `reference_ledger.json` | JSON 数组，每个元素一个冻结唯一 work；身份、eligibility、usability flags、全部 provenance |
 | `denominator_manifest.json` | 输入来源 SHA-256、schema/规则版本、raw/unique/excluded/eligible/countable/unresolved 数量、ledger 哈希 |
 | `identity_decisions.json` | 合并、冲突、未决、显式排除和查询—参考身份冲突证据 |
 | `hit_matrix.csv` | 每条 eligible 参考 × 每个查询；phase、字段、窗口、verified_hit、match_rule、hit_count、定位和证据 |

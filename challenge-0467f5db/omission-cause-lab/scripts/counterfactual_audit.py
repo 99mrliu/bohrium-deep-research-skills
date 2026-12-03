@@ -1109,10 +1109,6 @@ def json_dump(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=False) + "\n", encoding="utf-8")
 
 
-def jsonl_dump(path, rows):
-    Path(path).write_text("".join(json.dumps(row, ensure_ascii=False, sort_keys=False) + "\n" for row in rows), encoding="utf-8")
-
-
 def source_records(documents):
     return [{"source_file": d["source_file"], "path": d["source_file"], "format": d["kind"],
              "sha256": d.get("sha256"), "bytes": d.get("bytes"), "parse_status": d.get("parse_status", "not_parsed")}
@@ -1193,8 +1189,8 @@ def write_early_outputs(work, output, case_id, contract, notice, documents, erro
                 "input_files": sources, "counts": {"raw_reference_records": None, "canonical_references": None,
                 "baseline_queries": None, "local_snapshot_records": None, "candidate_hit_observations": None},
                 "errors": errors, "uncertainty": uncertainty, "notice": notice or None}
-    jsonl_dump(output / "omission_attributions.jsonl", [])
-    jsonl_dump(output / "repair_trials.jsonl", [])
+    json_dump(output / "omission_attributions.json", [])
+    json_dump(output / "repair_trials.json", [])
     json_dump(output / "repair_evaluation.json", early_eval)
     write_query_evidence(output / "query_evidence.csv", [])
     (output / "coverage_report.md").write_text("\n".join(report_lines), encoding="utf-8")
@@ -1386,8 +1382,8 @@ def run(input_dir, work_dir, output_dir):
     values["coverage_report"] = report
     result["coverage_report"] = report
     # Persist all required artifacts even on partial exits; fatal/3 is reserved for main's uncaught exception handler.
-    jsonl_dump(output / "omission_attributions.jsonl", omissions)
-    jsonl_dump(output / "repair_trials.jsonl", repair_trials)
+    json_dump(output / "omission_attributions.json", omissions)
+    json_dump(output / "repair_trials.json", repair_trials)
     json_dump(output / "repair_evaluation.json", repair_eval)
     write_query_evidence(output / "query_evidence.csv", query_evidence)
     (output / "coverage_report.md").write_text(report, encoding="utf-8")
@@ -1455,8 +1451,8 @@ def main(argv=None):
             json_dump(work / "input_snapshot_manifest.json", {"case_id": case_id, "status": "fatal", "exit_code": 3,
                       "input_files": sources, "fatal_error": str(exc), "notice": notice or None})
             (output / "coverage_report.md").write_text("# Fatal audit error\n\nStatus: `fatal` (exit_code `3`)\n\n%s\n" % exc, encoding="utf-8")
-            jsonl_dump(output / "omission_attributions.jsonl", [])
-            jsonl_dump(output / "repair_trials.jsonl", [])
+            json_dump(output / "omission_attributions.json", [])
+            json_dump(output / "repair_trials.json", [])
             json_dump(output / "repair_evaluation.json", {"status": "fatal", "exit_code": 3,
                       "validation_scope": "organizer_local_snapshot", "repair_unvalidated": True, "error": str(exc)})
             write_query_evidence(output / "query_evidence.csv", [])

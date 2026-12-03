@@ -766,12 +766,6 @@ def json_dump(path, data):
         handle.write("\n")
 
 
-def write_jsonl(path, rows):
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        for row in rows:
-            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
-
-
 def csv_text(value):
     if isinstance(value, (dict, list)):
         return json.dumps(value, ensure_ascii=False, sort_keys=True)
@@ -902,13 +896,13 @@ def main():
             "queries": queries, "candidates": candidates,
             "identity_decisions": identity, "repair_register": repair,
             "artifacts": {name: str(output_dir / filename) for name, filename in (
-                ("coverage_report", "coverage_report.md"), ("reference_ledger", "reference_ledger.jsonl"),
+                ("coverage_report", "coverage_report.md"), ("reference_ledger", "reference_ledger.json"),
                 ("denominator_manifest", "denominator_manifest.json"), ("identity_decisions", "identity_decisions.json"),
                 ("hit_matrix", "hit_matrix.csv"), ("repair_register", "repair_register.json"))},
             "contract_fields_emitted": requested_fields,
         }
         canonical = dict(result)
-        canonical.update({"reference_ledger": str(output_dir / "reference_ledger.jsonl"),
+        canonical.update({"reference_ledger": str(output_dir / "reference_ledger.json"),
                           "denominator_manifest": str(output_dir / "denominator_manifest.json"),
                           "identity_decisions": identity, "hit_matrix": str(output_dir / "hit_matrix.csv"),
                           "repair_register": repair, "coverage_report": str(output_dir / "coverage_report.md"),
@@ -933,7 +927,7 @@ def main():
         for reference in ledger:
             if notice:
                 reference["notice"] = notice
-        write_jsonl(output_dir / "reference_ledger.jsonl", ledger)
+        json_dump(output_dir / "reference_ledger.json", ledger)
         json_dump(output_dir / "identity_decisions.json", identity)
         json_dump(output_dir / "repair_register.json", repair)
         counts = {"raw_records": sum(r["raw_record_count"] for r in ledger), "unique_works": len(ledger),
@@ -945,8 +939,8 @@ def main():
                     "identity_rule_version": RULE_VERSION, "generator": GENERATOR,
                     "denominator_rule": "Only explicit known-relevant contexts; query hits/candidates never create references. Eligible unresolved identities remain in denominator.",
                     "strict_hit_rule": "Normalized strong-ID exact OR exact normalized title+first-author+year; resolved identities only.",
-                    "input_sources": sources, "counts": counts, "frozen_ledger": "reference_ledger.jsonl",
-                    "ledger_sha256": sha256_file(output_dir / "reference_ledger.jsonl"),
+                    "input_sources": sources, "counts": counts, "frozen_ledger": "reference_ledger.json",
+                    "ledger_sha256": sha256_file(output_dir / "reference_ledger.json"),
                     "early_partial": early}
         json_dump(output_dir / "denominator_manifest.json", manifest)
         fields = ["notice", "reference_id", "query_id", "phase", "iteration", "query_text", "query_source",

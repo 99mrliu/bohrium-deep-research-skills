@@ -52,7 +52,7 @@ python3 skill/scripts/counterfactual_audit.py --input /input --work /app/work --
 
 ### 3. 再审查 unknown 与冲突
 
-- 先查 `query_evidence.csv` 中的 `unknown`、多标签和 `identity_review_required=true`，再对照 `omission_attributions.jsonl` 的 source file 与 JSON path/CSV row locator 回查原材料。
+- 先查 `query_evidence.csv` 中的 `unknown`、多标签和 `identity_review_required=true`，再对照 `omission_attributions.json` 的 source file 与 JSON path/CSV row locator 回查原材料。
 - 相似标题但 DOI/PMID 冲突的记录只能人工复核；不能把相似度提升为命中。共享强标识但非空规范化标题不一致的 constituent 会合并披露 `identity_conflicts` 和全部 constituent locators，但 baseline 与 repair 均拒绝给它严格命中信用，候选只留 review。无新增材料时，不把 `unknown` 提升为确定原因。
 - 本地正证据可排除该有界快照下的 `source_absent`；本地负证据只支持 `inferred` 的 bounded absence。没有该来源快照时，source presence 必须是 `unknown`。
 - 若人工修订任何结果，同步更新 result、attributions、repair evaluation、报告和 `change_log`，并保留修订理由。不得只改叙述而不改结构化证据。
@@ -112,6 +112,7 @@ python3 skill/scripts/counterfactual_audit.py --input /input --work /app/work --
 - 快照语义键：`source_snapshots`、`local_snapshots`、`source_index`、`local_index`、`incremental_import_states` 等。来源优先取容器 `source`，否则取记录 `source`。
 - CSV/JSONL 可用 `record_type`（或 `entity_type`/`material_role`）显式声明：`known_reference`、`query`、`query_hit`、`source_snapshot`。CSV 查询行与 hit 行通过 `query_id` 关联；数组型 hits 应使用 JSON/JSONL。
 - 不依赖文件名。递归读取子目录；每条记录保留 `source_file`、`json_path`，CSV 另留含表头的 `row_number`。
+- JSONL 仅作为运行时输入兼容格式；为通过 Skill 资源预检，随包示例及脚本生成的 attribution/trial 产物统一使用 `.json` 数组。
 
 ## 命中与覆盖口径
 
@@ -156,8 +157,8 @@ python3 skill/scripts/counterfactual_audit.py --input /input --work /app/work --
 |---|---|
 | `/app/output/result.json` | `case_id/status/exit_code/sources/uncertainty/change_log`、原始 `output_contract`、全部契约字段、coverage、omissions、trials、evaluation 等；status 为字符串，exit_code 为 0/2/3 |
 | `/app/output/coverage_report.md` | 可读的口径、逐遗漏主因、多标签、before/after/residual 与限制 |
-| `/app/output/omission_attributions.jsonl` | 每遗漏一行；内含每个 baseline query 的证据和 probe |
-| `/app/output/repair_trials.jsonl` | 每次本地探针执行一行，含验收和去重标记 |
+| `/app/output/omission_attributions.json` | JSON 数组，每个遗漏一个元素；内含每个 baseline query 的证据和 probe |
+| `/app/output/repair_trials.json` | JSON 数组，每次本地探针执行一个元素，含验收和去重标记 |
 | `/app/output/repair_evaluation.json` | before/after/residual、accepted/rejected/falsified、attribution coverage |
 | `/app/output/query_evidence.csv` | 每遗漏 × 查询一行，完整 query/source/field/window/query_string/evidence/probe 和定位 |
 | `/app/work/input_snapshot_manifest.json` | 输入文件 SHA-256、字节数、格式、提取计数和错误 |

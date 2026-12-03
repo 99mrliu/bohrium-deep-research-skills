@@ -5,7 +5,7 @@
 ## 输入结构
 
 - `input/case.json`：6 条显式已知相关种子参考、3 个 baseline 查询定义、混合形式 output_contract。
-- `input/materials/reference_graph.jsonl`：`seed-alpha` 的一个真实重复记录；规范 DOI 相同、标题/作者/年兼容。
+- `input/materials/reference_graph.json`：`seed-alpha` 的一个真实重复记录；规范 DOI 相同、标题/作者/年兼容。
 - `input/materials/query_responses.json`：合成 Crossref 风格 `message.items`、Europe PMC 风格 `resultList.result` 和一个空结果。
 - `input/materials/local_supplemental.csv`：已有本地导入状态，精确 DOI 挽回 `seed-epsilon`。
 
@@ -67,7 +67,7 @@ after numerator = before numerator + delta = 3 + 1 = 4
 
 ## 产物核阅
 
-- `run/output/reference_ledger.jsonl`：6 行，每行有“合成示例，非正式案例结果”；Alpha 行有两个参考来源定位。
+- `run/output/reference_ledger.json`：6 个数组元素，每个元素有“合成示例，非正式案例结果”；Alpha 元素有两个参考来源定位。
 - `run/output/denominator_manifest.json`：4 个输入文件的 SHA-256、规则版本、计数与 ledger SHA-256。
 - `run/output/identity_decisions.json`：1 条 `duplicate_merge`，无身份冲突。
 - `run/output/hit_matrix.csv`：6 参考 × 4 查询；Delta 对应规则为 `near_title_candidate_not_strict`，`verified_hit=false`。
