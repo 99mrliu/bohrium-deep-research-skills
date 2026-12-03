@@ -1,0 +1,60 @@
+{
+  "validation_scope": "organizer_local_snapshot",
+  "live_remote_retrieval": false,
+  "before": {
+    "covered_count": 1,
+    "omitted_count": 7,
+    "coverage_rate": 0.125
+  },
+  "after": {
+    "covered_count": 7,
+    "omitted_count": 1,
+    "coverage_rate": 0.875
+  },
+  "residual_omissions": [
+    "R04"
+  ],
+  "trials_executed": 21,
+  "accepted_probe_count": 16,
+  "rejected_probe_count": 5,
+  "unique_repaired_reference_count": 6,
+  "repaired_reference_ids": [
+    "R01",
+    "R02",
+    "R03",
+    "R05",
+    "R06",
+    "R07"
+  ],
+  "falsified_probes": [
+    {
+      "trial_id": "repair_0010",
+      "target_ref": "R03",
+      "probe_query": "\"covered baseline\" [all title/abstract/keywords]",
+      "reason": "Rejected: the directed local probe did not match the target under its declared field/window semantics."
+    },
+    {
+      "trial_id": "repair_0015",
+      "target_ref": "R05",
+      "probe_query": "\"covered baseline\" [all title/abstract/keywords]",
+      "reason": "Rejected: the directed local probe did not match the target under its declared field/window semantics."
+    },
+    {
+      "trial_id": "repair_0018",
+      "target_ref": "R06",
+      "probe_query": "\"covered baseline\" [all title/abstract/keywords]",
+      "reason": "Rejected: the directed local probe did not match the target under its declared field/window semantics."
+    }
+  ],
+  "attribution_coverage": {
+    "supported_omissions": 7,
+    "total_omissions": 7,
+    "ratio": 1.0,
+    "definition": "fraction of omissions with at least one non-unknown evidence-supported cause across baseline queries"
+  },
+  "duplicate_credit_policy": "coverage after uses a set of unique previously omitted reference IDs; repeated probe matches never increment coverage",
+  "repair_unvalidated": false,
+  "example_notice": "合成示例，非正式案例结果",
+  "status": "complete",
+  "exit_code": 0
+}

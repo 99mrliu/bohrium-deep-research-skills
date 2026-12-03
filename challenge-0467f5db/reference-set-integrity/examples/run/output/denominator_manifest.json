@@ -1,0 +1,52 @@
+{
+  "case_id": "SYNTH-REFERENCE-INTEGRITY-001",
+  "counts": {
+    "countable": 6,
+    "eligible_unique_works": 6,
+    "excluded_unique_works": 0,
+    "raw_records": 7,
+    "unique_works": 6,
+    "unresolved": 0
+  },
+  "denominator_rule": "Only explicit known-relevant contexts; query hits/candidates never create references. Eligible unresolved identities remain in denominator.",
+  "early_partial": false,
+  "frozen_ledger": "reference_ledger.jsonl",
+  "generator": "freeze_reference_set.py/1.0",
+  "identity_rule_version": "reference-identity-v1.0",
+  "input_sources": [
+    {
+      "bytes": 3278,
+      "format": "json",
+      "parse_status": "parsed",
+      "path": "case.json",
+      "sha256": "6a30283cfa4bb4b14919c7d73acd5af7adb90b52a5363d5efc68b16bfd54b391"
+    },
+    {
+      "bytes": 311,
+      "format": "csv",
+      "parse_status": "parsed",
+      "path": "materials/local_supplemental.csv",
+      "records": 1,
+      "sha256": "dbf8fa8e5815a06c54a17455231ebd81c0e95e40ad357ff903f29c2bec731963"
+    },
+    {
+      "bytes": 1796,
+      "format": "json",
+      "parse_status": "parsed",
+      "path": "materials/query_responses.json",
+      "sha256": "4442331b9e3118fdfe4353149e02fa35fe3e2643e621a22f2edbc1c51ea3adc2"
+    },
+    {
+      "bytes": 375,
+      "format": "jsonl",
+      "parse_status": "parsed",
+      "path": "materials/reference_graph.jsonl",
+      "records": 1,
+      "sha256": "1115e2d8b27cb9dfd2ff46b200d6da99ee1696b002b57ea7cd263effe8949ceb"
+    }
+  ],
+  "ledger_sha256": "39e2f289b4054b1977dc4371cb9dc0ad4904e14db38b54166089aa27ce8035bf",
+  "notice": "合成示例，非正式案例结果",
+  "schema_version": "canonical-reference-audit-v1.0",
+  "strict_hit_rule": "Normalized strong-ID exact OR exact normalized title+first-author+year; resolved identities only."
+}

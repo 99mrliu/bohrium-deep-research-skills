@@ -1,0 +1,573 @@
+{
+  "artifacts": {
+    "coverage_report": "skill/examples/run/output/coverage_report.md",
+    "denominator_manifest": "skill/examples/run/output/denominator_manifest.json",
+    "hit_matrix": "skill/examples/run/output/hit_matrix.csv",
+    "identity_decisions": "skill/examples/run/output/identity_decisions.json",
+    "reference_ledger": "skill/examples/run/output/reference_ledger.jsonl",
+    "repair_register": "skill/examples/run/output/repair_register.json"
+  },
+  "candidates": [
+    {
+      "authors": "El Synthetic",
+      "doi": "10.99999/synth.epsilon.2021",
+      "phase": "supplemental",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": {
+        "locator": "$[row=2]",
+        "source_file": "materials/local_supplemental.csv"
+      },
+      "query_id": "q-epsilon-doi",
+      "title": "Synthetic Epsilon Recovery After Perturbation",
+      "year": "2021"
+    },
+    {
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Ada"
+        }
+      ],
+      "doi": "10.99999/synth.alpha.2024",
+      "phase": "baseline",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": {
+        "locator": "$.query_runs[0].response.message.items[0]",
+        "source_file": "materials/query_responses.json"
+      },
+      "query_id": "q-alpha-beta-delta",
+      "title": "Synthetic Alpha Signaling in Controlled Cells",
+      "year": "2024"
+    },
+    {
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Ada"
+        }
+      ],
+      "doi": "10.99999/synth.alpha.2024",
+      "phase": "baseline",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": {
+        "locator": "$.query_runs[0].response.message.items[1]",
+        "source_file": "materials/query_responses.json"
+      },
+      "query_id": "q-alpha-beta-delta",
+      "title": "Synthetic Alpha Signaling in Controlled Cells",
+      "year": "2024"
+    },
+    {
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Bea"
+        }
+      ],
+      "doi": "10.99999/synth.beta.2023",
+      "phase": "baseline",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": {
+        "locator": "$.query_runs[0].response.message.items[2]",
+        "source_file": "materials/query_responses.json"
+      },
+      "query_id": "q-alpha-beta-delta",
+      "title": "Synthetic Beta Transport Under Constraint",
+      "year": "2023"
+    },
+    {
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Di"
+        }
+      ],
+      "doi": "10.99999/synth.delta.lookalike.2024",
+      "phase": "baseline",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": {
+        "locator": "$.query_runs[0].response.message.items[3]",
+        "source_file": "materials/query_responses.json"
+      },
+      "query_id": "q-alpha-beta-delta",
+      "title": "Synthetic Delta Transport in Cellular Model",
+      "year": "2024"
+    },
+    {
+      "authors": "Cy Synthetic",
+      "doi": "",
+      "phase": "baseline",
+      "pmcid": "PMC9000003",
+      "pmid": "90000003",
+      "provenance": {
+        "locator": "$.query_runs[1].response.resultList.result[0]",
+        "source_file": "materials/query_responses.json"
+      },
+      "query_id": "q-gamma",
+      "title": "Synthetic Gamma Replication With Provenance",
+      "year": "2022"
+    }
+  ],
+  "case_id": "SYNTH-REFERENCE-INTEGRITY-001",
+  "change_log": [
+    "启动：只扫描本地输入；未联网、未读取 PDF 全文、未生成远程覆盖结论。",
+    "读取实际 case.json；动态提取 output_contract 字段，不使用合同中的示例值填充结果。",
+    "冻结分母：7 条原始参考记录 -> 6 个唯一身份；查询候选未用于补充分母。",
+    "身份治理：1 条决策；冲突身份不静默合并，版本不自动合并。",
+    "覆盖计算：before=3/6，after=4/6；raw_naive 仅作未去重/含近似候选对照。",
+    "本地补检净增：1；残余：2。没有联网或虚构补检响应。"
+  ],
+  "contract_fields_emitted": [
+    "case_id",
+    "status",
+    "coverage_after",
+    "missed_references",
+    "denominator",
+    "repair_register",
+    "sources",
+    "uncertainty",
+    "change_log",
+    "hit_matrix"
+  ],
+  "coverage": {
+    "after": {
+      "raw_naive": {
+        "coverage": 1.0,
+        "denominator": 6,
+        "numerator": 6
+      },
+      "residual_count": 2,
+      "strict": {
+        "coverage": 0.6666666666666666,
+        "denominator": 6,
+        "numerator": 4
+      },
+      "strict_minus_raw_naive": -0.3333333333333333
+    },
+    "before": {
+      "raw_naive": {
+        "coverage": 0.8333333333333334,
+        "denominator": 6,
+        "numerator": 5
+      },
+      "residual_count": 3,
+      "strict": {
+        "coverage": 0.5,
+        "denominator": 6,
+        "numerator": 3
+      },
+      "strict_minus_raw_naive": -0.3333333333333333
+    },
+    "delta_verified_hits": 1,
+    "denominator": 6
+  },
+  "coverage_after": 0.6666666666666666,
+  "denominator": 6,
+  "hit_matrix": "skill/examples/run/output/hit_matrix.csv",
+  "identity_decisions": {
+    "decisions": [
+      {
+        "all_provenance": [
+          {
+            "locator": "$.reference_set[0]",
+            "raw_record_id": "seed-alpha",
+            "source_file": "case.json"
+          },
+          {
+            "locator": "$[line=1].reference_graph[0]",
+            "raw_record_id": "alpha-duplicate-in-graph",
+            "source_file": "materials/reference_graph.jsonl"
+          }
+        ],
+        "merged_record": {
+          "locator": "$[line=1].reference_graph[0]",
+          "raw_record_id": "alpha-duplicate-in-graph",
+          "source_file": "materials/reference_graph.jsonl"
+        },
+        "rule": "shared_strong_identifier",
+        "type": "duplicate_merge"
+      }
+    ],
+    "notice": "合成示例，非正式案例结果",
+    "rule_version": "reference-identity-v1.0"
+  },
+  "missed_references": [
+    {
+      "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance.",
+      "doi": "10.99999/synth.delta.2024",
+      "identity_status": "resolved",
+      "observed_candidate_evidence": [
+        {
+          "hit_locations": [
+            {
+              "locator": "$.query_runs[0].response.message.items[3]",
+              "source_file": "materials/query_responses.json"
+            }
+          ],
+          "match_rule": "near_title_candidate_not_strict",
+          "query_id": "q-alpha-beta-delta"
+        }
+      ],
+      "pmid": "",
+      "provenance": [
+        {
+          "locator": "$.reference_set[3]",
+          "raw_record_id": "seed-delta",
+          "source_file": "case.json"
+        }
+      ],
+      "queries_checked": [
+        {
+          "phase": "baseline",
+          "query_id": "q-alpha-beta-delta",
+          "searched_fields": [
+            "title",
+            "abstract"
+          ],
+          "source": "synthetic-crossref-local",
+          "time_window": ""
+        },
+        {
+          "phase": "baseline",
+          "query_id": "q-empty",
+          "searched_fields": [
+            "title"
+          ],
+          "source": "synthetic-local-index",
+          "time_window": ""
+        },
+        {
+          "phase": "baseline",
+          "query_id": "q-gamma",
+          "searched_fields": [
+            "pmid"
+          ],
+          "source": "synthetic-europepmc-local",
+          "time_window": ""
+        },
+        {
+          "phase": "supplemental",
+          "query_id": "q-epsilon-doi",
+          "searched_fields": "doi",
+          "source": "synthetic-local-import",
+          "time_window": ""
+        }
+      ],
+      "reason": "approximate_or_conflicting_candidate_only",
+      "recommended_local_repair": "仅通过平台提供的本地接口按规范 DOI 精确补检：doi:\"10.99999/synth.delta.2024\"；保存原始响应后重跑。",
+      "reference_id": "REF-0004",
+      "title": "Synthetic Delta Transport in Cellular Models"
+    },
+    {
+      "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance.",
+      "doi": "10.99999/synth.zeta.2020",
+      "identity_status": "resolved",
+      "observed_candidate_evidence": [],
+      "pmid": "",
+      "provenance": [
+        {
+          "locator": "$.reference_set[5]",
+          "raw_record_id": "seed-zeta",
+          "source_file": "case.json"
+        }
+      ],
+      "queries_checked": [
+        {
+          "phase": "baseline",
+          "query_id": "q-alpha-beta-delta",
+          "searched_fields": [
+            "title",
+            "abstract"
+          ],
+          "source": "synthetic-crossref-local",
+          "time_window": ""
+        },
+        {
+          "phase": "baseline",
+          "query_id": "q-empty",
+          "searched_fields": [
+            "title"
+          ],
+          "source": "synthetic-local-index",
+          "time_window": ""
+        },
+        {
+          "phase": "baseline",
+          "query_id": "q-gamma",
+          "searched_fields": [
+            "pmid"
+          ],
+          "source": "synthetic-europepmc-local",
+          "time_window": ""
+        },
+        {
+          "phase": "supplemental",
+          "query_id": "q-epsilon-doi",
+          "searched_fields": "doi",
+          "source": "synthetic-local-import",
+          "time_window": ""
+        }
+      ],
+      "reason": "no_verified_local_match",
+      "recommended_local_repair": "仅通过平台提供的本地接口按规范 DOI 精确补检：doi:\"10.99999/synth.zeta.2020\"；保存原始响应后重跑。",
+      "reference_id": "REF-0006",
+      "title": "Synthetic Zeta Variation Across Samples"
+    }
+  ],
+  "notice": "合成示例，非正式案例结果",
+  "queries": [
+    {
+      "definition_locator": "case.json:$.queries[0]",
+      "iteration": "0",
+      "phase": "baseline",
+      "query_id": "q-alpha-beta-delta",
+      "query_text": "synthetic signaling transport",
+      "searched_fields": [
+        "title",
+        "abstract"
+      ],
+      "source": "synthetic-crossref-local",
+      "time_window": ""
+    },
+    {
+      "definition_locator": "case.json:$.queries[2]",
+      "iteration": "0",
+      "phase": "baseline",
+      "query_id": "q-empty",
+      "query_text": "synthetic epsilon zeta exact phrase",
+      "searched_fields": [
+        "title"
+      ],
+      "source": "synthetic-local-index",
+      "time_window": ""
+    },
+    {
+      "definition_locator": "case.json:$.queries[1]",
+      "iteration": "0",
+      "phase": "baseline",
+      "query_id": "q-gamma",
+      "query_text": "EXT_ID:90000003",
+      "searched_fields": [
+        "pmid"
+      ],
+      "source": "synthetic-europepmc-local",
+      "time_window": ""
+    },
+    {
+      "definition_locator": "materials/local_supplemental.csv:$[row=2]",
+      "iteration": "1",
+      "phase": "supplemental",
+      "query_id": "q-epsilon-doi",
+      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+      "searched_fields": "doi",
+      "source": "synthetic-local-import",
+      "time_window": ""
+    }
+  ],
+  "repair_register": {
+    "after": {
+      "strict_verified_hits": 4,
+      "verified_reference_ids": [
+        "REF-0001",
+        "REF-0002",
+        "REF-0003",
+        "REF-0005"
+      ]
+    },
+    "before": {
+      "strict_verified_hits": 3,
+      "verified_reference_ids": [
+        "REF-0001",
+        "REF-0002",
+        "REF-0003"
+      ]
+    },
+    "delta_rule": "Only a resolved strict match for a reference absent from baseline verified IDs has delta=1.",
+    "delta_verified_hits": 1,
+    "live_remote_search_executed": false,
+    "non_delta_supplemental_evidence": [],
+    "notice": "合成示例，非正式案例结果",
+    "repairs": [
+      {
+        "after_verified": true,
+        "before_verified": false,
+        "confirming_hits": [],
+        "delta": 1,
+        "evidence": "Normalized doi exact match: 10.99999/synth.epsilon.2021",
+        "match_rule": "doi_exact",
+        "provenance": {
+          "locator": "$[row=2]",
+          "source_file": "materials/local_supplemental.csv"
+        },
+        "query_id": "q-epsilon-doi",
+        "reference_id": "REF-0005"
+      }
+    ],
+    "residual": [
+      {
+        "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance.",
+        "doi": "10.99999/synth.delta.2024",
+        "identity_status": "resolved",
+        "observed_candidate_evidence": [
+          {
+            "hit_locations": [
+              {
+                "locator": "$.query_runs[0].response.message.items[3]",
+                "source_file": "materials/query_responses.json"
+              }
+            ],
+            "match_rule": "near_title_candidate_not_strict",
+            "query_id": "q-alpha-beta-delta"
+          }
+        ],
+        "pmid": "",
+        "provenance": [
+          {
+            "locator": "$.reference_set[3]",
+            "raw_record_id": "seed-delta",
+            "source_file": "case.json"
+          }
+        ],
+        "queries_checked": [
+          {
+            "phase": "baseline",
+            "query_id": "q-alpha-beta-delta",
+            "searched_fields": [
+              "title",
+              "abstract"
+            ],
+            "source": "synthetic-crossref-local",
+            "time_window": ""
+          },
+          {
+            "phase": "baseline",
+            "query_id": "q-empty",
+            "searched_fields": [
+              "title"
+            ],
+            "source": "synthetic-local-index",
+            "time_window": ""
+          },
+          {
+            "phase": "baseline",
+            "query_id": "q-gamma",
+            "searched_fields": [
+              "pmid"
+            ],
+            "source": "synthetic-europepmc-local",
+            "time_window": ""
+          },
+          {
+            "phase": "supplemental",
+            "query_id": "q-epsilon-doi",
+            "searched_fields": "doi",
+            "source": "synthetic-local-import",
+            "time_window": ""
+          }
+        ],
+        "reason": "approximate_or_conflicting_candidate_only",
+        "recommended_local_repair": "仅通过平台提供的本地接口按规范 DOI 精确补检：doi:\"10.99999/synth.delta.2024\"；保存原始响应后重跑。",
+        "reference_id": "REF-0004",
+        "title": "Synthetic Delta Transport in Cellular Models"
+      },
+      {
+        "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance.",
+        "doi": "10.99999/synth.zeta.2020",
+        "identity_status": "resolved",
+        "observed_candidate_evidence": [],
+        "pmid": "",
+        "provenance": [
+          {
+            "locator": "$.reference_set[5]",
+            "raw_record_id": "seed-zeta",
+            "source_file": "case.json"
+          }
+        ],
+        "queries_checked": [
+          {
+            "phase": "baseline",
+            "query_id": "q-alpha-beta-delta",
+            "searched_fields": [
+              "title",
+              "abstract"
+            ],
+            "source": "synthetic-crossref-local",
+            "time_window": ""
+          },
+          {
+            "phase": "baseline",
+            "query_id": "q-empty",
+            "searched_fields": [
+              "title"
+            ],
+            "source": "synthetic-local-index",
+            "time_window": ""
+          },
+          {
+            "phase": "baseline",
+            "query_id": "q-gamma",
+            "searched_fields": [
+              "pmid"
+            ],
+            "source": "synthetic-europepmc-local",
+            "time_window": ""
+          },
+          {
+            "phase": "supplemental",
+            "query_id": "q-epsilon-doi",
+            "searched_fields": "doi",
+            "source": "synthetic-local-import",
+            "time_window": ""
+          }
+        ],
+        "reason": "no_verified_local_match",
+        "recommended_local_repair": "仅通过平台提供的本地接口按规范 DOI 精确补检：doi:\"10.99999/synth.zeta.2020\"；保存原始响应后重跑。",
+        "reference_id": "REF-0006",
+        "title": "Synthetic Zeta Variation Across Samples"
+      }
+    ],
+    "supplemental_executed_from_local_materials": true
+  },
+  "sources": [
+    {
+      "bytes": 3278,
+      "format": "json",
+      "parse_status": "parsed",
+      "path": "case.json",
+      "sha256": "6a30283cfa4bb4b14919c7d73acd5af7adb90b52a5363d5efc68b16bfd54b391"
+    },
+    {
+      "bytes": 311,
+      "format": "csv",
+      "parse_status": "parsed",
+      "path": "materials/local_supplemental.csv",
+      "records": 1,
+      "sha256": "dbf8fa8e5815a06c54a17455231ebd81c0e95e40ad357ff903f29c2bec731963"
+    },
+    {
+      "bytes": 1796,
+      "format": "json",
+      "parse_status": "parsed",
+      "path": "materials/query_responses.json",
+      "sha256": "4442331b9e3118fdfe4353149e02fa35fe3e2643e621a22f2edbc1c51ea3adc2"
+    },
+    {
+      "bytes": 375,
+      "format": "jsonl",
+      "parse_status": "parsed",
+      "path": "materials/reference_graph.jsonl",
+      "records": 1,
+      "sha256": "1115e2d8b27cb9dfd2ff46b200d6da99ee1696b002b57ea7cd263effe8949ceb"
+    }
+  ],
+  "status": "complete",
+  "uncertainty": [
+    "撤稿/全文不可用仅按 usability 标志披露；未据此自动判不相关或删除分母。"
+  ],
+  "unresolved_identities": []
+}

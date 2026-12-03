@@ -1,0 +1,227 @@
+{
+  "case_id": "synthetic-omission-cause-lab-001",
+  "synthetic_example": true,
+  "description": "合成示例，非正式案例结果。所有题名和标识符均为合成，不对应正式论文。",
+  "known_reference_set": [
+    {
+      "reference_id": "R00",
+      "doi": "10.5555/synthetic.covered",
+      "title": "Synthetic covered baseline record",
+      "authors": ["Synthetic Author"],
+      "year": 2022,
+      "abstract": "A baseline synthetic record.",
+      "keywords": ["baseline"]
+    },
+    {
+      "reference_id": "R01",
+      "doi": "10.5555/synthetic.time",
+      "title": "Synthetic time window alpha record",
+      "authors": ["Synthetic Author"],
+      "publication_date": "2018-06-15",
+      "abstract": "Synthetic alpha methods and time window evidence.",
+      "keywords": ["alpha", "window"]
+    },
+    {
+      "reference_id": "R02",
+      "doi": "10.5555/synthetic.field",
+      "title": "Synthetic field scope target",
+      "authors": ["Synthetic Author"],
+      "year": 2022,
+      "abstract": "Gamma oscillation is described only in this synthetic abstract.",
+      "keywords": ["synthetic"]
+    },
+    {
+      "reference_id": "R03",
+      "doi": "10.5555/synthetic.terminology",
+      "title": "Synthetic terminology record",
+      "authors": ["Synthetic Author"],
+      "year": 2022,
+      "abstract": "Auditory steady state response is the only synthetic concept wording used here.",
+      "keywords": ["steady state"]
+    },
+    {
+      "reference_id": "R04",
+      "doi": "10.5555/synthetic.source",
+      "title": "Synthetic source absence record",
+      "authors": ["Synthetic Author"],
+      "year": 2022,
+      "abstract": "This synthetic target has bounded negative evidence in a local publisher snapshot.",
+      "keywords": ["source", "absence"]
+    },
+    {
+      "reference_id": "R05",
+      "doi": "10.5555/synthetic.truncation",
+      "title": "Synthetic truncation delta record",
+      "authors": ["Synthetic Author"],
+      "year": 2022,
+      "abstract": "The synthetic delta record is eligible but outside returned results.",
+      "keywords": ["delta"]
+    },
+    {
+      "reference_id": "R06",
+      "doi": "10.5555/synthetic.unknown",
+      "title": "Synthetic unresolved record",
+      "authors": ["Synthetic Author"],
+      "year": 2022,
+      "abstract": "This synthetic unresolved record matches its own query but has no supported omission cause.",
+      "keywords": ["unresolved"]
+    },
+    {
+      "reference_id": "R07",
+      "doi": "10.5555/synthetic.identity",
+      "title": "Synthetic identity anomaly record",
+      "authors": ["Synthetic Author"],
+      "year": 2022,
+      "abstract": "Synthetic identity anomaly record with a similarity-only returned candidate.",
+      "keywords": ["identity"]
+    }
+  ],
+  "query_observations": [
+    {
+      "query_id": "Q00",
+      "source": "Crossref",
+      "query_string": "\"covered baseline\"",
+      "hits": [
+        {
+          "doi": "https://doi.org/10.5555/SYNTHETIC.COVERED",
+          "title": "Synthetic covered baseline record",
+          "year": 2022
+        }
+      ],
+      "returned_count": 1,
+      "total_results": 1
+    },
+    {
+      "query_id": "Q01",
+      "source": "Crossref",
+      "query_string": "\"time window\"",
+      "time_window": {"start": "2020-01-01", "end": "2023-12-31"},
+      "fields": ["title", "abstract", "keywords"],
+      "hits": [],
+      "returned_count": 0,
+      "total_results": 0
+    },
+    {
+      "query_id": "Q02",
+      "source": "EuropePMC",
+      "query_string": "title:\"gamma oscillation\"",
+      "hits": [],
+      "returned_count": 0,
+      "total_results": 0
+    },
+    {
+      "query_id": "Q03",
+      "source": "EuropePMC",
+      "query_string": "\"neural entrainment\"",
+      "hits": [],
+      "returned_count": 0,
+      "total_results": 0
+    },
+    {
+      "query_id": "Q04",
+      "source": "Publisher",
+      "query_string": "\"source absence\"",
+      "hits": [],
+      "returned_count": 0,
+      "total_results": 0
+    },
+    {
+      "query_id": "Q05",
+      "source": "Crossref",
+      "query_string": "\"truncation delta\"",
+      "hits": [
+        {
+          "doi": "10.5555/synthetic.covered",
+          "title": "Synthetic covered baseline record",
+          "year": 2022
+        }
+      ],
+      "returned_count": 1,
+      "total_results": 25
+    },
+    {
+      "query_id": "Q06",
+      "source": "Publisher",
+      "query_string": "\"unresolved\"",
+      "hits": [],
+      "returned_count": 0,
+      "total_results": 0
+    },
+    {
+      "query_id": "Q07",
+      "source": "Crossref",
+      "query_string": "\"identity anomaly\"",
+      "hits": [
+        {
+          "doi": "10.5555/synthetic.identity-candidate",
+          "title": "Synthetic identity anomaly record",
+          "authors": ["Synthetic Author"],
+          "year": 2022
+        }
+      ],
+      "returned_count": 1,
+      "total_results": 1
+    }
+  ],
+  "source_snapshots": [
+    {
+      "snapshot_id": "crossref-local-v1",
+      "source": "Crossref",
+      "coverage_note": "Organizer-local bounded synthetic snapshot; not remote completeness evidence.",
+      "records": [
+        {"local_record_id": "CR00", "reference_id": "R00", "doi": "10.5555/synthetic.covered", "title": "Synthetic covered baseline record", "authors": ["Synthetic Author"], "year": 2022, "abstract": "A baseline synthetic record.", "keywords": ["baseline"]},
+        {"local_record_id": "CR01", "reference_id": "R01", "doi": "10.5555/synthetic.time", "title": "Synthetic time window alpha record", "authors": ["Synthetic Author"], "publication_date": "2018-06-15", "abstract": "Synthetic alpha methods and time window evidence.", "keywords": ["alpha", "window"]},
+        {"local_record_id": "CR02", "reference_id": "R02", "doi": "10.5555/synthetic.field", "title": "Synthetic field scope target", "authors": ["Synthetic Author"], "year": 2022, "abstract": "Gamma oscillation is described only in this synthetic abstract.", "keywords": ["synthetic"]},
+        {"local_record_id": "CR03", "reference_id": "R03", "doi": "10.5555/synthetic.terminology", "title": "Synthetic terminology record", "authors": ["Synthetic Author"], "year": 2022, "abstract": "Auditory steady state response is the only synthetic concept wording used here.", "keywords": ["steady state"]},
+        {"local_record_id": "CR05", "reference_id": "R05", "doi": "10.5555/synthetic.truncation", "title": "Synthetic truncation delta record", "authors": ["Synthetic Author"], "year": 2022, "abstract": "The synthetic delta record is eligible but outside returned results.", "keywords": ["delta"]},
+        {"local_record_id": "CR06", "reference_id": "R06", "doi": "10.5555/synthetic.unknown", "title": "Synthetic unresolved record", "authors": ["Synthetic Author"], "year": 2022, "abstract": "This synthetic unresolved record matches its own query but has no supported omission cause.", "keywords": ["unresolved"]},
+        {"local_record_id": "CR07", "reference_id": "R07", "doi": "10.5555/synthetic.identity", "title": "Synthetic identity anomaly record", "authors": ["Synthetic Author"], "year": 2022, "abstract": "Synthetic identity anomaly record with a similarity-only returned candidate.", "keywords": ["identity"]}
+      ]
+    },
+    {
+      "snapshot_id": "europepmc-local-v1",
+      "source": "EuropePMC",
+      "coverage_note": "Organizer-local bounded synthetic snapshot; not remote completeness evidence.",
+      "records": [
+        {"local_record_id": "EP00", "reference_id": "R00", "doi": "10.5555/synthetic.covered", "title": "Synthetic covered baseline record", "year": 2022, "abstract": "A baseline synthetic record."},
+        {"local_record_id": "EP01", "reference_id": "R01", "doi": "10.5555/synthetic.time", "title": "Synthetic time window alpha record", "publication_date": "2018-06-15", "abstract": "Synthetic alpha methods and time window evidence."},
+        {"local_record_id": "EP02", "reference_id": "R02", "doi": "10.5555/synthetic.field", "title": "Synthetic field scope target", "year": 2022, "abstract": "Gamma oscillation is described only in this synthetic abstract."},
+        {"local_record_id": "EP03", "reference_id": "R03", "doi": "10.5555/synthetic.terminology", "title": "Synthetic terminology record", "year": 2022, "abstract": "Auditory steady state response is the only synthetic concept wording used here.", "keywords": ["steady state"]},
+        {"local_record_id": "EP05", "reference_id": "R05", "doi": "10.5555/synthetic.truncation", "title": "Synthetic truncation delta record", "year": 2022, "abstract": "The synthetic delta record is eligible but outside returned results."},
+        {"local_record_id": "EP06", "reference_id": "R06", "doi": "10.5555/synthetic.unknown", "title": "Synthetic unresolved record", "year": 2022, "abstract": "This synthetic unresolved record matches its own query but has no supported omission cause."},
+        {"local_record_id": "EP07", "reference_id": "R07", "doi": "10.5555/synthetic.identity", "title": "Synthetic identity anomaly record", "year": 2022, "abstract": "Synthetic identity anomaly record with a similarity-only returned candidate."}
+      ]
+    },
+    {
+      "snapshot_id": "publisher-local-v1",
+      "source": "Publisher",
+      "coverage_note": "Organizer-local bounded synthetic snapshot; R04 is intentionally absent. Absence is not a remote non-indexing claim.",
+      "records": [
+        {"local_record_id": "PB00", "reference_id": "R00", "doi": "10.5555/synthetic.covered", "title": "Synthetic covered baseline record", "year": 2022, "abstract": "A baseline synthetic record."},
+        {"local_record_id": "PB01", "reference_id": "R01", "doi": "10.5555/synthetic.time", "title": "Synthetic time window alpha record", "publication_date": "2018-06-15", "abstract": "Synthetic alpha methods and time window evidence."},
+        {"local_record_id": "PB02", "reference_id": "R02", "doi": "10.5555/synthetic.field", "title": "Synthetic field scope target", "year": 2022, "abstract": "Gamma oscillation is described only in this synthetic abstract."},
+        {"local_record_id": "PB03", "reference_id": "R03", "doi": "10.5555/synthetic.terminology", "title": "Synthetic terminology record", "year": 2022, "abstract": "Auditory steady state response is the only synthetic concept wording used here."},
+        {"local_record_id": "PB05", "reference_id": "R05", "doi": "10.5555/synthetic.truncation", "title": "Synthetic truncation delta record", "year": 2022, "abstract": "The synthetic delta record is eligible but outside returned results."},
+        {"local_record_id": "PB06", "reference_id": "R06", "doi": "10.5555/synthetic.unknown", "title": "Synthetic unresolved record", "year": 2022, "abstract": "This synthetic unresolved record matches its own query but has no supported omission cause.", "keywords": ["unresolved"]},
+        {"local_record_id": "PB07", "reference_id": "R07", "doi": "10.5555/synthetic.identity", "title": "Synthetic identity anomaly record", "year": 2022, "abstract": "Synthetic identity anomaly record with a similarity-only returned candidate."}
+      ]
+    }
+  ],
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string"},
+      "exit_code": {"type": "integer"},
+      "baseline_coverage": {"type": "object"},
+      "omissions": {"type": "array"},
+      "repair_trials": {"type": "array"},
+      "repair_evaluation": {"type": "object"},
+      "query_evidence": {"type": "array"},
+      "sources": {"type": "array"},
+      "uncertainty": {"type": "array"},
+      "change_log": {"type": "array"}
+    },
+    "required": ["case_id", "status", "exit_code", "baseline_coverage", "omissions", "repair_trials", "repair_evaluation", "query_evidence", "sources", "uncertainty", "change_log"]
+  }
+}
