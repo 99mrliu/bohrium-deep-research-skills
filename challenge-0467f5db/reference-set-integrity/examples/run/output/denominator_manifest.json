@@ -18,14 +18,14 @@
     "denominator_lower_bound": 6,
     "denominator_upper_bound": 6,
     "interpretation": "Sensitivity bounds are not proof that variants are distinct works; unresolved identity requires review.",
-    "upper_bound_rule": "eligible clusters + extra raw variants in eligible unresolved shared-ID clusters; compatible duplicates do not inflate the upper bound; separate same-title/DOI conflicts are already separate clusters"
+    "upper_bound_rule": "eligible clusters + extra compatible metadata identity variants in eligible unresolved shared-ID clusters; compatible duplicates and raw_record_count do not inflate the upper bound; separate same-title/DOI conflicts are already separate clusters"
   },
   "denominator_rule": "Only explicit known-relevant contexts or validated canonical sidecars; query/response/hits/candidates/screening descendants never implicitly create references. Eligible unresolved identities remain in denominator.",
   "denominator_upper_bound": 6,
   "early_partial": false,
   "frozen_ledger": "reference_ledger.json",
-  "generator": "freeze_reference_set.py/2.0",
-  "identity_rule_version": "reference-identity-v2.0",
+  "generator": "freeze_reference_set.py/3.1",
+  "identity_rule_version": "reference-identity-v3.1",
   "input_sources": [
     {
       "bytes": 3278,
@@ -64,8 +64,8 @@
       "sha256": "ba6ff0fb2d07f90dda4b20d96470b578a061e0d503fdd4fc8e93e1a2a8391cf6"
     }
   ],
-  "ledger_sha256": "373a001af474de22b0111799d333c35787e51376e2bdc630d50f561ae6c790ec",
+  "ledger_sha256": "cbc98c232503bcf79629226d76629df84e20bc16d3135880fbdcd7e5a499d00b",
   "notice": "合成示例，非正式案例结果",
-  "schema_version": "canonical-reference-audit-v2.0",
+  "schema_version": "canonical-reference-audit-v3.1",
   "strict_hit_rule": "Normalized strong-ID exact OR exact normalized title+first-author+year; resolved identities and compatible title/version metadata only."
 }

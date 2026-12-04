@@ -1,0 +1,205 @@
+{
+  "notice": "合成示例，非正式案例结果",
+  "review_summary": {
+    "agree": 7,
+    "agreement_definition": "reviewer_label versus script_decision; not inter-reviewer agreement",
+    "disagree": 0,
+    "inter_reviewer_agreement": null,
+    "observed_agreement": 1.0,
+    "review_status": "complete",
+    "reviewed": 7,
+    "selected": 7
+  },
+  "samples": [
+    {
+      "agreement": true,
+      "decision_source": "review_overrides.json#review_decisions[0]",
+      "evidence_locator": {
+        "artifact": "hit_matrix.csv",
+        "hit_provenance": [
+          {
+            "locator": "$.query_runs[0].response.message.items[2]",
+            "source_file": "materials/query_responses.json"
+          }
+        ],
+        "query_definition_locator": "case.json:$.queries[0]",
+        "query_text": "synthetic signaling transport",
+        "reference_id": "REF-0002",
+        "run_uid": "RUN-3ee37c95932562663c35ce16"
+      },
+      "rationale": "合成抽检复核：Beta 的规范 DOI 与冻结参考一致。",
+      "reference_id": "REF-0002",
+      "review_status": "reviewed",
+      "review_uid": "REV-c34df4af25f03f555fc10123",
+      "reviewer_evidence_locator": "hit_matrix.csv#REF-0002+RUN-3ee37c95932562663c35ce16",
+      "reviewer_label": "strict",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "script_decision": "strict",
+      "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+      "stratum": "strict"
+    },
+    {
+      "agreement": true,
+      "decision_source": "review_overrides.json#review_decisions[1]",
+      "evidence_locator": {
+        "artifact": "hit_matrix.csv",
+        "hit_provenance": [
+          {
+            "locator": "$[row=2]",
+            "source_file": "materials/local_supplemental.csv"
+          }
+        ],
+        "query_definition_locator": "materials/local_supplemental.csv:$[row=2]",
+        "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+        "reference_id": "REF-0005",
+        "run_uid": "RUN-7e88d5c137fe177ee65aa751"
+      },
+      "rationale": "合成抽检复核：Epsilon 的本地补检 DOI 精确一致。",
+      "reference_id": "REF-0005",
+      "review_status": "reviewed",
+      "review_uid": "REV-4db1f67470e66ea696b5fa96",
+      "reviewer_evidence_locator": "hit_matrix.csv#REF-0005+RUN-7e88d5c137fe177ee65aa751",
+      "reviewer_label": "strict",
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "script_decision": "strict",
+      "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+      "stratum": "strict"
+    },
+    {
+      "agreement": true,
+      "decision_source": "review_overrides.json#review_decisions[2]",
+      "evidence_locator": {
+        "artifact": "hit_matrix.csv",
+        "hit_provenance": [
+          {
+            "locator": "$.supplemental_iterations[0].hits[0]",
+            "source_file": "materials/targeted_supplemental.json"
+          }
+        ],
+        "query_definition_locator": "materials/targeted_supplemental.json:$.supplemental_iterations[0]",
+        "query_text": "doi:\"10.99999/synth.delta.2024\"",
+        "reference_id": "REF-0004",
+        "run_uid": "RUN-7c17bf1254179d1eb0132ebf"
+      },
+      "rationale": "合成抽检复核： directed Delta 是近似标题且 DOI 不同，只能是 candidate。",
+      "reference_id": "REF-0004",
+      "review_status": "reviewed",
+      "review_uid": "REV-4b74efd1e1d75a4708960a37",
+      "reviewer_evidence_locator": "hit_matrix.csv#REF-0004+RUN-7c17bf1254179d1eb0132ebf",
+      "reviewer_label": "candidate",
+      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+      "script_decision": "candidate",
+      "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+      "stratum": "candidate"
+    },
+    {
+      "agreement": true,
+      "decision_source": "review_overrides.json#review_decisions[3]",
+      "evidence_locator": {
+        "artifact": "hit_matrix.csv",
+        "hit_provenance": [
+          {
+            "locator": "$.query_runs[0].response.message.items[3]",
+            "source_file": "materials/query_responses.json"
+          }
+        ],
+        "query_definition_locator": "case.json:$.queries[0]",
+        "query_text": "synthetic signaling transport",
+        "reference_id": "REF-0004",
+        "run_uid": "RUN-3ee37c95932562663c35ce16"
+      },
+      "rationale": "合成抽检复核：baseline Delta 同样只能保留 candidate。",
+      "reference_id": "REF-0004",
+      "review_status": "reviewed",
+      "review_uid": "REV-aba24a1d38946fd5afc8929f",
+      "reviewer_evidence_locator": "hit_matrix.csv#REF-0004+RUN-3ee37c95932562663c35ce16",
+      "reviewer_label": "candidate",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "script_decision": "candidate",
+      "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+      "stratum": "candidate"
+    },
+    {
+      "agreement": true,
+      "decision_source": "review_overrides.json#review_decisions[4]",
+      "evidence_locator": {
+        "artifact": "hit_matrix.csv",
+        "hit_provenance": [],
+        "query_definition_locator": "case.json:$.queries[2]",
+        "query_text": "synthetic epsilon zeta exact phrase",
+        "reference_id": "REF-0002",
+        "run_uid": "RUN-6261328cb99c6aedd4737667"
+      },
+      "rationale": "合成抽检复核：该参考-run 单元没有本地匹配证据；不推断不相关或未收录。",
+      "reference_id": "REF-0002",
+      "review_status": "reviewed",
+      "review_uid": "REV-e8bf162b60669b91de4646af",
+      "reviewer_evidence_locator": "hit_matrix.csv#REF-0002+RUN-6261328cb99c6aedd4737667",
+      "reviewer_label": "no_match",
+      "run_uid": "RUN-6261328cb99c6aedd4737667",
+      "script_decision": "no_match",
+      "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+      "stratum": "no_match"
+    },
+    {
+      "agreement": true,
+      "decision_source": "review_overrides.json#review_decisions[5]",
+      "evidence_locator": {
+        "artifact": "hit_matrix.csv",
+        "hit_provenance": [],
+        "query_definition_locator": "case.json:$.queries[1]",
+        "query_text": "EXT_ID:90000003",
+        "reference_id": "REF-0005",
+        "run_uid": "RUN-9b6274196eeb036c9822cb66"
+      },
+      "rationale": "合成抽检复核：Epsilon 在 Gamma 的 baseline PMID 查询中无匹配，属于有解释价值的 baseline 单元；不推断不相关或未收录。",
+      "reference_id": "REF-0005",
+      "review_status": "reviewed",
+      "review_uid": "REV-27998c65fc55bb9b72683ea0",
+      "reviewer_evidence_locator": "hit_matrix.csv#REF-0005+RUN-9b6274196eeb036c9822cb66",
+      "reviewer_label": "no_match",
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
+      "script_decision": "no_match",
+      "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+      "stratum": "no_match"
+    },
+    {
+      "agreement": true,
+      "decision_source": "review_overrides.json#review_decisions[6]",
+      "evidence_locator": {
+        "artifact": "repair_register.json",
+        "locator": "repairs[0]",
+        "provenance": {
+          "locator": "$[row=2]",
+          "source_file": "materials/local_supplemental.csv"
+        }
+      },
+      "rationale": "合成抽检复核：Epsilon 是 after-before 的唯一新增 strict ID，delta=1。",
+      "reference_id": "REF-0005",
+      "review_status": "reviewed",
+      "review_uid": "REV-1c44fb1125c32bd629d5c41a",
+      "reviewer_evidence_locator": "repair_register.json#repairs[0]",
+      "reviewer_label": "repair_delta",
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "script_decision": "repair_delta",
+      "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+      "stratum": "repair_delta"
+    }
+  ],
+  "selection_rule": {
+    "max_per_stratum": 2,
+    "max_total": 12,
+    "no_match_pool": "baseline cells only, plus supplemental cells directed_toward that reference; unrelated supplemental cells excluded",
+    "ordering": "stable SHA-256 ordering within six strata",
+    "sampling_not_exhaustive": true,
+    "seed_sha256": "628619f767c3ef83c12dca67feb9f9037d6cfe499b815ebb8eb5fa3f6f7bdf72",
+    "strata": [
+      "strict",
+      "candidate",
+      "no_match",
+      "identity_conflict",
+      "time_field_source_error",
+      "repair_delta"
+    ]
+  }
+}

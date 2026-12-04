@@ -11,14 +11,15 @@ import difflib
 import hashlib
 import json
 from pathlib import Path
+import posixpath
 import re
 import sys
 import unicodedata
 from urllib.parse import unquote
 
-RULE_VERSION = "reference-identity-v2.0"
-SCHEMA_VERSION = "canonical-reference-audit-v2.0"
-GENERATOR = "freeze_reference_set.py/2.0"
+RULE_VERSION = "reference-identity-v3.1"
+SCHEMA_VERSION = "canonical-reference-audit-v3.1"
+GENERATOR = "freeze_reference_set.py/3.1"
 NOTICE = "合成示例，非正式案例结果"
 
 REFERENCE_KEYS = {
@@ -47,6 +48,11 @@ ARXIV_KEYS = {"arxiv", "arxiv_id", "arxiv_identifier"}
 TITLE_KEYS = {"title", "article_title", "work_title", "publication_title", "name"}
 AUTHOR_KEYS = {"authors", "author", "author_list", "authorlist", "authorstring", "author_string", "creators", "first_author", "firstauthor"}
 YEAR_KEYS = {"year", "publication_year", "pub_year", "pubyear", "published_year", "publication_date", "published", "date", "date_parts", "dateparts"}
+ABSTRACT_KEYS = {"abstract", "abstract_text", "summary_text"}
+RELEVANCE_KEYS = {"relevance_status", "relevance"}
+SCREENING_DECISION_KEYS = {"screening_decision", "screening_status", "decision"}
+SCREENING_RATIONALE_KEYS = {"screening_rationale", "relevance_rationale", "relevance_basis", "rationale"}
+EVIDENCE_LOCATOR_KEYS = {"evidence_locator", "screening_evidence_locator", "review_evidence_locator"}
 QUERY_ID_KEYS = {"query_id", "search_id", "run_id", "iteration_query_id"}
 QUERY_TEXT_KEYS = {"query", "query_string", "search_query", "search_string", "term", "query_text"}
 PHASE_KEYS = {"phase", "stage", "iteration_type", "search_phase"}
@@ -314,7 +320,20 @@ def valid_sidecar_query(data):
                 valid_original_provenance(original_provenance(data)))
 
 
-def make_record(data, source, locator):
+def sidecar_source_pair(original):
+    """Return the exact relative-path/hash evidence pair asserted by a sidecar."""
+    source_file = clean_scalar(original_prov_value(original, {"source_file", "original_source_file"}))
+    source_hash = clean_scalar(original_prov_value(original, {"sha256", "source_sha256", "source_file_sha256"})).lower()
+    normalized = posixpath.normpath(source_file.replace("\\", "/")) if source_file else ""
+    return normalized, source_hash
+
+
+def sidecar_pair_matches(original, source_hashes):
+    path, digest = sidecar_source_pair(original)
+    return bool(path and digest and source_hashes.get(path) == digest)
+
+
+def make_record(data, source, locator, canonical_sidecar_valid=False):
     doi = normalize_doi(direct_value(data, DOI_KEYS))
     pmid = normalize_number_id(direct_value(data, PMID_KEYS))
     pmcid = normalize_number_id(direct_value(data, PMCID_KEYS), "pmc")
@@ -322,6 +341,12 @@ def make_record(data, source, locator):
     title = clean_scalar(direct_value(data, TITLE_KEYS))
     authors = direct_value(data, AUTHOR_KEYS)
     year = normalize_year(direct_value(data, YEAR_KEYS))
+    abstract_value = direct_value(data, ABSTRACT_KEYS)
+    abstract = clean_scalar(abstract_value) if isinstance(abstract_value, (str, int, float)) else ""
+    raw_relevance = direct_value(data, RELEVANCE_KEYS)
+    raw_screening_decision = direct_value(data, SCREENING_DECISION_KEYS)
+    raw_screening_rationale = direct_value(data, SCREENING_RATIONALE_KEYS)
+    raw_evidence_locator = direct_value(data, EVIDENCE_LOCATOR_KEYS)
     raw_id = clean_scalar(direct_value(data, {"reference_id", "work_id", "record_id", "id", "key"}))
     retracted = as_bool(direct_value(data, {"retracted", "is_retracted", "retraction_status"})) is True
     unavailable = as_bool(direct_value(data, {"fulltext_unavailable", "full_text_unavailable", "no_fulltext"})) is True
@@ -335,12 +360,16 @@ def make_record(data, source, locator):
     prov = provenance(source, locator, raw_id)
     if original:
         prov["original_provenance"] = original
-        prov["sidecar_adapted"] = True
+        prov["sidecar_adapted"] = canonical_sidecar_valid
+    if canonical_sidecar_valid:
+        prov["canonical_sidecar_validated"] = True
     return {
         "raw_id": raw_id, "doi": doi, "pmid": pmid, "pmcid": pmcid, "arxiv": arxiv,
         "title": title, "title_norm": norm_text(title), "first_author_norm": first_author(authors),
         "authors_display": authors if isinstance(authors, (str, list)) else clean_scalar(authors),
-        "year": year, "version": version, "retracted": retracted,
+        "year": year, "version": version, "abstract": abstract, "retracted": retracted,
+        "raw_relevance": raw_relevance, "raw_screening_decision": raw_screening_decision,
+        "raw_screening_rationale": raw_screening_rationale, "raw_evidence_locator": raw_evidence_locator,
         "fulltext_unavailable": unavailable, "excluded": excluded,
         "exclusion_reason": clean_scalar(direct_value(data, {"exclusion_reason", "exclude_reason"})),
         "inclusion_reason": clean_scalar(direct_value(data, {"inclusion_reason", "known_relevance_reason", "rationale"})),
@@ -349,22 +378,27 @@ def make_record(data, source, locator):
     }
 
 
-def collect_reference_records(obj, source, path, output):
+def collect_reference_records(obj, source, path, output, blocked=False):
+    """Collect an explicit reference container without crossing query descendants."""
+    if blocked:
+        return
     if isinstance(obj, list):
         for index, value in enumerate(obj):
-            collect_reference_records(value, source, "%s[%d]" % (path, index), output)
+            collect_reference_records(value, source, "%s[%d]" % (path, index), output, blocked)
     elif isinstance(obj, dict):
         if looks_like_record(obj):
             output.append(make_record(obj, source, path))
         else:
             for key, value in obj.items():
-                collect_reference_records(value, source, json_path_key(path, key), output)
+                child_blocked = blocked or norm_key(key) in QUERY_ANCESTOR_KEYS
+                collect_reference_records(value, source, json_path_key(path, key), output, child_blocked)
 
 
-def scan_references(data, source, locator, sidecar_audit=None):
+def scan_references(data, source, locator, sidecar_audit=None, source_hashes=None):
     """Scan with ancestor roles: query descendants can never implicitly enter the denominator."""
     output = []
     sidecar_audit = sidecar_audit if sidecar_audit is not None else []
+    source_hashes = source_hashes if source_hashes is not None else {}
     root_sidecar = isinstance(data, dict) and data.get("canonical_sidecar") is True
 
     def walk(obj, path, blocked=False, sidecar=False):
@@ -376,10 +410,13 @@ def scan_references(data, source, locator, sidecar_audit=None):
             return
         adapted = sidecar or data.get("canonical_sidecar") is True and path == locator
         if looks_like_record(obj) and adapted:
-            if valid_sidecar_reference(obj):
-                output.append(make_record(obj, source, path))
+            if valid_sidecar_reference(obj) and sidecar_pair_matches(original_provenance(obj), source_hashes):
+                output.append(make_record(obj, source, path, canonical_sidecar_valid=True))
             elif not blocked:
-                sidecar_audit.append("sidecar 参考缺显式 known_reference 角色/known_relevant=true 或原始 source_file、sha256、页码/JSON locator、原文摘录，未进入分母：%s:%s" % (source, path))
+                if valid_sidecar_reference(obj):
+                    sidecar_audit.append("sidecar 参考 source_file+sha256 未共同匹配同一真实输入文件，未进入分母：%s:%s" % (source, path))
+                else:
+                    sidecar_audit.append("sidecar 参考缺显式 known_reference 角色/known_relevant=true 或原始 source_file、sha256、页码/JSON locator、原文摘录，未进入分母：%s:%s" % (source, path))
             return
         if not sidecar and not blocked and looks_like_record(obj):
             role = norm_key(obj.get("context", obj.get("record_role", "")))
@@ -411,17 +448,21 @@ def phase_value(value, default="baseline"):
     return default
 
 
-def query_meta_from_dict(data, inherited, source, path, sidecar=False, sidecar_audit=None):
+def query_meta_from_dict(data, inherited, source, path, sidecar=False, sidecar_audit=None, source_hashes=None):
     meta = dict(inherited) if inherited is not None else {}
     anchors = QUERY_ID_KEYS | QUERY_TEXT_KEYS | PHASE_KEYS | ITERATION_KEYS
     present = {norm_key(k) for k in data}
     active = inherited is not None or bool(present & anchors)
     if not active:
         return None
-    if sidecar and present & anchors and not valid_sidecar_query(data):
-        if sidecar_audit is not None:
-            sidecar_audit.append("sidecar 查询缺显式 query 角色或原始定位，未作为可执行查询：%s:%s" % (source, path))
-        return None
+    if sidecar and present & anchors:
+        valid_query = valid_sidecar_query(data)
+        valid_pair = valid_query and sidecar_pair_matches(original_provenance(data), source_hashes or {})
+        if not valid_query or not valid_pair:
+            if sidecar_audit is not None:
+                reason = "source_file+sha256 未共同匹配同一真实输入文件" if valid_query else "缺显式 query 角色或原始定位"
+                sidecar_audit.append("sidecar 查询%s，未作为可执行查询：%s:%s" % (reason, source, path))
+            return None
     if "_fallback_path" not in meta:
         meta["_fallback_path"] = "%s:%s" % (source, path)
     for target, aliases in (("query_id", QUERY_ID_KEYS), ("query_text", QUERY_TEXT_KEYS),
@@ -435,15 +476,43 @@ def query_meta_from_dict(data, inherited, source, path, sidecar=False, sidecar_a
     original = original_provenance(data)
     if original:
         meta["original_provenance"] = original
+    if sidecar and valid_sidecar_query(data) and sidecar_pair_matches(original, source_hashes or {}):
+        meta["canonical_sidecar_validated"] = True
     return meta
+
+
+PENDING_RESPONSE_STATUSES = {"pending", "queued", "queue", "running", "not_run", "not_started", "in_progress"}
+
+
+def response_status_kind(value):
+    text = clean_scalar(value).strip().lower()
+    if not text or text in {"null", "none", "not_reported", "definition_only"}:
+        return "none"
+    if norm_key(text) in PENDING_RESPONSE_STATUSES:
+        return "pending"
+    code = re.fullmatch(r"(?:http[\s_-]*)?(\d{3})", text)
+    if code:
+        number = int(code.group(1))
+        if 400 <= number <= 599:
+            return "error"
+        if 200 <= number <= 399:
+            return "success"
+        return "final"
+    if re.search(r"error|timeout|timed.?out|fail|exception|\b429\b|\b5\d\d\b|\b400\b|\b401\b|\b403\b|\b404\b", text):
+        return "error"
+    if re.search(r"success|succeed|complete|ok|done", text):
+        return "success"
+    return "final"
 
 
 def error_present(query):
     error = query.get("error")
-    status = clean_scalar(query.get("response_status")).lower()
     if error not in (None, "", [], {}, False):
         return True
-    return bool(re.search(r"error|timeout|timed.?out|fail|exception|429|5\d\d", status))
+    statuses = list(query.get("response_status_history", []))
+    if query.get("response_status") not in (None, "", [], {}):
+        statuses.append(query.get("response_status"))
+    return any(response_status_kind(status) == "error" for status in statuses)
 
 
 def canonical_query(meta, source, path):
@@ -467,11 +536,16 @@ def canonical_query(meta, source, path):
         "searched_fields": fields if isinstance(fields, (str, list, dict)) else clean_scalar(fields),
         "time_window": window if isinstance(window, (str, list, dict)) else clean_scalar(window),
         "response_status": meta.get("response_status", ""),
+        "response_status_history": [meta["response_status"]] if meta.get("response_status") not in (None, "", [], {}) else [],
         "error": meta.get("error"),
         "target_reference_ids": targets,
         "definition_locator": fallback,
+        "definition_variants": [],
+        "provided_fields": sorted(k for k in meta if not k.startswith("_") and k != "original_provenance"),
+        "join_ambiguous": False,
+        "ambiguity_issue": None,
         "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
-        "has_response": False,
+        "has_response": response_status_kind(meta.get("response_status")) in {"success", "error", "final"} or error_present(meta),
         "returned_hit_count": 0,
         "empty_result": False,
         "no_returned_hits": False,
@@ -480,44 +554,114 @@ def canonical_query(meta, source, path):
     }
     if meta.get("original_provenance"):
         query["original_provenance"] = meta["original_provenance"]
+    if meta.get("canonical_sidecar_validated"):
+        query["canonical_sidecar_validated"] = True
     return query
 
 
+def selected_response_status(query):
+    history = query.get("response_status_history", [])
+    for status in history:
+        if response_status_kind(status) == "error":
+            return status
+    for status in reversed(history):
+        if response_status_kind(status) in {"success", "final"}:
+            return status
+    for status in reversed(history):
+        if response_status_kind(status) == "pending":
+            return status
+    return clean_scalar(query.get("response_status"))
+
+
 def merge_query_state(target, incoming):
-    """Merge a definition and its response without letting placeholders win."""
+    """Merge fragments conservatively: any error wins and counts stay global."""
+    for status in incoming.get("response_status_history", []):
+        if status not in target.setdefault("response_status_history", []):
+            target["response_status_history"].append(status)
     for field, value in incoming.items():
-        if field == "has_response":
+        if field in {"has_response", "returned_hit_count", "no_returned_hits", "empty_result",
+                     "response_observation", "response_status", "response_status_history"}:
+            continue
+        if field in {"definition_variants", "provided_fields"}:
+            existing = target.setdefault(field, [])
+            for item in value if isinstance(value, list) else [value]:
+                if item not in existing:
+                    existing.append(item)
+        elif field == "join_ambiguous":
             target[field] = bool(target.get(field)) or bool(value)
-        elif field in {"returned_hit_count", "no_returned_hits", "empty_result", "response_observation"}:
-            if incoming.get("has_response"):
-                target[field] = value
-        elif field == "response_status":
-            if value not in (None, "", [], {}) and clean_scalar(target.get(field)).lower() in {"", "definition_only", "not_reported"}:
-                target[field] = value
         elif target.get(field) in (None, "", [], {}) and value not in (None, "", [], {}):
             target[field] = value
-    if target.get("has_response"):
-        if error_present(target):
-            target["response_observation"] = "error_or_timeout"
-        elif clean_scalar(target.get("response_status")).lower() in {"", "definition_only"}:
-            target["response_status"] = "not_reported"
+    target["has_response"] = bool(target.get("has_response")) or bool(incoming.get("has_response"))
+    target["response_status"] = selected_response_status(target)
     return target
 
 
-def scan_queries(data, source, locator, sidecar_audit=None):
+def query_text_conflict(left, right):
+    """Different explicit query strings are never compatible definition/response fragments."""
+    return bool(left.get("query_text") and right.get("query_text") and
+                left["query_text"] != right["query_text"])
+
+
+def isolate_query_text_conflict(query, other):
+    """Keep a conflicting fragment on its own ambiguous run, retaining its hits separately."""
+    base_uid = query["run_uid"]
+    query["run_uid"] = "RUN-" + hashlib.sha256(
+        (base_uid + "\0query-text-conflict\0" + query.get("definition_locator", "") + "\0" +
+         query.get("query_text", "")).encode("utf-8")).hexdigest()[:24]
+    query["join_ambiguous"] = True
+    issue = ("query_id=%s 的 query_text 冲突，未静默合并：%s @ %s != %s @ %s" %
+             (query.get("query_id", ""), query.get("query_text", ""), query.get("definition_locator", ""),
+              other.get("query_text", ""), other.get("definition_locator", "")))
+    query["ambiguity_issue"] = issue
+    query["run_uid_rule"] += "; conflicting explicit query_text isolated by definition locator and text hash"
+    return issue
+
+
+def scan_queries(data, source, locator, sidecar_audit=None, source_hashes=None):
     hits = []
     queries = {}
     sidecar_audit = sidecar_audit if sidecar_audit is not None else []
+    source_hashes = source_hashes if source_hashes is not None else {}
     root_sidecar = isinstance(data, dict) and data.get("canonical_sidecar") is True
 
     def add_query(meta, path):
         query = canonical_query(meta, source, path)
+        signature = {"query_id": query["query_id"], "source": query["source"], "phase": query["phase"],
+                     "iteration": query["iteration"], "query_text": query["query_text"]}
+        if query["query_text"] and signature not in query["definition_variants"]:
+            query["definition_variants"].append(signature)
         key = query["run_uid"]
         if key not in queries:
             queries[key] = query
+        elif query_text_conflict(queries[key], query):
+            other = queries[key]
+            isolate_query_text_conflict(query, other)
+            conflict_key = query["run_uid"]
+            if conflict_key in queries:
+                # Multiple hits/fragments of the same isolated response still share one run.
+                existing = queries[conflict_key]
+                if existing.get("definition_locator") != query.get("definition_locator") or query_text_conflict(existing, query):
+                    suffix = 2
+                    original_conflict_key = conflict_key
+                    while conflict_key in queries:
+                        conflict_key = original_conflict_key[:-1] + format(suffix, "x")
+                        suffix += 1
+                    query["run_uid"] = conflict_key
+                    queries[conflict_key] = query
+                else:
+                    merge_query_state(existing, query)
+                    existing["join_ambiguous"] = True
+                    existing["ambiguity_issue"] = query.get("ambiguity_issue")
+                    query = existing
+            else:
+                queries[conflict_key] = query
         else:
             merge_query_state(queries[key], query)
-        return queries[key]
+            query = queries[key]
+        return query
+
+    def response_allowed(meta):
+        return response_status_kind(meta.get("response_status")) != "pending"
 
     def emit_hits(obj, path, meta):
         if isinstance(obj, list):
@@ -526,7 +670,8 @@ def scan_queries(data, source, locator, sidecar_audit=None):
         elif isinstance(obj, dict):
             if looks_like_record(obj):
                 query = add_query(meta, path)
-                query["has_response"] = True
+                if response_allowed(meta):
+                    query["has_response"] = True
                 record = make_record(obj, source, path)
                 record["query"] = query
                 record["uid"] = source + ":" + path
@@ -537,24 +682,15 @@ def scan_queries(data, source, locator, sidecar_audit=None):
 
     if isinstance(data, dict) and "__csv_row" in data:
         keys = {norm_key(k) for k in data}
-        if keys & (QUERY_ID_KEYS | QUERY_TEXT_KEYS | PHASE_KEYS | ITERATION_KEYS) and looks_like_record(data):
-            meta = query_meta_from_dict(data, {}, source, locator)
+        if keys & (QUERY_ID_KEYS | QUERY_TEXT_KEYS | PHASE_KEYS | ITERATION_KEYS):
+            meta = query_meta_from_dict(data, {}, source, locator, source_hashes=source_hashes)
             query = add_query(meta, locator)
-            query["has_response"] = True
-            record = make_record(data, source, locator)
-            record["query"] = query
-            record["uid"] = source + ":" + locator
-            hits.append(record)
-        for query in queries.values():
-            query["returned_hit_count"] = sum(h["query"]["run_uid"] == query["run_uid"] for h in hits)
-            query["no_returned_hits"] = bool(query["has_response"] and query["returned_hit_count"] == 0)
-            query["empty_result"] = bool(query["no_returned_hits"] and not error_present(query))
-            if error_present(query):
-                query["response_observation"] = "error_or_timeout"
-            elif query["has_response"]:
-                query["response_observation"] = "empty" if query["empty_result"] else "hits_returned"
-            if not clean_scalar(query.get("response_status")):
-                query["response_status"] = "not_reported" if query["has_response"] else "definition_only"
+            if looks_like_record(data) and response_allowed(meta):
+                query["has_response"] = True
+                record = make_record(data, source, locator)
+                record["query"] = query
+                record["uid"] = source + ":" + locator
+                hits.append(record)
         return hits, list(queries.values())
 
     def walk(obj, path, inherited=None, sidecar=False):
@@ -564,7 +700,7 @@ def scan_queries(data, source, locator, sidecar_audit=None):
             return
         if not isinstance(obj, dict):
             return
-        meta = query_meta_from_dict(obj, inherited, source, path, sidecar, sidecar_audit)
+        meta = query_meta_from_dict(obj, inherited, source, path, sidecar, sidecar_audit, source_hashes)
         if meta is not None and ({norm_key(k) for k in obj} & (QUERY_ID_KEYS | QUERY_TEXT_KEYS | PHASE_KEYS | ITERATION_KEYS)):
             add_query(meta, path)
         for key, value in obj.items():
@@ -580,28 +716,150 @@ def scan_queries(data, source, locator, sidecar_audit=None):
                 walk(value, child, child_meta, child_sidecar)
             elif nk in HIT_KEYS and meta is not None:
                 query = add_query(meta, path)
-                query["has_response"] = True
+                if response_allowed(meta):
+                    query["has_response"] = True
                 emit_hits(value, child, meta)
             elif nk in RESPONSE_STATUS_KEYS | ERROR_KEYS and meta is not None:
                 query = add_query(meta, path)
-                query["has_response"] = True
+                if nk in ERROR_KEYS:
+                    if value not in (None, "", [], {}, False):
+                        query["has_response"] = True
+                elif response_status_kind(value) in {"success", "error", "final"}:
+                    query["has_response"] = True
             else:
                 walk(value, child, meta, child_sidecar)
 
     walk(data, locator, None, root_sidecar)
-    for query in queries.values():
-        query["returned_hit_count"] = sum(h["query"]["run_uid"] == query["run_uid"] for h in hits)
-        query["no_returned_hits"] = bool(query["has_response"] and query["returned_hit_count"] == 0)
-        query["empty_result"] = bool(query["no_returned_hits"] and not error_present(query))
-        if error_present(query):
+    return hits, list(queries.values())
+
+
+def finalize_query_states(queries, hits):
+    """Derive response flags from globally rebound hits, never per-fragment state."""
+    counts = {query["run_uid"]: 0 for query in queries}
+    for hit in hits:
+        run_uid = hit["query"]["run_uid"]
+        if run_uid in counts:
+            counts[run_uid] += 1
+    for query in queries:
+        count = counts.get(query["run_uid"], 0)
+        query["returned_hit_count"] = count
+        query["response_status"] = selected_response_status(query)
+        if query.get("join_ambiguous"):
+            query["has_response"] = False
+            query["response_observation"] = "ambiguous_definition"
+            query["no_returned_hits"] = False
+            query["empty_result"] = False
+        elif error_present(query):
+            query["has_response"] = True
             query["response_observation"] = "error_or_timeout"
-        elif query["has_response"]:
-            query["response_observation"] = "empty" if query["empty_result"] else "hits_returned"
+            query["no_returned_hits"] = count == 0
+            query["empty_result"] = False
+        elif response_status_kind(query.get("response_status")) == "pending" and not query.get("has_response"):
+            query["response_observation"] = "pending"
+            query["no_returned_hits"] = False
+            query["empty_result"] = False
+        elif query.get("has_response"):
+            query["no_returned_hits"] = count == 0
+            query["empty_result"] = count == 0
+            query["response_observation"] = "empty" if count == 0 else "hits_returned"
         else:
             query["response_observation"] = "definition_only"
+            query["no_returned_hits"] = False
+            query["empty_result"] = False
         if not clean_scalar(query.get("response_status")):
-            query["response_status"] = "not_reported" if query["has_response"] else "definition_only"
-    return hits, list(queries.values())
+            query["response_status"] = "not_reported" if query.get("has_response") else "definition_only"
+
+
+def merge_query_documents(found_queries, hits):
+    """Join responses only to one compatible definition; explicit text conflicts never merge."""
+    query_map = {}
+    merged_to = {}
+    issues = []
+
+    for query in found_queries:
+        key = query["run_uid"]
+        if key not in query_map:
+            query_map[key] = query
+            continue
+        target = query_map[key]
+        if query_text_conflict(target, query):
+            issues.append(isolate_query_text_conflict(query, target))
+            conflict_key = query["run_uid"]
+            suffix = 2
+            base_conflict_key = conflict_key
+            while conflict_key in query_map:
+                digest = hashlib.sha256((base_conflict_key + "\0" + str(suffix)).encode("utf-8")).hexdigest()[:24]
+                conflict_key = "RUN-" + digest
+                suffix += 1
+            query["run_uid"] = conflict_key
+            query_map[conflict_key] = query
+        else:
+            merge_query_state(target, query)
+            merged_to[id(query)] = target
+
+    def identity_compatible(definition, response):
+        if definition is response or not definition.get("definition_variants"):
+            return False
+        if definition["query_id"] != response["query_id"]:
+            return False
+        provided = set(response.get("provided_fields", []))
+        if "source" in provided and definition["source"] != response["source"]:
+            return False
+        if "iteration" in provided and definition["iteration"] != response["iteration"]:
+            return False
+        if "phase_raw" in provided and definition["phase"] != response["phase"]:
+            return False
+        return True
+
+    for key in list(query_map):
+        response = query_map.get(key)
+        if response is None or not response.get("has_response") or response.get("join_ambiguous"):
+            continue
+        identity_candidates = [definition for definition in query_map.values()
+                               if identity_compatible(definition, response)]
+        candidates = []
+        conflicting = []
+        for definition in identity_candidates:
+            variants = definition.get("definition_variants", [])
+            if response.get("query_text") and not any(
+                    variant.get("query_text") == response["query_text"] for variant in variants):
+                conflicting.append(definition)
+            else:
+                candidates.append(definition)
+        if len(candidates) == 1 and len(candidates[0].get("definition_variants", [])) == 1:
+            target = candidates[0]
+            merge_query_state(target, response)
+            merged_to[id(response)] = target
+            del query_map[key]
+        elif candidates:
+            response["join_ambiguous"] = True
+            locators = sorted({variant.get("query_text", "") + " @ " + definition["definition_locator"]
+                               for definition in candidates for variant in definition.get("definition_variants", [])})
+            issue = "query_id=%s 的简略响应有多个可能定义，未猜测合并：%s" % (response["query_id"], "; ".join(locators))
+            response["ambiguity_issue"] = issue
+            issues.append(issue)
+        elif response.get("query_text") and conflicting:
+            response["join_ambiguous"] = True
+            locators = sorted({variant.get("query_text", "") + " @ " + definition["definition_locator"]
+                               for definition in conflicting for variant in definition.get("definition_variants", [])})
+            issue = "query_id=%s 的响应 query_text=%s 与定义冲突，未合并或串账：%s" % (
+                response["query_id"], response["query_text"], "; ".join(locators))
+            response["ambiguity_issue"] = issue
+            issues.append(issue)
+
+    for query in query_map.values():
+        if query.get("ambiguity_issue"):
+            issues.append(query["ambiguity_issue"])
+    for hit in hits:
+        final = hit["query"]
+        visited = set()
+        while id(final) in merged_to and id(final) not in visited:
+            visited.add(id(final))
+            final = merged_to[id(final)]
+        hit["query"] = final
+    queries = list(query_map.values())
+    finalize_query_states(queries, hits)
+    return queries, list(dict.fromkeys(issues))
 
 
 def strong_ids(record):
@@ -646,6 +904,22 @@ def metadata_equivalent(a, b):
     return bool(a["title_norm"] and a["first_author_norm"] and a["year"] and
                 a["title_norm"] == b["title_norm"] and
                 a["first_author_norm"] == b["first_author_norm"] and a["year"] == b["year"])
+
+
+def identity_variant_count(records):
+    """Count compatible metadata variants, not raw observations, within a cluster."""
+    variants = []
+    for record in records:
+        if any(not identity_conflict(record, representative) for representative in variants):
+            continue
+        variants.append(record)
+    return max(1, len(variants)) if records else 0
+
+
+def denominator_upper_bound(ledger):
+    eligible = [reference for reference in ledger if reference["eligible"]]
+    return len(eligible) + sum(max(0, reference.get("identity_variant_count", 1) - 1)
+                               for reference in eligible if reference["identity_status"] == "unresolved")
 
 
 def build_identity_groups(records):
@@ -762,6 +1036,7 @@ def build_identity_groups(records):
             "provenance": [r["provenance"] for r in records_in_group],
             "original_provenance": [r["original_provenance"] for r in records_in_group if r["original_provenance"]],
             "raw_record_count": len(records_in_group),
+            "identity_variant_count": identity_variant_count(records_in_group),
         }
         ledger.append(entry)
         if mixed_exclusion:
@@ -934,7 +1209,104 @@ def json_value_type(value):
     return type(value).__name__
 
 
+def contract_schema_map(contract):
+    """Return only explicitly declared JSON-Schema-style field schemas."""
+    if not isinstance(contract, dict):
+        return {}
+    schemas = {}
+    properties = contract.get("properties")
+    if isinstance(properties, dict):
+        for name, schema in properties.items():
+            if isinstance(schema, dict) and set(schema) & {"type", "properties", "required", "items"}:
+                schemas[name] = schema
+    if not set(contract) & {"required_fields", "required", "fields", "properties", "list", "items"}:
+        for name, schema in contract.items():
+            if isinstance(schema, dict) and set(schema) & {"type", "properties", "required", "items"}:
+                schemas[name] = schema
+    return schemas
+
+
+def value_matches_declared_type(value, declared):
+    if isinstance(declared, list):
+        return any(value_matches_declared_type(value, item) for item in declared)
+    checks = {
+        "object": lambda: isinstance(value, dict),
+        "array": lambda: isinstance(value, list),
+        "string": lambda: isinstance(value, str),
+        "number": lambda: isinstance(value, (int, float)) and not isinstance(value, bool),
+        "integer": lambda: isinstance(value, int) and not isinstance(value, bool),
+        "boolean": lambda: isinstance(value, bool),
+        "null": lambda: value is None,
+    }
+    return checks.get(declared, lambda: False)()
+
+
+def validate_contract_schema(path, value, schema):
+    """Validate the documented properties/required/type subset without guessing."""
+    errors = []
+    if not isinstance(schema, dict):
+        return errors
+    declared = schema.get("type")
+    declared_types = declared if isinstance(declared, list) else ([declared] if declared else [])
+    known_types = {"object", "array", "string", "number", "integer", "boolean", "null"}
+    for item in declared_types:
+        if item not in known_types:
+            errors.append("%s: unsupported declared type %s" % (path, item))
+    if declared_types and not value_matches_declared_type(value, declared):
+        errors.append("%s: expected %s, got %s" % (path, declared, json_value_type(value)))
+    if value is None and "null" in declared_types:
+        return errors
+    required = schema.get("required", []) if isinstance(schema.get("required", []), list) else []
+    properties = schema.get("properties", {}) if isinstance(schema.get("properties", {}), dict) else {}
+    expects_object = "object" in declared_types or bool(properties) or bool(required)
+    if expects_object and not isinstance(value, dict):
+        for name in required:
+            if isinstance(name, str):
+                errors.append("%s.%s: required nested field is unavailable" % (path, name))
+        return errors
+    if isinstance(value, dict):
+        for name in required:
+            if not isinstance(name, str):
+                continue
+            if name not in value:
+                errors.append("%s.%s: required nested field is missing" % (path, name))
+                continue
+            if value[name] is None:
+                child_schema = properties.get(name, {})
+                child_declared = child_schema.get("type") if isinstance(child_schema, dict) else None
+                child_types = child_declared if isinstance(child_declared, list) else ([child_declared] if child_declared else [])
+                if child_types and "null" not in child_types:
+                    errors.append("%s.%s: required nested field is null but its declared type does not allow null" % (path, name))
+        for name, child_schema in properties.items():
+            if name in value and isinstance(child_schema, dict):
+                errors.extend(validate_contract_schema("%s.%s" % (path, name), value[name], child_schema))
+    if isinstance(value, list) and isinstance(schema.get("items"), dict):
+        for index, item in enumerate(value):
+            errors.extend(validate_contract_schema("%s[%d]" % (path, index), item, schema["items"]))
+    return errors
+
+
+def set_projected_field(result, field, value):
+    if "." not in field:
+        result[field] = value
+        return
+    parts = field.split(".")
+    target = result
+    for part in parts[:-1]:
+        if not isinstance(target.get(part), dict):
+            target[part] = {}
+        target = target[part]
+    target[parts[-1]] = value
+
+
 def map_contract_field(name, canonical):
+    if isinstance(name, str) and "." in name:
+        value = canonical
+        for part in name.split("."):
+            if not isinstance(value, dict) or part not in value:
+                return False, None, "unmapped_null"
+            value = value[part]
+        return True, value, "canonical:" + name
     key = norm_key(name)
     direct = {
         "case_id": "case_id", "status": "status", "run_status": "status",
@@ -951,7 +1323,10 @@ def map_contract_field(name, canonical):
         "known_reference_set": "reference_ledger", "denominator_manifest": "denominator_manifest",
         "coverage_report": "coverage_report", "queries": "queries", "search_history": "queries",
         "candidates": "candidates", "search_results": "candidates", "candidate_papers": "candidates",
-        "evidence_records": "candidates", "screening_results": "screening_results",
+        "evidence_records": "candidates", "screening_results": "candidate_screening",
+        "candidate_screening": "candidate_screening", "candidate_screening_summary": "candidate_screening_summary",
+        "screening_status": "screening_status", "review_register": "review_register", "review_summary": "review_summary",
+        "review_status": "review_status", "repair_plan": "repair_plan", "user_conclusion": "user_conclusion",
         "supplemental_search": "supplemental_queries", "summary": "summary", "conclusion": "summary",
         "notice": "notice", "output_contract": "output_contract",
         "contract_mapping_report": "contract_mapping_report",
@@ -1167,6 +1542,558 @@ def attribute_residual_run(reference, query, observations):
     }
 
 
+def build_validation_report(ledger, queries, matrix_rows, repair, hits):
+    """Recompute cross-artifact invariants; any failure must make the run partial."""
+    checks = []
+
+    def add(name, passed, details):
+        checks.append({"name": name, "passed": bool(passed), "details": details})
+
+    reference_ids = {reference["reference_id"] for reference in ledger if reference["eligible"]}
+    run_uids = {query["run_uid"] for query in queries}
+    matrix_errors = []
+    for index, row in enumerate(matrix_rows):
+        if row["reference_id"] not in reference_ids:
+            matrix_errors.append("row %d unknown/ineligible reference_id=%s" % (index, row["reference_id"]))
+        if row["run_uid"] not in run_uids:
+            matrix_errors.append("row %d unknown run_uid=%s" % (index, row["run_uid"]))
+    expected_pairs = {(reference_id, run_uid) for reference_id in reference_ids for run_uid in run_uids}
+    observed_pairs = {(row["reference_id"], row["run_uid"]) for row in matrix_rows}
+    if observed_pairs != expected_pairs:
+        matrix_errors.append("matrix reference_id/run_uid pairs differ from the full eligible ledger × query grid")
+    add("matrix_foreign_keys", not matrix_errors, matrix_errors)
+
+    before = set(repair.get("before", {}).get("verified_reference_ids", []))
+    after = set(repair.get("after", {}).get("verified_reference_ids", []))
+    new_ids = set(repair.get("new_strict_reference_ids", []))
+    delta_errors = []
+    if after - before != new_ids:
+        delta_errors.append("after-before != new_strict_reference_ids")
+    if repair.get("delta_verified_hits") != len(new_ids):
+        delta_errors.append("delta_verified_hits != len(new_strict_reference_ids)")
+    if len(repair.get("repairs", [])) != len(new_ids):
+        delta_errors.append("repairs count != len(new_strict_reference_ids)")
+    add("after_before_new_ids", not delta_errors, delta_errors)
+
+    owner_errors = []
+    per_run = repair.get("per_run", [])
+    for reference_id in sorted(new_ids):
+        owners = [row["run_uid"] for row in per_run if row.get("delta", 0) >= 1 and reference_id in row.get("new_strict_reference_ids", [])]
+        primary = [item for item in repair.get("repairs", []) if item.get("reference_id") == reference_id]
+        if len(owners) != 1 or len(primary) != 1 or primary[0].get("run_uid") != owners[0]:
+            owner_errors.append("%s owners=%s primary=%s" % (reference_id, owners, [x.get("run_uid") for x in primary]))
+    add("repair_delta_owner", not owner_errors, owner_errors)
+
+    residual = repair.get("residual", [])
+    residual_ids = {item["reference_id"] for item in residual}
+    expected_residual = reference_ids - after
+    closure_by_id = {item["reference_id"]: item for item in repair.get("omission_closure", [])}
+    closure_errors = []
+    if residual_ids != expected_residual:
+        closure_errors.append("residual IDs differ from eligible after misses")
+    for item in residual:
+        closure = closure_by_id.get(item["reference_id"])
+        if closure is None:
+            closure_errors.append(item["reference_id"] + " has no omission_closure row")
+            continue
+        for field in ("repair_run_uids", "repair_outcome", "closure_state", "blocker"):
+            if item.get(field) != closure.get(field):
+                closure_errors.append("%s residual/closure mismatch: %s" % (item["reference_id"], field))
+    expected_closure = reference_ids - before
+    if set(closure_by_id) != expected_closure:
+        closure_errors.append("omission_closure IDs differ from eligible baseline misses")
+    add("residual_closure_consistency", not closure_errors, closure_errors)
+
+    hit_counts = {query["run_uid"]: 0 for query in queries}
+    for hit in hits:
+        run_uid = hit["query"]["run_uid"]
+        if run_uid in hit_counts:
+            hit_counts[run_uid] += 1
+    query_errors = []
+    for query in queries:
+        run_uid = query["run_uid"]
+        count = hit_counts.get(run_uid, 0)
+        if query.get("returned_hit_count") != count:
+            query_errors.append("%s returned_hit_count=%s global_hits=%d" % (run_uid, query.get("returned_hit_count"), count))
+        if query.get("empty_result") and (count != 0 or query.get("strict_reference_ids")):
+            query_errors.append("%s empty=true conflicts with hits/strict IDs" % run_uid)
+        if query.get("has_response") and not error_present(query) and not query.get("join_ambiguous"):
+            expected_empty = count == 0
+            if query.get("empty_result") != expected_empty:
+                query_errors.append("%s empty_result conflicts with global hits" % run_uid)
+        if not query.get("has_response") and query.get("empty_result"):
+            query_errors.append("%s has_response=false but empty_result=true" % run_uid)
+    add("query_returned_empty_hits", not query_errors, query_errors)
+    passed = all(check["passed"] for check in checks)
+    return {"schema_version": "reference-audit-validation-v3.0", "status": "passed" if passed else "failed",
+            "passed": passed, "checks": checks,
+            "rule": "All checks are recomputed from the final ledger, query/hit bindings, matrix and repair register; any failure forces partial."}
+
+
+def stable_json_hash(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def unique_stable(values):
+    output = []
+    for value in values:
+        if value not in output:
+            output.append(value)
+    return output
+
+
+def nonempty_rationale(value):
+    """Human-review rationales are text, never coerced booleans or numbers."""
+    return isinstance(value, str) and bool(value.strip())
+
+
+def nonempty_evidence(value):
+    """Accept a nonempty string or a real locator object, not scalar/container lookalikes."""
+    if isinstance(value, str):
+        return bool(value.strip())
+    if not isinstance(value, dict) or not value:
+        return False
+    locator_keys = {"artifact", "source_file", "path", "locator", "json_locator", "page",
+                    "page_number", "pages", "line", "row", "raw_record_id", "reference_id",
+                    "run_uid", "candidate_uid", "review_uid", "query_definition_locator",
+                    "query_text", "hit_provenance", "candidate_provenance", "provenance", "excerpt"}
+    numeric_locators = {"page", "page_number", "line", "row"}
+    for key, item in value.items():
+        normalized = norm_key(key)
+        if normalized not in locator_keys or item in (None, "", [], {}) or isinstance(item, bool):
+            continue
+        if isinstance(item, (int, float)) and normalized not in numeric_locators:
+            continue
+        return True
+    return False
+
+
+def load_review_overrides(work_dir):
+    """Read Agent judgments only from work; never add them to original input sources."""
+    path = work_dir / "review_overrides.json"
+    empty = {"candidate_decisions": [], "review_decisions": []}
+    if not path.exists():
+        return empty, {"present": False, "role": "agent_review_input_not_original_input"}, []
+    try:
+        with path.open("r", encoding="utf-8-sig") as handle:
+            data = json.load(handle)
+        if not isinstance(data, dict):
+            raise ValueError("root must be an object")
+        candidate_decisions = data.get("candidate_decisions", [])
+        review_decisions = data.get("review_decisions", [])
+        if not isinstance(candidate_decisions, list) or not isinstance(review_decisions, list):
+            raise ValueError("candidate_decisions and review_decisions must be arrays")
+        normalized = {"candidate_decisions": candidate_decisions, "review_decisions": review_decisions}
+        meta = {"present": True, "path": str(path), "sha256": sha256_file(path),
+                "role": "agent_review_input_not_original_input",
+                "candidate_decision_records": len(candidate_decisions),
+                "review_decision_records": len(review_decisions)}
+        return normalized, meta, []
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+        return empty, {"present": True, "path": str(path), "role": "agent_review_input_not_original_input",
+                       "parse_status": "error"}, ["review_overrides.json 未应用（解析/结构错误）：%s" % exc]
+
+
+def normalize_relevance_value(value):
+    if isinstance(value, bool):
+        return "relevant" if value else "irrelevant"
+    text = norm_key(value)
+    aliases = {"known_relevant": "known_relevant", "relevant": "relevant", "include_relevant": "relevant",
+               "irrelevant": "irrelevant", "not_relevant": "irrelevant", "exclude_irrelevant": "irrelevant",
+               "not_assessed": "not_assessed", "unassessed": "not_assessed", "pending": "not_assessed"}
+    return aliases.get(text, "")
+
+
+def normalize_screening_decision(value):
+    text = norm_key(value)
+    return {"include": "include", "included": "include", "exclude": "exclude", "excluded": "exclude",
+            "pending": "pending", "not_assessed": "pending"}.get(text, "")
+
+
+def valid_candidate_decision(relevance_status, screening_decision, rationale, evidence_locator):
+    valid_pairs = {("known_relevant", "include"), ("relevant", "include"),
+                   ("irrelevant", "exclude"), ("not_assessed", "pending")}
+    return ((relevance_status, screening_decision) in valid_pairs and
+            nonempty_rationale(rationale) and nonempty_evidence(evidence_locator))
+
+
+def candidate_uid_for_group(group):
+    identity = {key: sorted({record[key] for record in group if record.get(key)})
+                for key in ("doi", "pmid", "pmcid", "arxiv")}
+    fingerprint = {"identifiers": identity,
+                   "title_norms": sorted({record["title_norm"] for record in group if record.get("title_norm")}),
+                   "versions": sorted({norm_text(record["version"]) for record in group if record.get("version")}),
+                   "first_authors": sorted({record["first_author_norm"] for record in group if record.get("first_author_norm")}),
+                   "years": sorted({record["year"] for record in group if record.get("year")})}
+    return "CAND-" + stable_json_hash(fingerprint)[:24]
+
+
+def build_candidate_screening(hits, cells, ledger, candidate_decisions):
+    """Deduplicate observations without turning retrieval or identity match into relevance."""
+    groups, _ = build_identity_groups(hits)
+    reference_by_id = {reference["reference_id"]: reference for reference in ledger}
+    observations_by_hit = {}
+    for (reference_id, run_uid), observations in cells.items():
+        for hit, match in observations:
+            observations_by_hit.setdefault(hit["uid"], []).append((reference_id, run_uid, match))
+    overrides_by_uid = {}
+    issues = []
+    candidate_uid_counts = {}
+    for decision in candidate_decisions:
+        if isinstance(decision, dict):
+            candidate_uid = clean_scalar(decision.get("candidate_uid"))
+            if candidate_uid:
+                candidate_uid_counts[candidate_uid] = candidate_uid_counts.get(candidate_uid, 0) + 1
+    duplicate_candidate_uids = {uid for uid, count in candidate_uid_counts.items() if count > 1}
+    for index, decision in enumerate(candidate_decisions):
+        locator = "review_overrides.json#candidate_decisions[%d]" % index
+        if not isinstance(decision, dict):
+            issues.append(locator + " 未应用：必须为 object。")
+            continue
+        candidate_uid = clean_scalar(decision.get("candidate_uid"))
+        if not candidate_uid:
+            issues.append(locator + " 未应用：缺 candidate_uid。")
+            continue
+        if candidate_uid in duplicate_candidate_uids:
+            issues.append(locator + " 未应用：candidate_uid 重复；该 UID 的全部 override 均作废，候选保持 pending。")
+            continue
+        relevance = normalize_relevance_value(decision.get("relevance_status"))
+        screening = normalize_screening_decision(decision.get("screening_decision"))
+        rationale = decision.get("rationale")
+        evidence = decision.get("evidence_locator")
+        if not valid_candidate_decision(relevance, screening, rationale, evidence):
+            issues.append(locator + " 未应用：relevance/decision 非法或不一致，或 rationale/evidence_locator 不是非空字符串/有效定位对象。")
+            continue
+        overrides_by_uid[candidate_uid] = {"relevance_status": relevance, "screening_decision": screening,
+                                           "rationale": rationale.strip(), "evidence_locator": evidence,
+                                           "decision_source": locator}
+
+    candidates = []
+    for group in groups:
+        records = [record for record in hits if record["provenance"] in group["provenance"]]
+        candidate_uid = candidate_uid_for_group(records)
+        matched = {}
+        for record in records:
+            for reference_id, run_uid, match in observations_by_hit.get(record["uid"], []):
+                item = matched.setdefault(reference_id, {"reference_id": reference_id, "strengths": set(),
+                                                         "rules": set(), "run_uids": set(), "evidence": []})
+                item["strengths"].add(match["strength"])
+                item["rules"].add(match["rule"])
+                item["run_uids"].add(run_uid)
+                item["evidence"].append({"run_uid": run_uid, "match_strength": match["strength"],
+                                         "match_rule": match["rule"], "evidence": match["evidence"],
+                                         "provenance": record["provenance"]})
+        reference_matches = []
+        for reference_id, item in matched.items():
+            strength = "strict" if "strict" in item["strengths"] else "candidate"
+            reference_matches.append({"reference_id": reference_id, "match_strength": strength,
+                                      "match_rules": sorted(item["rules"]), "run_uids": sorted(item["run_uids"]),
+                                      "evidence": sorted(item["evidence"], key=lambda x: stable_json_hash(x))})
+        reference_matches.sort(key=lambda x: x["reference_id"])
+        strict_ids = [item["reference_id"] for item in reference_matches if item["match_strength"] == "strict"]
+        candidate_ids = [item["reference_id"] for item in reference_matches if item["match_strength"] == "candidate"]
+        match_status = "strict" if strict_ids else ("candidate" if candidate_ids else "no_match")
+        provenance_items = unique_stable([record["provenance"] for record in records])
+        candidate = {
+            "candidate_uid": candidate_uid,
+            "doi": next((r["doi"] for r in records if r["doi"]), ""),
+            "pmid": next((r["pmid"] for r in records if r["pmid"]), ""),
+            "pmcid": next((r["pmcid"] for r in records if r["pmcid"]), ""),
+            "arxiv": next((r["arxiv"] for r in records if r["arxiv"]), ""),
+            "title": next((r["title"] for r in records if r["title"]), ""),
+            "authors": next((r["authors_display"] for r in records if r["authors_display"]), ""),
+            "year": next((r["year"] for r in records if r["year"]), ""),
+            "abstract": next((r["abstract"] for r in records if r.get("abstract")), None),
+            "abstract_provenance": [r["provenance"] for r in records if r.get("abstract")],
+            "title_variants": group["title_variants"], "versions": group["versions"],
+            "sources": sorted({r["provenance"]["source_file"] for r in records}),
+            "query_sources": sorted({r["query"]["source"] for r in records if r["query"].get("source")}),
+            "run_uids": sorted({r["query"]["run_uid"] for r in records}),
+            "provenance": provenance_items,
+            "reference_ids": [item["reference_id"] for item in reference_matches],
+            "strict_reference_ids": strict_ids, "candidate_reference_ids": candidate_ids,
+            "match_status": match_status, "reference_matches": reference_matches,
+            "identity_status": group["identity_status"],
+            "identity_conflict": bool(group["unresolved_reasons"]),
+            "identity_conflict_reasons": group["unresolved_reasons"],
+            "identity_variant_count": group["identity_variant_count"],
+            "relevance_status": "not_assessed", "screening_decision": "pending",
+            "relevance_basis": "not_assessed_query_hit_is_not_relevance_evidence",
+            "rationale": "未进行主题相关性复核；query hit/no match 均不自动决定相关性。",
+            "evidence_locator": provenance_items, "audit_priority": "normal", "review_status": "pending",
+            "decision_source": "default_not_assessed",
+        }
+        # Legacy display keys remain, while run_uids/provenance carry the complete aggregate.
+        candidate["run_uid"] = candidate["run_uids"][0] if candidate["run_uids"] else ""
+        candidate["query_id"] = next((r["query"]["query_id"] for r in records if r["query"]["run_uid"] == candidate["run_uid"]), "")
+        candidate["phase"] = next((r["query"]["phase"] for r in records if r["query"]["run_uid"] == candidate["run_uid"]), "")
+        if strict_ids:
+            reasons = [reference_by_id[ref_id]["inclusion_reason"] for ref_id in strict_ids if ref_id in reference_by_id]
+            reference_prov = [prov for ref_id in strict_ids if ref_id in reference_by_id
+                              for prov in reference_by_id[ref_id].get("provenance", [])]
+            candidate.update({"relevance_status": "known_relevant", "screening_decision": "include",
+                              "relevance_basis": "frozen_reference_inclusion_reason",
+                              "rationale": " | ".join(unique_stable(reasons)),
+                              "evidence_locator": unique_stable(provenance_items + reference_prov),
+                              "audit_priority": "low", "review_status": "not_required_known_reference",
+                              "decision_source": "frozen_known_reference_strict_match"})
+        elif group["unresolved_reasons"] or match_status == "candidate":
+            candidate["audit_priority"] = "high"
+        if not strict_ids:
+            raw_decisions = []
+            for record in records:
+                raw_relevance = record.get("raw_relevance")
+                raw_screening = record.get("raw_screening_decision")
+                rationale = record.get("raw_screening_rationale")
+                if raw_relevance in (None, "") and raw_screening in (None, ""):
+                    continue
+                relevance = normalize_relevance_value(raw_relevance) if raw_relevance not in (None, "") else ""
+                screening = normalize_screening_decision(raw_screening) if raw_screening not in (None, "") else ""
+                if relevance and not screening:
+                    screening = {"known_relevant": "include", "relevant": "include", "irrelevant": "exclude",
+                                 "not_assessed": "pending"}.get(relevance, "")
+                if screening and not relevance:
+                    relevance = {"include": "relevant", "exclude": "irrelevant", "pending": "not_assessed"}.get(screening, "")
+                evidence = record.get("raw_evidence_locator") if nonempty_evidence(record.get("raw_evidence_locator")) else record["provenance"]
+                if valid_candidate_decision(relevance, screening, rationale, evidence):
+                    raw_decisions.append({"relevance_status": relevance, "screening_decision": screening,
+                                          "rationale": rationale.strip(), "evidence_locator": evidence,
+                                          "decision_source": "input_record:%s:%s" % (record["provenance"]["source_file"], record["provenance"]["locator"])})
+                else:
+                    issues.append("候选原始显式筛选判断未应用（值不完整/非法）：%s:%s" %
+                                  (record["provenance"]["source_file"], record["provenance"]["locator"]))
+            distinct_raw = unique_stable(raw_decisions)
+            if len(distinct_raw) == 1:
+                candidate.update(distinct_raw[0])
+                candidate["relevance_basis"] = "explicit_input_record_screening_decision"
+                candidate["review_status"] = "pending" if candidate["screening_decision"] == "pending" else "reviewed"
+            elif len(distinct_raw) > 1:
+                issues.append(candidate_uid + " 的原始筛选判断彼此冲突；保持 not_assessed/pending。")
+        override = overrides_by_uid.get(candidate_uid)
+        if override and not strict_ids:
+            candidate.update(override)
+            candidate["relevance_basis"] = "agent_review_override"
+            candidate["review_status"] = "pending" if override["screening_decision"] == "pending" else "reviewed"
+        elif override and strict_ids:
+            issues.append(candidate_uid + " 的 candidate override 未应用：冻结参考 strict 命中保留 known_relevant/include。")
+        candidates.append(candidate)
+    known_uids = {candidate["candidate_uid"] for candidate in candidates}
+    for candidate_uid in sorted(set(overrides_by_uid) - known_uids):
+        issues.append("candidate override 未应用：未知 candidate_uid=" + candidate_uid)
+    candidates.sort(key=lambda item: item["candidate_uid"])
+    decision_counts = {}
+    relevance_counts = {}
+    review_counts = {}
+    for candidate in candidates:
+        for field, counts in (("screening_decision", decision_counts), ("relevance_status", relevance_counts),
+                              ("review_status", review_counts)):
+            value = candidate[field]
+            counts[value] = counts.get(value, 0) + 1
+    pending = sum(candidate["screening_decision"] == "pending" for candidate in candidates)
+    screening_status = "not_applicable" if not candidates else ("complete" if pending == 0 else "pending")
+    summary = {"total": len(candidates), "total_candidates": len(candidates), "decision_counts": decision_counts,
+               "status_counts": relevance_counts, "relevance_status_counts": relevance_counts,
+               "review_status_counts": review_counts, "pending": pending, "pending_count": pending}
+    artifact = {"notice": "", "screening_status": screening_status, "candidate_screening_summary": summary,
+                "candidates": candidates, "screening_results": candidates,
+                "rule": "Strict frozen-reference matches may be known_relevant/include. Every other hit defaults to not_assessed/pending unless an explicit sourced input decision or valid Agent override exists; query hit/no-match never decides relevance."}
+    return candidates, summary, screening_status, artifact, issues
+
+
+def review_sample_uid(stratum, target):
+    return "REV-" + stable_json_hash({"stratum": stratum, "target": target})[:24]
+
+
+def build_review_register(sources, matrix_rows, repair, review_decisions):
+    seed = stable_json_hash([{"path": source["path"], "sha256": source["sha256"]} for source in sources])
+    pools = {name: [] for name in ("strict", "candidate", "no_match", "identity_conflict",
+                                   "time_field_source_error", "repair_delta")}
+
+    def matrix_sample(row, stratum, decision):
+        target = {"reference_id": row["reference_id"], "run_uid": row["run_uid"]}
+        return {"review_uid": review_sample_uid(stratum, target), "stratum": stratum, "script_decision": decision,
+                "reference_id": row["reference_id"], "run_uid": row["run_uid"],
+                "evidence_locator": {"artifact": "hit_matrix.csv", "reference_id": row["reference_id"],
+                                     "run_uid": row["run_uid"], "query_definition_locator": row.get("definition_locator", ""),
+                                     "query_text": row.get("query_text", ""), "hit_provenance": row.get("hit_locations", [])},
+                "_sort_target": target}
+
+    directed_no_match_pairs = {(reference_id, run["run_uid"]) for run in repair.get("per_run", [])
+                               for reference_id in run.get("directed_reference_ids", [])}
+    for row in matrix_rows:
+        if row["match_strength"] == "strict":
+            pools["strict"].append(matrix_sample(row, "strict", "strict"))
+        elif row["match_strength"] == "candidate":
+            pools["candidate"].append(matrix_sample(row, "candidate", "candidate"))
+        elif row.get("phase") == "baseline" or (row["reference_id"], row["run_uid"]) in directed_no_match_pairs:
+            pools["no_match"].append(matrix_sample(row, "no_match", "no_match"))
+        if row["match_strength"] == "candidate" and ("conflict" in row.get("match_rule", "") or row.get("identity_status") == "unresolved"):
+            pools["identity_conflict"].append(matrix_sample(row, "identity_conflict", "identity_conflict"))
+    for residual_index, residual in enumerate(repair.get("residual", [])):
+        for attribution_index, attribution in enumerate(residual.get("per_query_attribution", [])):
+            cause = attribution["cause"]
+            if cause not in {"time_window_excluded", "identifier_field_excluded", "source_error"}:
+                continue
+            target = {"reference_id": residual["reference_id"], "run_uid": attribution["run_uid"], "cause": cause}
+            pools["time_field_source_error"].append({
+                "review_uid": review_sample_uid("time_field_source_error", target), "stratum": "time_field_source_error",
+                "script_decision": cause, "reference_id": residual["reference_id"], "run_uid": attribution["run_uid"],
+                "evidence_locator": {"artifact": "repair_register.json",
+                                     "locator": "residual[%d].per_query_attribution[%d]" % (residual_index, attribution_index),
+                                     "candidate_provenance": attribution.get("candidate_locators", [])},
+                "_sort_target": target})
+    for index, item in enumerate(repair.get("repairs", [])):
+        target = {"reference_id": item["reference_id"], "run_uid": item["run_uid"]}
+        pools["repair_delta"].append({"review_uid": review_sample_uid("repair_delta", target), "stratum": "repair_delta",
+                                      "script_decision": "repair_delta", "reference_id": item["reference_id"],
+                                      "run_uid": item["run_uid"],
+                                      "evidence_locator": {"artifact": "repair_register.json", "locator": "repairs[%d]" % index,
+                                                           "provenance": item.get("provenance")}, "_sort_target": target})
+    samples = []
+    for stratum in ("strict", "candidate", "no_match", "identity_conflict", "time_field_source_error", "repair_delta"):
+        ranked = sorted(pools[stratum], key=lambda item: stable_json_hash({"seed": seed, "review_uid": item["review_uid"]}))
+        for item in ranked[:2]:
+            item.pop("_sort_target", None)
+            item["selection_rule"] = "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12"
+            item.update({"reviewer_label": None, "agreement": None, "rationale": None,
+                         "reviewer_evidence_locator": None, "review_status": "pending", "decision_source": None})
+            samples.append(item)
+    samples = samples[:12]
+    by_uid = {sample["review_uid"]: sample for sample in samples}
+    issues = []
+    review_uid_counts = {}
+    for decision in review_decisions:
+        if isinstance(decision, dict):
+            review_uid = clean_scalar(decision.get("review_uid"))
+            if review_uid:
+                review_uid_counts[review_uid] = review_uid_counts.get(review_uid, 0) + 1
+    duplicate_review_uids = {uid for uid, count in review_uid_counts.items() if count > 1}
+    valid_labels = {"strict", "candidate", "no_match", "identity_conflict", "time_window_excluded",
+                    "identifier_field_excluded", "source_error", "repair_delta"}
+    for index, decision in enumerate(review_decisions):
+        locator = "review_overrides.json#review_decisions[%d]" % index
+        if not isinstance(decision, dict):
+            issues.append(locator + " 未应用：必须为 object。")
+            continue
+        review_uid = clean_scalar(decision.get("review_uid"))
+        if not review_uid:
+            issues.append(locator + " 未应用：未知/缺失 review_uid。")
+            continue
+        if review_uid in duplicate_review_uids:
+            issues.append(locator + " 未应用：review_uid 重复；该 UID 的全部 override 均作废，抽样保持 pending。")
+            continue
+        if review_uid not in by_uid:
+            issues.append(locator + " 未应用：未知/缺失 review_uid。")
+            continue
+        label = clean_scalar(decision.get("reviewer_label"))
+        rationale = decision.get("rationale")
+        evidence = decision.get("evidence_locator")
+        if label not in valid_labels or not nonempty_rationale(rationale) or not nonempty_evidence(evidence):
+            issues.append(locator + " 未应用：reviewer_label 非法，或 rationale/evidence_locator 不是非空字符串/有效定位对象。")
+            continue
+        sample = by_uid[review_uid]
+        sample.update({"reviewer_label": label, "agreement": label == sample["script_decision"],
+                       "rationale": rationale.strip(), "reviewer_evidence_locator": evidence,
+                       "review_status": "reviewed", "decision_source": locator})
+    reviewed = sum(sample["review_status"] == "reviewed" for sample in samples)
+    agree = sum(sample["agreement"] is True for sample in samples)
+    disagree = sum(sample["agreement"] is False for sample in samples)
+    summary = {"selected": len(samples), "reviewed": reviewed, "agree": agree, "disagree": disagree,
+               "observed_agreement": ratio(agree, reviewed), "inter_reviewer_agreement": None,
+               "review_status": "not_applicable" if not samples else ("complete" if reviewed == len(samples) else "pending"),
+               "agreement_definition": "reviewer_label versus script_decision; not inter-reviewer agreement"}
+    register = {"notice": "", "selection_rule": {"seed_sha256": seed,
+                "ordering": "stable SHA-256 ordering within six strata", "max_per_stratum": 2, "max_total": 12,
+                "strata": ["strict", "candidate", "no_match", "identity_conflict", "time_field_source_error", "repair_delta"],
+                "no_match_pool": "baseline cells only, plus supplemental cells directed_toward that reference; unrelated supplemental cells excluded",
+                "sampling_not_exhaustive": True},
+                "samples": samples, "review_summary": summary}
+    return register, summary, issues
+
+
+def build_repair_plan(repair, ledger, queries, work_dir):
+    reference_by_id = {reference["reference_id"]: reference for reference in ledger}
+    plans = []
+    for index, closure in enumerate(repair.get("omission_closure", []), 1):
+        reference = reference_by_id[closure["reference_id"]]
+        if reference.get("doi"):
+            query_text = 'doi:"%s"' % reference["doi"]
+            query_type = "normalized_doi_exact"
+        elif reference.get("pmid"):
+            query_text = 'pmid:"%s"' % reference["pmid"]
+            query_type = "normalized_pmid_exact"
+        elif reference.get("title"):
+            query_text = 'title:"%s"' % reference["title"].replace('"', "'")
+            query_type = "full_exact_title"
+        else:
+            query_text = ""
+            query_type = "identity_metadata_required"
+        plan_uid = "PLAN-" + stable_json_hash({"reference_id": reference["reference_id"], "query": query_text})[:24]
+        directed = [query for query in queries if query["run_uid"] in closure.get("repair_run_uids", [])]
+        actual = [query for query in directed if query.get("has_response")]
+        response_path = work_dir / "audit_input" / "materials" / "repair_responses" / (plan_uid + ".json")
+        raw_ids = sorted({prov["raw_record_id"] for prov in reference.get("provenance", []) if prov.get("raw_record_id")})
+        plans.append({"plan_uid": plan_uid, "reference_id": reference["reference_id"], "title": reference["title"],
+                      "query_type": query_type, "query": query_text or None,
+                      "target_reference_ids": [reference["reference_id"]] + raw_ids,
+                      "phase": "supplemental", "suggested_phase": "supplemental", "suggested_iteration": str(index),
+                      "response_work_path": str(response_path), "work_path": str(response_path),
+                      "executed": bool(actual), "status": "executed" if actual else "planned",
+                      "outcome": closure["repair_outcome"] if actual else "planned",
+                      "run_uids": closure.get("repair_run_uids", []),
+                      "closure": {"repair_outcome": closure["repair_outcome"], "closure_state": closure["closure_state"],
+                                  "blocker": closure.get("blocker")},
+                      "handoff_rule": "Copy original inputs to work_dir/audit_input, save only an actual local-interface response at response_work_path as canonical query JSON, then rerun with --input work_dir/audit_input; this plan is never an executed response."})
+    return {"notice": "", "plans": plans, "plan_count": len(plans),
+            "rule": "One stable plan per baseline miss; planned means no actual response. Directed run_uids and closure are linked when present."}
+
+
+def build_user_conclusion(core_status, coverage, repair, screening_summary, screening_status, review_summary, ledger,
+                          repair_plan=None):
+    reference_by_id = {reference["reference_id"]: reference for reference in ledger}
+    new_titles = ["%s %s" % (ref_id, reference_by_id.get(ref_id, {}).get("title", ""))
+                  for ref_id in repair.get("new_strict_reference_ids", [])]
+    residual_text = "无 residual" if not repair.get("residual") else "；".join(
+        "%s=%s/%s" % (item["reference_id"], item["repair_outcome"], item["closure_state"])
+        for item in repair.get("residual", []))
+    open_residuals = [item for item in repair.get("residual", []) if item["closure_state"] == "open" or item.get("blocker")]
+    unresolved = [item for item in repair.get("residual", []) if item.get("identity_status") == "unresolved"]
+    if unresolved:
+        next_step = "下一步：先人工解决 residual 的身份冲突，再重跑；不得用候选或补检计划替代身份裁决。"
+    elif open_residuals:
+        open_ids = {item["reference_id"] for item in open_residuals}
+        plans = [plan for plan in (repair_plan or {}).get("plans", []) if plan.get("reference_id") in open_ids]
+        planned = [plan for plan in plans if not plan.get("executed")]
+        failed = [plan for plan in plans if plan.get("executed") and plan.get("closure", {}).get("blocker")]
+        other_executed = [plan for plan in plans if plan.get("executed") and plan not in failed]
+        steps = []
+        if planned:
+            steps.append("对 executed=false 的计划 %s 仅通过实际本地接口补检，把真实响应保存到 response_work_path 后重跑" %
+                         "、".join(plan["plan_uid"] for plan in planned))
+        if failed:
+            steps.append("对已执行但失败的现有计划 %s 按 blocker 重试或更换实际本地接口，沿用原 plan_uid 关联真实响应后重跑；executed 仍为 true，不得改写成未执行或伪造成功" %
+                         "、".join(plan["plan_uid"] for plan in failed))
+        if other_executed:
+            steps.append("对现有计划 %s 按 closure/blocker 补充真实本地证据并沿用 plan_uid 重跑；不得伪造成功" %
+                         "、".join(plan["plan_uid"] for plan in other_executed))
+        next_step = "下一步：" + "；".join(steps) + "。" if steps else "下一步：处理 residual blocker 后重跑，不得把建议算作已执行。"
+    elif screening_status == "pending":
+        next_step = "下一步：仅复核 candidate_screening.json 中 pending 候选，将含 rationale/evidence_locator 的判断写入 work_dir/review_overrides.json 后重跑。"
+    elif review_summary.get("review_status") == "pending":
+        next_step = "下一步：仅复核 review_register.json 中 pending 抽样，将 reviewer_label/rationale/evidence_locator 写入 review_overrides.json 后重跑。"
+    elif core_status == "complete":
+        next_step = "下一步：无需泛化补检；保留冻结分母和本次 empty/candidate/nonmatching 实际闭环证据。"
+    else:
+        next_step = "下一步：处理 result.json.uncertainty 中的核心 blocker 后重跑；screening/review 不替代核心覆盖证据。"
+    return ("冻结分母=%d；strict before=%d/%d，after=%d/%d；实际新增命中文献=%s；残余=%d（%s）。"
+            "candidate screening=%s，pending=%d；reviewer-vs-script agreement=%s（reviewed=%d/%d，非 inter-reviewer）。%s") % (
+                coverage["denominator"], coverage["before"]["strict"]["numerator"], coverage["denominator"],
+                coverage["after"]["strict"]["numerator"], coverage["denominator"], "、".join(new_titles) or "无",
+                coverage["after"]["residual_count"], residual_text, screening_status, screening_summary.get("pending", 0),
+                "null" if review_summary.get("observed_agreement") is None else "%.6f" % review_summary["observed_agreement"],
+                review_summary.get("reviewed", 0), review_summary.get("selected", 0), next_step)
+
+
 def fmt(value):
     return "null" if value is None else ("%.6f" % value)
 
@@ -1181,8 +2108,11 @@ def render_report(result, ledger, queries, matrix_rows, repair, identity):
     lines = []
     if notice:
         lines.extend(["# %s" % notice, "", "> 本报告仅演示可复跑计算，不代表任何正式案例、真实数据库覆盖或全文核阅。", ""])
-    lines.extend(["# Reference-set integrity v2 / 检索覆盖率与遗漏审计", "",
-                  "- case_id: `%s`" % result["case_id"], "- status: **%s**" % result["status"],
+    lines.extend(["# Reference-set integrity v3 / 检索覆盖率与遗漏审计", "",
+                  "- case_id: `%s`" % result["case_id"], "- coverage status: **%s**" % result["status"],
+                  "- screening_status: **%s**（独立于核心覆盖状态）" % result.get("screening_status", "not_applicable"),
+                  "- review_status: **%s**（reviewer-vs-script；独立于核心覆盖状态）" % result.get("review_summary", {}).get("review_status", "not_applicable"),
+                  "- user_conclusion: %s" % result.get("user_conclusion", "早期 partial，尚未生成结论。"),
                   "- identity rules: `%s`" % RULE_VERSION,
                   "- 严格口径：verified unique works / frozen eligible unique works；未决身份留在分母但严格命中固定为 0。",
                   "- 敏感性下界使用 denominator_upper_bound；同簇冲突变体可能扩大真实分母，兼容重复不扩大。",
@@ -1194,7 +2124,12 @@ def render_report(result, ledger, queries, matrix_rows, repair, identity):
                   "| raw_naive before（非正式） | %d | %d | %s |" % (before["raw_naive"]["numerator"], coverage["denominator"], fmt(before["raw_naive"]["coverage"])),
                   "| raw_naive after（非正式） | %d | %d | %s |" % (after["raw_naive"]["numerator"], coverage["denominator"], fmt(after["raw_naive"]["coverage"])),
                   "| after coverage lower bound（上分母敏感性） | %d | %d | %s |" % (after["strict"]["numerator"], coverage["denominator_upper_bound"], fmt(coverage["coverage_lower_bound"])), "",
-                  "补检净增严格命中：**%d**；补检后残余：**%d**。`after-before` 等于唯一新增 strict ID 集。" % (coverage["delta_verified_hits"], after["residual_count"]), ""])
+                  "补检净增严格命中：**%d**；补检后残余：**%d**。`after-before` 等于唯一新增 strict ID 集。" % (coverage["delta_verified_hits"], after["residual_count"]), "",
+                  "候选主题筛选与核心覆盖分离：total=%d，pending=%d；抽检 selected=%d，reviewed=%d，agree=%d，disagree=%d，observed_agreement=%s，inter_reviewer_agreement=null。" % (
+                      result.get("candidate_screening_summary", {}).get("total", 0), result.get("candidate_screening_summary", {}).get("pending", 0),
+                      result.get("review_summary", {}).get("selected", 0), result.get("review_summary", {}).get("reviewed", 0),
+                      result.get("review_summary", {}).get("agree", 0), result.get("review_summary", {}).get("disagree", 0),
+                      fmt(result.get("review_summary", {}).get("observed_agreement"))), ""])
     lines.extend(["## 查询与逐条证据", "", "run_uid 由 source + phase + iteration + query_id 生成；定义与分离响应合并，同名 query_id 跨 phase 不串账。空结果不证明数据库未收录。", "",
                   "| run_uid | query_id | phase | source | response | empty | strict IDs | repeat IDs | candidate-only IDs | query |", "|---|---|---|---|---|---|---|---|---|---|"])
     for query in queries:
@@ -1210,7 +2145,11 @@ def render_report(result, ledger, queries, matrix_rows, repair, identity):
         if not ref["eligible"]:
             conclusion = "显式排除：" + ref["exclusion_reason"]
         elif ref["reference_id"] not in after_ids:
-            conclusion = "残余漏检/未决：" + residual_recommendation(ref)
+            residual = next((item for item in repair.get("residual", []) if item["reference_id"] == ref["reference_id"]), None)
+            if residual and residual["closure_state"] != "open" and not residual.get("blocker"):
+                conclusion = "残余但已有实际闭环：%s/%s；不泛化建议补检" % (residual["repair_outcome"], residual["closure_state"])
+            else:
+                conclusion = "残余漏检/未决：" + residual_recommendation(ref)
         else:
             conclusion = "verified"
         flags = []
@@ -1242,12 +2181,19 @@ def render_report(result, ledger, queries, matrix_rows, repair, identity):
                           (residual["repair_outcome"], residual["closure_state"], residual.get("blocker")),
                           "- 证据入口：`repair_register.json#residual[%d].per_query_attribution`" % index, "",
                           "| run_uid | query_id | cause | evidence_mode | strength | response | candidate locators |", "|---|---|---|---|---|---|---|"])
-            for attribution in residual["per_query_attribution"]:
+            directed_uids = set(residual.get("repair_run_uids", []))
+            expanded = [item for item in residual["per_query_attribution"] if
+                        item["run_uid"] in directed_uids or item.get("candidate_locators") or
+                        item["cause"] in {"source_error", "time_window_excluded", "identifier_field_excluded", "identity_conflict"}]
+            if not expanded:
+                lines.append("| - | - | 无 directed/候选/错误/time-field 展开项 | - | - | - | 完整底稿见上述 JSON 入口 |")
+            for attribution in expanded:
                 locators = ["%s:%s" % (p["source_file"], p["locator"]) for p in attribution["candidate_locators"]]
                 lines.append("| %s | %s | %s | %s | %s | %s | %s |" %
                              (attribution["run_uid"], attribution["query_id"], attribution["cause"],
                               attribution["evidence_mode"], attribution["evidence_strength"],
                               md(attribution["response_status"]), md("; ".join(locators))))
+            lines.append("- 其余未展开 run 不重复铺陈；完整逐 run 底稿仍保留在上述 JSON 入口。")
             lines.append("")
     lines.extend(["## 身份与可用性", "",
                   "identity_decisions.json 记录 %d 条决策；共享强标识的冲突变体保留为一个 unresolved cluster 和全部 title_variants/provenance；同标题不同 DOI 仍分开。撤稿和全文不可用仅作 usability 标志，除非案例显式排除。" % len(identity["decisions"]), ""])
@@ -1258,7 +2204,8 @@ def render_report(result, ledger, queries, matrix_rows, repair, identity):
                   "2. 在 hit_matrix.csv 按 reference_id/run_uid 复核 match_rule；不得用 query_id 合并不同 run。",
                   "3. 检查 strict after = strict before + delta_verified_hits，且 after-before 等于唯一新增 strict ID 集。",
                   "4. 逐 residual 检查 per_query_attribution 与 directed supplemental 闭环，不能把建议当已执行。",
-                  "5. 检查 result.json.contract_mapping_report；Agent 必须按真实语义处理 unrecognized 字段并记录 change_log。", ""])
+                  "5. 检查 result.json.validation_report 的外键、delta 所有者、residual/closure 和 query/hit 一致性；任何失败均为 partial。",
+                  "6. 检查 result.json.contract_mapping_report 的 type_valid/nested_errors；Agent 必须按真实语义处理失败字段并记录 change_log。", ""])
     return "\n".join(lines)
 
 
@@ -1288,6 +2235,8 @@ def main():
     notice = ""
     requested_fields = []
     output_contract = None
+    contract_schemas = {}
+    validation_report = {"schema_version": "reference-audit-validation-v3.0", "status": "not_run", "passed": False, "checks": []}
     ledger = []
     identity = {"rule_version": RULE_VERSION, "decisions": []}
     queries = []
@@ -1296,6 +2245,18 @@ def main():
               "omission_closure": [], "residual": []}
     matrix_rows = []
     candidates = []
+    candidate_screening_summary = {"total": 0, "total_candidates": 0, "decision_counts": {}, "status_counts": {},
+                                   "relevance_status_counts": {}, "review_status_counts": {}, "pending": 0, "pending_count": 0}
+    screening_status = "not_applicable"
+    candidate_screening_artifact = {"screening_status": screening_status,
+                                    "candidate_screening_summary": candidate_screening_summary, "candidates": [], "screening_results": []}
+    review_summary = {"selected": 0, "reviewed": 0, "agree": 0, "disagree": 0, "observed_agreement": None,
+                      "inter_reviewer_agreement": None, "review_status": "not_applicable"}
+    review_register = {"samples": [], "review_summary": review_summary}
+    repair_plan = {"plans": [], "plan_count": 0}
+    user_conclusion = "早期 partial：尚未完成身份冻结、候选筛选和抽检登记。"
+    overrides = {"candidate_decisions": [], "review_decisions": []}
+    overrides_meta = {"present": False, "role": "agent_review_input_not_original_input"}
     status = "partial"
     coverage = {"denominator": 0, "denominator_upper_bound": 0, "coverage_lower_bound": None,
                 "delta_verified_hits": 0,
@@ -1313,14 +2274,20 @@ def main():
                                        "title_variants": r.get("title_variants", []),
                                        "provenance": r["provenance"]} for r in ledger if r["eligible"] and r["identity_status"] == "unresolved"],
             "sources": sources, "uncertainty": list(dict.fromkeys(uncertainty)), "change_log": change_log,
-            "queries": queries, "candidates": candidates, "screening_results": matrix_rows,
+            "queries": queries, "candidates": candidates, "candidate_screening": candidates,
+            "screening_results": candidates, "candidate_screening_summary": candidate_screening_summary,
+            "screening_status": screening_status, "review_register": review_register, "review_summary": review_summary,
+            "review_status": review_summary.get("review_status", "not_applicable"),
+            "repair_plan": repair_plan, "user_conclusion": user_conclusion,
             "supplemental_queries": [q for q in queries if q.get("phase") == "supplemental"],
             "summary": summary, "identity_decisions": identity, "repair_register": repair,
-            "output_contract": output_contract,
+            "output_contract": output_contract, "validation_report": validation_report,
             "artifacts": {name: str(output_dir / filename) for name, filename in (
                 ("coverage_report", "coverage_report.md"), ("reference_ledger", "reference_ledger.json"),
                 ("denominator_manifest", "denominator_manifest.json"), ("identity_decisions", "identity_decisions.json"),
-                ("hit_matrix", "hit_matrix.csv"), ("repair_register", "repair_register.json"))},
+                ("hit_matrix", "hit_matrix.csv"), ("repair_register", "repair_register.json"),
+                ("candidate_screening", "candidate_screening.json"), ("review_register", "review_register.json"),
+                ("repair_plan", "repair_plan.json"), ("review_summary", "review_register.json#review_summary"))},
             "contract_fields_emitted": requested_fields,
         }
         canonical = dict(result)
@@ -1329,25 +2296,46 @@ def main():
                           "identity_decisions": identity, "hit_matrix": str(output_dir / "hit_matrix.csv"),
                           "repair_register": repair, "coverage_report": str(output_dir / "coverage_report.md"),
                           "repairs": repair.get("repairs", []), "contract_mapping_report": []})
-        unknown = [field for field in requested_fields if not map_contract_field(field, canonical)[0]]
-        if unknown:
+        mapped_values = {field: map_contract_field(field, canonical) for field in requested_fields}
+        unknown = [field for field in requested_fields if not mapped_values[field][0]]
+        nested_errors = {field: validate_contract_schema(field, mapped_values[field][1], contract_schemas[field])
+                         if mapped_values[field][0] and field in contract_schemas else [] for field in requested_fields}
+        type_failures = [field for field in requested_fields if nested_errors[field]]
+        if unknown or type_failures:
             result["status"] = "partial"
             canonical["status"] = "partial"
             result["summary"] = summary[:-len(status)] + "partial" if summary.endswith(status) else summary + "; final status=partial"
             canonical["summary"] = result["summary"]
+        if unknown:
             result["unknown_output_contract_fields"] = unknown
             result["uncertainty"] = list(dict.fromkeys(result["uncertainty"] + [
                 "output_contract 字段无法可靠映射，已保留为 null：" + ", ".join(unknown)]))
-            canonical["uncertainty"] = result["uncertainty"]
+        if type_failures:
+            result["uncertainty"] = list(dict.fromkeys(result["uncertainty"] + [
+                "output_contract 嵌套 mapping/type 验证失败，相关字段保留 null：" + ", ".join(type_failures)]))
+        canonical["uncertainty"] = result["uncertainty"]
+        if unknown or type_failures:
+            mapped_values = {field: map_contract_field(field, canonical) for field in requested_fields}
+            nested_errors = {field: validate_contract_schema(field, mapped_values[field][1], contract_schemas[field])
+                             if mapped_values[field][0] and field in contract_schemas else [] for field in requested_fields}
         mapping_report = []
         for field in requested_fields:
-            recognized, value, value_source = map_contract_field(field, canonical)
-            if field not in result or (unknown and norm_key(field) in {"status", "run_status", "summary", "conclusion", "uncertainty", "uncertainties", "status_notes", "limitations", "limitation"}):
-                result[field] = value if recognized else None
-            mapping_report.append({"field": field, "recognized": recognized, "value_source": value_source,
+            recognized, value, value_source = mapped_values[field]
+            type_valid = recognized and not nested_errors[field]
+            if nested_errors[field]:
+                value = None
+            should_project = (field not in result or "." in field or nested_errors[field] or
+                              ((unknown or type_failures) and norm_key(field) in {"status", "run_status", "summary", "conclusion", "uncertainty", "uncertainties", "status_notes", "limitations", "limitation"}))
+            if should_project:
+                set_projected_field(result, field, value if recognized else None)
+            mapping_report.append({"field": field, "recognized": recognized, "type_valid": type_valid,
+                                   "nested_errors": nested_errors[field], "value_source": value_source,
                                    "value_type": json_value_type(value if recognized else None)})
         canonical["contract_mapping_report"] = mapping_report
         result["contract_mapping_report"] = mapping_report
+        if result["status"] != status:
+            result["user_conclusion"] = build_user_conclusion(result["status"], coverage, repair,
+                                                               candidate_screening_summary, screening_status, review_summary, ledger, repair_plan)
         return result
 
     def save_state(early=False):
@@ -1359,19 +2347,28 @@ def main():
         json_dump(output_dir / "reference_ledger.json", ledger)
         json_dump(output_dir / "identity_decisions.json", identity)
         json_dump(output_dir / "repair_register.json", repair)
+        candidate_screening_artifact["notice"] = notice
+        candidate_screening_artifact["screening_status"] = screening_status
+        candidate_screening_artifact["candidate_screening_summary"] = candidate_screening_summary
+        candidate_screening_artifact["candidates"] = candidates
+        candidate_screening_artifact["screening_results"] = candidates
+        review_register["notice"] = notice
+        review_register["review_summary"] = review_summary
+        repair_plan["notice"] = notice
+        json_dump(output_dir / "candidate_screening.json", candidate_screening_artifact)
+        json_dump(output_dir / "review_register.json", review_register)
+        json_dump(output_dir / "repair_plan.json", repair_plan)
         counts = {"raw_records": sum(r["raw_record_count"] for r in ledger), "unique_works": len(ledger),
                   "excluded_unique_works": sum(not r["eligible"] for r in ledger),
                   "eligible_unique_works": sum(r["eligible"] for r in ledger)}
         counts["countable"] = counts["eligible_unique_works"]
         counts["unresolved"] = sum(r["eligible"] and r["identity_status"] == "unresolved" for r in ledger)
-        extra_variants = sum(max(0, r["raw_record_count"] - 1) for r in ledger
-                             if r["eligible"] and r["identity_status"] == "unresolved")
-        counts["denominator_upper_bound"] = counts["eligible_unique_works"] + extra_variants
-        upper = counts["denominator_upper_bound"]
+        upper = denominator_upper_bound(ledger)
+        counts["denominator_upper_bound"] = upper
         sensitivity = {
             "denominator_lower_bound": counts["eligible_unique_works"],
             "denominator_upper_bound": upper,
-            "upper_bound_rule": "eligible clusters + extra raw variants in eligible unresolved shared-ID clusters; compatible duplicates do not inflate the upper bound; separate same-title/DOI conflicts are already separate clusters",
+            "upper_bound_rule": "eligible clusters + extra compatible metadata identity variants in eligible unresolved shared-ID clusters; compatible duplicates and raw_record_count do not inflate the upper bound; separate same-title/DOI conflicts are already separate clusters",
             "before_coverage_at_denominator_lower_bound": coverage["before"]["strict"]["coverage"],
             "after_coverage_at_denominator_lower_bound": coverage["after"]["strict"]["coverage"],
             "before_coverage_lower_bound": ratio(coverage["before"]["strict"]["numerator"], upper),
@@ -1399,6 +2396,8 @@ def main():
     try:
         sources, documents, load_uncertainty = load_inputs(input_dir)
         uncertainty.extend(load_uncertainty)
+        overrides, overrides_meta, override_load_issues = load_review_overrides(work_dir)
+        uncertainty.extend(override_load_issues)
         case_doc = next((d for d in documents if d["source"] == "case.json" and isinstance(d["data"], dict)), None)
         if case_doc:
             case = case_doc["data"]
@@ -1408,10 +2407,12 @@ def main():
         json_dump(work_dir / "source_manifest.json", {"generator": GENERATOR, "schema_version": SCHEMA_VERSION,
                                                        "input_root": str(input_dir), "sources": sources,
                                                        "uncertainty": load_uncertainty, "notice": notice,
+                                                       "review_overrides": overrides_meta,
                                                        "network_access": "not_used"})
         if case_doc:
             if "output_contract" in case:
                 requested_fields, contract_errors = contract_fields(output_contract)
+                contract_schemas = contract_schema_map(output_contract)
                 uncertainty.extend(contract_errors)
             change_log.append("读取实际 case.json；保留原始 output_contract，逐字段生成 contract_mapping_report，不使用合同示例值填充事实。")
         else:
@@ -1425,19 +2426,17 @@ def main():
 
         references = []
         hits = []
-        query_map = {}
+        found_queries = []
         sidecar_issues = []
+        source_hashes = {source["path"]: source["sha256"] for source in sources}
         for document in documents:
-            references.extend(scan_references(document["data"], document["source"], document["locator"], sidecar_issues))
-            found_hits, found_queries = scan_queries(document["data"], document["source"], document["locator"], sidecar_issues)
+            references.extend(scan_references(document["data"], document["source"], document["locator"], sidecar_issues, source_hashes))
+            found_hits, document_queries = scan_queries(document["data"], document["source"], document["locator"], sidecar_issues, source_hashes)
             hits.extend(found_hits)
-            for query in found_queries:
-                key = query["run_uid"]
-                if key not in query_map:
-                    query_map[key] = query
-                else:
-                    merge_query_state(query_map[key], query)
-        queries = sorted(query_map.values(), key=lambda q: (q["phase"], q["iteration"], q["query_id"], q["definition_locator"], q["run_uid"]))
+            found_queries.extend(document_queries)
+        queries, join_issues = merge_query_documents(found_queries, hits)
+        uncertainty.extend(join_issues)
+        queries = sorted(queries, key=lambda q: (q["phase"], q["iteration"], q["query_id"], q["definition_locator"], q["run_uid"]))
         ledger, decisions = build_identity_groups(references)
         decisions.extend(apply_case_exclusions(ledger, case))
         identity = {"rule_version": RULE_VERSION, "notice": notice, "decisions": decisions}
@@ -1451,6 +2450,9 @@ def main():
         conflict_hit_evidence = []
         for hit in hits:
             run_uid = hit["query"]["run_uid"]
+            if (not hit["query"].get("has_response") or error_present(hit["query"]) or
+                    hit["query"].get("join_ambiguous")):
+                continue
             for ref in eligible:
                 match = match_record(ref, hit)
                 if match:
@@ -1489,6 +2491,7 @@ def main():
                 evidence = [x[1]["evidence"] + " @ " + x[0]["provenance"]["source_file"] + ":" + x[0]["provenance"]["locator"] for x in chosen]
                 matrix_rows.append({"notice": notice, "reference_id": ref["reference_id"],
                                     "run_uid": query["run_uid"], "query_id": query["query_id"],
+                                    "definition_locator": query["definition_locator"],
                                     "phase": query["phase"], "iteration": query["iteration"], "query_text": query["query_text"],
                                     "query_source": query["source"], "searched_fields": query["searched_fields"],
                                     "time_window": query["time_window"], "response_status": query["response_status"],
@@ -1508,9 +2511,11 @@ def main():
         if conflict_hit_evidence:
             identity["decisions"].extend(conflict_hit_evidence)
             uncertainty.append("查询候选与参考记录存在共享标识标题/版本或同标题标识冲突；相关命中仅为 candidate，状态保持 partial。")
-        candidates = [{"run_uid": h["query"]["run_uid"], "query_id": h["query"]["query_id"], "phase": h["query"]["phase"],
-                       "doi": h["doi"], "pmid": h["pmid"], "pmcid": h["pmcid"], "title": h["title"],
-                       "authors": h["authors_display"], "year": h["year"], "provenance": h["provenance"]} for h in hits]
+        candidates, candidate_screening_summary, screening_status, candidate_screening_artifact, screening_issues = \
+            build_candidate_screening(hits, cells, ledger, overrides.get("candidate_decisions", []))
+        uncertainty.extend(screening_issues)
+        change_log.append("候选筛选：%d 条原始 hit -> %d 个稳定 candidate_uid；pending=%d，query hit/no match 不自动裁决主题相关性。" %
+                          (len(hits), len(candidates), candidate_screening_summary["pending"]))
 
         new_ids = after_ids - before_ids
         repairs = []
@@ -1545,6 +2550,8 @@ def main():
                         non_delta.append({"reference_id": ref_id, "run_uid": query["run_uid"], "query_id": query["query_id"],
                                           "match_rule": match["rule"], "evidence": match["evidence"],
                                           "provenance": hit["provenance"], "delta": 0, "reason": "candidate_not_verified"})
+        delta_owners = {ref_id: row["run_uid"] for row in per_run if row["delta"] >= 1
+                        for ref_id in row["new_strict_reference_ids"]}
         for ref_id in sorted(new_ids):
             strict_evidence = []
             for query in queries:
@@ -1555,7 +2562,8 @@ def main():
                         strict_evidence.append({"reference_id": ref_id, "run_uid": query["run_uid"], "query_id": query["query_id"],
                                                 "match_rule": match["rule"], "evidence": match["evidence"],
                                                 "provenance": hit["provenance"]})
-            primary = sorted(strict_evidence, key=lambda x: (x["run_uid"], x["provenance"]["locator"]))[0]
+            primary = sorted((x for x in strict_evidence if x["run_uid"] == delta_owners[ref_id]),
+                             key=lambda x: x["provenance"]["locator"])[0]
             primary.update({"before_verified": False, "after_verified": True, "delta": 1,
                             "confirming_hits": [x for x in strict_evidence if x is not primary]})
             repairs.append(primary)
@@ -1571,6 +2579,9 @@ def main():
             good = [q for q in actual if not error_present(q)]
             errors = [q for q in actual if error_present(q)]
             candidate_runs = [q for q in good if cells[(ref["reference_id"], q["run_uid"])]]
+            empty_runs = [q for q in good if q["returned_hit_count"] == 0]
+            nonmatching_runs = [q for q in good if q["returned_hit_count"] > 0 and
+                                not cells[(ref["reference_id"], q["run_uid"])]]
             if ref["reference_id"] in after_ids:
                 outcome, closure, blocker = "repaired", "closed", None
             elif not directed:
@@ -1581,8 +2592,12 @@ def main():
                 outcome, closure, blocker = "targeted_source_error", "open", "source_error_or_timeout"
             elif candidate_runs:
                 outcome, closure, blocker = "targeted_candidate_only", "closed_candidate_only", None
-            else:
+            elif empty_runs:
                 outcome, closure, blocker = "targeted_empty", "closed_empty", None
+            elif nonmatching_runs:
+                outcome, closure, blocker = "targeted_nonmatching_response", "closed_nonmatching", None
+            else:
+                outcome, closure, blocker = "targeted_response_inconsistent", "open", "query_hit_state_inconsistent"
             if errors and good and closure.startswith("closed"):
                 blocker = "additional_directed_run_source_error"
             omission_closure.append({"reference_id": ref["reference_id"], "title": ref["title"],
@@ -1623,8 +2638,13 @@ def main():
                   "omission_closure": omission_closure, "residual": residual,
                   "supplemental_executed_from_local_materials": any(q["phase"] == "supplemental" and q["has_response"] for q in queries),
                   "live_remote_search_executed": False}
-        extra_variants = sum(max(0, r["raw_record_count"] - 1) for r in eligible if r["identity_status"] == "unresolved")
-        upper = denominator + extra_variants
+        repair_plan = build_repair_plan(repair, ledger, queries, work_dir)
+        review_register, review_summary, review_issues = build_review_register(
+            sources, matrix_rows, repair, overrides.get("review_decisions", []))
+        uncertainty.extend(review_issues)
+        change_log.append("闭环抽检：selected=%d，reviewed=%d；agreement 仅表示 reviewer-vs-script，pending 不改变核心覆盖状态。" %
+                          (review_summary["selected"], review_summary["reviewed"]))
+        upper = denominator_upper_bound(ledger)
         coverage = {"denominator": denominator, "denominator_upper_bound": upper,
                     "coverage_lower_bound": ratio(len(after_ids), upper), "delta_verified_hits": len(repairs),
                     "before": {"strict": metric_block(len(before_ids), denominator),
@@ -1638,7 +2658,10 @@ def main():
                     "sensitivity": {"denominator_lower_bound": denominator, "denominator_upper_bound": upper,
                                     "before_coverage_lower_bound": ratio(len(before_ids), upper),
                                     "after_coverage_lower_bound": ratio(len(after_ids), upper),
-                                    "rule": "Only extra variants in unresolved shared-ID clusters inflate the upper bound; bounds are not identity adjudication."}}
+                                    "rule": "Only extra compatible metadata identity variants in unresolved shared-ID clusters inflate the upper bound; compatible duplicate observations do not; bounds are not identity adjudication."}}
+        validation_report = build_validation_report(ledger, queries, matrix_rows, repair, hits)
+        if not validation_report["passed"]:
+            uncertainty.append("统一 validation_report 存在失败检查，结果强制 partial。")
         change_log.append("覆盖计算：before=%d/%d，after=%d/%d；after-before=%s。" %
                           (len(before_ids), denominator, len(after_ids), denominator, ",".join(sorted(new_ids))))
         change_log.append("本地补检净增：%d；残余：%d；per_run 记录重复/空补检 delta=0，未联网或虚构响应。" % (len(repairs), len(residual)))
@@ -1661,33 +2684,42 @@ def main():
         if any(r["usability_flags"]["retracted"] or r["usability_flags"]["fulltext_unavailable"] for r in eligible):
             uncertainty.append("撤稿/全文不可用仅按 usability 标志披露；未据此自动判不相关或删除分母。")
         uncertainty.extend(sidecar_issues)
-        sidecar_hashes = set()
+        validated_sidecar_pairs = set()
         for ref in ledger:
-            for original in ref.get("original_provenance", []):
-                value = clean_scalar(original_prov_value(original, {"sha256", "source_sha256", "source_file_sha256"})).lower()
-                if value:
-                    sidecar_hashes.add(value)
+            for provenance_item in ref.get("provenance", []):
+                if provenance_item.get("canonical_sidecar_validated"):
+                    original = provenance_item.get("original_provenance", {})
+                    if sidecar_pair_matches(original, source_hashes):
+                        validated_sidecar_pairs.add(sidecar_source_pair(original))
         for query in queries:
-            original = query.get("original_provenance", {})
-            value = clean_scalar(original_prov_value(original, {"sha256", "source_sha256", "source_file_sha256"})).lower()
-            if value:
-                sidecar_hashes.add(value)
-        uncovered_pdfs = [s["path"] for s in sources if s["format"] == "pdf" and s["sha256"] not in sidecar_hashes]
+            if query.get("canonical_sidecar_validated"):
+                original = query.get("original_provenance", {})
+                if sidecar_pair_matches(original, source_hashes):
+                    validated_sidecar_pairs.add(sidecar_source_pair(original))
+        uncovered_pdfs = [s["path"] for s in sources if s["format"] == "pdf" and
+                          (s["path"], s["sha256"]) not in validated_sidecar_pairs]
         if uncovered_pdfs:
-            uncertainty.append("PDF 无可用实际提取 sidecar 或源哈希不匹配，结果 partial：" + ", ".join(uncovered_pdfs))
+            uncertainty.append("PDF 无角色、定位和 source_file+sha256 均验证通过的 canonical sidecar，结果 partial：" + ", ".join(uncovered_pdfs))
         if uncertainty and any("解析失败" in x or "行解析失败" in x for x in uncertainty):
             change_log.append("检测到输入解析异常；异常已披露且未被掩盖。")
         change_log.append("合同投影复核：必须检查 contract_mapping_report；未识别字段由 Agent 按真实语义补齐并记录 change_log，不猜值。")
         status = "complete"
         response_errors = [q for q in queries if error_present(q)]
+        nonresponse_queries = [q for q in queries if not q.get("has_response")]
+        if nonresponse_queries:
+            uncertainty.append("%d 个 query run 无实际最终响应（definition-only/pending/ambiguous），结果 partial。" % len(nonresponse_queries))
         if (not references or denominator == 0 or not queries or unresolved_count or conflict_hit_evidence or
-                any(r["eligibility_conflict"] for r in ledger) or open_residuals or response_errors or
-                sidecar_issues or uncovered_pdfs or
+                any(r["eligibility_conflict"] for r in ledger) or open_residuals or response_errors or nonresponse_queries or
+                join_issues or not validation_report["passed"] or sidecar_issues or uncovered_pdfs or
                 any("解析失败" in x or "行解析失败" in x or "未找到可解析" in x or "无法识别" in x for x in uncertainty)):
             status = "partial"
+        user_conclusion = build_user_conclusion(status, coverage, repair, candidate_screening_summary,
+                                                screening_status, review_summary, ledger, repair_plan)
         result = save_state()
         if result["status"] == "partial":
             status = "partial"
+            user_conclusion = build_user_conclusion(status, coverage, repair, candidate_screening_summary,
+                                                    screening_status, review_summary, ledger, repair_plan)
             result = save_state()
         print(json.dumps({"case_id": case_id, "status": result["status"],
                           "strict_before": coverage["before"]["strict"]["coverage"],

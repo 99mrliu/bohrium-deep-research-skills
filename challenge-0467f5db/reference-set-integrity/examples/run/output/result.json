@@ -1,139 +1,1081 @@
 {
   "artifacts": {
+    "candidate_screening": "skill/examples/run/output/candidate_screening.json",
     "coverage_report": "skill/examples/run/output/coverage_report.md",
     "denominator_manifest": "skill/examples/run/output/denominator_manifest.json",
     "hit_matrix": "skill/examples/run/output/hit_matrix.csv",
     "identity_decisions": "skill/examples/run/output/identity_decisions.json",
     "reference_ledger": "skill/examples/run/output/reference_ledger.json",
-    "repair_register": "skill/examples/run/output/repair_register.json"
+    "repair_plan": "skill/examples/run/output/repair_plan.json",
+    "repair_register": "skill/examples/run/output/repair_register.json",
+    "review_register": "skill/examples/run/output/review_register.json",
+    "review_summary": "skill/examples/run/output/review_register.json#review_summary"
   },
-  "candidates": [
+  "candidate_screening": [
     {
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Ada"
+        }
+      ],
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-35fa908b2d8165578cb630a5",
+      "decision_source": "frozen_known_reference_strict_match",
+      "doi": "10.99999/synth.alpha.2024",
+      "evidence_locator": [
+        {
+          "locator": "$.query_runs[0].response.message.items[0]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.query_runs[0].response.message.items[1]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.reference_set[0]",
+          "raw_record_id": "seed-alpha",
+          "source_file": "case.json"
+        },
+        {
+          "locator": "$.reference_graph[0]",
+          "raw_record_id": "alpha-duplicate-in-graph",
+          "source_file": "materials/reference_graph.json"
+        }
+      ],
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
+      "identity_status": "resolved",
+      "identity_variant_count": 1,
+      "match_status": "strict",
+      "phase": "baseline",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": [
+        {
+          "locator": "$.query_runs[0].response.message.items[0]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.query_runs[0].response.message.items[1]",
+          "source_file": "materials/query_responses.json"
+        }
+      ],
+      "query_id": "q-alpha-beta-delta",
+      "query_sources": [
+        "synthetic-crossref-local"
+      ],
+      "rationale": "合成专家种子清单显式标记已知相关",
+      "reference_ids": [
+        "REF-0001"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.alpha.2024",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[0]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            },
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.alpha.2024",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[1]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            }
+          ],
+          "match_rules": [
+            "doi_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0001",
+          "run_uids": [
+            "RUN-3ee37c95932562663c35ce16"
+          ]
+        }
+      ],
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "run_uids": [
+        "RUN-3ee37c95932562663c35ce16"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json"
+      ],
+      "strict_reference_ids": [
+        "REF-0001"
+      ],
+      "title": "Synthetic Alpha Signaling in Controlled Cells",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$.query_runs[0].response.message.items[0]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Alpha Signaling in Controlled Cells",
+          "title_norm": "syntheticalphasignalingincontrolledcells"
+        }
+      ],
+      "versions": [],
+      "year": "2024"
+    },
+    {
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
       "authors": "El Synthetic",
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-5f81e02f8ee911aba6d4620a",
+      "decision_source": "frozen_known_reference_strict_match",
       "doi": "10.99999/synth.epsilon.2021",
+      "evidence_locator": [
+        {
+          "locator": "$[row=2]",
+          "source_file": "materials/local_supplemental.csv"
+        },
+        {
+          "locator": "$.reference_set[4]",
+          "raw_record_id": "seed-epsilon",
+          "source_file": "case.json"
+        }
+      ],
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
+      "identity_status": "resolved",
+      "identity_variant_count": 1,
+      "match_status": "strict",
       "phase": "supplemental",
       "pmcid": "",
       "pmid": "",
-      "provenance": {
-        "locator": "$[row=2]",
-        "source_file": "materials/local_supplemental.csv"
-      },
+      "provenance": [
+        {
+          "locator": "$[row=2]",
+          "source_file": "materials/local_supplemental.csv"
+        }
+      ],
       "query_id": "q-epsilon-doi",
+      "query_sources": [
+        "synthetic-local-import"
+      ],
+      "rationale": "合成已知相关；用于测试已有本地补检挽回",
+      "reference_ids": [
+        "REF-0005"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.epsilon.2021",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$[row=2]",
+                "source_file": "materials/local_supplemental.csv"
+              },
+              "run_uid": "RUN-7e88d5c137fe177ee65aa751"
+            }
+          ],
+          "match_rules": [
+            "doi_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0005",
+          "run_uids": [
+            "RUN-7e88d5c137fe177ee65aa751"
+          ]
+        }
+      ],
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
       "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "run_uids": [
+        "RUN-7e88d5c137fe177ee65aa751"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/local_supplemental.csv"
+      ],
+      "strict_reference_ids": [
+        "REF-0005"
+      ],
       "title": "Synthetic Epsilon Recovery After Perturbation",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$[row=2]",
+            "source_file": "materials/local_supplemental.csv"
+          },
+          "title": "Synthetic Epsilon Recovery After Perturbation",
+          "title_norm": "syntheticepsilonrecoveryafterperturbation"
+        }
+      ],
+      "versions": [],
       "year": "2021"
     },
     {
-      "authors": [
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
+      "authors": "Cy Synthetic",
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-6dd7b4caa88d152fbbbfc339",
+      "decision_source": "frozen_known_reference_strict_match",
+      "doi": "",
+      "evidence_locator": [
         {
-          "family": "Synthetic",
-          "given": "Ada"
+          "locator": "$.query_runs[1].response.resultList.result[0]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.reference_set[2]",
+          "raw_record_id": "seed-gamma",
+          "source_file": "case.json"
         }
       ],
-      "doi": "10.99999/synth.alpha.2024",
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
+      "identity_status": "resolved",
+      "identity_variant_count": 1,
+      "match_status": "strict",
       "phase": "baseline",
-      "pmcid": "",
-      "pmid": "",
-      "provenance": {
-        "locator": "$.query_runs[0].response.message.items[0]",
-        "source_file": "materials/query_responses.json"
-      },
-      "query_id": "q-alpha-beta-delta",
-      "run_uid": "RUN-3ee37c95932562663c35ce16",
-      "title": "Synthetic Alpha Signaling in Controlled Cells",
-      "year": "2024"
-    },
-    {
-      "authors": [
+      "pmcid": "PMC9000003",
+      "pmid": "90000003",
+      "provenance": [
         {
-          "family": "Synthetic",
-          "given": "Ada"
+          "locator": "$.query_runs[1].response.resultList.result[0]",
+          "source_file": "materials/query_responses.json"
         }
       ],
-      "doi": "10.99999/synth.alpha.2024",
-      "phase": "baseline",
-      "pmcid": "",
-      "pmid": "",
-      "provenance": {
-        "locator": "$.query_runs[0].response.message.items[1]",
-        "source_file": "materials/query_responses.json"
-      },
-      "query_id": "q-alpha-beta-delta",
-      "run_uid": "RUN-3ee37c95932562663c35ce16",
-      "title": "Synthetic Alpha Signaling in Controlled Cells",
-      "year": "2024"
-    },
-    {
-      "authors": [
+      "query_id": "q-gamma",
+      "query_sources": [
+        "synthetic-europepmc-local"
+      ],
+      "rationale": "合成参考图显式保留，用于测试撤稿不误删",
+      "reference_ids": [
+        "REF-0003"
+      ],
+      "reference_matches": [
         {
-          "family": "Synthetic",
-          "given": "Bea"
+          "evidence": [
+            {
+              "evidence": "Normalized pmid exact match with compatible title/version metadata: 90000003",
+              "match_rule": "pmid_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[1].response.resultList.result[0]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-9b6274196eeb036c9822cb66"
+            }
+          ],
+          "match_rules": [
+            "pmid_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0003",
+          "run_uids": [
+            "RUN-9b6274196eeb036c9822cb66"
+          ]
         }
       ],
-      "doi": "10.99999/synth.beta.2023",
-      "phase": "baseline",
-      "pmcid": "",
-      "pmid": "",
-      "provenance": {
-        "locator": "$.query_runs[0].response.message.items[2]",
-        "source_file": "materials/query_responses.json"
-      },
-      "query_id": "q-alpha-beta-delta",
-      "run_uid": "RUN-3ee37c95932562663c35ce16",
-      "title": "Synthetic Beta Transport Under Constraint",
-      "year": "2023"
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
+      "run_uids": [
+        "RUN-9b6274196eeb036c9822cb66"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json"
+      ],
+      "strict_reference_ids": [
+        "REF-0003"
+      ],
+      "title": "Synthetic Gamma Replication With Provenance",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$.query_runs[1].response.resultList.result[0]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Gamma Replication With Provenance",
+          "title_norm": "syntheticgammareplicationwithprovenance"
+        }
+      ],
+      "versions": [],
+      "year": "2022"
     },
     {
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "high",
       "authors": [
         {
           "family": "Synthetic",
           "given": "Di"
         }
       ],
+      "candidate_reference_ids": [
+        "REF-0004"
+      ],
+      "candidate_uid": "CAND-922016d2b85e804dd48b6ba8",
+      "decision_source": "review_overrides.json#candidate_decisions[0]",
       "doi": "10.99999/synth.delta.lookalike.2024",
+      "evidence_locator": "candidate_screening.json#CAND-922016d2b85e804dd48b6ba8.title",
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
+      "identity_status": "resolved",
+      "identity_variant_count": 1,
+      "match_status": "candidate",
       "phase": "baseline",
       "pmcid": "",
       "pmid": "",
-      "provenance": {
-        "locator": "$.query_runs[0].response.message.items[3]",
-        "source_file": "materials/query_responses.json"
-      },
+      "provenance": [
+        {
+          "locator": "$.query_runs[0].response.message.items[3]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.supplemental_iterations[0].hits[0]",
+          "source_file": "materials/targeted_supplemental.json"
+        }
+      ],
       "query_id": "q-alpha-beta-delta",
+      "query_sources": [
+        "synthetic-crossref-local",
+        "synthetic-directed-local-index"
+      ],
+      "rationale": "仅基于合成标题 Synthetic Delta Transport in Cellular Model 与给定 transport 范围作标题级 synthetic relevant/include 判断；不是全文裁决，也不以 DOI 不同推断主题不相关。",
+      "reference_ids": [
+        "REF-0004"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Title similarity 0.987013 with author/year support; automatic strict hit forbidden.",
+              "match_rule": "near_title_candidate_not_strict",
+              "match_strength": "candidate",
+              "provenance": {
+                "locator": "$.supplemental_iterations[0].hits[0]",
+                "source_file": "materials/targeted_supplemental.json"
+              },
+              "run_uid": "RUN-7c17bf1254179d1eb0132ebf"
+            },
+            {
+              "evidence": "Title similarity 0.987013 with author/year support; automatic strict hit forbidden.",
+              "match_rule": "near_title_candidate_not_strict",
+              "match_strength": "candidate",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[3]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            }
+          ],
+          "match_rules": [
+            "near_title_candidate_not_strict"
+          ],
+          "match_strength": "candidate",
+          "reference_id": "REF-0004",
+          "run_uids": [
+            "RUN-3ee37c95932562663c35ce16",
+            "RUN-7c17bf1254179d1eb0132ebf"
+          ]
+        }
+      ],
+      "relevance_basis": "agent_review_override",
+      "relevance_status": "relevant",
+      "review_status": "reviewed",
       "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "run_uids": [
+        "RUN-3ee37c95932562663c35ce16",
+        "RUN-7c17bf1254179d1eb0132ebf"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json",
+        "materials/targeted_supplemental.json"
+      ],
+      "strict_reference_ids": [],
       "title": "Synthetic Delta Transport in Cellular Model",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$.query_runs[0].response.message.items[3]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Delta Transport in Cellular Model",
+          "title_norm": "syntheticdeltatransportincellularmodel"
+        }
+      ],
+      "versions": [],
       "year": "2024"
     },
     {
-      "authors": "Cy Synthetic",
-      "doi": "",
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Bea"
+        }
+      ],
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-e70ef1d7d70f6e306c4b5458",
+      "decision_source": "frozen_known_reference_strict_match",
+      "doi": "10.99999/synth.beta.2023",
+      "evidence_locator": [
+        {
+          "locator": "$.query_runs[0].response.message.items[2]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.reference_set[1]",
+          "raw_record_id": "seed-beta",
+          "source_file": "case.json"
+        }
+      ],
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
+      "identity_status": "resolved",
+      "identity_variant_count": 1,
+      "match_status": "strict",
       "phase": "baseline",
-      "pmcid": "PMC9000003",
-      "pmid": "90000003",
-      "provenance": {
-        "locator": "$.query_runs[1].response.resultList.result[0]",
-        "source_file": "materials/query_responses.json"
-      },
-      "query_id": "q-gamma",
-      "run_uid": "RUN-9b6274196eeb036c9822cb66",
-      "title": "Synthetic Gamma Replication With Provenance",
-      "year": "2022"
+      "pmcid": "",
+      "pmid": "",
+      "provenance": [
+        {
+          "locator": "$.query_runs[0].response.message.items[2]",
+          "source_file": "materials/query_responses.json"
+        }
+      ],
+      "query_id": "q-alpha-beta-delta",
+      "query_sources": [
+        "synthetic-crossref-local"
+      ],
+      "rationale": "合成指南参考清单显式标记已知相关",
+      "reference_ids": [
+        "REF-0002"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.beta.2023",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[2]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            }
+          ],
+          "match_rules": [
+            "doi_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0002",
+          "run_uids": [
+            "RUN-3ee37c95932562663c35ce16"
+          ]
+        }
+      ],
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "run_uids": [
+        "RUN-3ee37c95932562663c35ce16"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json"
+      ],
+      "strict_reference_ids": [
+        "REF-0002"
+      ],
+      "title": "Synthetic Beta Transport Under Constraint",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$.query_runs[0].response.message.items[2]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Beta Transport Under Constraint",
+          "title_norm": "syntheticbetatransportunderconstraint"
+        }
+      ],
+      "versions": [],
+      "year": "2023"
+    }
+  ],
+  "candidate_screening_summary": {
+    "decision_counts": {
+      "include": 5
+    },
+    "pending": 0,
+    "pending_count": 0,
+    "relevance_status_counts": {
+      "known_relevant": 4,
+      "relevant": 1
+    },
+    "review_status_counts": {
+      "not_required_known_reference": 4,
+      "reviewed": 1
+    },
+    "status_counts": {
+      "known_relevant": 4,
+      "relevant": 1
+    },
+    "total": 5,
+    "total_candidates": 5
+  },
+  "candidates": [
+    {
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Ada"
+        }
+      ],
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-35fa908b2d8165578cb630a5",
+      "decision_source": "frozen_known_reference_strict_match",
+      "doi": "10.99999/synth.alpha.2024",
+      "evidence_locator": [
+        {
+          "locator": "$.query_runs[0].response.message.items[0]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.query_runs[0].response.message.items[1]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.reference_set[0]",
+          "raw_record_id": "seed-alpha",
+          "source_file": "case.json"
+        },
+        {
+          "locator": "$.reference_graph[0]",
+          "raw_record_id": "alpha-duplicate-in-graph",
+          "source_file": "materials/reference_graph.json"
+        }
+      ],
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
+      "identity_status": "resolved",
+      "identity_variant_count": 1,
+      "match_status": "strict",
+      "phase": "baseline",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": [
+        {
+          "locator": "$.query_runs[0].response.message.items[0]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.query_runs[0].response.message.items[1]",
+          "source_file": "materials/query_responses.json"
+        }
+      ],
+      "query_id": "q-alpha-beta-delta",
+      "query_sources": [
+        "synthetic-crossref-local"
+      ],
+      "rationale": "合成专家种子清单显式标记已知相关",
+      "reference_ids": [
+        "REF-0001"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.alpha.2024",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[0]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            },
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.alpha.2024",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[1]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            }
+          ],
+          "match_rules": [
+            "doi_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0001",
+          "run_uids": [
+            "RUN-3ee37c95932562663c35ce16"
+          ]
+        }
+      ],
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "run_uids": [
+        "RUN-3ee37c95932562663c35ce16"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json"
+      ],
+      "strict_reference_ids": [
+        "REF-0001"
+      ],
+      "title": "Synthetic Alpha Signaling in Controlled Cells",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$.query_runs[0].response.message.items[0]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Alpha Signaling in Controlled Cells",
+          "title_norm": "syntheticalphasignalingincontrolledcells"
+        }
+      ],
+      "versions": [],
+      "year": "2024"
     },
     {
-      "authors": [
-        "Di Synthetic"
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
+      "authors": "El Synthetic",
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-5f81e02f8ee911aba6d4620a",
+      "decision_source": "frozen_known_reference_strict_match",
+      "doi": "10.99999/synth.epsilon.2021",
+      "evidence_locator": [
+        {
+          "locator": "$[row=2]",
+          "source_file": "materials/local_supplemental.csv"
+        },
+        {
+          "locator": "$.reference_set[4]",
+          "raw_record_id": "seed-epsilon",
+          "source_file": "case.json"
+        }
       ],
-      "doi": "10.99999/synth.delta.lookalike.2024",
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
+      "identity_status": "resolved",
+      "identity_variant_count": 1,
+      "match_status": "strict",
       "phase": "supplemental",
       "pmcid": "",
       "pmid": "",
-      "provenance": {
-        "locator": "$.supplemental_iterations[0].hits[0]",
-        "source_file": "materials/targeted_supplemental.json"
-      },
-      "query_id": "q-delta-directed",
-      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+      "provenance": [
+        {
+          "locator": "$[row=2]",
+          "source_file": "materials/local_supplemental.csv"
+        }
+      ],
+      "query_id": "q-epsilon-doi",
+      "query_sources": [
+        "synthetic-local-import"
+      ],
+      "rationale": "合成已知相关；用于测试已有本地补检挽回",
+      "reference_ids": [
+        "REF-0005"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.epsilon.2021",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$[row=2]",
+                "source_file": "materials/local_supplemental.csv"
+              },
+              "run_uid": "RUN-7e88d5c137fe177ee65aa751"
+            }
+          ],
+          "match_rules": [
+            "doi_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0005",
+          "run_uids": [
+            "RUN-7e88d5c137fe177ee65aa751"
+          ]
+        }
+      ],
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "run_uids": [
+        "RUN-7e88d5c137fe177ee65aa751"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/local_supplemental.csv"
+      ],
+      "strict_reference_ids": [
+        "REF-0005"
+      ],
+      "title": "Synthetic Epsilon Recovery After Perturbation",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$[row=2]",
+            "source_file": "materials/local_supplemental.csv"
+          },
+          "title": "Synthetic Epsilon Recovery After Perturbation",
+          "title_norm": "syntheticepsilonrecoveryafterperturbation"
+        }
+      ],
+      "versions": [],
+      "year": "2021"
+    },
+    {
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
+      "authors": "Cy Synthetic",
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-6dd7b4caa88d152fbbbfc339",
+      "decision_source": "frozen_known_reference_strict_match",
+      "doi": "",
+      "evidence_locator": [
+        {
+          "locator": "$.query_runs[1].response.resultList.result[0]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.reference_set[2]",
+          "raw_record_id": "seed-gamma",
+          "source_file": "case.json"
+        }
+      ],
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
+      "identity_status": "resolved",
+      "identity_variant_count": 1,
+      "match_status": "strict",
+      "phase": "baseline",
+      "pmcid": "PMC9000003",
+      "pmid": "90000003",
+      "provenance": [
+        {
+          "locator": "$.query_runs[1].response.resultList.result[0]",
+          "source_file": "materials/query_responses.json"
+        }
+      ],
+      "query_id": "q-gamma",
+      "query_sources": [
+        "synthetic-europepmc-local"
+      ],
+      "rationale": "合成参考图显式保留，用于测试撤稿不误删",
+      "reference_ids": [
+        "REF-0003"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Normalized pmid exact match with compatible title/version metadata: 90000003",
+              "match_rule": "pmid_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[1].response.resultList.result[0]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-9b6274196eeb036c9822cb66"
+            }
+          ],
+          "match_rules": [
+            "pmid_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0003",
+          "run_uids": [
+            "RUN-9b6274196eeb036c9822cb66"
+          ]
+        }
+      ],
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
+      "run_uids": [
+        "RUN-9b6274196eeb036c9822cb66"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json"
+      ],
+      "strict_reference_ids": [
+        "REF-0003"
+      ],
+      "title": "Synthetic Gamma Replication With Provenance",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$.query_runs[1].response.resultList.result[0]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Gamma Replication With Provenance",
+          "title_norm": "syntheticgammareplicationwithprovenance"
+        }
+      ],
+      "versions": [],
+      "year": "2022"
+    },
+    {
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "high",
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Di"
+        }
+      ],
+      "candidate_reference_ids": [
+        "REF-0004"
+      ],
+      "candidate_uid": "CAND-922016d2b85e804dd48b6ba8",
+      "decision_source": "review_overrides.json#candidate_decisions[0]",
+      "doi": "10.99999/synth.delta.lookalike.2024",
+      "evidence_locator": "candidate_screening.json#CAND-922016d2b85e804dd48b6ba8.title",
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
+      "identity_status": "resolved",
+      "identity_variant_count": 1,
+      "match_status": "candidate",
+      "phase": "baseline",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": [
+        {
+          "locator": "$.query_runs[0].response.message.items[3]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.supplemental_iterations[0].hits[0]",
+          "source_file": "materials/targeted_supplemental.json"
+        }
+      ],
+      "query_id": "q-alpha-beta-delta",
+      "query_sources": [
+        "synthetic-crossref-local",
+        "synthetic-directed-local-index"
+      ],
+      "rationale": "仅基于合成标题 Synthetic Delta Transport in Cellular Model 与给定 transport 范围作标题级 synthetic relevant/include 判断；不是全文裁决，也不以 DOI 不同推断主题不相关。",
+      "reference_ids": [
+        "REF-0004"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Title similarity 0.987013 with author/year support; automatic strict hit forbidden.",
+              "match_rule": "near_title_candidate_not_strict",
+              "match_strength": "candidate",
+              "provenance": {
+                "locator": "$.supplemental_iterations[0].hits[0]",
+                "source_file": "materials/targeted_supplemental.json"
+              },
+              "run_uid": "RUN-7c17bf1254179d1eb0132ebf"
+            },
+            {
+              "evidence": "Title similarity 0.987013 with author/year support; automatic strict hit forbidden.",
+              "match_rule": "near_title_candidate_not_strict",
+              "match_strength": "candidate",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[3]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            }
+          ],
+          "match_rules": [
+            "near_title_candidate_not_strict"
+          ],
+          "match_strength": "candidate",
+          "reference_id": "REF-0004",
+          "run_uids": [
+            "RUN-3ee37c95932562663c35ce16",
+            "RUN-7c17bf1254179d1eb0132ebf"
+          ]
+        }
+      ],
+      "relevance_basis": "agent_review_override",
+      "relevance_status": "relevant",
+      "review_status": "reviewed",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "run_uids": [
+        "RUN-3ee37c95932562663c35ce16",
+        "RUN-7c17bf1254179d1eb0132ebf"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json",
+        "materials/targeted_supplemental.json"
+      ],
+      "strict_reference_ids": [],
       "title": "Synthetic Delta Transport in Cellular Model",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$.query_runs[0].response.message.items[3]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Delta Transport in Cellular Model",
+          "title_norm": "syntheticdeltatransportincellularmodel"
+        }
+      ],
+      "versions": [],
       "year": "2024"
+    },
+    {
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Bea"
+        }
+      ],
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-e70ef1d7d70f6e306c4b5458",
+      "decision_source": "frozen_known_reference_strict_match",
+      "doi": "10.99999/synth.beta.2023",
+      "evidence_locator": [
+        {
+          "locator": "$.query_runs[0].response.message.items[2]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.reference_set[1]",
+          "raw_record_id": "seed-beta",
+          "source_file": "case.json"
+        }
+      ],
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
+      "identity_status": "resolved",
+      "identity_variant_count": 1,
+      "match_status": "strict",
+      "phase": "baseline",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": [
+        {
+          "locator": "$.query_runs[0].response.message.items[2]",
+          "source_file": "materials/query_responses.json"
+        }
+      ],
+      "query_id": "q-alpha-beta-delta",
+      "query_sources": [
+        "synthetic-crossref-local"
+      ],
+      "rationale": "合成指南参考清单显式标记已知相关",
+      "reference_ids": [
+        "REF-0002"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.beta.2023",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[2]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            }
+          ],
+          "match_rules": [
+            "doi_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0002",
+          "run_uids": [
+            "RUN-3ee37c95932562663c35ce16"
+          ]
+        }
+      ],
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "run_uids": [
+        "RUN-3ee37c95932562663c35ce16"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json"
+      ],
+      "strict_reference_ids": [
+        "REF-0002"
+      ],
+      "title": "Synthetic Beta Transport Under Constraint",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$.query_runs[0].response.message.items[2]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Beta Transport Under Constraint",
+          "title_norm": "syntheticbetatransportunderconstraint"
+        }
+      ],
+      "versions": [],
+      "year": "2023"
     }
   ],
   "case_id": "SYNTH-REFERENCE-INTEGRITY-001",
@@ -142,6 +1084,8 @@
     "读取实际 case.json；保留原始 output_contract，逐字段生成 contract_mapping_report，不使用合同示例值填充事实。",
     "冻结分母：7 条原始参考记录 -> 6 个身份簇；查询后代未用于补充分母。",
     "身份治理：1 条决策；共享 ID 冲突保留一个未决簇，同标题不同 DOI 分开，版本不自动合并。",
+    "候选筛选：7 条原始 hit -> 5 个稳定 candidate_uid；pending=0，query hit/no match 不自动裁决主题相关性。",
+    "闭环抽检：selected=7，reviewed=7；agreement 仅表示 reviewer-vs-script，pending 不改变核心覆盖状态。",
     "覆盖计算：before=3/6，after=4/6；after-before=REF-0005。",
     "本地补检净增：1；残余：2；per_run 记录重复/空补检 delta=0，未联网或虚构响应。",
     "合同投影复核：必须检查 contract_mapping_report；未识别字段由 Agent 按真实语义补齐并记录 change_log，不猜值。"
@@ -161,61 +1105,81 @@
   "contract_mapping_report": [
     {
       "field": "case_id",
+      "nested_errors": [],
       "recognized": true,
+      "type_valid": true,
       "value_source": "canonical:case_id",
       "value_type": "string"
     },
     {
       "field": "status",
+      "nested_errors": [],
       "recognized": true,
+      "type_valid": true,
       "value_source": "canonical:status",
       "value_type": "string"
     },
     {
       "field": "coverage_after",
+      "nested_errors": [],
       "recognized": true,
+      "type_valid": true,
       "value_source": "canonical:coverage.after.strict.coverage",
       "value_type": "number"
     },
     {
       "field": "missed_references",
+      "nested_errors": [],
       "recognized": true,
+      "type_valid": true,
       "value_source": "canonical:missed_references",
       "value_type": "array"
     },
     {
       "field": "denominator",
+      "nested_errors": [],
       "recognized": true,
+      "type_valid": true,
       "value_source": "canonical:coverage.denominator",
       "value_type": "number"
     },
     {
       "field": "repair_register",
+      "nested_errors": [],
       "recognized": true,
+      "type_valid": true,
       "value_source": "canonical:repair_register",
       "value_type": "object"
     },
     {
       "field": "sources",
+      "nested_errors": [],
       "recognized": true,
+      "type_valid": true,
       "value_source": "canonical:sources",
       "value_type": "array"
     },
     {
       "field": "uncertainty",
+      "nested_errors": [],
       "recognized": true,
+      "type_valid": true,
       "value_source": "canonical:uncertainty",
       "value_type": "array"
     },
     {
       "field": "change_log",
+      "nested_errors": [],
       "recognized": true,
+      "type_valid": true,
       "value_source": "canonical:change_log",
       "value_type": "array"
     },
     {
       "field": "hit_matrix",
+      "nested_errors": [],
       "recognized": true,
+      "type_valid": true,
       "value_source": "canonical:hit_matrix",
       "value_type": "string"
     }
@@ -258,7 +1222,7 @@
       "before_coverage_lower_bound": 0.5,
       "denominator_lower_bound": 6,
       "denominator_upper_bound": 6,
-      "rule": "Only extra variants in unresolved shared-ID clusters inflate the upper bound; bounds are not identity adjudication."
+      "rule": "Only extra compatible metadata identity variants in unresolved shared-ID clusters inflate the upper bound; compatible duplicate observations do not; bounds are not identity adjudication."
     }
   },
   "coverage_after": 0.6666666666666666,
@@ -290,7 +1254,7 @@
       }
     ],
     "notice": "合成示例，非正式案例结果",
-    "rule_version": "reference-identity-v2.0"
+    "rule_version": "reference-identity-v3.1"
   },
   "missed_references": [
     {
@@ -733,16 +1697,35 @@
   },
   "queries": [
     {
+      "ambiguity_issue": null,
       "candidate_only_reference_ids": [
         "REF-0004"
       ],
       "definition_locator": "case.json:$.queries[0]",
+      "definition_variants": [
+        {
+          "iteration": "0",
+          "phase": "baseline",
+          "query_id": "q-alpha-beta-delta",
+          "query_text": "synthetic signaling transport",
+          "source": "synthetic-crossref-local"
+        }
+      ],
       "empty_result": false,
       "error": null,
       "has_response": true,
       "iteration": "0",
+      "join_ambiguous": false,
       "no_returned_hits": false,
       "phase": "baseline",
+      "provided_fields": [
+        "iteration",
+        "phase_raw",
+        "query_id",
+        "query_text",
+        "searched_fields",
+        "source"
+      ],
       "query_id": "q-alpha-beta-delta",
       "query_text": "synthetic signaling transport",
       "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
@@ -751,6 +1734,7 @@
       ],
       "response_observation": "hits_returned",
       "response_status": "not_reported",
+      "response_status_history": [],
       "returned_hit_count": 4,
       "run_uid": "RUN-3ee37c95932562663c35ce16",
       "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
@@ -768,20 +1752,40 @@
       "time_window": ""
     },
     {
+      "ambiguity_issue": null,
       "candidate_only_reference_ids": [],
       "definition_locator": "case.json:$.queries[2]",
+      "definition_variants": [
+        {
+          "iteration": "0",
+          "phase": "baseline",
+          "query_id": "q-empty",
+          "query_text": "synthetic epsilon zeta exact phrase",
+          "source": "synthetic-local-index"
+        }
+      ],
       "empty_result": true,
       "error": null,
       "has_response": true,
       "iteration": "0",
+      "join_ambiguous": false,
       "no_returned_hits": true,
       "phase": "baseline",
+      "provided_fields": [
+        "iteration",
+        "phase_raw",
+        "query_id",
+        "query_text",
+        "searched_fields",
+        "source"
+      ],
       "query_id": "q-empty",
       "query_text": "synthetic epsilon zeta exact phrase",
       "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
       "repeat_reference_ids": [],
       "response_observation": "empty",
       "response_status": "not_reported",
+      "response_status_history": [],
       "returned_hit_count": 0,
       "run_uid": "RUN-6261328cb99c6aedd4737667",
       "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
@@ -795,20 +1799,40 @@
       "time_window": ""
     },
     {
+      "ambiguity_issue": null,
       "candidate_only_reference_ids": [],
       "definition_locator": "case.json:$.queries[1]",
+      "definition_variants": [
+        {
+          "iteration": "0",
+          "phase": "baseline",
+          "query_id": "q-gamma",
+          "query_text": "EXT_ID:90000003",
+          "source": "synthetic-europepmc-local"
+        }
+      ],
       "empty_result": false,
       "error": null,
       "has_response": true,
       "iteration": "0",
+      "join_ambiguous": false,
       "no_returned_hits": false,
       "phase": "baseline",
+      "provided_fields": [
+        "iteration",
+        "phase_raw",
+        "query_id",
+        "query_text",
+        "searched_fields",
+        "source"
+      ],
       "query_id": "q-gamma",
       "query_text": "EXT_ID:90000003",
       "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
       "repeat_reference_ids": [],
       "response_observation": "hits_returned",
       "response_status": "not_reported",
+      "response_status_history": [],
       "returned_hit_count": 1,
       "run_uid": "RUN-9b6274196eeb036c9822cb66",
       "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
@@ -824,20 +1848,40 @@
       "time_window": ""
     },
     {
+      "ambiguity_issue": null,
       "candidate_only_reference_ids": [],
       "definition_locator": "materials/local_supplemental.csv:$[row=2]",
+      "definition_variants": [
+        {
+          "iteration": "1",
+          "phase": "supplemental",
+          "query_id": "q-epsilon-doi",
+          "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+          "source": "synthetic-local-import"
+        }
+      ],
       "empty_result": false,
       "error": null,
       "has_response": true,
       "iteration": "1",
+      "join_ambiguous": false,
       "no_returned_hits": false,
       "phase": "supplemental",
+      "provided_fields": [
+        "iteration",
+        "phase_raw",
+        "query_id",
+        "query_text",
+        "searched_fields",
+        "source"
+      ],
       "query_id": "q-epsilon-doi",
       "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
       "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
       "repeat_reference_ids": [],
       "response_observation": "hits_returned",
       "response_status": "not_reported",
+      "response_status_history": [],
       "returned_hit_count": 1,
       "run_uid": "RUN-7e88d5c137fe177ee65aa751",
       "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
@@ -851,22 +1895,46 @@
       "time_window": ""
     },
     {
+      "ambiguity_issue": null,
       "candidate_only_reference_ids": [
         "REF-0004"
       ],
       "definition_locator": "materials/targeted_supplemental.json:$.supplemental_iterations[0]",
+      "definition_variants": [
+        {
+          "iteration": "2",
+          "phase": "supplemental",
+          "query_id": "q-delta-directed",
+          "query_text": "doi:\"10.99999/synth.delta.2024\"",
+          "source": "synthetic-directed-local-index"
+        }
+      ],
       "empty_result": false,
       "error": null,
       "has_response": true,
       "iteration": "2",
+      "join_ambiguous": false,
       "no_returned_hits": false,
       "phase": "supplemental",
+      "provided_fields": [
+        "iteration",
+        "phase_raw",
+        "query_id",
+        "query_text",
+        "response_status",
+        "searched_fields",
+        "source",
+        "target_reference_ids"
+      ],
       "query_id": "q-delta-directed",
       "query_text": "doi:\"10.99999/synth.delta.2024\"",
       "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
       "repeat_reference_ids": [],
       "response_observation": "hits_returned",
       "response_status": 200,
+      "response_status_history": [
+        200
+      ],
       "returned_hit_count": 1,
       "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
       "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
@@ -882,20 +1950,44 @@
       "time_window": ""
     },
     {
+      "ambiguity_issue": null,
       "candidate_only_reference_ids": [],
       "definition_locator": "materials/targeted_supplemental.json:$.supplemental_iterations[1]",
+      "definition_variants": [
+        {
+          "iteration": "2",
+          "phase": "supplemental",
+          "query_id": "q-zeta-directed",
+          "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+          "source": "synthetic-directed-local-index"
+        }
+      ],
       "empty_result": true,
       "error": null,
       "has_response": true,
       "iteration": "2",
+      "join_ambiguous": false,
       "no_returned_hits": true,
       "phase": "supplemental",
+      "provided_fields": [
+        "iteration",
+        "phase_raw",
+        "query_id",
+        "query_text",
+        "response_status",
+        "searched_fields",
+        "source",
+        "target_reference_ids"
+      ],
       "query_id": "q-zeta-directed",
       "query_text": "doi:\"10.99999/synth.zeta.2020\"",
       "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
       "repeat_reference_ids": [],
       "response_observation": "empty",
       "response_status": 200,
+      "response_status_history": [
+        200
+      ],
       "returned_hit_count": 0,
       "run_uid": "RUN-33b7b9b82bb50e291341f82f",
       "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
@@ -911,6 +2003,97 @@
       "time_window": ""
     }
   ],
+  "repair_plan": {
+    "notice": "",
+    "plan_count": 3,
+    "plans": [
+      {
+        "closure": {
+          "blocker": null,
+          "closure_state": "closed_candidate_only",
+          "repair_outcome": "targeted_candidate_only"
+        },
+        "executed": true,
+        "handoff_rule": "Copy original inputs to work_dir/audit_input, save only an actual local-interface response at response_work_path as canonical query JSON, then rerun with --input work_dir/audit_input; this plan is never an executed response.",
+        "outcome": "targeted_candidate_only",
+        "phase": "supplemental",
+        "plan_uid": "PLAN-aae6c108659637efd3aa89b6",
+        "query": "doi:\"10.99999/synth.delta.2024\"",
+        "query_type": "normalized_doi_exact",
+        "reference_id": "REF-0004",
+        "response_work_path": "skill/examples/run/work/audit_input/materials/repair_responses/PLAN-aae6c108659637efd3aa89b6.json",
+        "run_uids": [
+          "RUN-7c17bf1254179d1eb0132ebf"
+        ],
+        "status": "executed",
+        "suggested_iteration": "1",
+        "suggested_phase": "supplemental",
+        "target_reference_ids": [
+          "REF-0004",
+          "seed-delta"
+        ],
+        "title": "Synthetic Delta Transport in Cellular Models",
+        "work_path": "skill/examples/run/work/audit_input/materials/repair_responses/PLAN-aae6c108659637efd3aa89b6.json"
+      },
+      {
+        "closure": {
+          "blocker": null,
+          "closure_state": "closed",
+          "repair_outcome": "repaired"
+        },
+        "executed": true,
+        "handoff_rule": "Copy original inputs to work_dir/audit_input, save only an actual local-interface response at response_work_path as canonical query JSON, then rerun with --input work_dir/audit_input; this plan is never an executed response.",
+        "outcome": "repaired",
+        "phase": "supplemental",
+        "plan_uid": "PLAN-5ecb29ca9588e860c5015485",
+        "query": "doi:\"10.99999/synth.epsilon.2021\"",
+        "query_type": "normalized_doi_exact",
+        "reference_id": "REF-0005",
+        "response_work_path": "skill/examples/run/work/audit_input/materials/repair_responses/PLAN-5ecb29ca9588e860c5015485.json",
+        "run_uids": [
+          "RUN-7e88d5c137fe177ee65aa751"
+        ],
+        "status": "executed",
+        "suggested_iteration": "2",
+        "suggested_phase": "supplemental",
+        "target_reference_ids": [
+          "REF-0005",
+          "seed-epsilon"
+        ],
+        "title": "Synthetic Epsilon Recovery After Perturbation",
+        "work_path": "skill/examples/run/work/audit_input/materials/repair_responses/PLAN-5ecb29ca9588e860c5015485.json"
+      },
+      {
+        "closure": {
+          "blocker": null,
+          "closure_state": "closed_empty",
+          "repair_outcome": "targeted_empty"
+        },
+        "executed": true,
+        "handoff_rule": "Copy original inputs to work_dir/audit_input, save only an actual local-interface response at response_work_path as canonical query JSON, then rerun with --input work_dir/audit_input; this plan is never an executed response.",
+        "outcome": "targeted_empty",
+        "phase": "supplemental",
+        "plan_uid": "PLAN-e40f5d4594dea65fe27b7518",
+        "query": "doi:\"10.99999/synth.zeta.2020\"",
+        "query_type": "normalized_doi_exact",
+        "reference_id": "REF-0006",
+        "response_work_path": "skill/examples/run/work/audit_input/materials/repair_responses/PLAN-e40f5d4594dea65fe27b7518.json",
+        "run_uids": [
+          "RUN-33b7b9b82bb50e291341f82f"
+        ],
+        "status": "executed",
+        "suggested_iteration": "3",
+        "suggested_phase": "supplemental",
+        "target_reference_ids": [
+          "REF-0006",
+          "seed-zeta"
+        ],
+        "title": "Synthetic Zeta Variation Across Samples",
+        "work_path": "skill/examples/run/work/audit_input/materials/repair_responses/PLAN-e40f5d4594dea65fe27b7518.json"
+      }
+    ],
+    "rule": "One stable plan per baseline miss; planned means no actual response. Directed run_uids and closure are linked when present."
+  },
   "repair_register": {
     "after": {
       "strict_verified_hits": 4,
@@ -1519,16 +2702,267 @@
     ],
     "supplemental_executed_from_local_materials": true
   },
+  "review_register": {
+    "notice": "",
+    "review_summary": {
+      "agree": 7,
+      "agreement_definition": "reviewer_label versus script_decision; not inter-reviewer agreement",
+      "disagree": 0,
+      "inter_reviewer_agreement": null,
+      "observed_agreement": 1.0,
+      "review_status": "complete",
+      "reviewed": 7,
+      "selected": 7
+    },
+    "samples": [
+      {
+        "agreement": true,
+        "decision_source": "review_overrides.json#review_decisions[0]",
+        "evidence_locator": {
+          "artifact": "hit_matrix.csv",
+          "hit_provenance": [
+            {
+              "locator": "$.query_runs[0].response.message.items[2]",
+              "source_file": "materials/query_responses.json"
+            }
+          ],
+          "query_definition_locator": "case.json:$.queries[0]",
+          "query_text": "synthetic signaling transport",
+          "reference_id": "REF-0002",
+          "run_uid": "RUN-3ee37c95932562663c35ce16"
+        },
+        "rationale": "合成抽检复核：Beta 的规范 DOI 与冻结参考一致。",
+        "reference_id": "REF-0002",
+        "review_status": "reviewed",
+        "review_uid": "REV-c34df4af25f03f555fc10123",
+        "reviewer_evidence_locator": "hit_matrix.csv#REF-0002+RUN-3ee37c95932562663c35ce16",
+        "reviewer_label": "strict",
+        "run_uid": "RUN-3ee37c95932562663c35ce16",
+        "script_decision": "strict",
+        "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+        "stratum": "strict"
+      },
+      {
+        "agreement": true,
+        "decision_source": "review_overrides.json#review_decisions[1]",
+        "evidence_locator": {
+          "artifact": "hit_matrix.csv",
+          "hit_provenance": [
+            {
+              "locator": "$[row=2]",
+              "source_file": "materials/local_supplemental.csv"
+            }
+          ],
+          "query_definition_locator": "materials/local_supplemental.csv:$[row=2]",
+          "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+          "reference_id": "REF-0005",
+          "run_uid": "RUN-7e88d5c137fe177ee65aa751"
+        },
+        "rationale": "合成抽检复核：Epsilon 的本地补检 DOI 精确一致。",
+        "reference_id": "REF-0005",
+        "review_status": "reviewed",
+        "review_uid": "REV-4db1f67470e66ea696b5fa96",
+        "reviewer_evidence_locator": "hit_matrix.csv#REF-0005+RUN-7e88d5c137fe177ee65aa751",
+        "reviewer_label": "strict",
+        "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+        "script_decision": "strict",
+        "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+        "stratum": "strict"
+      },
+      {
+        "agreement": true,
+        "decision_source": "review_overrides.json#review_decisions[2]",
+        "evidence_locator": {
+          "artifact": "hit_matrix.csv",
+          "hit_provenance": [
+            {
+              "locator": "$.supplemental_iterations[0].hits[0]",
+              "source_file": "materials/targeted_supplemental.json"
+            }
+          ],
+          "query_definition_locator": "materials/targeted_supplemental.json:$.supplemental_iterations[0]",
+          "query_text": "doi:\"10.99999/synth.delta.2024\"",
+          "reference_id": "REF-0004",
+          "run_uid": "RUN-7c17bf1254179d1eb0132ebf"
+        },
+        "rationale": "合成抽检复核： directed Delta 是近似标题且 DOI 不同，只能是 candidate。",
+        "reference_id": "REF-0004",
+        "review_status": "reviewed",
+        "review_uid": "REV-4b74efd1e1d75a4708960a37",
+        "reviewer_evidence_locator": "hit_matrix.csv#REF-0004+RUN-7c17bf1254179d1eb0132ebf",
+        "reviewer_label": "candidate",
+        "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+        "script_decision": "candidate",
+        "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+        "stratum": "candidate"
+      },
+      {
+        "agreement": true,
+        "decision_source": "review_overrides.json#review_decisions[3]",
+        "evidence_locator": {
+          "artifact": "hit_matrix.csv",
+          "hit_provenance": [
+            {
+              "locator": "$.query_runs[0].response.message.items[3]",
+              "source_file": "materials/query_responses.json"
+            }
+          ],
+          "query_definition_locator": "case.json:$.queries[0]",
+          "query_text": "synthetic signaling transport",
+          "reference_id": "REF-0004",
+          "run_uid": "RUN-3ee37c95932562663c35ce16"
+        },
+        "rationale": "合成抽检复核：baseline Delta 同样只能保留 candidate。",
+        "reference_id": "REF-0004",
+        "review_status": "reviewed",
+        "review_uid": "REV-aba24a1d38946fd5afc8929f",
+        "reviewer_evidence_locator": "hit_matrix.csv#REF-0004+RUN-3ee37c95932562663c35ce16",
+        "reviewer_label": "candidate",
+        "run_uid": "RUN-3ee37c95932562663c35ce16",
+        "script_decision": "candidate",
+        "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+        "stratum": "candidate"
+      },
+      {
+        "agreement": true,
+        "decision_source": "review_overrides.json#review_decisions[4]",
+        "evidence_locator": {
+          "artifact": "hit_matrix.csv",
+          "hit_provenance": [],
+          "query_definition_locator": "case.json:$.queries[2]",
+          "query_text": "synthetic epsilon zeta exact phrase",
+          "reference_id": "REF-0002",
+          "run_uid": "RUN-6261328cb99c6aedd4737667"
+        },
+        "rationale": "合成抽检复核：该参考-run 单元没有本地匹配证据；不推断不相关或未收录。",
+        "reference_id": "REF-0002",
+        "review_status": "reviewed",
+        "review_uid": "REV-e8bf162b60669b91de4646af",
+        "reviewer_evidence_locator": "hit_matrix.csv#REF-0002+RUN-6261328cb99c6aedd4737667",
+        "reviewer_label": "no_match",
+        "run_uid": "RUN-6261328cb99c6aedd4737667",
+        "script_decision": "no_match",
+        "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+        "stratum": "no_match"
+      },
+      {
+        "agreement": true,
+        "decision_source": "review_overrides.json#review_decisions[5]",
+        "evidence_locator": {
+          "artifact": "hit_matrix.csv",
+          "hit_provenance": [],
+          "query_definition_locator": "case.json:$.queries[1]",
+          "query_text": "EXT_ID:90000003",
+          "reference_id": "REF-0005",
+          "run_uid": "RUN-9b6274196eeb036c9822cb66"
+        },
+        "rationale": "合成抽检复核：Epsilon 在 Gamma 的 baseline PMID 查询中无匹配，属于有解释价值的 baseline 单元；不推断不相关或未收录。",
+        "reference_id": "REF-0005",
+        "review_status": "reviewed",
+        "review_uid": "REV-27998c65fc55bb9b72683ea0",
+        "reviewer_evidence_locator": "hit_matrix.csv#REF-0005+RUN-9b6274196eeb036c9822cb66",
+        "reviewer_label": "no_match",
+        "run_uid": "RUN-9b6274196eeb036c9822cb66",
+        "script_decision": "no_match",
+        "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+        "stratum": "no_match"
+      },
+      {
+        "agreement": true,
+        "decision_source": "review_overrides.json#review_decisions[6]",
+        "evidence_locator": {
+          "artifact": "repair_register.json",
+          "locator": "repairs[0]",
+          "provenance": {
+            "locator": "$[row=2]",
+            "source_file": "materials/local_supplemental.csv"
+          }
+        },
+        "rationale": "合成抽检复核：Epsilon 是 after-before 的唯一新增 strict ID，delta=1。",
+        "reference_id": "REF-0005",
+        "review_status": "reviewed",
+        "review_uid": "REV-1c44fb1125c32bd629d5c41a",
+        "reviewer_evidence_locator": "repair_register.json#repairs[0]",
+        "reviewer_label": "repair_delta",
+        "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+        "script_decision": "repair_delta",
+        "selection_rule": "sha256(input source path+hash seed + review_uid) stable ordering; at most 2 per stratum; global cap 12",
+        "stratum": "repair_delta"
+      }
+    ],
+    "selection_rule": {
+      "max_per_stratum": 2,
+      "max_total": 12,
+      "no_match_pool": "baseline cells only, plus supplemental cells directed_toward that reference; unrelated supplemental cells excluded",
+      "ordering": "stable SHA-256 ordering within six strata",
+      "sampling_not_exhaustive": true,
+      "seed_sha256": "628619f767c3ef83c12dca67feb9f9037d6cfe499b815ebb8eb5fa3f6f7bdf72",
+      "strata": [
+        "strict",
+        "candidate",
+        "no_match",
+        "identity_conflict",
+        "time_field_source_error",
+        "repair_delta"
+      ]
+    }
+  },
+  "review_status": "complete",
+  "review_summary": {
+    "agree": 7,
+    "agreement_definition": "reviewer_label versus script_decision; not inter-reviewer agreement",
+    "disagree": 0,
+    "inter_reviewer_agreement": null,
+    "observed_agreement": 1.0,
+    "review_status": "complete",
+    "reviewed": 7,
+    "selected": 7
+  },
   "screening_results": [
     {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [
-        "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.alpha.2024 @ materials/query_responses.json:$.query_runs[0].response.message.items[0]",
-        "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.alpha.2024 @ materials/query_responses.json:$.query_runs[0].response.message.items[1]"
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Ada"
+        }
       ],
-      "hit_count": 2,
-      "hit_locations": [
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-35fa908b2d8165578cb630a5",
+      "decision_source": "frozen_known_reference_strict_match",
+      "doi": "10.99999/synth.alpha.2024",
+      "evidence_locator": [
+        {
+          "locator": "$.query_runs[0].response.message.items[0]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.query_runs[0].response.message.items[1]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.reference_set[0]",
+          "raw_record_id": "seed-alpha",
+          "source_file": "case.json"
+        },
+        {
+          "locator": "$.reference_graph[0]",
+          "raw_record_id": "alpha-duplicate-in-graph",
+          "source_file": "materials/reference_graph.json"
+        }
+      ],
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
+      "identity_status": "resolved",
+      "identity_variant_count": 1,
+      "match_status": "strict",
+      "phase": "baseline",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": [
         {
           "locator": "$.query_runs[0].response.message.items[0]",
           "source_file": "materials/query_responses.json"
@@ -1538,894 +2972,476 @@
           "source_file": "materials/query_responses.json"
         }
       ],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "doi_exact",
-      "match_strength": "strict",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
       "query_id": "q-alpha-beta-delta",
-      "query_source": "synthetic-crossref-local",
-      "query_text": "synthetic signaling transport",
-      "reference_id": "REF-0001",
-      "response_status": "not_reported",
-      "run_uid": "RUN-3ee37c95932562663c35ce16",
-      "searched_fields": [
-        "title",
-        "abstract"
+      "query_sources": [
+        "synthetic-crossref-local"
       ],
-      "time_window": "",
-      "verified_hit": "true"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [
-        "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.beta.2023 @ materials/query_responses.json:$.query_runs[0].response.message.items[2]"
+      "rationale": "合成专家种子清单显式标记已知相关",
+      "reference_ids": [
+        "REF-0001"
       ],
-      "hit_count": 1,
-      "hit_locations": [
+      "reference_matches": [
         {
-          "locator": "$.query_runs[0].response.message.items[2]",
-          "source_file": "materials/query_responses.json"
+          "evidence": [
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.alpha.2024",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[0]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            },
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.alpha.2024",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[1]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            }
+          ],
+          "match_rules": [
+            "doi_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0001",
+          "run_uids": [
+            "RUN-3ee37c95932562663c35ce16"
+          ]
         }
       ],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "doi_exact",
-      "match_strength": "strict",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-alpha-beta-delta",
-      "query_source": "synthetic-crossref-local",
-      "query_text": "synthetic signaling transport",
-      "reference_id": "REF-0002",
-      "response_status": "not_reported",
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
       "run_uid": "RUN-3ee37c95932562663c35ce16",
-      "searched_fields": [
-        "title",
-        "abstract"
+      "run_uids": [
+        "RUN-3ee37c95932562663c35ce16"
       ],
-      "time_window": "",
-      "verified_hit": "true"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-alpha-beta-delta",
-      "query_source": "synthetic-crossref-local",
-      "query_text": "synthetic signaling transport",
-      "reference_id": "REF-0003",
-      "response_status": "not_reported",
-      "run_uid": "RUN-3ee37c95932562663c35ce16",
-      "searched_fields": [
-        "title",
-        "abstract"
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json"
       ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [
-        "Title similarity 0.987013 with author/year support; automatic strict hit forbidden. @ materials/query_responses.json:$.query_runs[0].response.message.items[3]"
+      "strict_reference_ids": [
+        "REF-0001"
       ],
-      "hit_count": 1,
-      "hit_locations": [
+      "title": "Synthetic Alpha Signaling in Controlled Cells",
+      "title_variants": [
         {
-          "locator": "$.query_runs[0].response.message.items[3]",
-          "source_file": "materials/query_responses.json"
+          "provenance": {
+            "locator": "$.query_runs[0].response.message.items[0]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Alpha Signaling in Controlled Cells",
+          "title_norm": "syntheticalphasignalingincontrolledcells"
         }
       ],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "near_title_candidate_not_strict",
-      "match_strength": "candidate",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-alpha-beta-delta",
-      "query_source": "synthetic-crossref-local",
-      "query_text": "synthetic signaling transport",
-      "reference_id": "REF-0004",
-      "response_status": "not_reported",
-      "run_uid": "RUN-3ee37c95932562663c35ce16",
-      "searched_fields": [
-        "title",
-        "abstract"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
+      "versions": [],
+      "year": "2024"
     },
     {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-alpha-beta-delta",
-      "query_source": "synthetic-crossref-local",
-      "query_text": "synthetic signaling transport",
-      "reference_id": "REF-0005",
-      "response_status": "not_reported",
-      "run_uid": "RUN-3ee37c95932562663c35ce16",
-      "searched_fields": [
-        "title",
-        "abstract"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-alpha-beta-delta",
-      "query_source": "synthetic-crossref-local",
-      "query_text": "synthetic signaling transport",
-      "reference_id": "REF-0006",
-      "response_status": "not_reported",
-      "run_uid": "RUN-3ee37c95932562663c35ce16",
-      "searched_fields": [
-        "title",
-        "abstract"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-empty",
-      "query_source": "synthetic-local-index",
-      "query_text": "synthetic epsilon zeta exact phrase",
-      "reference_id": "REF-0001",
-      "response_status": "not_reported",
-      "run_uid": "RUN-6261328cb99c6aedd4737667",
-      "searched_fields": [
-        "title"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-empty",
-      "query_source": "synthetic-local-index",
-      "query_text": "synthetic epsilon zeta exact phrase",
-      "reference_id": "REF-0002",
-      "response_status": "not_reported",
-      "run_uid": "RUN-6261328cb99c6aedd4737667",
-      "searched_fields": [
-        "title"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-empty",
-      "query_source": "synthetic-local-index",
-      "query_text": "synthetic epsilon zeta exact phrase",
-      "reference_id": "REF-0003",
-      "response_status": "not_reported",
-      "run_uid": "RUN-6261328cb99c6aedd4737667",
-      "searched_fields": [
-        "title"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-empty",
-      "query_source": "synthetic-local-index",
-      "query_text": "synthetic epsilon zeta exact phrase",
-      "reference_id": "REF-0004",
-      "response_status": "not_reported",
-      "run_uid": "RUN-6261328cb99c6aedd4737667",
-      "searched_fields": [
-        "title"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-empty",
-      "query_source": "synthetic-local-index",
-      "query_text": "synthetic epsilon zeta exact phrase",
-      "reference_id": "REF-0005",
-      "response_status": "not_reported",
-      "run_uid": "RUN-6261328cb99c6aedd4737667",
-      "searched_fields": [
-        "title"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-empty",
-      "query_source": "synthetic-local-index",
-      "query_text": "synthetic epsilon zeta exact phrase",
-      "reference_id": "REF-0006",
-      "response_status": "not_reported",
-      "run_uid": "RUN-6261328cb99c6aedd4737667",
-      "searched_fields": [
-        "title"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-gamma",
-      "query_source": "synthetic-europepmc-local",
-      "query_text": "EXT_ID:90000003",
-      "reference_id": "REF-0001",
-      "response_status": "not_reported",
-      "run_uid": "RUN-9b6274196eeb036c9822cb66",
-      "searched_fields": [
-        "pmid"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-gamma",
-      "query_source": "synthetic-europepmc-local",
-      "query_text": "EXT_ID:90000003",
-      "reference_id": "REF-0002",
-      "response_status": "not_reported",
-      "run_uid": "RUN-9b6274196eeb036c9822cb66",
-      "searched_fields": [
-        "pmid"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [
-        "Normalized pmid exact match with compatible title/version metadata: 90000003 @ materials/query_responses.json:$.query_runs[1].response.resultList.result[0]"
-      ],
-      "hit_count": 1,
-      "hit_locations": [
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
+      "authors": "El Synthetic",
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-5f81e02f8ee911aba6d4620a",
+      "decision_source": "frozen_known_reference_strict_match",
+      "doi": "10.99999/synth.epsilon.2021",
+      "evidence_locator": [
         {
-          "locator": "$.query_runs[1].response.resultList.result[0]",
-          "source_file": "materials/query_responses.json"
+          "locator": "$[row=2]",
+          "source_file": "materials/local_supplemental.csv"
+        },
+        {
+          "locator": "$.reference_set[4]",
+          "raw_record_id": "seed-epsilon",
+          "source_file": "case.json"
         }
       ],
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
       "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "pmid_exact",
-      "match_strength": "strict",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-gamma",
-      "query_source": "synthetic-europepmc-local",
-      "query_text": "EXT_ID:90000003",
-      "reference_id": "REF-0003",
-      "response_status": "not_reported",
-      "run_uid": "RUN-9b6274196eeb036c9822cb66",
-      "searched_fields": [
-        "pmid"
-      ],
-      "time_window": "",
-      "verified_hit": "true"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-gamma",
-      "query_source": "synthetic-europepmc-local",
-      "query_text": "EXT_ID:90000003",
-      "reference_id": "REF-0004",
-      "response_status": "not_reported",
-      "run_uid": "RUN-9b6274196eeb036c9822cb66",
-      "searched_fields": [
-        "pmid"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-gamma",
-      "query_source": "synthetic-europepmc-local",
-      "query_text": "EXT_ID:90000003",
-      "reference_id": "REF-0005",
-      "response_status": "not_reported",
-      "run_uid": "RUN-9b6274196eeb036c9822cb66",
-      "searched_fields": [
-        "pmid"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "0",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "baseline",
-      "query_id": "q-gamma",
-      "query_source": "synthetic-europepmc-local",
-      "query_text": "EXT_ID:90000003",
-      "reference_id": "REF-0006",
-      "response_status": "not_reported",
-      "run_uid": "RUN-9b6274196eeb036c9822cb66",
-      "searched_fields": [
-        "pmid"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "1",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
+      "identity_variant_count": 1,
+      "match_status": "strict",
       "phase": "supplemental",
-      "query_id": "q-epsilon-doi",
-      "query_source": "synthetic-local-import",
-      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
-      "reference_id": "REF-0001",
-      "response_status": "not_reported",
-      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
-      "searched_fields": "doi",
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "1",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-epsilon-doi",
-      "query_source": "synthetic-local-import",
-      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
-      "reference_id": "REF-0002",
-      "response_status": "not_reported",
-      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
-      "searched_fields": "doi",
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "1",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-epsilon-doi",
-      "query_source": "synthetic-local-import",
-      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
-      "reference_id": "REF-0003",
-      "response_status": "not_reported",
-      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
-      "searched_fields": "doi",
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "1",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-epsilon-doi",
-      "query_source": "synthetic-local-import",
-      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
-      "reference_id": "REF-0004",
-      "response_status": "not_reported",
-      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
-      "searched_fields": "doi",
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [
-        "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.epsilon.2021 @ materials/local_supplemental.csv:$[row=2]"
-      ],
-      "hit_count": 1,
-      "hit_locations": [
+      "pmcid": "",
+      "pmid": "",
+      "provenance": [
         {
           "locator": "$[row=2]",
           "source_file": "materials/local_supplemental.csv"
         }
       ],
-      "identity_status": "resolved",
-      "iteration": "1",
-      "match_rule": "doi_exact",
-      "match_strength": "strict",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
       "query_id": "q-epsilon-doi",
-      "query_source": "synthetic-local-import",
-      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
-      "reference_id": "REF-0005",
-      "response_status": "not_reported",
+      "query_sources": [
+        "synthetic-local-import"
+      ],
+      "rationale": "合成已知相关；用于测试已有本地补检挽回",
+      "reference_ids": [
+        "REF-0005"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.epsilon.2021",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$[row=2]",
+                "source_file": "materials/local_supplemental.csv"
+              },
+              "run_uid": "RUN-7e88d5c137fe177ee65aa751"
+            }
+          ],
+          "match_rules": [
+            "doi_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0005",
+          "run_uids": [
+            "RUN-7e88d5c137fe177ee65aa751"
+          ]
+        }
+      ],
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
       "run_uid": "RUN-7e88d5c137fe177ee65aa751",
-      "searched_fields": "doi",
-      "time_window": "",
-      "verified_hit": "true"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "1",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-epsilon-doi",
-      "query_source": "synthetic-local-import",
-      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
-      "reference_id": "REF-0006",
-      "response_status": "not_reported",
-      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
-      "searched_fields": "doi",
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-delta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.delta.2024\"",
-      "reference_id": "REF-0001",
-      "response_status": 200,
-      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
-      "searched_fields": [
-        "doi"
+      "run_uids": [
+        "RUN-7e88d5c137fe177ee65aa751"
       ],
-      "time_window": "",
-      "verified_hit": "false"
+      "screening_decision": "include",
+      "sources": [
+        "materials/local_supplemental.csv"
+      ],
+      "strict_reference_ids": [
+        "REF-0005"
+      ],
+      "title": "Synthetic Epsilon Recovery After Perturbation",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$[row=2]",
+            "source_file": "materials/local_supplemental.csv"
+          },
+          "title": "Synthetic Epsilon Recovery After Perturbation",
+          "title_norm": "syntheticepsilonrecoveryafterperturbation"
+        }
+      ],
+      "versions": [],
+      "year": "2021"
     },
     {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
+      "authors": "Cy Synthetic",
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-6dd7b4caa88d152fbbbfc339",
+      "decision_source": "frozen_known_reference_strict_match",
+      "doi": "",
+      "evidence_locator": [
+        {
+          "locator": "$.query_runs[1].response.resultList.result[0]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.reference_set[2]",
+          "raw_record_id": "seed-gamma",
+          "source_file": "case.json"
+        }
+      ],
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
       "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-delta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.delta.2024\"",
-      "reference_id": "REF-0002",
-      "response_status": 200,
-      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
-      "searched_fields": [
-        "doi"
+      "identity_variant_count": 1,
+      "match_status": "strict",
+      "phase": "baseline",
+      "pmcid": "PMC9000003",
+      "pmid": "90000003",
+      "provenance": [
+        {
+          "locator": "$.query_runs[1].response.resultList.result[0]",
+          "source_file": "materials/query_responses.json"
+        }
       ],
-      "time_window": "",
-      "verified_hit": "false"
+      "query_id": "q-gamma",
+      "query_sources": [
+        "synthetic-europepmc-local"
+      ],
+      "rationale": "合成参考图显式保留，用于测试撤稿不误删",
+      "reference_ids": [
+        "REF-0003"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Normalized pmid exact match with compatible title/version metadata: 90000003",
+              "match_rule": "pmid_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[1].response.resultList.result[0]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-9b6274196eeb036c9822cb66"
+            }
+          ],
+          "match_rules": [
+            "pmid_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0003",
+          "run_uids": [
+            "RUN-9b6274196eeb036c9822cb66"
+          ]
+        }
+      ],
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
+      "run_uids": [
+        "RUN-9b6274196eeb036c9822cb66"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json"
+      ],
+      "strict_reference_ids": [
+        "REF-0003"
+      ],
+      "title": "Synthetic Gamma Replication With Provenance",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$.query_runs[1].response.resultList.result[0]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Gamma Replication With Provenance",
+          "title_norm": "syntheticgammareplicationwithprovenance"
+        }
+      ],
+      "versions": [],
+      "year": "2022"
     },
     {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "high",
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Di"
+        }
+      ],
+      "candidate_reference_ids": [
+        "REF-0004"
+      ],
+      "candidate_uid": "CAND-922016d2b85e804dd48b6ba8",
+      "decision_source": "review_overrides.json#candidate_decisions[0]",
+      "doi": "10.99999/synth.delta.lookalike.2024",
+      "evidence_locator": "candidate_screening.json#CAND-922016d2b85e804dd48b6ba8.title",
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
       "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-delta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.delta.2024\"",
-      "reference_id": "REF-0003",
-      "response_status": 200,
-      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
-      "searched_fields": [
-        "doi"
-      ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [
-        "Title similarity 0.987013 with author/year support; automatic strict hit forbidden. @ materials/targeted_supplemental.json:$.supplemental_iterations[0].hits[0]"
-      ],
-      "hit_count": 1,
-      "hit_locations": [
+      "identity_variant_count": 1,
+      "match_status": "candidate",
+      "phase": "baseline",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": [
+        {
+          "locator": "$.query_runs[0].response.message.items[3]",
+          "source_file": "materials/query_responses.json"
+        },
         {
           "locator": "$.supplemental_iterations[0].hits[0]",
           "source_file": "materials/targeted_supplemental.json"
         }
       ],
-      "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "near_title_candidate_not_strict",
-      "match_strength": "candidate",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-delta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.delta.2024\"",
-      "reference_id": "REF-0004",
-      "response_status": 200,
-      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
-      "searched_fields": [
-        "doi"
+      "query_id": "q-alpha-beta-delta",
+      "query_sources": [
+        "synthetic-crossref-local",
+        "synthetic-directed-local-index"
       ],
-      "time_window": "",
-      "verified_hit": "false"
+      "rationale": "仅基于合成标题 Synthetic Delta Transport in Cellular Model 与给定 transport 范围作标题级 synthetic relevant/include 判断；不是全文裁决，也不以 DOI 不同推断主题不相关。",
+      "reference_ids": [
+        "REF-0004"
+      ],
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Title similarity 0.987013 with author/year support; automatic strict hit forbidden.",
+              "match_rule": "near_title_candidate_not_strict",
+              "match_strength": "candidate",
+              "provenance": {
+                "locator": "$.supplemental_iterations[0].hits[0]",
+                "source_file": "materials/targeted_supplemental.json"
+              },
+              "run_uid": "RUN-7c17bf1254179d1eb0132ebf"
+            },
+            {
+              "evidence": "Title similarity 0.987013 with author/year support; automatic strict hit forbidden.",
+              "match_rule": "near_title_candidate_not_strict",
+              "match_strength": "candidate",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[3]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            }
+          ],
+          "match_rules": [
+            "near_title_candidate_not_strict"
+          ],
+          "match_strength": "candidate",
+          "reference_id": "REF-0004",
+          "run_uids": [
+            "RUN-3ee37c95932562663c35ce16",
+            "RUN-7c17bf1254179d1eb0132ebf"
+          ]
+        }
+      ],
+      "relevance_basis": "agent_review_override",
+      "relevance_status": "relevant",
+      "review_status": "reviewed",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "run_uids": [
+        "RUN-3ee37c95932562663c35ce16",
+        "RUN-7c17bf1254179d1eb0132ebf"
+      ],
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json",
+        "materials/targeted_supplemental.json"
+      ],
+      "strict_reference_ids": [],
+      "title": "Synthetic Delta Transport in Cellular Model",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$.query_runs[0].response.message.items[3]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Delta Transport in Cellular Model",
+          "title_norm": "syntheticdeltatransportincellularmodel"
+        }
+      ],
+      "versions": [],
+      "year": "2024"
     },
     {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-delta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.delta.2024\"",
-      "reference_id": "REF-0005",
-      "response_status": 200,
-      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
-      "searched_fields": [
-        "doi"
+      "abstract": null,
+      "abstract_provenance": [],
+      "arxiv": "",
+      "audit_priority": "low",
+      "authors": [
+        {
+          "family": "Synthetic",
+          "given": "Bea"
+        }
       ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "false",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-delta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.delta.2024\"",
-      "reference_id": "REF-0006",
-      "response_status": 200,
-      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
-      "searched_fields": [
-        "doi"
+      "candidate_reference_ids": [],
+      "candidate_uid": "CAND-e70ef1d7d70f6e306c4b5458",
+      "decision_source": "frozen_known_reference_strict_match",
+      "doi": "10.99999/synth.beta.2023",
+      "evidence_locator": [
+        {
+          "locator": "$.query_runs[0].response.message.items[2]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.reference_set[1]",
+          "raw_record_id": "seed-beta",
+          "source_file": "case.json"
+        }
       ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
+      "identity_conflict": false,
+      "identity_conflict_reasons": [],
       "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-zeta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
-      "reference_id": "REF-0001",
-      "response_status": 200,
-      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
-      "searched_fields": [
-        "doi"
+      "identity_variant_count": 1,
+      "match_status": "strict",
+      "phase": "baseline",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": [
+        {
+          "locator": "$.query_runs[0].response.message.items[2]",
+          "source_file": "materials/query_responses.json"
+        }
       ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-zeta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
-      "reference_id": "REF-0002",
-      "response_status": 200,
-      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
-      "searched_fields": [
-        "doi"
+      "query_id": "q-alpha-beta-delta",
+      "query_sources": [
+        "synthetic-crossref-local"
       ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-zeta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
-      "reference_id": "REF-0003",
-      "response_status": 200,
-      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
-      "searched_fields": [
-        "doi"
+      "rationale": "合成指南参考清单显式标记已知相关",
+      "reference_ids": [
+        "REF-0002"
       ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-zeta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
-      "reference_id": "REF-0004",
-      "response_status": 200,
-      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
-      "searched_fields": [
-        "doi"
+      "reference_matches": [
+        {
+          "evidence": [
+            {
+              "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.beta.2023",
+              "match_rule": "doi_exact",
+              "match_strength": "strict",
+              "provenance": {
+                "locator": "$.query_runs[0].response.message.items[2]",
+                "source_file": "materials/query_responses.json"
+              },
+              "run_uid": "RUN-3ee37c95932562663c35ce16"
+            }
+          ],
+          "match_rules": [
+            "doi_exact"
+          ],
+          "match_strength": "strict",
+          "reference_id": "REF-0002",
+          "run_uids": [
+            "RUN-3ee37c95932562663c35ce16"
+          ]
+        }
       ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-zeta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
-      "reference_id": "REF-0005",
-      "response_status": 200,
-      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
-      "searched_fields": [
-        "doi"
+      "relevance_basis": "frozen_reference_inclusion_reason",
+      "relevance_status": "known_relevant",
+      "review_status": "not_required_known_reference",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "run_uids": [
+        "RUN-3ee37c95932562663c35ce16"
       ],
-      "time_window": "",
-      "verified_hit": "false"
-    },
-    {
-      "empty_result": "true",
-      "error": null,
-      "evidence": [],
-      "hit_count": 0,
-      "hit_locations": [],
-      "identity_status": "resolved",
-      "iteration": "2",
-      "match_rule": "no_local_match",
-      "match_strength": "none",
-      "notice": "合成示例，非正式案例结果",
-      "phase": "supplemental",
-      "query_id": "q-zeta-directed",
-      "query_source": "synthetic-directed-local-index",
-      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
-      "reference_id": "REF-0006",
-      "response_status": 200,
-      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
-      "searched_fields": [
-        "doi"
+      "screening_decision": "include",
+      "sources": [
+        "materials/query_responses.json"
       ],
-      "time_window": "",
-      "verified_hit": "false"
+      "strict_reference_ids": [
+        "REF-0002"
+      ],
+      "title": "Synthetic Beta Transport Under Constraint",
+      "title_variants": [
+        {
+          "provenance": {
+            "locator": "$.query_runs[0].response.message.items[2]",
+            "source_file": "materials/query_responses.json"
+          },
+          "title": "Synthetic Beta Transport Under Constraint",
+          "title_norm": "syntheticbetatransportunderconstraint"
+        }
+      ],
+      "versions": [],
+      "year": "2023"
     }
   ],
+  "screening_status": "complete",
   "sources": [
     {
       "bytes": 3278,
@@ -2468,20 +3484,40 @@
   "summary": "strict before=0.500000; strict after=0.666667; denominator=6; residual=2; delta=1; status=complete",
   "supplemental_queries": [
     {
+      "ambiguity_issue": null,
       "candidate_only_reference_ids": [],
       "definition_locator": "materials/local_supplemental.csv:$[row=2]",
+      "definition_variants": [
+        {
+          "iteration": "1",
+          "phase": "supplemental",
+          "query_id": "q-epsilon-doi",
+          "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+          "source": "synthetic-local-import"
+        }
+      ],
       "empty_result": false,
       "error": null,
       "has_response": true,
       "iteration": "1",
+      "join_ambiguous": false,
       "no_returned_hits": false,
       "phase": "supplemental",
+      "provided_fields": [
+        "iteration",
+        "phase_raw",
+        "query_id",
+        "query_text",
+        "searched_fields",
+        "source"
+      ],
       "query_id": "q-epsilon-doi",
       "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
       "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
       "repeat_reference_ids": [],
       "response_observation": "hits_returned",
       "response_status": "not_reported",
+      "response_status_history": [],
       "returned_hit_count": 1,
       "run_uid": "RUN-7e88d5c137fe177ee65aa751",
       "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
@@ -2495,22 +3531,46 @@
       "time_window": ""
     },
     {
+      "ambiguity_issue": null,
       "candidate_only_reference_ids": [
         "REF-0004"
       ],
       "definition_locator": "materials/targeted_supplemental.json:$.supplemental_iterations[0]",
+      "definition_variants": [
+        {
+          "iteration": "2",
+          "phase": "supplemental",
+          "query_id": "q-delta-directed",
+          "query_text": "doi:\"10.99999/synth.delta.2024\"",
+          "source": "synthetic-directed-local-index"
+        }
+      ],
       "empty_result": false,
       "error": null,
       "has_response": true,
       "iteration": "2",
+      "join_ambiguous": false,
       "no_returned_hits": false,
       "phase": "supplemental",
+      "provided_fields": [
+        "iteration",
+        "phase_raw",
+        "query_id",
+        "query_text",
+        "response_status",
+        "searched_fields",
+        "source",
+        "target_reference_ids"
+      ],
       "query_id": "q-delta-directed",
       "query_text": "doi:\"10.99999/synth.delta.2024\"",
       "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
       "repeat_reference_ids": [],
       "response_observation": "hits_returned",
       "response_status": 200,
+      "response_status_history": [
+        200
+      ],
       "returned_hit_count": 1,
       "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
       "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
@@ -2526,20 +3586,44 @@
       "time_window": ""
     },
     {
+      "ambiguity_issue": null,
       "candidate_only_reference_ids": [],
       "definition_locator": "materials/targeted_supplemental.json:$.supplemental_iterations[1]",
+      "definition_variants": [
+        {
+          "iteration": "2",
+          "phase": "supplemental",
+          "query_id": "q-zeta-directed",
+          "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+          "source": "synthetic-directed-local-index"
+        }
+      ],
       "empty_result": true,
       "error": null,
       "has_response": true,
       "iteration": "2",
+      "join_ambiguous": false,
       "no_returned_hits": true,
       "phase": "supplemental",
+      "provided_fields": [
+        "iteration",
+        "phase_raw",
+        "query_id",
+        "query_text",
+        "response_status",
+        "searched_fields",
+        "source",
+        "target_reference_ids"
+      ],
       "query_id": "q-zeta-directed",
       "query_text": "doi:\"10.99999/synth.zeta.2020\"",
       "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
       "repeat_reference_ids": [],
       "response_observation": "empty",
       "response_status": 200,
+      "response_status_history": [
+        200
+      ],
       "returned_hit_count": 0,
       "run_uid": "RUN-33b7b9b82bb50e291341f82f",
       "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
@@ -2558,5 +3642,39 @@
   "uncertainty": [
     "撤稿/全文不可用仅按 usability 标志披露；未据此自动判不相关或删除分母。"
   ],
-  "unresolved_identities": []
+  "unresolved_identities": [],
+  "user_conclusion": "冻结分母=6；strict before=3/6，after=4/6；实际新增命中文献=REF-0005 Synthetic Epsilon Recovery After Perturbation；残余=2（REF-0004=targeted_candidate_only/closed_candidate_only；REF-0006=targeted_empty/closed_empty）。candidate screening=complete，pending=0；reviewer-vs-script agreement=1.000000（reviewed=7/7，非 inter-reviewer）。下一步：无需泛化补检；保留冻结分母和本次 empty/candidate/nonmatching 实际闭环证据。",
+  "validation_report": {
+    "checks": [
+      {
+        "details": [],
+        "name": "matrix_foreign_keys",
+        "passed": true
+      },
+      {
+        "details": [],
+        "name": "after_before_new_ids",
+        "passed": true
+      },
+      {
+        "details": [],
+        "name": "repair_delta_owner",
+        "passed": true
+      },
+      {
+        "details": [],
+        "name": "residual_closure_consistency",
+        "passed": true
+      },
+      {
+        "details": [],
+        "name": "query_returned_empty_hits",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "rule": "All checks are recomputed from the final ledger, query/hit bindings, matrix and repair register; any failure forces partial.",
+    "schema_version": "reference-audit-validation-v3.0",
+    "status": "passed"
+  }
 }

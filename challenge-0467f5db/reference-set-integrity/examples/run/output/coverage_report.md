@@ -2,11 +2,14 @@
 
 > 本报告仅演示可复跑计算，不代表任何正式案例、真实数据库覆盖或全文核阅。
 
-# Reference-set integrity v2 / 检索覆盖率与遗漏审计
+# Reference-set integrity v3 / 检索覆盖率与遗漏审计
 
 - case_id: `SYNTH-REFERENCE-INTEGRITY-001`
-- status: **complete**
-- identity rules: `reference-identity-v2.0`
+- coverage status: **complete**
+- screening_status: **complete**（独立于核心覆盖状态）
+- review_status: **complete**（reviewer-vs-script；独立于核心覆盖状态）
+- user_conclusion: 冻结分母=6；strict before=3/6，after=4/6；实际新增命中文献=REF-0005 Synthetic Epsilon Recovery After Perturbation；残余=2（REF-0004=targeted_candidate_only/closed_candidate_only；REF-0006=targeted_empty/closed_empty）。candidate screening=complete，pending=0；reviewer-vs-script agreement=1.000000（reviewed=7/7，非 inter-reviewer）。下一步：无需泛化补检；保留冻结分母和本次 empty/candidate/nonmatching 实际闭环证据。
+- identity rules: `reference-identity-v3.1`
 - 严格口径：verified unique works / frozen eligible unique works；未决身份留在分母但严格命中固定为 0。
 - 敏感性下界使用 denominator_upper_bound；同簇冲突变体可能扩大真实分母，兼容重复不扩大。
 - raw_naive 仅是对照：原始候选观察数（含重复与近似候选）/ 同一冻结分母，可能大于 1，不能作为正式覆盖率。
@@ -22,6 +25,8 @@
 | after coverage lower bound（上分母敏感性） | 4 | 6 | 0.666667 |
 
 补检净增严格命中：**1**；补检后残余：**2**。`after-before` 等于唯一新增 strict ID 集。
+
+候选主题筛选与核心覆盖分离：total=5，pending=0；抽检 selected=7，reviewed=7，agree=7，disagree=0，observed_agreement=1.000000，inter_reviewer_agreement=null。
 
 ## 查询与逐条证据
 
@@ -43,9 +48,9 @@ run_uid 由 source + phase + iteration + query_id 生成；定义与分离响应
 | REF-0001 Synthetic Alpha Signaling in Controlled Cells | 10.99999/synth.alpha.2024 | resolved | none | 1 | 1 | verified |
 | REF-0002 Synthetic Beta Transport Under Constraint | 10.99999/synth.beta.2023 | resolved | fulltext_unavailable | 1 | 1 | verified |
 | REF-0003 Synthetic Gamma Replication With Provenance | 90000003 | resolved | retracted | 1 | 1 | verified |
-| REF-0004 Synthetic Delta Transport in Cellular Models | 10.99999/synth.delta.2024 | resolved | none | 0 | 0 | 残余漏检/未决：仅通过平台提供的本地接口按规范 DOI 精确补检：doi:"10.99999/synth.delta.2024"；保存原始响应后重跑。 |
+| REF-0004 Synthetic Delta Transport in Cellular Models | 10.99999/synth.delta.2024 | resolved | none | 0 | 0 | 残余但已有实际闭环：targeted_candidate_only/closed_candidate_only；不泛化建议补检 |
 | REF-0005 Synthetic Epsilon Recovery After Perturbation | 10.99999/synth.epsilon.2021 | resolved | none | 0 | 1 | verified |
-| REF-0006 Synthetic Zeta Variation Across Samples | 10.99999/synth.zeta.2020 | resolved | none | 0 | 0 | 残余漏检/未决：仅通过平台提供的本地接口按规范 DOI 精确补检：doi:"10.99999/synth.zeta.2020"；保存原始响应后重跑。 |
+| REF-0006 Synthetic Zeta Variation Across Samples | 10.99999/synth.zeta.2020 | resolved | none | 0 | 0 | 残余但已有实际闭环：targeted_empty/closed_empty；不泛化建议补检 |
 
 ## 补检登记与逐遗漏闭环
 
@@ -69,11 +74,8 @@ run_uid 由 source + phase + iteration + query_id 生成；定义与分离响应
 | run_uid | query_id | cause | evidence_mode | strength | response | candidate locators |
 |---|---|---|---|---|---|---|
 | RUN-3ee37c95932562663c35ce16 | q-alpha-beta-delta | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | candidate | not_reported | materials/query_responses.json:$.query_runs[0].response.message.items[3] |
-| RUN-6261328cb99c6aedd4737667 | q-empty | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | none | not_reported |  |
-| RUN-9b6274196eeb036c9822cb66 | q-gamma | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | none | not_reported |  |
-| RUN-7e88d5c137fe177ee65aa751 | q-epsilon-doi | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | none | not_reported |  |
 | RUN-7c17bf1254179d1eb0132ebf | q-delta-directed | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | candidate | 200 | materials/targeted_supplemental.json:$.supplemental_iterations[0].hits[0] |
-| RUN-33b7b9b82bb50e291341f82f | q-zeta-directed | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | none | 200 |  |
+- 其余未展开 run 不重复铺陈；完整逐 run 底稿仍保留在上述 JSON 入口。
 
 ### REF-0006 Synthetic Zeta Variation Across Samples
 
@@ -82,12 +84,8 @@ run_uid 由 source + phase + iteration + query_id 生成；定义与分离响应
 
 | run_uid | query_id | cause | evidence_mode | strength | response | candidate locators |
 |---|---|---|---|---|---|---|
-| RUN-3ee37c95932562663c35ce16 | q-alpha-beta-delta | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | none | not_reported |  |
-| RUN-6261328cb99c6aedd4737667 | q-empty | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | none | not_reported |  |
-| RUN-9b6274196eeb036c9822cb66 | q-gamma | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | none | not_reported |  |
-| RUN-7e88d5c137fe177ee65aa751 | q-epsilon-doi | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | none | not_reported |  |
-| RUN-7c17bf1254179d1eb0132ebf | q-delta-directed | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | none | 200 |  |
 | RUN-33b7b9b82bb50e291341f82f | q-zeta-directed | unattributed_local_nonmatch | observed_local_nonmatch_without_causal_inference | none | 200 |  |
+- 其余未展开 run 不重复铺陈；完整逐 run 底稿仍保留在上述 JSON 入口。
 
 ## 身份与可用性
 
@@ -104,4 +102,5 @@ identity_decisions.json 记录 1 条决策；共享强标识的冲突变体保�
 2. 在 hit_matrix.csv 按 reference_id/run_uid 复核 match_rule；不得用 query_id 合并不同 run。
 3. 检查 strict after = strict before + delta_verified_hits，且 after-before 等于唯一新增 strict ID 集。
 4. 逐 residual 检查 per_query_attribution 与 directed supplemental 闭环，不能把建议当已执行。
-5. 检查 result.json.contract_mapping_report；Agent 必须按真实语义处理 unrecognized 字段并记录 change_log。
+5. 检查 result.json.validation_report 的外键、delta 所有者、residual/closure 和 query/hit 一致性；任何失败均为 partial。
+6. 检查 result.json.contract_mapping_report 的 type_valid/nested_errors；Agent 必须按真实语义处理失败字段并记录 change_log。

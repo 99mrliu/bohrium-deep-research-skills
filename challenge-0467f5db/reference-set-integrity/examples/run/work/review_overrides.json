@@ -1,0 +1,57 @@
+{
+  "notice": "合成示例，非正式案例结果",
+  "description": "主例显式合成复核输入；不是原始 /input 材料，不对应真实人工或真实文献主题裁决。",
+  "candidate_decisions": [
+    {
+      "candidate_uid": "CAND-922016d2b85e804dd48b6ba8",
+      "relevance_status": "relevant",
+      "screening_decision": "include",
+      "rationale": "仅基于合成标题 Synthetic Delta Transport in Cellular Model 与给定 transport 范围作标题级 synthetic relevant/include 判断；不是全文裁决，也不以 DOI 不同推断主题不相关。",
+      "evidence_locator": "candidate_screening.json#CAND-922016d2b85e804dd48b6ba8.title"
+    }
+  ],
+  "review_decisions": [
+    {
+      "review_uid": "REV-c34df4af25f03f555fc10123",
+      "reviewer_label": "strict",
+      "rationale": "合成抽检复核：Beta 的规范 DOI 与冻结参考一致。",
+      "evidence_locator": "hit_matrix.csv#REF-0002+RUN-3ee37c95932562663c35ce16"
+    },
+    {
+      "review_uid": "REV-4db1f67470e66ea696b5fa96",
+      "reviewer_label": "strict",
+      "rationale": "合成抽检复核：Epsilon 的本地补检 DOI 精确一致。",
+      "evidence_locator": "hit_matrix.csv#REF-0005+RUN-7e88d5c137fe177ee65aa751"
+    },
+    {
+      "review_uid": "REV-4b74efd1e1d75a4708960a37",
+      "reviewer_label": "candidate",
+      "rationale": "合成抽检复核： directed Delta 是近似标题且 DOI 不同，只能是 candidate。",
+      "evidence_locator": "hit_matrix.csv#REF-0004+RUN-7c17bf1254179d1eb0132ebf"
+    },
+    {
+      "review_uid": "REV-aba24a1d38946fd5afc8929f",
+      "reviewer_label": "candidate",
+      "rationale": "合成抽检复核：baseline Delta 同样只能保留 candidate。",
+      "evidence_locator": "hit_matrix.csv#REF-0004+RUN-3ee37c95932562663c35ce16"
+    },
+    {
+      "review_uid": "REV-e8bf162b60669b91de4646af",
+      "reviewer_label": "no_match",
+      "rationale": "合成抽检复核：该参考-run 单元没有本地匹配证据；不推断不相关或未收录。",
+      "evidence_locator": "hit_matrix.csv#REF-0002+RUN-6261328cb99c6aedd4737667"
+    },
+    {
+      "review_uid": "REV-27998c65fc55bb9b72683ea0",
+      "reviewer_label": "no_match",
+      "rationale": "合成抽检复核：Epsilon 在 Gamma 的 baseline PMID 查询中无匹配，属于有解释价值的 baseline 单元；不推断不相关或未收录。",
+      "evidence_locator": "hit_matrix.csv#REF-0005+RUN-9b6274196eeb036c9822cb66"
+    },
+    {
+      "review_uid": "REV-1c44fb1125c32bd629d5c41a",
+      "reviewer_label": "repair_delta",
+      "rationale": "合成抽检复核：Epsilon 是 after-before 的唯一新增 strict ID，delta=1。",
+      "evidence_locator": "repair_register.json#repairs[0]"
+    }
+  ]
+}
