@@ -19,6 +19,7 @@
         "source_file": "materials/local_supplemental.csv"
       },
       "query_id": "q-epsilon-doi",
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
       "title": "Synthetic Epsilon Recovery After Perturbation",
       "year": "2021"
     },
@@ -38,6 +39,7 @@
         "source_file": "materials/query_responses.json"
       },
       "query_id": "q-alpha-beta-delta",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
       "title": "Synthetic Alpha Signaling in Controlled Cells",
       "year": "2024"
     },
@@ -57,6 +59,7 @@
         "source_file": "materials/query_responses.json"
       },
       "query_id": "q-alpha-beta-delta",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
       "title": "Synthetic Alpha Signaling in Controlled Cells",
       "year": "2024"
     },
@@ -76,6 +79,7 @@
         "source_file": "materials/query_responses.json"
       },
       "query_id": "q-alpha-beta-delta",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
       "title": "Synthetic Beta Transport Under Constraint",
       "year": "2023"
     },
@@ -95,6 +99,7 @@
         "source_file": "materials/query_responses.json"
       },
       "query_id": "q-alpha-beta-delta",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
       "title": "Synthetic Delta Transport in Cellular Model",
       "year": "2024"
     },
@@ -109,18 +114,37 @@
         "source_file": "materials/query_responses.json"
       },
       "query_id": "q-gamma",
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
       "title": "Synthetic Gamma Replication With Provenance",
       "year": "2022"
+    },
+    {
+      "authors": [
+        "Di Synthetic"
+      ],
+      "doi": "10.99999/synth.delta.lookalike.2024",
+      "phase": "supplemental",
+      "pmcid": "",
+      "pmid": "",
+      "provenance": {
+        "locator": "$.supplemental_iterations[0].hits[0]",
+        "source_file": "materials/targeted_supplemental.json"
+      },
+      "query_id": "q-delta-directed",
+      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+      "title": "Synthetic Delta Transport in Cellular Model",
+      "year": "2024"
     }
   ],
   "case_id": "SYNTH-REFERENCE-INTEGRITY-001",
   "change_log": [
-    "启动：只扫描本地输入；未联网、未读取 PDF 全文、未生成远程覆盖结论。",
-    "读取实际 case.json；动态提取 output_contract 字段，不使用合同中的示例值填充结果。",
-    "冻结分母：7 条原始参考记录 -> 6 个唯一身份；查询候选未用于补充分母。",
-    "身份治理：1 条决策；冲突身份不静默合并，版本不自动合并。",
-    "覆盖计算：before=3/6，after=4/6；raw_naive 仅作未去重/含近似候选对照。",
-    "本地补检净增：1；残余：2。没有联网或虚构补检响应。"
+    "启动：只扫描本地输入；未联网、未直接解析 PDF、未生成远程覆盖结论。",
+    "读取实际 case.json；保留原始 output_contract，逐字段生成 contract_mapping_report，不使用合同示例值填充事实。",
+    "冻结分母：7 条原始参考记录 -> 6 个身份簇；查询后代未用于补充分母。",
+    "身份治理：1 条决策；共享 ID 冲突保留一个未决簇，同标题不同 DOI 分开，版本不自动合并。",
+    "覆盖计算：before=3/6，after=4/6；after-before=REF-0005。",
+    "本地补检净增：1；残余：2；per_run 记录重复/空补检 delta=0，未联网或虚构响应。",
+    "合同投影复核：必须检查 contract_mapping_report；未识别字段由 Agent 按真实语义补齐并记录 change_log，不猜值。"
   ],
   "contract_fields_emitted": [
     "case_id",
@@ -134,12 +158,74 @@
     "change_log",
     "hit_matrix"
   ],
+  "contract_mapping_report": [
+    {
+      "field": "case_id",
+      "recognized": true,
+      "value_source": "canonical:case_id",
+      "value_type": "string"
+    },
+    {
+      "field": "status",
+      "recognized": true,
+      "value_source": "canonical:status",
+      "value_type": "string"
+    },
+    {
+      "field": "coverage_after",
+      "recognized": true,
+      "value_source": "canonical:coverage.after.strict.coverage",
+      "value_type": "number"
+    },
+    {
+      "field": "missed_references",
+      "recognized": true,
+      "value_source": "canonical:missed_references",
+      "value_type": "array"
+    },
+    {
+      "field": "denominator",
+      "recognized": true,
+      "value_source": "canonical:coverage.denominator",
+      "value_type": "number"
+    },
+    {
+      "field": "repair_register",
+      "recognized": true,
+      "value_source": "canonical:repair_register",
+      "value_type": "object"
+    },
+    {
+      "field": "sources",
+      "recognized": true,
+      "value_source": "canonical:sources",
+      "value_type": "array"
+    },
+    {
+      "field": "uncertainty",
+      "recognized": true,
+      "value_source": "canonical:uncertainty",
+      "value_type": "array"
+    },
+    {
+      "field": "change_log",
+      "recognized": true,
+      "value_source": "canonical:change_log",
+      "value_type": "array"
+    },
+    {
+      "field": "hit_matrix",
+      "recognized": true,
+      "value_source": "canonical:hit_matrix",
+      "value_type": "string"
+    }
+  ],
   "coverage": {
     "after": {
       "raw_naive": {
-        "coverage": 1.0,
+        "coverage": 1.1666666666666667,
         "denominator": 6,
-        "numerator": 6
+        "numerator": 7
       },
       "residual_count": 2,
       "strict": {
@@ -147,7 +233,7 @@
         "denominator": 6,
         "numerator": 4
       },
-      "strict_minus_raw_naive": -0.3333333333333333
+      "strict_minus_raw_naive": -0.5
     },
     "before": {
       "raw_naive": {
@@ -163,8 +249,17 @@
       },
       "strict_minus_raw_naive": -0.3333333333333333
     },
+    "coverage_lower_bound": 0.6666666666666666,
     "delta_verified_hits": 1,
-    "denominator": 6
+    "denominator": 6,
+    "denominator_upper_bound": 6,
+    "sensitivity": {
+      "after_coverage_lower_bound": 0.6666666666666666,
+      "before_coverage_lower_bound": 0.5,
+      "denominator_lower_bound": 6,
+      "denominator_upper_bound": 6,
+      "rule": "Only extra variants in unresolved shared-ID clusters inflate the upper bound; bounds are not identity adjudication."
+    }
   },
   "coverage_after": 0.6666666666666666,
   "denominator": 6,
@@ -184,33 +279,217 @@
             "source_file": "materials/reference_graph.json"
           }
         ],
-        "merged_record": {
+        "cluster_record": {
           "locator": "$.reference_graph[0]",
           "raw_record_id": "alpha-duplicate-in-graph",
           "source_file": "materials/reference_graph.json"
         },
+        "resolution": "compatibility_is_assessed_after_clustering",
         "rule": "shared_strong_identifier",
-        "type": "duplicate_merge"
+        "type": "shared_identifier_cluster"
       }
     ],
     "notice": "合成示例，非正式案例结果",
-    "rule_version": "reference-identity-v1.0"
+    "rule_version": "reference-identity-v2.0"
   },
   "missed_references": [
     {
-      "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance.",
+      "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance; time/field causes are explicit inferences, not observed database behavior.",
+      "blocker": null,
+      "cause_summary": {
+        "unattributed_local_nonmatch": 6
+      },
+      "closure_state": "closed_candidate_only",
       "doi": "10.99999/synth.delta.2024",
+      "evidence_entry": "repair_register.json#residual[0].per_query_attribution",
       "identity_status": "resolved",
-      "observed_candidate_evidence": [
+      "per_query_attribution": [
         {
-          "hit_locations": [
+          "candidate_locators": [
             {
               "locator": "$.query_runs[0].response.message.items[3]",
               "source_file": "materials/query_responses.json"
             }
           ],
-          "match_rule": "near_title_candidate_not_strict",
-          "query_id": "q-alpha-beta-delta"
+          "candidate_match_rules": [
+            "near_title_candidate_not_strict"
+          ],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": false,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "candidate",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2024",
+            "response_error_or_timeout": false
+          },
+          "phase": "baseline",
+          "query_id": "q-alpha-beta-delta",
+          "query_text": "synthetic signaling transport",
+          "response_observation": "hits_returned",
+          "response_status": "not_reported",
+          "run_uid": "RUN-3ee37c95932562663c35ce16",
+          "searched_fields": [
+            "title",
+            "abstract"
+          ],
+          "source": "synthetic-crossref-local",
+          "time_window": ""
+        },
+        {
+          "candidate_locators": [],
+          "candidate_match_rules": [],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": true,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "none",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2024",
+            "response_error_or_timeout": false
+          },
+          "phase": "baseline",
+          "query_id": "q-empty",
+          "query_text": "synthetic epsilon zeta exact phrase",
+          "response_observation": "empty",
+          "response_status": "not_reported",
+          "run_uid": "RUN-6261328cb99c6aedd4737667",
+          "searched_fields": [
+            "title"
+          ],
+          "source": "synthetic-local-index",
+          "time_window": ""
+        },
+        {
+          "candidate_locators": [],
+          "candidate_match_rules": [],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": false,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "none",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2024",
+            "response_error_or_timeout": false
+          },
+          "phase": "baseline",
+          "query_id": "q-gamma",
+          "query_text": "EXT_ID:90000003",
+          "response_observation": "hits_returned",
+          "response_status": "not_reported",
+          "run_uid": "RUN-9b6274196eeb036c9822cb66",
+          "searched_fields": [
+            "pmid"
+          ],
+          "source": "synthetic-europepmc-local",
+          "time_window": ""
+        },
+        {
+          "candidate_locators": [],
+          "candidate_match_rules": [],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": false,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "none",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2024",
+            "response_error_or_timeout": false
+          },
+          "phase": "supplemental",
+          "query_id": "q-epsilon-doi",
+          "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+          "response_observation": "hits_returned",
+          "response_status": "not_reported",
+          "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+          "searched_fields": "doi",
+          "source": "synthetic-local-import",
+          "time_window": ""
+        },
+        {
+          "candidate_locators": [
+            {
+              "locator": "$.supplemental_iterations[0].hits[0]",
+              "source_file": "materials/targeted_supplemental.json"
+            }
+          ],
+          "candidate_match_rules": [
+            "near_title_candidate_not_strict"
+          ],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": false,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "candidate",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2024",
+            "response_error_or_timeout": false
+          },
+          "phase": "supplemental",
+          "query_id": "q-delta-directed",
+          "query_text": "doi:\"10.99999/synth.delta.2024\"",
+          "response_observation": "hits_returned",
+          "response_status": 200,
+          "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+          "searched_fields": [
+            "doi"
+          ],
+          "source": "synthetic-directed-local-index",
+          "time_window": ""
+        },
+        {
+          "candidate_locators": [],
+          "candidate_match_rules": [],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": true,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "none",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2024",
+            "response_error_or_timeout": false
+          },
+          "phase": "supplemental",
+          "query_id": "q-zeta-directed",
+          "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+          "response_observation": "empty",
+          "response_status": 200,
+          "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+          "searched_fields": [
+            "doi"
+          ],
+          "source": "synthetic-directed-local-index",
+          "time_window": ""
         }
       ],
       "pmid": "",
@@ -221,10 +500,49 @@
           "source_file": "case.json"
         }
       ],
-      "queries_checked": [
+      "reason": "targeted_candidate_only",
+      "recommended_local_repair": "仅通过平台提供的本地接口按规范 DOI 精确补检：doi:\"10.99999/synth.delta.2024\"；保存原始响应后重跑。",
+      "reference_id": "REF-0004",
+      "repair_outcome": "targeted_candidate_only",
+      "repair_run_uids": [
+        "RUN-7c17bf1254179d1eb0132ebf"
+      ],
+      "title": "Synthetic Delta Transport in Cellular Models"
+    },
+    {
+      "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance; time/field causes are explicit inferences, not observed database behavior.",
+      "blocker": null,
+      "cause_summary": {
+        "unattributed_local_nonmatch": 6
+      },
+      "closure_state": "closed_empty",
+      "doi": "10.99999/synth.zeta.2020",
+      "evidence_entry": "repair_register.json#residual[1].per_query_attribution",
+      "identity_status": "resolved",
+      "per_query_attribution": [
         {
+          "candidate_locators": [],
+          "candidate_match_rules": [],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": false,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "none",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2020",
+            "response_error_or_timeout": false
+          },
           "phase": "baseline",
           "query_id": "q-alpha-beta-delta",
+          "query_text": "synthetic signaling transport",
+          "response_observation": "hits_returned",
+          "response_status": "not_reported",
+          "run_uid": "RUN-3ee37c95932562663c35ce16",
           "searched_fields": [
             "title",
             "abstract"
@@ -233,8 +551,28 @@
           "time_window": ""
         },
         {
+          "candidate_locators": [],
+          "candidate_match_rules": [],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": true,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "none",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2020",
+            "response_error_or_timeout": false
+          },
           "phase": "baseline",
           "query_id": "q-empty",
+          "query_text": "synthetic epsilon zeta exact phrase",
+          "response_observation": "empty",
+          "response_status": "not_reported",
+          "run_uid": "RUN-6261328cb99c6aedd4737667",
           "searched_fields": [
             "title"
           ],
@@ -242,8 +580,28 @@
           "time_window": ""
         },
         {
+          "candidate_locators": [],
+          "candidate_match_rules": [],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": false,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "none",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2020",
+            "response_error_or_timeout": false
+          },
           "phase": "baseline",
           "query_id": "q-gamma",
+          "query_text": "EXT_ID:90000003",
+          "response_observation": "hits_returned",
+          "response_status": "not_reported",
+          "run_uid": "RUN-9b6274196eeb036c9822cb66",
           "searched_fields": [
             "pmid"
           ],
@@ -251,23 +609,91 @@
           "time_window": ""
         },
         {
+          "candidate_locators": [],
+          "candidate_match_rules": [],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": false,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "none",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2020",
+            "response_error_or_timeout": false
+          },
           "phase": "supplemental",
           "query_id": "q-epsilon-doi",
+          "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+          "response_observation": "hits_returned",
+          "response_status": "not_reported",
+          "run_uid": "RUN-7e88d5c137fe177ee65aa751",
           "searched_fields": "doi",
           "source": "synthetic-local-import",
           "time_window": ""
+        },
+        {
+          "candidate_locators": [],
+          "candidate_match_rules": [],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": false,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "none",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2020",
+            "response_error_or_timeout": false
+          },
+          "phase": "supplemental",
+          "query_id": "q-delta-directed",
+          "query_text": "doi:\"10.99999/synth.delta.2024\"",
+          "response_observation": "hits_returned",
+          "response_status": 200,
+          "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+          "searched_fields": [
+            "doi"
+          ],
+          "source": "synthetic-directed-local-index",
+          "time_window": ""
+        },
+        {
+          "candidate_locators": [],
+          "candidate_match_rules": [],
+          "cause": "unattributed_local_nonmatch",
+          "contributing_causes": [],
+          "empty_result": true,
+          "error": null,
+          "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+          "evidence_strength": "none",
+          "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+          "observed_facts": {
+            "candidate_conflict_observed": false,
+            "identifier_field_exclusion": null,
+            "parsed_time_window": null,
+            "reference_year": "2020",
+            "response_error_or_timeout": false
+          },
+          "phase": "supplemental",
+          "query_id": "q-zeta-directed",
+          "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+          "response_observation": "empty",
+          "response_status": 200,
+          "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+          "searched_fields": [
+            "doi"
+          ],
+          "source": "synthetic-directed-local-index",
+          "time_window": ""
         }
       ],
-      "reason": "approximate_or_conflicting_candidate_only",
-      "recommended_local_repair": "仅通过平台提供的本地接口按规范 DOI 精确补检：doi:\"10.99999/synth.delta.2024\"；保存原始响应后重跑。",
-      "reference_id": "REF-0004",
-      "title": "Synthetic Delta Transport in Cellular Models"
-    },
-    {
-      "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance.",
-      "doi": "10.99999/synth.zeta.2020",
-      "identity_status": "resolved",
-      "observed_candidate_evidence": [],
       "pmid": "",
       "provenance": [
         {
@@ -276,96 +702,212 @@
           "source_file": "case.json"
         }
       ],
-      "queries_checked": [
-        {
-          "phase": "baseline",
-          "query_id": "q-alpha-beta-delta",
-          "searched_fields": [
-            "title",
-            "abstract"
-          ],
-          "source": "synthetic-crossref-local",
-          "time_window": ""
-        },
-        {
-          "phase": "baseline",
-          "query_id": "q-empty",
-          "searched_fields": [
-            "title"
-          ],
-          "source": "synthetic-local-index",
-          "time_window": ""
-        },
-        {
-          "phase": "baseline",
-          "query_id": "q-gamma",
-          "searched_fields": [
-            "pmid"
-          ],
-          "source": "synthetic-europepmc-local",
-          "time_window": ""
-        },
-        {
-          "phase": "supplemental",
-          "query_id": "q-epsilon-doi",
-          "searched_fields": "doi",
-          "source": "synthetic-local-import",
-          "time_window": ""
-        }
-      ],
-      "reason": "no_verified_local_match",
+      "reason": "targeted_empty",
       "recommended_local_repair": "仅通过平台提供的本地接口按规范 DOI 精确补检：doi:\"10.99999/synth.zeta.2020\"；保存原始响应后重跑。",
       "reference_id": "REF-0006",
+      "repair_outcome": "targeted_empty",
+      "repair_run_uids": [
+        "RUN-33b7b9b82bb50e291341f82f"
+      ],
       "title": "Synthetic Zeta Variation Across Samples"
     }
   ],
   "notice": "合成示例，非正式案例结果",
+  "output_contract": {
+    "fields": {
+      "denominator": "冻结 eligible unique works 数量",
+      "repair_register": "本地补检前后与增量登记"
+    },
+    "properties": {
+      "change_log": "处理记录",
+      "hit_matrix": "逐参考逐查询证据矩阵路径",
+      "sources": "输入来源定位",
+      "uncertainty": "限制和不确定性"
+    },
+    "required_fields": [
+      "case_id",
+      "status",
+      "coverage_after",
+      "missed_references"
+    ]
+  },
   "queries": [
     {
+      "candidate_only_reference_ids": [
+        "REF-0004"
+      ],
       "definition_locator": "case.json:$.queries[0]",
+      "empty_result": false,
+      "error": null,
+      "has_response": true,
       "iteration": "0",
+      "no_returned_hits": false,
       "phase": "baseline",
       "query_id": "q-alpha-beta-delta",
       "query_text": "synthetic signaling transport",
+      "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
+      "repeat_reference_ids": [
+        "REF-0001"
+      ],
+      "response_observation": "hits_returned",
+      "response_status": "not_reported",
+      "returned_hit_count": 4,
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
       "searched_fields": [
         "title",
         "abstract"
       ],
       "source": "synthetic-crossref-local",
+      "strict_hit_observation_count": 3,
+      "strict_reference_ids": [
+        "REF-0001",
+        "REF-0002"
+      ],
+      "target_reference_ids": [],
       "time_window": ""
     },
     {
+      "candidate_only_reference_ids": [],
       "definition_locator": "case.json:$.queries[2]",
+      "empty_result": true,
+      "error": null,
+      "has_response": true,
       "iteration": "0",
+      "no_returned_hits": true,
       "phase": "baseline",
       "query_id": "q-empty",
       "query_text": "synthetic epsilon zeta exact phrase",
+      "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
+      "repeat_reference_ids": [],
+      "response_observation": "empty",
+      "response_status": "not_reported",
+      "returned_hit_count": 0,
+      "run_uid": "RUN-6261328cb99c6aedd4737667",
+      "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
       "searched_fields": [
         "title"
       ],
       "source": "synthetic-local-index",
+      "strict_hit_observation_count": 0,
+      "strict_reference_ids": [],
+      "target_reference_ids": [],
       "time_window": ""
     },
     {
+      "candidate_only_reference_ids": [],
       "definition_locator": "case.json:$.queries[1]",
+      "empty_result": false,
+      "error": null,
+      "has_response": true,
       "iteration": "0",
+      "no_returned_hits": false,
       "phase": "baseline",
       "query_id": "q-gamma",
       "query_text": "EXT_ID:90000003",
+      "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
+      "repeat_reference_ids": [],
+      "response_observation": "hits_returned",
+      "response_status": "not_reported",
+      "returned_hit_count": 1,
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
+      "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
       "searched_fields": [
         "pmid"
       ],
       "source": "synthetic-europepmc-local",
+      "strict_hit_observation_count": 1,
+      "strict_reference_ids": [
+        "REF-0003"
+      ],
+      "target_reference_ids": [],
       "time_window": ""
     },
     {
+      "candidate_only_reference_ids": [],
       "definition_locator": "materials/local_supplemental.csv:$[row=2]",
+      "empty_result": false,
+      "error": null,
+      "has_response": true,
       "iteration": "1",
+      "no_returned_hits": false,
       "phase": "supplemental",
       "query_id": "q-epsilon-doi",
       "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+      "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
+      "repeat_reference_ids": [],
+      "response_observation": "hits_returned",
+      "response_status": "not_reported",
+      "returned_hit_count": 1,
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
       "searched_fields": "doi",
       "source": "synthetic-local-import",
+      "strict_hit_observation_count": 1,
+      "strict_reference_ids": [
+        "REF-0005"
+      ],
+      "target_reference_ids": [],
+      "time_window": ""
+    },
+    {
+      "candidate_only_reference_ids": [
+        "REF-0004"
+      ],
+      "definition_locator": "materials/targeted_supplemental.json:$.supplemental_iterations[0]",
+      "empty_result": false,
+      "error": null,
+      "has_response": true,
+      "iteration": "2",
+      "no_returned_hits": false,
+      "phase": "supplemental",
+      "query_id": "q-delta-directed",
+      "query_text": "doi:\"10.99999/synth.delta.2024\"",
+      "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
+      "repeat_reference_ids": [],
+      "response_observation": "hits_returned",
+      "response_status": 200,
+      "returned_hit_count": 1,
+      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+      "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
+      "searched_fields": [
+        "doi"
+      ],
+      "source": "synthetic-directed-local-index",
+      "strict_hit_observation_count": 0,
+      "strict_reference_ids": [],
+      "target_reference_ids": [
+        "seed-delta"
+      ],
+      "time_window": ""
+    },
+    {
+      "candidate_only_reference_ids": [],
+      "definition_locator": "materials/targeted_supplemental.json:$.supplemental_iterations[1]",
+      "empty_result": true,
+      "error": null,
+      "has_response": true,
+      "iteration": "2",
+      "no_returned_hits": true,
+      "phase": "supplemental",
+      "query_id": "q-zeta-directed",
+      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+      "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
+      "repeat_reference_ids": [],
+      "response_observation": "empty",
+      "response_status": 200,
+      "returned_hit_count": 0,
+      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+      "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
+      "searched_fields": [
+        "doi"
+      ],
+      "source": "synthetic-directed-local-index",
+      "strict_hit_observation_count": 0,
+      "strict_reference_ids": [],
+      "target_reference_ids": [
+        "seed-zeta"
+      ],
       "time_window": ""
     }
   ],
@@ -387,42 +929,372 @@
         "REF-0003"
       ]
     },
-    "delta_rule": "Only a resolved strict match for a reference absent from baseline verified IDs has delta=1.",
+    "delta_rule": "after-before equals the unique set of newly strict reference IDs; repeated confirmations and empty/candidate-only runs have delta=0 in per_run.",
     "delta_verified_hits": 1,
     "live_remote_search_executed": false,
-    "non_delta_supplemental_evidence": [],
+    "new_strict_reference_ids": [
+      "REF-0005"
+    ],
+    "non_delta_supplemental_evidence": [
+      {
+        "delta": 0,
+        "evidence": "Title similarity 0.987013 with author/year support; automatic strict hit forbidden.",
+        "match_rule": "near_title_candidate_not_strict",
+        "provenance": {
+          "locator": "$.supplemental_iterations[0].hits[0]",
+          "source_file": "materials/targeted_supplemental.json"
+        },
+        "query_id": "q-delta-directed",
+        "reason": "candidate_not_verified",
+        "reference_id": "REF-0004",
+        "run_uid": "RUN-7c17bf1254179d1eb0132ebf"
+      }
+    ],
     "notice": "合成示例，非正式案例结果",
+    "omission_closure": [
+      {
+        "blocker": null,
+        "closure_state": "closed_candidate_only",
+        "directed_response_evidence": [
+          {
+            "candidate_only": true,
+            "empty_result": false,
+            "error": null,
+            "response_status": 200,
+            "run_uid": "RUN-7c17bf1254179d1eb0132ebf"
+          }
+        ],
+        "reference_id": "REF-0004",
+        "repair_outcome": "targeted_candidate_only",
+        "repair_run_uids": [
+          "RUN-7c17bf1254179d1eb0132ebf"
+        ],
+        "successful_repair_run_uids": [],
+        "title": "Synthetic Delta Transport in Cellular Models"
+      },
+      {
+        "blocker": null,
+        "closure_state": "closed",
+        "directed_response_evidence": [
+          {
+            "candidate_only": false,
+            "empty_result": false,
+            "error": null,
+            "response_status": "not_reported",
+            "run_uid": "RUN-7e88d5c137fe177ee65aa751"
+          }
+        ],
+        "reference_id": "REF-0005",
+        "repair_outcome": "repaired",
+        "repair_run_uids": [
+          "RUN-7e88d5c137fe177ee65aa751"
+        ],
+        "successful_repair_run_uids": [
+          "RUN-7e88d5c137fe177ee65aa751"
+        ],
+        "title": "Synthetic Epsilon Recovery After Perturbation"
+      },
+      {
+        "blocker": null,
+        "closure_state": "closed_empty",
+        "directed_response_evidence": [
+          {
+            "candidate_only": false,
+            "empty_result": true,
+            "error": null,
+            "response_status": 200,
+            "run_uid": "RUN-33b7b9b82bb50e291341f82f"
+          }
+        ],
+        "reference_id": "REF-0006",
+        "repair_outcome": "targeted_empty",
+        "repair_run_uids": [
+          "RUN-33b7b9b82bb50e291341f82f"
+        ],
+        "successful_repair_run_uids": [],
+        "title": "Synthetic Zeta Variation Across Samples"
+      }
+    ],
+    "per_run": [
+      {
+        "accounting_rule": "new_strict_reference_ids excludes baseline and all earlier supplemental runs",
+        "candidate_only_reference_ids": [],
+        "delta": 1,
+        "directed_reference_ids": [
+          "REF-0005"
+        ],
+        "empty_result": false,
+        "error": null,
+        "new_strict_reference_ids": [
+          "REF-0005"
+        ],
+        "query_id": "q-epsilon-doi",
+        "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+        "repeat_reference_ids": [],
+        "response_status": "not_reported",
+        "returned_hit_count": 1,
+        "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+        "source": "synthetic-local-import",
+        "strict_reference_ids": [
+          "REF-0005"
+        ]
+      },
+      {
+        "accounting_rule": "new_strict_reference_ids excludes baseline and all earlier supplemental runs",
+        "candidate_only_reference_ids": [
+          "REF-0004"
+        ],
+        "delta": 0,
+        "directed_reference_ids": [
+          "REF-0004"
+        ],
+        "empty_result": false,
+        "error": null,
+        "new_strict_reference_ids": [],
+        "query_id": "q-delta-directed",
+        "query_text": "doi:\"10.99999/synth.delta.2024\"",
+        "repeat_reference_ids": [],
+        "response_status": 200,
+        "returned_hit_count": 1,
+        "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+        "source": "synthetic-directed-local-index",
+        "strict_reference_ids": []
+      },
+      {
+        "accounting_rule": "new_strict_reference_ids excludes baseline and all earlier supplemental runs",
+        "candidate_only_reference_ids": [],
+        "delta": 0,
+        "directed_reference_ids": [
+          "REF-0006"
+        ],
+        "empty_result": true,
+        "error": null,
+        "new_strict_reference_ids": [],
+        "query_id": "q-zeta-directed",
+        "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+        "repeat_reference_ids": [],
+        "response_status": 200,
+        "returned_hit_count": 0,
+        "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+        "source": "synthetic-directed-local-index",
+        "strict_reference_ids": []
+      }
+    ],
     "repairs": [
       {
         "after_verified": true,
         "before_verified": false,
         "confirming_hits": [],
         "delta": 1,
-        "evidence": "Normalized doi exact match: 10.99999/synth.epsilon.2021",
+        "evidence": "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.epsilon.2021",
         "match_rule": "doi_exact",
         "provenance": {
           "locator": "$[row=2]",
           "source_file": "materials/local_supplemental.csv"
         },
         "query_id": "q-epsilon-doi",
-        "reference_id": "REF-0005"
+        "reference_id": "REF-0005",
+        "run_uid": "RUN-7e88d5c137fe177ee65aa751"
       }
     ],
     "residual": [
       {
-        "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance.",
+        "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance; time/field causes are explicit inferences, not observed database behavior.",
+        "blocker": null,
+        "cause_summary": {
+          "unattributed_local_nonmatch": 6
+        },
+        "closure_state": "closed_candidate_only",
         "doi": "10.99999/synth.delta.2024",
+        "evidence_entry": "repair_register.json#residual[0].per_query_attribution",
         "identity_status": "resolved",
-        "observed_candidate_evidence": [
+        "per_query_attribution": [
           {
-            "hit_locations": [
+            "candidate_locators": [
               {
                 "locator": "$.query_runs[0].response.message.items[3]",
                 "source_file": "materials/query_responses.json"
               }
             ],
-            "match_rule": "near_title_candidate_not_strict",
-            "query_id": "q-alpha-beta-delta"
+            "candidate_match_rules": [
+              "near_title_candidate_not_strict"
+            ],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": false,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "candidate",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2024",
+              "response_error_or_timeout": false
+            },
+            "phase": "baseline",
+            "query_id": "q-alpha-beta-delta",
+            "query_text": "synthetic signaling transport",
+            "response_observation": "hits_returned",
+            "response_status": "not_reported",
+            "run_uid": "RUN-3ee37c95932562663c35ce16",
+            "searched_fields": [
+              "title",
+              "abstract"
+            ],
+            "source": "synthetic-crossref-local",
+            "time_window": ""
+          },
+          {
+            "candidate_locators": [],
+            "candidate_match_rules": [],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": true,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "none",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2024",
+              "response_error_or_timeout": false
+            },
+            "phase": "baseline",
+            "query_id": "q-empty",
+            "query_text": "synthetic epsilon zeta exact phrase",
+            "response_observation": "empty",
+            "response_status": "not_reported",
+            "run_uid": "RUN-6261328cb99c6aedd4737667",
+            "searched_fields": [
+              "title"
+            ],
+            "source": "synthetic-local-index",
+            "time_window": ""
+          },
+          {
+            "candidate_locators": [],
+            "candidate_match_rules": [],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": false,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "none",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2024",
+              "response_error_or_timeout": false
+            },
+            "phase": "baseline",
+            "query_id": "q-gamma",
+            "query_text": "EXT_ID:90000003",
+            "response_observation": "hits_returned",
+            "response_status": "not_reported",
+            "run_uid": "RUN-9b6274196eeb036c9822cb66",
+            "searched_fields": [
+              "pmid"
+            ],
+            "source": "synthetic-europepmc-local",
+            "time_window": ""
+          },
+          {
+            "candidate_locators": [],
+            "candidate_match_rules": [],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": false,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "none",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2024",
+              "response_error_or_timeout": false
+            },
+            "phase": "supplemental",
+            "query_id": "q-epsilon-doi",
+            "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+            "response_observation": "hits_returned",
+            "response_status": "not_reported",
+            "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+            "searched_fields": "doi",
+            "source": "synthetic-local-import",
+            "time_window": ""
+          },
+          {
+            "candidate_locators": [
+              {
+                "locator": "$.supplemental_iterations[0].hits[0]",
+                "source_file": "materials/targeted_supplemental.json"
+              }
+            ],
+            "candidate_match_rules": [
+              "near_title_candidate_not_strict"
+            ],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": false,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "candidate",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2024",
+              "response_error_or_timeout": false
+            },
+            "phase": "supplemental",
+            "query_id": "q-delta-directed",
+            "query_text": "doi:\"10.99999/synth.delta.2024\"",
+            "response_observation": "hits_returned",
+            "response_status": 200,
+            "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+            "searched_fields": [
+              "doi"
+            ],
+            "source": "synthetic-directed-local-index",
+            "time_window": ""
+          },
+          {
+            "candidate_locators": [],
+            "candidate_match_rules": [],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": true,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "none",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2024",
+              "response_error_or_timeout": false
+            },
+            "phase": "supplemental",
+            "query_id": "q-zeta-directed",
+            "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+            "response_observation": "empty",
+            "response_status": 200,
+            "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+            "searched_fields": [
+              "doi"
+            ],
+            "source": "synthetic-directed-local-index",
+            "time_window": ""
           }
         ],
         "pmid": "",
@@ -433,10 +1305,49 @@
             "source_file": "case.json"
           }
         ],
-        "queries_checked": [
+        "reason": "targeted_candidate_only",
+        "recommended_local_repair": "仅通过平台提供的本地接口按规范 DOI 精确补检：doi:\"10.99999/synth.delta.2024\"；保存原始响应后重跑。",
+        "reference_id": "REF-0004",
+        "repair_outcome": "targeted_candidate_only",
+        "repair_run_uids": [
+          "RUN-7c17bf1254179d1eb0132ebf"
+        ],
+        "title": "Synthetic Delta Transport in Cellular Models"
+      },
+      {
+        "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance; time/field causes are explicit inferences, not observed database behavior.",
+        "blocker": null,
+        "cause_summary": {
+          "unattributed_local_nonmatch": 6
+        },
+        "closure_state": "closed_empty",
+        "doi": "10.99999/synth.zeta.2020",
+        "evidence_entry": "repair_register.json#residual[1].per_query_attribution",
+        "identity_status": "resolved",
+        "per_query_attribution": [
           {
+            "candidate_locators": [],
+            "candidate_match_rules": [],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": false,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "none",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2020",
+              "response_error_or_timeout": false
+            },
             "phase": "baseline",
             "query_id": "q-alpha-beta-delta",
+            "query_text": "synthetic signaling transport",
+            "response_observation": "hits_returned",
+            "response_status": "not_reported",
+            "run_uid": "RUN-3ee37c95932562663c35ce16",
             "searched_fields": [
               "title",
               "abstract"
@@ -445,8 +1356,28 @@
             "time_window": ""
           },
           {
+            "candidate_locators": [],
+            "candidate_match_rules": [],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": true,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "none",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2020",
+              "response_error_or_timeout": false
+            },
             "phase": "baseline",
             "query_id": "q-empty",
+            "query_text": "synthetic epsilon zeta exact phrase",
+            "response_observation": "empty",
+            "response_status": "not_reported",
+            "run_uid": "RUN-6261328cb99c6aedd4737667",
             "searched_fields": [
               "title"
             ],
@@ -454,8 +1385,28 @@
             "time_window": ""
           },
           {
+            "candidate_locators": [],
+            "candidate_match_rules": [],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": false,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "none",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2020",
+              "response_error_or_timeout": false
+            },
             "phase": "baseline",
             "query_id": "q-gamma",
+            "query_text": "EXT_ID:90000003",
+            "response_observation": "hits_returned",
+            "response_status": "not_reported",
+            "run_uid": "RUN-9b6274196eeb036c9822cb66",
             "searched_fields": [
               "pmid"
             ],
@@ -463,23 +1414,91 @@
             "time_window": ""
           },
           {
+            "candidate_locators": [],
+            "candidate_match_rules": [],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": false,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "none",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2020",
+              "response_error_or_timeout": false
+            },
             "phase": "supplemental",
             "query_id": "q-epsilon-doi",
+            "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+            "response_observation": "hits_returned",
+            "response_status": "not_reported",
+            "run_uid": "RUN-7e88d5c137fe177ee65aa751",
             "searched_fields": "doi",
             "source": "synthetic-local-import",
             "time_window": ""
+          },
+          {
+            "candidate_locators": [],
+            "candidate_match_rules": [],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": false,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "none",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2020",
+              "response_error_or_timeout": false
+            },
+            "phase": "supplemental",
+            "query_id": "q-delta-directed",
+            "query_text": "doi:\"10.99999/synth.delta.2024\"",
+            "response_observation": "hits_returned",
+            "response_status": 200,
+            "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+            "searched_fields": [
+              "doi"
+            ],
+            "source": "synthetic-directed-local-index",
+            "time_window": ""
+          },
+          {
+            "candidate_locators": [],
+            "candidate_match_rules": [],
+            "cause": "unattributed_local_nonmatch",
+            "contributing_causes": [],
+            "empty_result": true,
+            "error": null,
+            "evidence_mode": "observed_local_nonmatch_without_causal_inference",
+            "evidence_strength": "none",
+            "inference_boundary": "time_window/identifier_field 仅由显式查询定义与参考元数据推断；source_error/identity_conflict 来自实际响应或候选。无命中不能推出数据库未收录。",
+            "observed_facts": {
+              "candidate_conflict_observed": false,
+              "identifier_field_exclusion": null,
+              "parsed_time_window": null,
+              "reference_year": "2020",
+              "response_error_or_timeout": false
+            },
+            "phase": "supplemental",
+            "query_id": "q-zeta-directed",
+            "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+            "response_observation": "empty",
+            "response_status": 200,
+            "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+            "searched_fields": [
+              "doi"
+            ],
+            "source": "synthetic-directed-local-index",
+            "time_window": ""
           }
         ],
-        "reason": "approximate_or_conflicting_candidate_only",
-        "recommended_local_repair": "仅通过平台提供的本地接口按规范 DOI 精确补检：doi:\"10.99999/synth.delta.2024\"；保存原始响应后重跑。",
-        "reference_id": "REF-0004",
-        "title": "Synthetic Delta Transport in Cellular Models"
-      },
-      {
-        "attribution_limit": "Local non-match is not evidence of source non-indexing or irrelevance.",
-        "doi": "10.99999/synth.zeta.2020",
-        "identity_status": "resolved",
-        "observed_candidate_evidence": [],
         "pmid": "",
         "provenance": [
           {
@@ -488,51 +1507,925 @@
             "source_file": "case.json"
           }
         ],
-        "queries_checked": [
-          {
-            "phase": "baseline",
-            "query_id": "q-alpha-beta-delta",
-            "searched_fields": [
-              "title",
-              "abstract"
-            ],
-            "source": "synthetic-crossref-local",
-            "time_window": ""
-          },
-          {
-            "phase": "baseline",
-            "query_id": "q-empty",
-            "searched_fields": [
-              "title"
-            ],
-            "source": "synthetic-local-index",
-            "time_window": ""
-          },
-          {
-            "phase": "baseline",
-            "query_id": "q-gamma",
-            "searched_fields": [
-              "pmid"
-            ],
-            "source": "synthetic-europepmc-local",
-            "time_window": ""
-          },
-          {
-            "phase": "supplemental",
-            "query_id": "q-epsilon-doi",
-            "searched_fields": "doi",
-            "source": "synthetic-local-import",
-            "time_window": ""
-          }
-        ],
-        "reason": "no_verified_local_match",
+        "reason": "targeted_empty",
         "recommended_local_repair": "仅通过平台提供的本地接口按规范 DOI 精确补检：doi:\"10.99999/synth.zeta.2020\"；保存原始响应后重跑。",
         "reference_id": "REF-0006",
+        "repair_outcome": "targeted_empty",
+        "repair_run_uids": [
+          "RUN-33b7b9b82bb50e291341f82f"
+        ],
         "title": "Synthetic Zeta Variation Across Samples"
       }
     ],
     "supplemental_executed_from_local_materials": true
   },
+  "screening_results": [
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [
+        "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.alpha.2024 @ materials/query_responses.json:$.query_runs[0].response.message.items[0]",
+        "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.alpha.2024 @ materials/query_responses.json:$.query_runs[0].response.message.items[1]"
+      ],
+      "hit_count": 2,
+      "hit_locations": [
+        {
+          "locator": "$.query_runs[0].response.message.items[0]",
+          "source_file": "materials/query_responses.json"
+        },
+        {
+          "locator": "$.query_runs[0].response.message.items[1]",
+          "source_file": "materials/query_responses.json"
+        }
+      ],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "doi_exact",
+      "match_strength": "strict",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-alpha-beta-delta",
+      "query_source": "synthetic-crossref-local",
+      "query_text": "synthetic signaling transport",
+      "reference_id": "REF-0001",
+      "response_status": "not_reported",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "searched_fields": [
+        "title",
+        "abstract"
+      ],
+      "time_window": "",
+      "verified_hit": "true"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [
+        "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.beta.2023 @ materials/query_responses.json:$.query_runs[0].response.message.items[2]"
+      ],
+      "hit_count": 1,
+      "hit_locations": [
+        {
+          "locator": "$.query_runs[0].response.message.items[2]",
+          "source_file": "materials/query_responses.json"
+        }
+      ],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "doi_exact",
+      "match_strength": "strict",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-alpha-beta-delta",
+      "query_source": "synthetic-crossref-local",
+      "query_text": "synthetic signaling transport",
+      "reference_id": "REF-0002",
+      "response_status": "not_reported",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "searched_fields": [
+        "title",
+        "abstract"
+      ],
+      "time_window": "",
+      "verified_hit": "true"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-alpha-beta-delta",
+      "query_source": "synthetic-crossref-local",
+      "query_text": "synthetic signaling transport",
+      "reference_id": "REF-0003",
+      "response_status": "not_reported",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "searched_fields": [
+        "title",
+        "abstract"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [
+        "Title similarity 0.987013 with author/year support; automatic strict hit forbidden. @ materials/query_responses.json:$.query_runs[0].response.message.items[3]"
+      ],
+      "hit_count": 1,
+      "hit_locations": [
+        {
+          "locator": "$.query_runs[0].response.message.items[3]",
+          "source_file": "materials/query_responses.json"
+        }
+      ],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "near_title_candidate_not_strict",
+      "match_strength": "candidate",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-alpha-beta-delta",
+      "query_source": "synthetic-crossref-local",
+      "query_text": "synthetic signaling transport",
+      "reference_id": "REF-0004",
+      "response_status": "not_reported",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "searched_fields": [
+        "title",
+        "abstract"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-alpha-beta-delta",
+      "query_source": "synthetic-crossref-local",
+      "query_text": "synthetic signaling transport",
+      "reference_id": "REF-0005",
+      "response_status": "not_reported",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "searched_fields": [
+        "title",
+        "abstract"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-alpha-beta-delta",
+      "query_source": "synthetic-crossref-local",
+      "query_text": "synthetic signaling transport",
+      "reference_id": "REF-0006",
+      "response_status": "not_reported",
+      "run_uid": "RUN-3ee37c95932562663c35ce16",
+      "searched_fields": [
+        "title",
+        "abstract"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-empty",
+      "query_source": "synthetic-local-index",
+      "query_text": "synthetic epsilon zeta exact phrase",
+      "reference_id": "REF-0001",
+      "response_status": "not_reported",
+      "run_uid": "RUN-6261328cb99c6aedd4737667",
+      "searched_fields": [
+        "title"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-empty",
+      "query_source": "synthetic-local-index",
+      "query_text": "synthetic epsilon zeta exact phrase",
+      "reference_id": "REF-0002",
+      "response_status": "not_reported",
+      "run_uid": "RUN-6261328cb99c6aedd4737667",
+      "searched_fields": [
+        "title"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-empty",
+      "query_source": "synthetic-local-index",
+      "query_text": "synthetic epsilon zeta exact phrase",
+      "reference_id": "REF-0003",
+      "response_status": "not_reported",
+      "run_uid": "RUN-6261328cb99c6aedd4737667",
+      "searched_fields": [
+        "title"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-empty",
+      "query_source": "synthetic-local-index",
+      "query_text": "synthetic epsilon zeta exact phrase",
+      "reference_id": "REF-0004",
+      "response_status": "not_reported",
+      "run_uid": "RUN-6261328cb99c6aedd4737667",
+      "searched_fields": [
+        "title"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-empty",
+      "query_source": "synthetic-local-index",
+      "query_text": "synthetic epsilon zeta exact phrase",
+      "reference_id": "REF-0005",
+      "response_status": "not_reported",
+      "run_uid": "RUN-6261328cb99c6aedd4737667",
+      "searched_fields": [
+        "title"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-empty",
+      "query_source": "synthetic-local-index",
+      "query_text": "synthetic epsilon zeta exact phrase",
+      "reference_id": "REF-0006",
+      "response_status": "not_reported",
+      "run_uid": "RUN-6261328cb99c6aedd4737667",
+      "searched_fields": [
+        "title"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-gamma",
+      "query_source": "synthetic-europepmc-local",
+      "query_text": "EXT_ID:90000003",
+      "reference_id": "REF-0001",
+      "response_status": "not_reported",
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
+      "searched_fields": [
+        "pmid"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-gamma",
+      "query_source": "synthetic-europepmc-local",
+      "query_text": "EXT_ID:90000003",
+      "reference_id": "REF-0002",
+      "response_status": "not_reported",
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
+      "searched_fields": [
+        "pmid"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [
+        "Normalized pmid exact match with compatible title/version metadata: 90000003 @ materials/query_responses.json:$.query_runs[1].response.resultList.result[0]"
+      ],
+      "hit_count": 1,
+      "hit_locations": [
+        {
+          "locator": "$.query_runs[1].response.resultList.result[0]",
+          "source_file": "materials/query_responses.json"
+        }
+      ],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "pmid_exact",
+      "match_strength": "strict",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-gamma",
+      "query_source": "synthetic-europepmc-local",
+      "query_text": "EXT_ID:90000003",
+      "reference_id": "REF-0003",
+      "response_status": "not_reported",
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
+      "searched_fields": [
+        "pmid"
+      ],
+      "time_window": "",
+      "verified_hit": "true"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-gamma",
+      "query_source": "synthetic-europepmc-local",
+      "query_text": "EXT_ID:90000003",
+      "reference_id": "REF-0004",
+      "response_status": "not_reported",
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
+      "searched_fields": [
+        "pmid"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-gamma",
+      "query_source": "synthetic-europepmc-local",
+      "query_text": "EXT_ID:90000003",
+      "reference_id": "REF-0005",
+      "response_status": "not_reported",
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
+      "searched_fields": [
+        "pmid"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "0",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "baseline",
+      "query_id": "q-gamma",
+      "query_source": "synthetic-europepmc-local",
+      "query_text": "EXT_ID:90000003",
+      "reference_id": "REF-0006",
+      "response_status": "not_reported",
+      "run_uid": "RUN-9b6274196eeb036c9822cb66",
+      "searched_fields": [
+        "pmid"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "1",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-epsilon-doi",
+      "query_source": "synthetic-local-import",
+      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+      "reference_id": "REF-0001",
+      "response_status": "not_reported",
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "searched_fields": "doi",
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "1",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-epsilon-doi",
+      "query_source": "synthetic-local-import",
+      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+      "reference_id": "REF-0002",
+      "response_status": "not_reported",
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "searched_fields": "doi",
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "1",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-epsilon-doi",
+      "query_source": "synthetic-local-import",
+      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+      "reference_id": "REF-0003",
+      "response_status": "not_reported",
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "searched_fields": "doi",
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "1",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-epsilon-doi",
+      "query_source": "synthetic-local-import",
+      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+      "reference_id": "REF-0004",
+      "response_status": "not_reported",
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "searched_fields": "doi",
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [
+        "Normalized doi exact match with compatible title/version metadata: 10.99999/synth.epsilon.2021 @ materials/local_supplemental.csv:$[row=2]"
+      ],
+      "hit_count": 1,
+      "hit_locations": [
+        {
+          "locator": "$[row=2]",
+          "source_file": "materials/local_supplemental.csv"
+        }
+      ],
+      "identity_status": "resolved",
+      "iteration": "1",
+      "match_rule": "doi_exact",
+      "match_strength": "strict",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-epsilon-doi",
+      "query_source": "synthetic-local-import",
+      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+      "reference_id": "REF-0005",
+      "response_status": "not_reported",
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "searched_fields": "doi",
+      "time_window": "",
+      "verified_hit": "true"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "1",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-epsilon-doi",
+      "query_source": "synthetic-local-import",
+      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+      "reference_id": "REF-0006",
+      "response_status": "not_reported",
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "searched_fields": "doi",
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-delta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.delta.2024\"",
+      "reference_id": "REF-0001",
+      "response_status": 200,
+      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-delta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.delta.2024\"",
+      "reference_id": "REF-0002",
+      "response_status": 200,
+      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-delta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.delta.2024\"",
+      "reference_id": "REF-0003",
+      "response_status": 200,
+      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [
+        "Title similarity 0.987013 with author/year support; automatic strict hit forbidden. @ materials/targeted_supplemental.json:$.supplemental_iterations[0].hits[0]"
+      ],
+      "hit_count": 1,
+      "hit_locations": [
+        {
+          "locator": "$.supplemental_iterations[0].hits[0]",
+          "source_file": "materials/targeted_supplemental.json"
+        }
+      ],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "near_title_candidate_not_strict",
+      "match_strength": "candidate",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-delta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.delta.2024\"",
+      "reference_id": "REF-0004",
+      "response_status": 200,
+      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-delta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.delta.2024\"",
+      "reference_id": "REF-0005",
+      "response_status": 200,
+      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "false",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-delta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.delta.2024\"",
+      "reference_id": "REF-0006",
+      "response_status": 200,
+      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-zeta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+      "reference_id": "REF-0001",
+      "response_status": 200,
+      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-zeta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+      "reference_id": "REF-0002",
+      "response_status": 200,
+      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-zeta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+      "reference_id": "REF-0003",
+      "response_status": 200,
+      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-zeta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+      "reference_id": "REF-0004",
+      "response_status": 200,
+      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-zeta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+      "reference_id": "REF-0005",
+      "response_status": 200,
+      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    },
+    {
+      "empty_result": "true",
+      "error": null,
+      "evidence": [],
+      "hit_count": 0,
+      "hit_locations": [],
+      "identity_status": "resolved",
+      "iteration": "2",
+      "match_rule": "no_local_match",
+      "match_strength": "none",
+      "notice": "合成示例，非正式案例结果",
+      "phase": "supplemental",
+      "query_id": "q-zeta-directed",
+      "query_source": "synthetic-directed-local-index",
+      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+      "reference_id": "REF-0006",
+      "response_status": 200,
+      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+      "searched_fields": [
+        "doi"
+      ],
+      "time_window": "",
+      "verified_hit": "false"
+    }
+  ],
   "sources": [
     {
       "bytes": 3278,
@@ -562,9 +2455,106 @@
       "parse_status": "parsed",
       "path": "materials/reference_graph.json",
       "sha256": "90595b1e6be8c933db18299709026d638c09f11613c2251140ab21a906225199"
+    },
+    {
+      "bytes": 964,
+      "format": "json",
+      "parse_status": "parsed",
+      "path": "materials/targeted_supplemental.json",
+      "sha256": "ba6ff0fb2d07f90dda4b20d96470b578a061e0d503fdd4fc8e93e1a2a8391cf6"
     }
   ],
   "status": "complete",
+  "summary": "strict before=0.500000; strict after=0.666667; denominator=6; residual=2; delta=1; status=complete",
+  "supplemental_queries": [
+    {
+      "candidate_only_reference_ids": [],
+      "definition_locator": "materials/local_supplemental.csv:$[row=2]",
+      "empty_result": false,
+      "error": null,
+      "has_response": true,
+      "iteration": "1",
+      "no_returned_hits": false,
+      "phase": "supplemental",
+      "query_id": "q-epsilon-doi",
+      "query_text": "doi:\"10.99999/synth.epsilon.2021\"",
+      "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
+      "repeat_reference_ids": [],
+      "response_observation": "hits_returned",
+      "response_status": "not_reported",
+      "returned_hit_count": 1,
+      "run_uid": "RUN-7e88d5c137fe177ee65aa751",
+      "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
+      "searched_fields": "doi",
+      "source": "synthetic-local-import",
+      "strict_hit_observation_count": 1,
+      "strict_reference_ids": [
+        "REF-0005"
+      ],
+      "target_reference_ids": [],
+      "time_window": ""
+    },
+    {
+      "candidate_only_reference_ids": [
+        "REF-0004"
+      ],
+      "definition_locator": "materials/targeted_supplemental.json:$.supplemental_iterations[0]",
+      "empty_result": false,
+      "error": null,
+      "has_response": true,
+      "iteration": "2",
+      "no_returned_hits": false,
+      "phase": "supplemental",
+      "query_id": "q-delta-directed",
+      "query_text": "doi:\"10.99999/synth.delta.2024\"",
+      "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
+      "repeat_reference_ids": [],
+      "response_observation": "hits_returned",
+      "response_status": 200,
+      "returned_hit_count": 1,
+      "run_uid": "RUN-7c17bf1254179d1eb0132ebf",
+      "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
+      "searched_fields": [
+        "doi"
+      ],
+      "source": "synthetic-directed-local-index",
+      "strict_hit_observation_count": 0,
+      "strict_reference_ids": [],
+      "target_reference_ids": [
+        "seed-delta"
+      ],
+      "time_window": ""
+    },
+    {
+      "candidate_only_reference_ids": [],
+      "definition_locator": "materials/targeted_supplemental.json:$.supplemental_iterations[1]",
+      "empty_result": true,
+      "error": null,
+      "has_response": true,
+      "iteration": "2",
+      "no_returned_hits": true,
+      "phase": "supplemental",
+      "query_id": "q-zeta-directed",
+      "query_text": "doi:\"10.99999/synth.zeta.2020\"",
+      "repeat_definition": "Strict reference already verified by an earlier run, or repeated strict observations within this run.",
+      "repeat_reference_ids": [],
+      "response_observation": "empty",
+      "response_status": 200,
+      "returned_hit_count": 0,
+      "run_uid": "RUN-33b7b9b82bb50e291341f82f",
+      "run_uid_rule": "sha256(source + phase + iteration + query_id), first 24 hex digits; definition locator only for missing IDs; repeated runs require distinct iterations",
+      "searched_fields": [
+        "doi"
+      ],
+      "source": "synthetic-directed-local-index",
+      "strict_hit_observation_count": 0,
+      "strict_reference_ids": [],
+      "target_reference_ids": [
+        "seed-zeta"
+      ],
+      "time_window": ""
+    }
+  ],
   "uncertainty": [
     "撤稿/全文不可用仅按 usability 标志披露；未据此自动判不相关或删除分母。"
   ],

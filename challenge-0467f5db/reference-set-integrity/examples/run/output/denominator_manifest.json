@@ -2,17 +2,30 @@
   "case_id": "SYNTH-REFERENCE-INTEGRITY-001",
   "counts": {
     "countable": 6,
+    "denominator_upper_bound": 6,
     "eligible_unique_works": 6,
     "excluded_unique_works": 0,
     "raw_records": 7,
     "unique_works": 6,
     "unresolved": 0
   },
-  "denominator_rule": "Only explicit known-relevant contexts; query hits/candidates never create references. Eligible unresolved identities remain in denominator.",
+  "coverage_lower_bound": 0.6666666666666666,
+  "coverage_sensitivity": {
+    "after_coverage_at_denominator_lower_bound": 0.6666666666666666,
+    "after_coverage_lower_bound": 0.6666666666666666,
+    "before_coverage_at_denominator_lower_bound": 0.5,
+    "before_coverage_lower_bound": 0.5,
+    "denominator_lower_bound": 6,
+    "denominator_upper_bound": 6,
+    "interpretation": "Sensitivity bounds are not proof that variants are distinct works; unresolved identity requires review.",
+    "upper_bound_rule": "eligible clusters + extra raw variants in eligible unresolved shared-ID clusters; compatible duplicates do not inflate the upper bound; separate same-title/DOI conflicts are already separate clusters"
+  },
+  "denominator_rule": "Only explicit known-relevant contexts or validated canonical sidecars; query/response/hits/candidates/screening descendants never implicitly create references. Eligible unresolved identities remain in denominator.",
+  "denominator_upper_bound": 6,
   "early_partial": false,
   "frozen_ledger": "reference_ledger.json",
-  "generator": "freeze_reference_set.py/1.0",
-  "identity_rule_version": "reference-identity-v1.0",
+  "generator": "freeze_reference_set.py/2.0",
+  "identity_rule_version": "reference-identity-v2.0",
   "input_sources": [
     {
       "bytes": 3278,
@@ -42,10 +55,17 @@
       "parse_status": "parsed",
       "path": "materials/reference_graph.json",
       "sha256": "90595b1e6be8c933db18299709026d638c09f11613c2251140ab21a906225199"
+    },
+    {
+      "bytes": 964,
+      "format": "json",
+      "parse_status": "parsed",
+      "path": "materials/targeted_supplemental.json",
+      "sha256": "ba6ff0fb2d07f90dda4b20d96470b578a061e0d503fdd4fc8e93e1a2a8391cf6"
     }
   ],
-  "ledger_sha256": "63a3fe8f676c459e46ed773dc8073fcbfb4ddebe1f765bc576a6c839e16a0a1d",
+  "ledger_sha256": "373a001af474de22b0111799d333c35787e51376e2bdc630d50f561ae6c790ec",
   "notice": "合成示例，非正式案例结果",
-  "schema_version": "canonical-reference-audit-v1.0",
-  "strict_hit_rule": "Normalized strong-ID exact OR exact normalized title+first-author+year; resolved identities only."
+  "schema_version": "canonical-reference-audit-v2.0",
+  "strict_hit_rule": "Normalized strong-ID exact OR exact normalized title+first-author+year; resolved identities and compatible title/version metadata only."
 }
