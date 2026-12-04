@@ -1,0 +1,50 @@
+{
+  "schema_version": "series-style/v1",
+  "name": "SYNTHETIC calm-lab series style",
+  "tokens": {
+    "font.family": "Arial, Helvetica, sans-serif",
+    "font.size.title": "20px",
+    "font.size.label": "13px",
+    "font.size.note": "11px",
+    "color.ink": "#183042",
+    "color.muted": "#64748B",
+    "color.surface": "#FFFFFF",
+    "color.control": "#DCE5EC",
+    "color.treated": "#2A9D8F",
+    "color.accent": "#F4A261",
+    "color.grid": "#CBD5E1",
+    "stroke.axis": "1.4",
+    "stroke.connector": "1.8",
+    "stroke.object": "1.4",
+    "marker.size": "7"
+  },
+  "roles": {
+    "surface": {"fill": "$color.surface", "stroke": "none"},
+    "title": {"font-family": "$font.family", "font-size": "$font.size.title", "font-weight": "700", "fill": "$color.ink"},
+    "label": {"font-family": "$font.family", "font-size": "$font.size.label", "font-weight": "500", "fill": "$color.ink"},
+    "note": {"font-family": "$font.family", "font-size": "$font.size.note", "font-weight": "400", "fill": "$color.muted"},
+    "axis": {"fill": "none", "stroke": "$color.muted", "stroke-width": "$stroke.axis", "stroke-linecap": "round"},
+    "grid": {"fill": "none", "stroke": "$color.grid", "stroke-width": "1", "stroke-dasharray": "3 4"},
+    "connector": {"fill": "none", "stroke": "$color.ink", "stroke-width": "$stroke.connector", "stroke-linecap": "round", "stroke-linejoin": "round", "marker-end": "arrow"},
+    "node": {"fill": "$color.control", "stroke": "$color.ink", "stroke-width": "$stroke.object"},
+    "node-treated": {"fill": "$color.treated", "stroke": "$color.ink", "stroke-width": "$stroke.object"},
+    "bar": {"fill": "$color.treated", "stroke": "none"},
+    "bar-control": {"fill": "$color.control", "stroke": "$color.muted", "stroke-width": "1"},
+    "asset": {"opacity": "1"},
+    "icon-fill": {"fill": "$color.control", "stroke": "$color.ink", "stroke-width": "$stroke.object"},
+    "icon-accent": {"fill": "$color.treated", "stroke": "$color.ink", "stroke-width": "$stroke.object"},
+    "icon-line": {"fill": "none", "stroke": "$color.ink", "stroke-width": "$stroke.object", "stroke-linecap": "round", "stroke-linejoin": "round"}
+  },
+  "markers": {
+    "arrow": {
+      "viewBox": "0 0 10 10",
+      "refX": "9",
+      "refY": "5",
+      "width": "$marker.size",
+      "height": "$marker.size",
+      "orient": "auto",
+      "path": "M 0 0 L 10 5 L 0 10 z",
+      "fill": "$color.ink"
+    }
+  }
+}

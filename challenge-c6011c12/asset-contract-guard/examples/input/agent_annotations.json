@@ -1,0 +1,65 @@
+{
+  "schema_version": "asset-contract-annotations/v1",
+  "synthetic_fixture": true,
+  "execution_mode": "deterministic_fixture",
+  "style_path": "style.json",
+  "asset_map_path": "assets_map.json",
+  "style_reference_images": [],
+  "assets": [
+    {"asset_id": "sample_tube", "path": "assets/sample_tube.svg", "role": "Synthetic sample container"},
+    {"asset_id": "incubator", "path": "assets/incubator.svg", "role": "Synthetic incubation equipment"},
+    {"asset_id": "plate_reader", "path": "assets/plate_reader.svg", "role": "Synthetic measurement equipment"}
+  ],
+  "figures": [
+    {
+      "figure_id": "alpha",
+      "path": "figure_alpha.svg",
+      "output_svg": "alpha_unified.svg",
+      "output_png": "alpha_unified.png",
+      "protected_topology": {
+        "orientation": "left_to_right",
+        "basis": "Agent annotation from the original synthetic diagram; not inferred by the audit",
+        "nodes": [
+          {"node_id": "sample", "asset_id": "sample_tube"},
+          {"node_id": "incubation", "asset_id": "incubator"},
+          {"node_id": "measurement", "asset_id": "plate_reader"}
+        ],
+        "edges": [
+          {"edge_id": "alpha_e1", "source": "sample", "target": "incubation"},
+          {"edge_id": "alpha_e2", "source": "incubation", "target": "measurement"}
+        ]
+      },
+      "asset_use": [
+        {"asset_id": "sample_tube", "count": 1, "stage": "sample"},
+        {"asset_id": "incubator", "count": 1, "stage": "incubation"},
+        {"asset_id": "plate_reader", "count": 1, "stage": "measurement"}
+      ]
+    },
+    {
+      "figure_id": "beta",
+      "path": "figure_beta.svg",
+      "output_svg": "beta_unified.svg",
+      "output_png": "beta_unified.png",
+      "protected_topology": {
+        "orientation": "left_to_right",
+        "basis": "Agent annotation from the original synthetic diagram; not inferred by the audit",
+        "nodes": [
+          {"node_id": "control_a", "asset_id": "sample_tube"},
+          {"node_id": "control_b", "asset_id": "sample_tube"},
+          {"node_id": "incubation", "asset_id": "incubator"},
+          {"node_id": "measurement", "asset_id": "plate_reader"}
+        ],
+        "edges": [
+          {"edge_id": "beta_e1", "source": "control_a", "target": "control_b"},
+          {"edge_id": "beta_e2", "source": "control_b", "target": "incubation"},
+          {"edge_id": "beta_e3", "source": "incubation", "target": "measurement"}
+        ]
+      },
+      "asset_use": [
+        {"asset_id": "sample_tube", "count": 2, "stage": "parallel_controls"},
+        {"asset_id": "incubator", "count": 1, "stage": "incubation"},
+        {"asset_id": "plate_reader", "count": 1, "stage": "measurement"}
+      ]
+    }
+  ]
+}

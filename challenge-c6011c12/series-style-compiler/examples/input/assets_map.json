@@ -1,0 +1,28 @@
+{
+  "schema_version": "asset-stage/v1",
+  "synthetic_fixture": true,
+  "assets": {
+    "sample_tube": {
+      "path": "assets/sample_tube.svg",
+      "stages": ["sample", "incubate", "replicate"],
+      "description": "Original synthetic tube icon; geometry is supplied, not inferred"
+    },
+    "incubator": {
+      "path": "assets/incubator.svg",
+      "stages": ["incubate"],
+      "description": "Original synthetic incubator icon"
+    },
+    "plate_reader": {
+      "path": "assets/plate_reader.svg",
+      "stages": ["measure"],
+      "description": "Original synthetic plate reader icon"
+    }
+  },
+  "bindings": [
+    {"panel": "input", "stage": "sample", "asset": "sample_tube", "target": "tube-input"},
+    {"panel": "incubation", "stage": "incubate", "asset": "sample_tube", "target": "tube-incubation"},
+    {"panel": "incubation", "stage": "incubate", "asset": "incubator", "target": "incubator-incubation"},
+    {"panel": "readout", "stage": "measure", "asset": "plate_reader", "target": "reader-readout"},
+    {"panel": "replication", "stage": "replicate", "asset": "sample_tube", "target": "tube-replication"}
+  ]
+}
