@@ -6,6 +6,7 @@
 
 - `case.json`：虚构案例标识、30小时deadline、单位字典、版本比较优先级和三种输出合同字段。
 - `review.json`：两个独立规范化版本及七类审查。不是可复用于正式案例的答案。
+- `materials/scenario.txt`：三个真实 citation 对象共同引用的合成 UTF-8 文本；quote 可在该文件逐字核验，不代表外部证据。
 
 ## 真实运行方式
 
@@ -18,6 +19,7 @@ python3 "$SKILL_DIR/scripts/resource_audit.py" init \
 python3 "$SKILL_DIR/scripts/resource_audit.py" finalize \
   --case "$SKILL_DIR/examples/case.json" \
   --review "$SKILL_DIR/examples/review.json" \
+  --input-root "$SKILL_DIR/examples" \
   --output-dir "$RUN_DIR"
 ```
 
@@ -52,7 +54,7 @@ finalized 2 versions; run status=success; best feasibility=conditionally_feasibl
 
 成功运行应生成：
 
-- `result.json`：运行`status=success`，总体可行性`conditionally_feasible`，`selected_version=B-conditioned`，并保留全部合同字段；
+- `result.json`：运行`status=success`，总体可行性`conditionally_feasible`，`selected_version=B-conditioned`，并保留全部合同字段；自动映射计算值为JSON number，三个source均保留`path=materials/scenario.txt`及SHA256；
 - `schedule.csv`：上述七行步骤及等待原因；
 - `calculations.json`：Decimal字符串、理论关键路径、实际排程和完整审查；
 - `resource_ledger.md`：参数、材料、样本、设备与成本复算；

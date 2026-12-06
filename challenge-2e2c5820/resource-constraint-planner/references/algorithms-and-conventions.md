@@ -2,7 +2,7 @@
 
 ## Decimal and unit rules
 
-The loader parses JSON floating-point tokens as `decimal.Decimal`; decimal strings and integers are also accepted. Booleans, non-finite values, malformed numbers, and negative durations are rejected. Sums and products use `Decimal`; reserve rounding alone uses `ROUND_CEILING`. There is no binary-float accumulation and no tolerance-based comparison hidden in the engine.
+The loader parses JSON floating-point tokens as `decimal.Decimal`; decimal strings and integers are also accepted. Booleans, non-finite values, malformed numbers, negative durations, and negative explicit sample/material/cost quantities are rejected. Signed equipment specifications and required values remain valid when the physical quantity permits them (for example, sub-zero temperatures). Sums and products use `Decimal`; sample reserve/attrition rounding alone uses `ROUND_CEILING`. There is no binary-float accumulation and no tolerance-based comparison hidden in the engine. Only final `result.json` serialization converts computed Decimals to JSON integers or finite floats, rejecting non-finite overflow; `calculations.json` retains Decimal strings for the exact audit ledger.
 
 Units form an explicit symbol-to-dimension dictionary supplied by case/review. The engine checks membership and exact symbol equality for comparisons. It does not infer that `mL` and `L` are convertible, does not convert currencies, and rejects unknown symbols. Hours are a deliberate schema convention: all `_hours` fields use declared unit `hour`. Scientific response magnitudes and unprovided units are never guessed.
 
@@ -20,14 +20,15 @@ For each material, the four states remain distinct:
 For each sample set:
 
 - `base = groups × samples_per_group`
-- `required = ceil(base × (1 + reserve_rate))`
-- `consumable = required × per_sample_usage`
+- Reserve path (unchanged): `required = ceil(base × (1 + reserve_rate))`
+- Alternative attrition path: `required = ceil(base / (1 - attrition_rate))`, with `0 <= attrition_rate < 1`; reserve and attrition are mutually exclusive.
+- `consumable = required × technical_replicates × per_sample_usage`, with positive integer replicates defaulting to 1.
 - `sample_gap = max(0, required - available_samples)`
 - `consumable_gap = max(0, consumable - available_consumable)`
 
-Both gaps must be zero. Group and per-group counts are integers. A declared reserve rate of `0.25` means 25%; the Agent must document any normalization from a source percentage.
+Both gaps must be zero. Group and per-group counts are nonnegative integers. A declared reserve rate of `0.25` means 25%; the Agent must document any normalization from a source percentage. Technical replicates multiply consumable use, not the eligible biological-sample requirement.
 
-Each complete cost line is `quantity × unit_price + fixed_cost`. The total is a Decimal sum of complete lines only and is labelled incomplete if any operand is missing. A complete total is compared to a same-currency budget. No estimated price or fixed fee is used to fill an empty field.
+Each complete cost line is `quantity × unit_price + fixed_cost`. The total is a Decimal sum of complete lines only and is labelled incomplete if any operand is missing. A complete total is compared to a same-currency budget. Because all cost amounts are nonnegative, the sum of known complete lines is also a lower bound: if that lower bound already exceeds budget, the engine records a hard overrun even when another line is incomplete. No estimated price or fixed fee is used to fill an empty field.
 
 Used resources carry an explicit `on_hand`/`external`/`purchase`/`unavailable`/`unknown` state; missing state is unknown and never defaults to on-hand. Equipment comparisons are explicit numeric relations (`actual specification operator required value`). Model names are compared exactly where required; different model names are not silently treated as equivalent.
 
@@ -62,17 +63,17 @@ Per-version feasibility uses no composite score:
 - `undetermined`: no hard failure, but unknown core timing/calendar prevents a complete actual schedule.
 - `feasible`: all numeric checks and start conditions pass with no unresolved generated/manual condition. This still does not assert scientific effectiveness or substitute for formal approval.
 
-Overall `feasibility` is the best version by the fixed severity order `feasible < conditionally_feasible < undetermined < infeasible`; it is not an average. Version selection, if requested, instead uses the case's transparent lexicographic priority. Unknown comparison values sort last. If the first version is infeasible or undetermined, no start is recommended and `selected_version` remains null. There is no subjective weighted score and no fabricated global optimum.
+Overall `feasibility` is the best version by the fixed severity order `feasible < conditionally_feasible < undetermined < infeasible`; it is not an average. Version selection, if requested, uses the case's transparent lexicographic priority among startable (`feasible` or `conditionally_feasible`) versions. Unknown comparison values sort last. The full ordering is retained for diagnosis; the first startable version is selected even if an earlier ordered version is infeasible. Only when no startable version exists does `selected_version` remain null. There is no subjective weighted score and no fabricated global optimum.
 
 ## Executable corrections and evidence
 
 Every generated finding carries `action`, `owner`, `acceptance_criterion`, and `due_hours`. The action names the exact resource/parameter/step and the acceptance criterion is recheckable. Due hours come from a declared release, required-by, approval, or deadline value when available; otherwise null is retained.
 
-Reports preserve citations with source, locator, and verbatim quote. Materials missing pages, unknown lead times, missing budgets, and unclear equipment specifications remain separate `missing`/`unknown` conditions. `result.json.status` records run completeness independently of version feasibility.
+Reports preserve citations with source, locator, and verbatim quote. In the formal workflow, every citation also names a UTF-8 `path` below `/app/work/evidence-root`; finalization resolves the path without allowing root escape, checks the quote after consecutive-whitespace normalization, and records the file SHA256 in `result.sources`. PDFs must first undergo real text extraction to page-marked UTF-8 text, with original page numbers retained in locators. Missing paths, false quotes, and escapes are validation errors. Materials missing pages, unknown lead times, missing budgets, and unclear equipment specifications remain separate `missing`/`unknown` conditions. `result.json.status` records contract/roster/evidence completeness independently of version feasibility.
 
 ## Validation errors versus audit findings
 
-Malformed normalized input returns nonzero: unknown units, unit mismatches, cyclic DAG, unknown predecessor/resource, duplicate ids, negative durations/releases, invalid intervals, overlapping availability windows, unsupported comparison, or wrong contract value types. `init` writes a partial result early; a failed finalization leaves/updates `result.json` with `status: partial` and an error message. Do not present artifacts from a failed run as a completed audit.
+Malformed normalized input returns nonzero: unknown units, unit mismatches, cyclic DAG, unknown predecessor/resource, duplicate ids, negative durations/releases or explicit quantities, invalid intervals, overlapping availability windows, unsupported comparison, wrong contract value types/enums, or failed citation verification. `init` writes a partial result early; a failed finalization leaves/updates `result.json` with `status: partial` and an error message. Do not present artifacts from a failed run as a completed audit. Missing required contract data is different: valid arithmetic may finish with exit zero, honest placeholders, full missing paths, and `status: partial`.
 
 Validly encoded scientific/resource failures return a completed audit with `infeasible` or another honest feasibility status. This distinction lets the caller fix data/schema errors without hiding genuine hard-constraint violations.
 

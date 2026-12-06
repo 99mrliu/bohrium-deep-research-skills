@@ -4,7 +4,7 @@
 
 - `case.json` is the organizer's actual case. Read `case_id`, `output_contract`, optional `deadline_hours`, `units`, `compare_versions`, `comparison_priority`, and the actual task/material files. Do not infer a fact from a filename.
 - The Agent writes one normalized review JSON from the actual materials. It is not a place to paste invented lab state, prices, approvals, or measured responses.
-- `init` requires only the case and output directory. `finalize` requires the case, normalized review, and output directory.
+- `init` requires only the case and output directory. `finalize` requires the case, normalized review, and output directory; the formal workflow also always passes `--input-root /app/work/evidence-root` for citation verification. Actual materials are copied there without writing to `/input`.
 - Every version is independent. Never reuse a predecessor's calendar, stock, sample count, approval, or parameter silently.
 - All numbers must be JSON numbers or decimal strings. JSON floats are parsed directly as `Decimal`; binary floating-point summation is not used. `NaN` and infinities are rejected.
 
@@ -30,7 +30,7 @@
   "case_id": "must exactly match case",
   "units": {"hour": "time", "sample": "count", "mL": "volume", "USD": "currency"},
   "contract_results": {"exact_output_field": "exactly typed value"},
-  "sources": [{"source": "document id", "locator": "page/table/row", "quote": "verbatim text"}],
+  "sources": [{"source": "document id", "path": "materials/document.txt", "locator": "page/table/row", "quote": "verbatim text"}],
   "uncertainty": ["explicit unresolved limitation"],
   "change_record": [{"action": "normalize", "detail": "what changed and why"}],
   "versions": []
@@ -39,7 +39,7 @@
 
 Every unit used anywhere must be declared in `case.units` or review `units`. Conflicting declarations and undeclared units are hard input errors. There is no automatic unit conversion. `hour` is mandatory because fields ending `_hours` and calendar endpoints are explicitly hours. Quantities compared with each other must use the identical unit symbol. A currency is also declared as a unit; mixed currencies are rejected rather than converted.
 
-Every citation object requires non-empty `source`, `locator`, and `quote`. Keep page, table, row, section, or cell locators precise. Scenario documents establish only scenario contracts: they are not represented as actual vendor quotations, equipment reservations, regulatory approvals, or measured future results.
+Every citation object requires non-empty `source`, `locator`, and `quote`; with `--input-root` it also requires `path`. Resolve `path` below the supplied root (absolute paths must also remain inside it), read strict UTF-8 text, and match the verbatim quote after normalizing consecutive whitespace. Missing paths, files, quote mismatches, and root escapes are validation errors. Verified `result.sources` entries retain `path` and gain `sha256`. Keep page, table, row, section, or cell locators precise. For PDFs, perform actual text extraction first, save page-marked UTF-8 text below the evidence root, cite that extracted path, and record the original page in `locator`; never claim a quote from unextracted PDF bytes. Scenario documents establish only scenario contracts: they are not represented as actual vendor quotations, equipment reservations, regulatory approvals, or measured future results.
 
 ## 4. One independent version
 
@@ -48,7 +48,7 @@ Every citation object requires non-empty `source`, `locator`, and `quote`. Keep 
   "version_id": "unique string",
   "deadline_hours": "optional override",
   "qualitative_review": {},
-  "citations": [{"source": "...", "locator": "...", "quote": "..."}],
+  "citations": [{"source": "...", "path": "materials/document.txt", "locator": "...", "quote": "..."}],
   "parameters": [],
   "parameter_constraints": [],
   "resources": [],
@@ -157,9 +157,11 @@ The resource specification must be `{value, unit}` under the named capability. N
 }
 ```
 
-Supply status is exactly `on_hand`, `external`, `purchase`, or `unavailable`; the four totals remain separate. `available = on_hand + external`, the signed `demand_minus_available = demand - available` is retained, `gap_before_purchase = max(0, demand_minus_available)`, and `gap_after_purchase = max(0, gap_before_purchase - purchase)`. A positive residual gap is a hard material shortage. A gap covered only by purchase creates a procurement condition. External quantity without evidence creates a condition. Purchase lead time is not zero by implication: missing lead time is unknown, and a lead beyond `required_by_hours` is reported for rescheduling and subsequent deadline checking. Do not represent planned purchase as on-hand stock.
+Supply status is exactly `on_hand`, `external`, `purchase`, or `unavailable`; the four totals remain separate. Explicit demand and supply quantities must be nonnegative. `available = on_hand + external`, the signed `demand_minus_available = demand - available` is retained, `gap_before_purchase = max(0, demand_minus_available)`, and `gap_after_purchase = max(0, gap_before_purchase - purchase)`. These identities apply only where the relevant quantities are complete: an unknown on-hand/external quantity makes availability and demand balance unknown, and an unknown purchase quantity makes the post-purchase residual unknown unless the pre-purchase gap is already zero. Missing quantities are never silently treated as zero and cannot by themselves prove a hard shortage. A determined positive residual gap is a hard material shortage. A gap covered only by known purchase quantity creates a procurement condition. External quantity without evidence creates a condition. Purchase lead time is not zero by implication: missing lead time is unknown, and a lead beyond `required_by_hours` is reported for rescheduling and subsequent deadline checking. Do not represent planned purchase as on-hand stock.
 
-### 4.5 Samples, reserve, and per-sample consumable
+### 4.5 Samples, reserve or attrition, replicates, and consumable
+
+Reserve-based synthetic schema example:
 
 ```json
 {
@@ -167,6 +169,7 @@ Supply status is exactly `on_hand`, `external`, `purchase`, or `unavailable`; th
   "groups": 2,
   "samples_per_group": 4,
   "reserve_rate": "0.25",
+  "technical_replicates": 1,
   "sample_unit": "sample",
   "per_sample_usage": {"value": "2", "unit": "mL"},
   "available_samples": {"value": "10", "unit": "sample"},
@@ -175,10 +178,11 @@ Supply status is exactly `on_hand`, `external`, `purchase`, or `unavailable`; th
 ```
 
 - `base_samples = groups × samples_per_group`.
-- `required_samples = ceil(base_samples × (1 + reserve_rate))`; reserve rate is a fraction, not a percentage unless the Agent first normalizes an explicitly sourced percentage to a fraction.
-- `consumable_required = required_samples × per_sample_usage`.
-- Sample and consumable gaps are separately `max(0, required - available)` in their own declared units.
-- A positive sample or consumable gap is a hard failure. Missing operands are unknown and never replaced with an estimate.
+- Original behavior is unchanged: `required_samples = ceil(base_samples × (1 + reserve_rate))`; reserve defaults to zero and must be nonnegative. A rate is a fraction, not a percentage unless the Agent first normalizes an explicitly sourced percentage.
+- Alternatively, supply `attrition_rate` with `0 <= rate < 1` and no `reserve_rate`: `required_samples = ceil(base_samples / (1 - attrition_rate))`. The two rate fields are mutually exclusive.
+- Optional `technical_replicates` is a positive integer and defaults to 1. It does not multiply the eligible sample count; `consumable_required = required_samples × technical_replicates × per_sample_usage`.
+- Sample and consumable gaps are separately `max(0, required - available)` in their own declared units. Group counts, available quantities, and per-sample usage must be nonnegative.
+- Every determined positive sample or consumable gap is independently a hard failure; an unknown other operand never downgrades that known shortage. Missing operands additionally remain unknown and are never replaced with an estimate.
 
 ### 4.6 Cost and budget
 
@@ -193,7 +197,7 @@ Supply status is exactly `on_hand`, `external`, `purchase`, or `unavailable`; th
 }
 ```
 
-Every line requires explicit `quantity`, `unit_price`, and `fixed_cost` (use an explicit zero only when the scenario says there is no fixed fee). `line_total = quantity × unit_price + fixed_cost`; totals are Decimal sums. Missing operands remain unknown and make the total incomplete; no estimate is inserted. `budget` requires `amount` and `currency`. Missing budget is a condition. A complete total above budget is a hard failure. Different currencies are rejected.
+Every line requires explicit nonnegative `quantity`, `unit_price`, and `fixed_cost` (use an explicit zero only when the scenario says there is no fixed fee). Negative amounts are validation errors by default; a future domain with documented negative charges would need an explicit separate convention. `line_total = quantity × unit_price + fixed_cost`; totals are Decimal sums. Missing operands remain unknown and make the total incomplete; no estimate is inserted. `budget` requires a nonnegative `amount` and `currency`. Missing budget is a condition. A complete total above budget is a hard failure. Different currencies are rejected.
 
 ### 4.7 Approvals, procurement, and steps
 
@@ -215,11 +219,11 @@ Steps form a DAG. `predecessors` defaults to empty; `release_hours` defaults to 
 
 ### 4.8 Agent-supplied corrections
 
-Optional `corrections` require `action`, `owner`, `acceptance_criterion`, and `due_hours`, with optional `code`, `message`, and `severity`. The engine also generates these fields for its own findings. `due_hours` may be null when no defensible due time exists; null is preferable to an invented date.
+Optional `corrections` require non-empty string `action`, `owner`, and `acceptance_criterion`, plus `due_hours`, with optional `code`, `message`, and `severity`. `severity` must be exactly `condition` or `hard_fail`; any other value is a validation error, never silently ignored. The engine also generates these fields for its own findings. `due_hours` may be null when no defensible due time exists; null is preferable to an invented date.
 
 ## 5. Output contract normalization
 
-`contract_results` keys must exactly match the original `output_contract`. Supported contract shapes:
+`contract_results` keys must exactly match the original `output_contract`; unknown keys are rejected rather than silently ignored. Supported contract shapes:
 
 - list of names or `{name, type, required}` objects;
 - object with JSON-Schema-like `properties` and `required`;
@@ -227,6 +231,17 @@ Optional `corrections` require `action`, `owner`, `acceptance_criterion`, and `d
 - object with `outputs` as a list or mapping;
 - direct field-to-specification mapping.
 
-Supported types are `string`, `number`, `integer`, `boolean`, `array`, `object`, `null`, or a list of these. Supplied values of the wrong type fail finalization. Missing values remain JSON `null`, are listed in `missing_contract_fields`, and make run `status` = `partial`. Common fields (`feasibility`, `versions`, `version_assessments`, `selected_version`, `recommendation`, `comparison`) can be mapped from computed results when not explicitly supplied. All original fields are also flattened into `result.json`; the original contract is retained as `output_contract`.
+Supported types are `string`, `number`, `integer`, `boolean`, `array`, `object`, `null`, or a list of these. Validation recurses through object `properties`/`required` and array `items`, and enforces `enum` and finite common JSON types. A nullable null requires `type` containing `null`, `nullable: true`, `type: null`, or an enum containing null. Supplied values of the wrong type fail finalization with nonzero. Missing optional (`required: false` or omitted from a JSON-Schema-style required list) fields remain null without making the run partial. A missing required nested field gets an honest null/object/array placeholder as appropriate, its complete path (for example `contract_results.review.rows[0].ratio`) is listed in `missing_contract_fields`, and run status is partial. Unknown scalar values are never replaced with invented numbers or text.
 
-Run `status` (`success` or `partial`) describes execution/completeness only. A validation failure remains `partial` and includes an `error` field. `feasibility` and each version's `feasibility` are separate scientific-resource audit outcomes. If every version is infeasible or undetermined, `selected_version` is null even though diagnostic ordering is retained.
+Explicit `contract_results` values take precedence over automatic mappings, except that runtime-reserved `case_id`, `status`, `sources`, `uncertainty`, and `change_record` always come from the actual run and never enter the missing list. After recursive validation, flattened top-level contract fields retain those same validated values; diagnostic `feasibility`, `version_assessments`, `selected_version`, `comparison`, `artifacts`, and `missing_contract_fields` are added only when they are not contract fields, so diagnostics cannot overwrite an explicit or automatically mapped contract value. The usual nested `contract_results` mirror is retained for compatibility; if that name is contractual, the internal mirror adds leading underscores until it is unique (`_contract_results`, `__contract_results`, and so on), preventing collision or recursive self-reference. Failure diagnostics likewise preserve a contractual `error` field by placing the actual runtime error under the first unused underscore-prefixed key. Safe automatic mappings include:
+
+- `feasibility`, `versions`, `version_assessments`, `selected_version`, `selected_plan_id`, `recommended_version`, `recommendation`, and `comparison`;
+- `plan_verdicts`, `verdicts`, and `feasibility_by_version` as version-id-to-status objects;
+- `conditions`, `start_conditions`, and `confirmation_items` as actual issue lists with `version_id` attached;
+- `summary`, `review_summary`, and `feasibility_summary` as deterministic status text;
+- `review_complete` as a boolean reflecting contract completeness;
+- `resource_ledger`, `schedule`, `calculations`, and `feasibility_report` as their output filenames.
+
+Automatic mapped numbers in `result.json` are JSON integers or finite floats, never Decimal strings. Exact arithmetic remains Decimal and `calculations.json` intentionally retains Decimal strings as its exact ledger. All original contract fields are flattened into `result.json`; the original contract is retained as `output_contract`.
+
+Run `status` (`success` or `partial`) describes execution/completeness only. Success requires a complete contract, a complete actual case version roster, and every requested citation verification; an infeasible version can still belong to a successful run. A validation failure remains `partial` and includes an `error` field. `feasibility` and each version's `feasibility` are separate scientific-resource audit outcomes. If every version is infeasible or undetermined, selection/recommendation stays null (or honest explanatory text where explicitly supplied) and diagnostic ordering is retained; an infeasible version is never recommended.
