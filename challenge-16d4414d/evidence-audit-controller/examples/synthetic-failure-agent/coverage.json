@@ -1,0 +1,71 @@
+{
+  "synthetic_example": true,
+  "disclaimer": "SYNTHETIC / 合成示例失败夹具覆盖文件；用于确认坏候选不会进入 findings。",
+  "summary": "失败夹具只测试质量门；坏候选自动 pending，不能声明 complete。",
+  "document_review": {
+    "status": "pass",
+    "note": "失败回归仍读取全部 16 个合成 passages，以便单独测试坏 quote 与缺无辜解释的质量门行为。",
+    "read_passage_ids": [
+      "p-f5a42f1966d937b5",
+      "p-f26e3bf56035d03a",
+      "p-2333e52be12d7c52",
+      "p-4de940b28daa64c3",
+      "p-43110f9a27a0b4d9",
+      "p-7397618db95d95c1",
+      "p-8bf7f73b88a56768",
+      "p-7ad05a779dc03fe0",
+      "p-ca08f519f1604f12",
+      "p-5931b610c936559d",
+      "p-173d6c3fb1173eb5",
+      "p-790cf11f366de892",
+      "p-4a50a3d498d449f8",
+      "p-3f9b679aeff75ac9",
+      "p-cd8bd8510be131d3",
+      "p-ce83a3b03fd3cb7a"
+    ]
+  },
+  "coverage": {
+    "fact_check": {
+      "status": "pass",
+      "note": "失败回归仅复核摘要与结果数值口径，不把该测试当作正式论文审查。",
+      "passage_ids": ["p-4de940b28daa64c3", "p-5931b610c936559d"],
+      "candidate_ids": []
+    },
+    "citation_support": {
+      "status": "pass",
+      "note": "失败回归只确认没有新增引用候选；正常合成示例的引用 pending 在另一 fixture 中测试。",
+      "passage_ids": ["p-7397618db95d95c1", "p-ce83a3b03fd3cb7a"],
+      "candidate_ids": []
+    },
+    "method_design": {
+      "status": "pass",
+      "note": "失败回归不另立方法学结论，仅检查坏候选不会因其他分面状态而泄漏进 findings。",
+      "passage_ids": ["p-7ad05a779dc03fe0", "p-5931b610c936559d"],
+      "candidate_ids": []
+    },
+    "statistical_reporting": {
+      "status": "pass",
+      "note": "失败回归仅核对 0.91 的报告位置，不执行也不声称原始数据复算。",
+      "passage_ids": ["p-5931b610c936559d"],
+      "candidate_ids": []
+    },
+    "reasoning_chain": {
+      "status": "pending",
+      "note": "坏候选 quote 不命中且缺 innocent_reading，必须保留 pending 并记录质量门错误。",
+      "passage_ids": ["p-4de940b28daa64c3"],
+      "candidate_ids": ["SYNTHETIC-BAD-001"]
+    },
+    "academic_norms": {
+      "status": "pass",
+      "note": "失败回归检查了合成标识与限制声明，不产生学术规范 finding。",
+      "passage_ids": ["p-f26e3bf56035d03a", "p-790cf11f366de892"],
+      "candidate_ids": []
+    },
+    "cross_section": {
+      "status": "pass",
+      "note": "失败回归只跨摘要和方法确认目标 passage 存在；坏 quote 仍不得借真实上下文通过。",
+      "passage_ids": ["p-4de940b28daa64c3", "p-7ad05a779dc03fe0"],
+      "candidate_ids": []
+    }
+  }
+}

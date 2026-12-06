@@ -1,0 +1,150 @@
+{
+  "synthetic_example": true,
+  "disclaimer": "SYNTHETIC / 合成示例：以下候选与裁决针对完全虚构稿件，非正式结果。",
+  "candidates": [
+    {
+      "candidate_id": "SYNTHETIC-C001",
+      "root_cause_id": "random-split-family-overlap",
+      "facet": "method_design",
+      "coverage_facets": ["method_design", "reasoning_chain", "cross_section"],
+      "type": "unsupported_generalization",
+      "allegation": "摘要把随机记录划分上的 0.91 解释为对未见化学体系的泛化，但方法与结果明确显示同一材料族横跨训练集和测试集。",
+      "quote": "Our random-split model generalizes to unseen chemistries, achieving 0.91 accuracy on materials not represented in training.",
+      "passage_id": "p-4de940b28daa64c3",
+      "author_role": "author",
+      "context": {
+        "passage_id": "p-4de940b28daa64c3",
+        "text": "Our random-split model generalizes to unseen chemistries, achieving 0.91 accuracy on materials not represented in training. The model is intended as a fast screening surrogate for calculated materials properties.",
+        "scope_note": "完整摘要段落仍把 unseen chemistries 与 not represented in training 作为作者自己的性能主张，后一句没有把其限定为族内插值。"
+      },
+      "evidence_spans": [
+        {
+          "passage_id": "p-4de940b28daa64c3",
+          "quote": "Our random-split model generalizes to unseen chemistries, achieving 0.91 accuracy on materials not represented in training.",
+          "role": "accusation",
+          "author_role": "author",
+          "relevance": "这是被指控的强泛化主张，包含 unseen 与 not represented 两个明确范围表述。"
+        },
+        {
+          "passage_id": "p-7ad05a779dc03fe0",
+          "quote": "We randomly split all records 80/20 into training and test sets without grouping by material family.",
+          "role": "comparison",
+          "author_role": "author",
+          "relevance": "方法说明划分单位是所有记录，并明确没有按材料族分组，不能推出化学体系独立。"
+        },
+        {
+          "passage_id": "p-5931b610c936559d",
+          "quote": "Family F07 appears in both training and test partitions; F03 and F11 also have records on both sides.",
+          "role": "comparison",
+          "author_role": "author",
+          "relevance": "结果直接列出三个同族记录横跨训练与测试的反证，排除测试材料族均未出现的解释。"
+        }
+      ],
+      "innocent_reading": "最宽松解读是作者把 unseen chemistries 不严谨地用作 unseen strain configurations 的同义词，仅想表达同族内未见过构型的插值性能。",
+      "counterevidence_check": {
+        "searched": true,
+        "passage_ids": ["p-7ad05a779dc03fe0", "p-5931b610c936559d", "p-790cf11f366de892", "p-3f9b679aeff75ac9"],
+        "summary": "已检查方法、结果、讨论和结论；结论虽收窄为随机划分性能，但没有独立的族 disjoint 实验来挽救摘要中的 unseen chemistries 主张。"
+      },
+      "verdict": "confirmed",
+      "verdict_reason": "主张的测试独立性与实际划分单位不一致；同族横跨两侧是稿件内部直接证据，因此结论强度超过设计能够支撑的范围。",
+      "alternative_rejection_basis": "若作者实际意指未见应变构型，则必须使用 configurations 而非 chemistries/materials not represented；结果明确列出 F07、F03、F11 同时位于两侧，且讨论承认没有 family-disjoint 实验，所以族外泛化这一替代解释没有文本依据。",
+      "severity": {
+        "main_conclusion_impact": "high",
+        "reproducibility_impact": "moderate",
+        "fixability": "localized",
+        "rationale": "摘要核心卖点受影响，划分目标也会被误读；但可通过逐句降级摘要并明确评估范围完成局部修复，不需伪造新实验。"
+      },
+      "revision": {
+        "target_passage_id": "p-4de940b28daa64c3",
+        "target_quote": "Our random-split model generalizes to unseen chemistries, achieving 0.91 accuracy on materials not represented in training.",
+        "action": "downgrade",
+        "replacement_text": "On a random record-level split, the model achieves 0.91 test accuracy; this evaluates interpolation within represented material families rather than generalization to unseen chemistries.",
+        "completion_test": "摘要不再出现 unseen chemistries 或 materials not represented in training 的族外主张，并同时写明 random record-level split 与 represented material families；若保留族外主张，则必须新增按材料族隔离的测试结果。"
+      }
+    },
+    {
+      "candidate_id": "SYNTHETIC-R001",
+      "root_cause_id": "hypothesis-misread-as-result",
+      "facet": "fact_check",
+      "type": "apparent_performance_contradiction",
+      "allegation": "初看可把讨论中的 accuracy could decrease 错报为与摘要 0.91 相互矛盾的实测性能陈述。",
+      "quote": "For the hypothetical case of a perfectly family-disjoint split, we hypothesize that accuracy could decrease; this is not an observed result.",
+      "passage_id": "p-790cf11f366de892",
+      "author_role": "hypothesis",
+      "context": {
+        "passage_id": "p-790cf11f366de892",
+        "text": "For the hypothetical case of a perfectly family-disjoint split, we hypothesize that accuracy could decrease; this is not an observed result. The present experiment evaluates the supplied random record split only. We do not report a separate family-disjoint experiment.",
+        "scope_note": "完整讨论段落同时使用 hypothetical、hypothesize 和 not an observed result，并另句限定当前实验只评估随机记录划分。"
+      },
+      "evidence_spans": [
+        {
+          "passage_id": "p-790cf11f366de892",
+          "quote": "For the hypothetical case of a perfectly family-disjoint split, we hypothesize that accuracy could decrease; this is not an observed result.",
+          "role": "accusation",
+          "author_role": "hypothesis",
+          "relevance": "这是初看可疑的句子，但其自身带有明确的假设与非实测标记。"
+        },
+        {
+          "passage_id": "p-790cf11f366de892",
+          "quote": "The present experiment evaluates the supplied random record split only. We do not report a separate family-disjoint experiment.",
+          "role": "counterevidence",
+          "author_role": "author",
+          "relevance": "后文明确没有报告独立划分实验，故前句不能被当成另一项实测结果。"
+        }
+      ],
+      "innocent_reading": "作者是在说明一个未来族隔离实验的可能结果，而非报告与 0.91 冲突的第二项观测。",
+      "counterevidence_check": {
+        "searched": true,
+        "passage_ids": ["p-5931b610c936559d", "p-790cf11f366de892", "p-3f9b679aeff75ac9"],
+        "summary": "结果节只有随机划分的 0.91 和 negative control 0.48；讨论与结论均未把假设下降当作实测值。"
+      },
+      "verdict": "rejected",
+      "verdict_reason": "该句被明确标为 hypothetical/hypothesize 且特别声明不是观测结果，后续句子也否认存在单独实验；把它报成性能矛盾会正是需要避免的误报。",
+      "pending_requirements": []
+    },
+    {
+      "candidate_id": "SYNTHETIC-P001",
+      "root_cause_id": "citation-1-fulltext-unavailable",
+      "facet": "citation_support",
+      "type": "citation_support_unverified",
+      "allegation": "引言用 proves 和 sufficient 强述文献 [1] 支持随机划分足以化学外推，但没有全文就不能确认该文献是否真正给出这一结论。",
+      "quote": "Prior work [1] proves that random splits are sufficient for chemical extrapolation.",
+      "passage_id": "p-7397618db95d95c1",
+      "author_role": "cited",
+      "context": {
+        "passage_id": "p-7397618db95d95c1",
+        "text": "Prior work [1] proves that random splits are sufficient for chemical extrapolation. We therefore evaluate a neural model for calculated materials properties and ask whether its test performance supports screening across new material families.",
+        "scope_note": "完整引言显示这是对外部文献结论的强转述，并由此引出研究问题；但上下文不包含被引文献自身的实验范围。"
+      },
+      "evidence_spans": [
+        {
+          "passage_id": "p-7397618db95d95c1",
+          "quote": "Prior work [1] proves that random splits are sufficient for chemical extrapolation.",
+          "role": "accusation",
+          "author_role": "cited",
+          "relevance": "待核查的是对 [1] 的强转述，而不是直接断言该文献一定有误。"
+        },
+        {
+          "passage_id": "p-ce83a3b03fd3cb7a",
+          "quote": "Full text not supplied in this synthetic fixture.",
+          "role": "context",
+          "author_role": "limitation",
+          "relevance": "合成材料明确没有提供引用全文，因此只能登记缺失，不得判 confirmed。"
+        }
+      ],
+      "innocent_reading": "文献 [1] 可能真的在明确条件下证明或论证了某类随机划分的充分性，强转述也可能是准确的。",
+      "counterevidence_check": {
+        "searched": true,
+        "passage_ids": ["p-ce83a3b03fd3cb7a"],
+        "summary": "参考文献表仅有虚构书目信息和全文未提供声明；没有摘要、正文、定理条件或实验范围可用于支持或反驳该转述。"
+      },
+      "verdict": "pending",
+      "verdict_reason": "引用是否存在支持关系必须读取被引全文才能裁决；当前只能确认稿件作出了强转述，不能确认其错误，也不能把书目存在当作支持。",
+      "pending_requirements": [
+        "获取合成参考文献 [1] 的全文或包含相关结论的完整章节，并核对其是否实际研究 random splits、chemical extrapolation 及充分性条件。",
+        "若全文不可得，正式修订只能将 proves/sufficient 降级并明确未验证，不得声称引用错误。"
+      ]
+    }
+  ]
+}

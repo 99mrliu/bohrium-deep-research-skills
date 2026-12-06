@@ -1,0 +1,71 @@
+{
+  "synthetic_example": true,
+  "disclaimer": "SYNTHETIC / 合成示例覆盖矩阵，非正式结果。",
+  "summary": "已按 16 个 passages 通读虚构稿件；confirmed 的划分/主张断裂进入 findings，hypothesis 误报被驳回，引用支持因全文不可得保持 pending，所以总状态必须 partial。",
+  "document_review": {
+    "status": "pass",
+    "note": "按 passages.jsonl 从 1 到 16 全部读取，包括标题、合成声明、各章节标题、正文与虚构参考文献。",
+    "read_passage_ids": [
+      "p-f5a42f1966d937b5",
+      "p-f26e3bf56035d03a",
+      "p-2333e52be12d7c52",
+      "p-4de940b28daa64c3",
+      "p-43110f9a27a0b4d9",
+      "p-7397618db95d95c1",
+      "p-8bf7f73b88a56768",
+      "p-7ad05a779dc03fe0",
+      "p-ca08f519f1604f12",
+      "p-5931b610c936559d",
+      "p-173d6c3fb1173eb5",
+      "p-790cf11f366de892",
+      "p-4a50a3d498d449f8",
+      "p-3f9b679aeff75ac9",
+      "p-cd8bd8510be131d3",
+      "p-ce83a3b03fd3cb7a"
+    ]
+  },
+  "coverage": {
+    "fact_check": {
+      "status": "pass",
+      "note": "核对摘要与结果中的 0.91、negative control 0.48 及结论口径；未发现另一项事实数值矛盾，假设句误报已驳回。",
+      "passage_ids": ["p-4de940b28daa64c3", "p-5931b610c936559d", "p-790cf11f366de892", "p-3f9b679aeff75ac9"],
+      "candidate_ids": ["SYNTHETIC-R001"]
+    },
+    "citation_support": {
+      "status": "pending",
+      "note": "已核对正文 [1] 与虚构书目对应关系，但被引全文未提供，无法判断 proves/sufficient 的真实支持范围。",
+      "passage_ids": ["p-7397618db95d95c1", "p-ce83a3b03fd3cb7a"],
+      "candidate_ids": ["SYNTHETIC-P001"]
+    },
+    "method_design": {
+      "status": "issues",
+      "note": "检查样本族、记录级随机划分与研究问题；同族横跨 train/test 不能支撑 unseen chemistries，由 C001 正式记录。",
+      "passage_ids": ["p-7ad05a779dc03fe0", "p-5931b610c936559d", "p-790cf11f366de892"],
+      "candidate_ids": ["SYNTHETIC-C001"]
+    },
+    "statistical_reporting": {
+      "status": "pass",
+      "note": "仅核对稿件报告的 0.91 与 negative control 0.48 口径一致；本任务不做原始数据复算，未把未报告置信区间强行凑成缺陷。",
+      "passage_ids": ["p-7ad05a779dc03fe0", "p-5931b610c936559d"],
+      "candidate_ids": []
+    },
+    "reasoning_chain": {
+      "status": "issues",
+      "note": "从记录级划分到族外泛化存在推理跳跃；已排除未见构型这一最强无辜解释，并在 C001 给出逐句降级。",
+      "passage_ids": ["p-4de940b28daa64c3", "p-7ad05a779dc03fe0", "p-5931b610c936559d", "p-3f9b679aeff75ac9"],
+      "candidate_ids": ["SYNTHETIC-C001"]
+    },
+    "academic_norms": {
+      "status": "pass",
+      "note": "检查合成标识、negative control 角色、讨论限制与结论收窄；未发现论证相关透明度的新增独立根因，不评价文献格式。",
+      "passage_ids": ["p-f26e3bf56035d03a", "p-5931b610c936559d", "p-790cf11f366de892", "p-3f9b679aeff75ac9"],
+      "candidate_ids": []
+    },
+    "cross_section": {
+      "status": "issues",
+      "note": "已对照摘要、引言、方法、结果、讨论和结论；摘要强主张与方法/结果不符由 C001 记录，结论的较窄表述不被误报为另一矛盾。",
+      "passage_ids": ["p-4de940b28daa64c3", "p-7397618db95d95c1", "p-7ad05a779dc03fe0", "p-5931b610c936559d", "p-790cf11f366de892", "p-3f9b679aeff75ac9"],
+      "candidate_ids": ["SYNTHETIC-C001"]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "synthetic_example": true,
+  "disclaimer": "SYNTHETIC / 合成示例失败夹具：错误 quote 且缺 innocent_reading，必须 auto-pending 并非零退出。",
+  "candidates": [
+    {
+      "candidate_id": "SYNTHETIC-BAD-001",
+      "root_cause_id": "bad-quote-fixture",
+      "facet": "reasoning_chain",
+      "type": "unsupported_generalization",
+      "allegation": "这是故意构造的错误定位与缺无辜解释候选，用来验证质量门而非论文结论。",
+      "quote": "THIS QUOTE IS DELIBERATELY NOT IN THE SYNTHETIC PASSAGE.",
+      "passage_id": "p-4de940b28daa64c3",
+      "author_role": "author",
+      "context": {
+        "passage_id": "p-4de940b28daa64c3",
+        "text": "Our random-split model generalizes to unseen chemistries, achieving 0.91 accuracy on materials not represented in training. The model is intended as a fast screening surrogate for calculated materials properties.",
+        "scope_note": "失败夹具故意使 quote 不命中，以验证自动 pending 和非零退出。"
+      },
+      "evidence_spans": [],
+      "counterevidence_check": {
+        "searched": true,
+        "passage_ids": [],
+        "summary": "这是失败夹具；没有执行可用的原文反证核对，质量门必须拒绝 confirmed。"
+      },
+      "verdict": "confirmed",
+      "verdict_reason": "故意请求 confirmed，但输入存在定位和内容质量缺陷，不应被交付。",
+      "alternative_rejection_basis": "这不是有效裁决依据；失败夹具用于触发 quote、上下文、证据角色与无辜解释错误。",
+      "severity": {
+        "main_conclusion_impact": "high",
+        "reproducibility_impact": "low",
+        "fixability": "localized",
+        "rationale": "仅用于失败测试的严重度字段，不构成对虚构论文的有效评价。"
+      },
+      "revision": {
+        "target_passage_id": "p-4de940b28daa64c3",
+        "target_quote": "Our random-split model generalizes to unseen chemistries, achieving 0.91 accuracy on materials not represented in training.",
+        "action": "downgrade",
+        "replacement_text": "This replacement must not pass because the claim quote is intentionally invalid.",
+        "completion_test": "质量门应返回非零，候选不得进入正式 findings。"
+      }
+    }
+  ]
+}

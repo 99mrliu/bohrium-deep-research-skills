@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "summary": {
+    "delivered": 1,
+    "partial": 0,
+    "undelivered": 1
+  },
+  "rows": [
+    {
+      "promise_id": "P001",
+      "promise": "分析adherence作为CRP变化的预测因子。",
+      "location": {
+        "block_id": "S001-B00009",
+        "quote": "We will analyze adherence as a predictor of CRP change."
+      },
+      "location_valid": true,
+      "required_delivery": [
+        "method",
+        "result"
+      ],
+      "deliveries": [],
+      "delivered_kinds": [],
+      "missing_delivery": [
+        "method",
+        "result"
+      ],
+      "status": "undelivered",
+      "finding_ids": [
+        "F002"
+      ],
+      "notes": "已读全部方法和结果块，未见adherence测量、模型或结果交付。"
+    },
+    {
+      "promise_id": "P002",
+      "promise": "报告12周CRP变化及置信区间。",
+      "location": {
+        "block_id": "S001-B00010",
+        "quote": "We will also report 12-week CRP change and its confidence interval."
+      },
+      "location_valid": true,
+      "required_delivery": [
+        "method",
+        "result"
+      ],
+      "deliveries": [
+        {
+          "kind": "method",
+          "location": {
+            "block_id": "S001-B00015",
+            "quote": "We calculated the mean within-person CRP change in the treated group and its 95% confidence interval."
+          },
+          "note": "方法明确计算治疗组个体内变化和95% CI。"
+        },
+        {
+          "kind": "result",
+          "location": {
+            "block_id": "S001-B00019",
+            "quote": "The mean within-person change was -0.4 mg/L (95% CI -0.9 to 0.1)."
+          },
+          "note": "结果给出点估计和95% CI。"
+        }
+      ],
+      "delivered_kinds": [
+        "method",
+        "result"
+      ],
+      "missing_delivery": [],
+      "status": "delivered",
+      "finding_ids": [],
+      "notes": "方法和结果均交付，不应仅因CI跨零而报未交付。"
+    }
+  ],
+  "case_id": "synthetic-claim-map-001",
+  "synthetic": true,
+  "generated_at": "2026-12-06T12:13:52+00:00"
+}
