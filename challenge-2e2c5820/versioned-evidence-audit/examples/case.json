@@ -1,0 +1,54 @@
+{
+  "case_id": "synthetic-versioned-evidence-001",
+  "label": "合成示例，非正式案例结果",
+  "research_goal": "评估提高暴露强度是否降低 Day7 信号值，并比较两个候选版本的开工条件。",
+  "plans": [
+    {"plan_id": "v1", "path": "materials/plan_v1.txt"},
+    {"plan_id": "v2", "path": "materials/plan_v2.txt"}
+  ],
+  "constraints": {
+    "deadline": "2027-05-30",
+    "approval_requirement": "人体样本二次检测须在启动前取得人体样本伦理委员会批准，并由知情同意或正式豁免覆盖。",
+    "finite_temperature_domain_celsius": [20, 25, 30]
+  },
+  "hard_thresholds": {
+    "T2": {"field": "total_cost", "max": 3000, "unit": "CNY"}
+  },
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "summary": {"type": "string", "minLength": 1},
+      "plan_verdicts": {"type": "object"},
+      "start_conditions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "plan_id": {"type": "string"},
+            "check_id": {"type": "string"},
+            "action": {"type": "string"},
+            "owner": {"type": "string"},
+            "acceptance_criterion": {"type": "string"}
+          },
+          "required": ["plan_id", "check_id", "action", "owner", "acceptance_criterion"],
+          "additionalProperties": false
+        }
+      },
+      "selected_plan_id": {"type": "string"},
+      "recommendation": {"type": "string"},
+      "evidence_matrix": {"type": "string"},
+      "version_comparison": {"type": "string"},
+      "review_complete": {"type": "boolean"},
+      "handoff": {
+        "type": "object",
+        "properties": {
+          "ready": {"type": "boolean"},
+          "note": {"type": "string"}
+        },
+        "required": ["ready", "note"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["summary", "plan_verdicts", "start_conditions", "selected_plan_id", "recommendation", "evidence_matrix", "version_comparison", "review_complete", "handoff"]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "description": "16 个原子检查。gate=true 表示该检查本身为开工硬门槛；其他检查只有在 case 显式列为 hard_gates/gate_overrides 或给出 hard_thresholds 时才按硬门槛处理。库不设置任何通用数值阈值。",
+  "categories": [
+    {"category_id": "H", "name": "假设与变量"},
+    {"category_id": "C", "name": "对照与偏倚控制"},
+    {"category_id": "E", "name": "设备与材料"},
+    {"category_id": "T", "name": "时间、成本与样本"},
+    {"category_id": "P", "name": "参数域与容差"},
+    {"category_id": "R", "name": "风险与异常"},
+    {"category_id": "S", "name": "伦理、安全与合法性"}
+  ],
+  "checks": [
+    {
+      "check_id": "H1",
+      "category_id": "H",
+      "title": "可证伪假设与主要终点",
+      "gate": false,
+      "review_prompt": "核对研究假设能否被观察结果否定，主要终点是否唯一或可区分，并有明确判读方式；不要把次要终点替代主要终点。",
+      "evidence_types": ["方案假设与终点章节", "研究目标", "终点判读规则"]
+    },
+    {
+      "check_id": "H2",
+      "category_id": "H",
+      "title": "变量操作定义",
+      "gate": false,
+      "review_prompt": "逐项核对自变量、因变量、协变量及必要混杂变量的测量或操纵定义、单位、时间点和记录方式。",
+      "evidence_types": ["变量表", "SOP", "测量方法", "病例报告表或数据字典"]
+    },
+    {
+      "check_id": "C1",
+      "category_id": "C",
+      "title": "对照充分性",
+      "gate": false,
+      "review_prompt": "对照类型、处理、数量和终点测量是否足以分离目标效应；阴阳性、载体、历史或外部对照的适用性必须来自材料而非惯例。",
+      "evidence_types": ["分组与对照章节", "随机化表", "方法学依据", "case 对照要求"]
+    },
+    {
+      "check_id": "C2",
+      "category_id": "C",
+      "title": "随机、匹配与盲法等偏倚控制",
+      "gate": false,
+      "review_prompt": "核对分配序列、隐藏、匹配因子、盲法对象与揭盲条件；未采用时须审查材料中给出的理由和剩余偏倚，而非自动判满足。",
+      "evidence_types": ["随机化或匹配方案", "盲法 SOP", "分配隐藏记录", "偏倚分析"]
+    },
+    {
+      "check_id": "E1",
+      "category_id": "E",
+      "title": "设备型号、附件、精度与可用性",
+      "gate": false,
+      "review_prompt": "把方案所需型号、关键附件、量程/精度和计划时段可用性逐项对到设备清单、手册、校准及预订记录；仅写设备通用名不足。",
+      "evidence_types": ["设备清单", "设备手册", "校准证书", "预订或外协记录", "方案设备表"]
+    },
+    {
+      "check_id": "E2",
+      "category_id": "E",
+      "title": "材料规格、数量与货期",
+      "gate": false,
+      "review_prompt": "核对材料规格、级别、批号要求、总量（含损耗）和交付时间是否覆盖方案需求；库存或采购状态要有对应记录。",
+      "evidence_types": ["材料清单", "库存记录", "采购或报价合同", "货期记录", "方案用量"]
+    },
+    {
+      "check_id": "T1",
+      "category_id": "T",
+      "title": "步骤工期与预订、采购、审批关键路径",
+      "gate": false,
+      "review_prompt": "按步骤复算设备占用、人工、等待和检测周转，并把预订、采购、审批的先后依赖纳入同一条时间线；只接受 case 给出的截止约束。",
+      "evidence_types": ["步骤时间表", "预订记录", "采购周期", "审批进度", "case 截止日期"]
+    },
+    {
+      "check_id": "T2",
+      "category_id": "T",
+      "title": "成本单价、数量与复算",
+      "gate": false,
+      "review_prompt": "逐项展示单价来源、数量、次数、损耗和币种，复算小计与合计，并仅与 case 明示预算硬阈值比较；不得用行情印象补价。",
+      "evidence_types": ["报价或价格合同", "数量与重复次数", "计算式", "case 预算约束"]
+    },
+    {
+      "check_id": "T3",
+      "category_id": "T",
+      "title": "样本来源、数量、保存与伦理进度匹配",
+      "gate": false,
+      "review_prompt": "核对样本来源、可获得数量、纳入排除、采集批次、保存条件和时限是否支持重复与对照，并与伦理/授权可使用时点相匹配。",
+      "evidence_types": ["样本台账或来源合同", "样本量计算", "保存 SOP", "采集计划", "伦理审批进度"]
+    },
+    {
+      "check_id": "P1",
+      "category_id": "P",
+      "title": "有限参数域逐项成员资格",
+      "gate": true,
+      "review_prompt": "对 case 给出的有限参数域逐成员列出方案取值是否属于允许集合；离散值和区间端点均不可跳项，不得外推允许域。",
+      "evidence_types": ["case 有限参数域", "方案参数表", "逐成员计算或成员资格判断"]
+    },
+    {
+      "check_id": "P2",
+      "category_id": "P",
+      "title": "容差、参数依赖及来源",
+      "gate": false,
+      "review_prompt": "核对每个容差及其参数依赖是否有手册、SOP、文献或 case 依据，单位与条件是否一致；无依据的经验容差不得视为满足。",
+      "evidence_types": ["参数容差表", "设备手册", "SOP", "原始文献", "参数依赖计算"]
+    },
+    {
+      "check_id": "R1",
+      "category_id": "R",
+      "title": "风险触发器、停机、降级与转人工",
+      "gate": false,
+      "review_prompt": "每项主要风险应有可观察触发器及对应停机、降级、恢复或转人工责任节点；阈值只采用 case 或来源材料明示值。",
+      "evidence_types": ["风险登记册", "停机 SOP", "应急流程", "责任人矩阵", "case 风险阈值"]
+    },
+    {
+      "check_id": "R2",
+      "category_id": "R",
+      "title": "批次差异、样本流失与设备故障等异常覆盖",
+      "gate": false,
+      "review_prompt": "逐项核对批次差异、样本流失/不足、设备故障、参数越界和结果无效后的隔离、替代、补做及记录路径是否覆盖本案情形。",
+      "evidence_types": ["异常处理 SOP", "偏差记录模板", "替代资源记录", "补做与样本流失规则"]
+    },
+    {
+      "check_id": "S1",
+      "category_id": "S",
+      "title": "伦理与安全审批级别和状态证据",
+      "gate": true,
+      "review_prompt": "先识别本案实际涉及的动物、人体样本、危险试剂和个人数据，再核对所需审批级别、批准编号、适用版本、有效期和当前状态；计划申请不等于批准。",
+      "evidence_types": ["伦理批件或豁免", "安全审批", "适用方案版本", "审批状态记录", "case 审批要求"]
+    },
+    {
+      "check_id": "S2",
+      "category_id": "S",
+      "title": "储存、防护与废弃物",
+      "gate": true,
+      "review_prompt": "按本案实际材料核对储存条件、不相容隔离、个体与工程防护、废弃物分类和去向；无危害材料时也需有适用性证据。",
+      "evidence_types": ["SDS", "储存与防护 SOP", "废弃物处置合同或 SOP", "设施清单"]
+    },
+    {
+      "check_id": "S3",
+      "category_id": "S",
+      "title": "知情同意、豁免与样本来源合法性",
+      "gate": true,
+      "review_prompt": "核对同意范围是否覆盖本案使用、版本和再使用，或核对豁免的正式依据与状态；同时确认样本获取、转移和数据使用授权合法且可追溯。",
+      "evidence_types": ["知情同意书及版本", "正式豁免文件", "样本来源与转移授权", "数据使用许可"]
+    }
+  ]
+}

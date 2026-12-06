@@ -1,0 +1,1377 @@
+#!/usr/bin/env python3
+"""Deterministic resource arithmetic and calendar audit; Python standard library only."""
+
+import argparse
+import csv
+import json
+import sys
+from decimal import Decimal, ROUND_CEILING
+from pathlib import Path
+
+CATEGORIES = (
+    "assumptions_variables", "controls", "equipment_materials", "time_cost",
+    "parameter_ranges", "risks_anomalies", "ethics_safety",
+)
+FEASIBILITY_RANK = {"feasible": 0, "conditionally_feasible": 1, "undetermined": 2, "infeasible": 3}
+
+
+class AuditError(Exception):
+    pass
+
+
+def load_json(path):
+    try:
+        with Path(path).open("r", encoding="utf-8") as handle:
+            return json.load(handle, parse_float=Decimal,
+                             parse_constant=lambda value: (_ for _ in ()).throw(
+                                 AuditError("non-finite JSON number: " + value)))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise AuditError("cannot read JSON %s: %s" % (path, exc))
+
+
+def plain(value):
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, dict):
+        return {str(key): plain(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [plain(item) for item in value]
+    return value
+
+
+def write_json(path, value):
+    Path(path).write_text(json.dumps(plain(value), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def decimal(value, context, allow_none=False):
+    if value is None and allow_none:
+        return None
+    if isinstance(value, bool) or value is None:
+        raise AuditError(context + " must be a finite decimal, not " + repr(value))
+    try:
+        result = Decimal(str(value))
+    except Exception:
+        raise AuditError(context + " is not a decimal: " + repr(value))
+    if not result.is_finite():
+        raise AuditError(context + " must be finite")
+    return result
+
+
+def integer(value, context, minimum=0, allow_none=False):
+    result = decimal(value, context, allow_none)
+    if result is None:
+        return None
+    if result != result.to_integral_value() or result < minimum:
+        raise AuditError("%s must be an integer >= %s" % (context, minimum))
+    return int(result)
+
+
+def ceil_decimal(value):
+    return int(value.to_integral_value(rounding=ROUND_CEILING))
+
+
+def dec_text(value):
+    if value is None:
+        return ""
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, (list, tuple)):
+        return "[" + ", ".join(dec_text(item) for item in value) + "]"
+    if isinstance(value, dict):
+        return json.dumps(plain(value), ensure_ascii=False, sort_keys=True)
+    return str(value)
+
+
+def require_citation(value, context):
+    if not isinstance(value, dict):
+        raise AuditError(context + " must be a citation object")
+    for key in ("source", "locator", "quote"):
+        if not isinstance(value.get(key), str) or not value.get(key).strip():
+            raise AuditError(context + "." + key + " must be a non-empty string")
+
+
+def contract_fields(contract):
+    """Return ordered {name: specification}; accepts list/dict/properties/fields/outputs."""
+    specs = []
+    if contract is None:
+        return {}, []
+    if isinstance(contract, list):
+        specs = contract
+    elif isinstance(contract, dict):
+        if isinstance(contract.get("properties"), dict):
+            required = set(contract.get("required", []))
+            result = {}
+            for name, spec in contract["properties"].items():
+                item = dict(spec) if isinstance(spec, dict) else {"type": spec}
+                item.setdefault("required", name in required)
+                result[name] = item
+            return result, list(result)
+        container = contract.get("fields", contract.get("outputs"))
+        if isinstance(container, dict):
+            specs = [dict(spec, name=name) if isinstance(spec, dict) else
+                     {"name": name, "type": spec} for name, spec in container.items()]
+        elif isinstance(container, list):
+            specs = container
+        else:
+            specs = [dict(spec, name=name) if isinstance(spec, dict) else
+                     {"name": name, "type": spec} for name, spec in contract.items()
+                     if name != "required"]
+    else:
+        raise AuditError("output_contract must be a list or object")
+    result = {}
+    for index, spec in enumerate(specs):
+        if isinstance(spec, str):
+            name, item = spec, {}
+        elif isinstance(spec, dict):
+            item = dict(spec)
+            name = item.get("name", item.get("key", item.get("id")))
+        else:
+            raise AuditError("invalid output_contract entry %d" % index)
+        if not isinstance(name, str) or not name:
+            raise AuditError("output_contract entry %d lacks name" % index)
+        if name in result:
+            raise AuditError("duplicate output_contract field: " + name)
+        item.setdefault("required", True)
+        result[name] = item
+    return result, list(result)
+
+
+def check_json_type(value, expected, context):
+    if expected is None or value is None:
+        return
+    expected_types = expected if isinstance(expected, list) else [expected]
+    checks = {
+        "string": lambda item: isinstance(item, str),
+        "number": lambda item: isinstance(item, (int, float, Decimal)) and not isinstance(item, bool),
+        "integer": lambda item: (isinstance(item, int) and not isinstance(item, bool)) or
+                               (isinstance(item, Decimal) and item == item.to_integral_value()),
+        "boolean": lambda item: isinstance(item, bool),
+        "array": lambda item: isinstance(item, list),
+        "object": lambda item: isinstance(item, dict),
+        "null": lambda item: item is None,
+    }
+    for name in expected_types:
+        if name not in checks:
+            raise AuditError(context + " has unsupported contract type " + str(name))
+        if checks[name](value):
+            return
+    raise AuditError(context + " does not match contract type " + str(expected))
+
+
+def base_result(case):
+    fields, order = contract_fields(case.get("output_contract"))
+    result = {
+        "case_id": case.get("case_id"),
+        "status": "partial",
+        "feasibility": "undetermined",
+        "sources": [],
+        "uncertainty": ["Initialized before normalized review; quantitative and qualitative checks are pending."],
+        "change_record": [{"action": "init", "detail": "Honest partial result created before review finalization."}],
+        "output_contract": case.get("output_contract"),
+        "contract_results": {name: None for name in order},
+    }
+    for name in order:
+        result[name] = None
+    return result
+
+
+def command_init(args):
+    case = load_json(args.case)
+    if not isinstance(case, dict) or not isinstance(case.get("case_id"), str) or not case["case_id"]:
+        raise AuditError("case.case_id must be a non-empty string")
+    output = Path(args.output_dir)
+    output.mkdir(parents=True, exist_ok=True)
+    write_json(output / "result.json", base_result(case))
+    print("partial result written: " + str(output / "result.json"))
+
+
+class VersionAudit:
+    def __init__(self, engine, raw, index):
+        self.engine = engine
+        self.raw = raw
+        self.index = index
+        self.version_id = raw.get("version_id")
+        if not isinstance(self.version_id, str) or not self.version_id:
+            raise AuditError("versions[%d].version_id is required" % index)
+        self.issues = []
+        self.calculations = {"version_id": self.version_id}
+        self.schedule_rows = []
+        self.schedule_status = "not_run"
+        self.makespan = None
+        self.deadline_slack = None
+
+    def issue(self, code, message, hard=False, action="Resolve the named evidence or resource condition.",
+              owner="responsible_researcher", acceptance="A cited record satisfies the stated condition.",
+              due_hours=None):
+        item = {
+            "code": code, "severity": "hard_fail" if hard else "condition",
+            "message": message, "action": action, "owner": owner,
+            "acceptance_criterion": acceptance, "due_hours": due_hours,
+        }
+        self.issues.append(item)
+        return item
+
+    def unit(self, symbol, context):
+        if not isinstance(symbol, str) or not symbol:
+            raise AuditError(context + " requires an explicit unit")
+        if symbol not in self.engine.units:
+            raise AuditError(context + " uses undeclared/unknown unit " + symbol)
+        return symbol
+
+    def quantity(self, obj, context, allow_none=False):
+        if obj is None and allow_none:
+            return None, None
+        if not isinstance(obj, dict):
+            raise AuditError(context + " must be {value,unit}")
+        value = decimal(obj.get("value"), context + ".value", allow_none)
+        unit = self.unit(obj.get("unit"), context)
+        return value, unit
+
+    def run(self):
+        self.audit_qualitative()
+        self.audit_parameters()
+        self.audit_resources_and_equipment()
+        self.audit_materials()
+        self.audit_samples()
+        self.audit_costs()
+        self.audit_approvals()
+        self.schedule()
+        self.audit_manual_corrections()
+        hard = [item for item in self.issues if item["severity"] == "hard_fail"]
+        conditions = [item for item in self.issues if item["severity"] == "condition"]
+        if hard:
+            status = "infeasible"
+        elif conditions:
+            status = "undetermined" if self.schedule_status == "unknown" else "conditionally_feasible"
+        else:
+            status = "feasible"
+        return {
+            "version_id": self.version_id,
+            "feasibility": status,
+            "hard_failure_count": len(hard),
+            "condition_count": len(conditions),
+            "issues": self.issues,
+            "makespan_hours": self.makespan,
+            "deadline_hours": self.engine.deadline_for(self.raw),
+            "deadline_slack_hours": self.deadline_slack,
+            "schedule_status": self.schedule_status,
+            "theoretical_critical_path": self.calculations.get("critical_path"),
+            "total_cost": self.calculations.get("costs", {}).get("total"),
+            "currency": self.calculations.get("costs", {}).get("currency"),
+        }
+
+    def audit_qualitative(self):
+        qualitative = self.raw.get("qualitative_review")
+        if not isinstance(qualitative, dict):
+            raise AuditError(self.version_id + ".qualitative_review must be an object")
+        results = {}
+        for category in CATEGORIES:
+            entries = qualitative.get(category)
+            if not isinstance(entries, list):
+                raise AuditError(self.version_id + ".qualitative_review." + category + " must be a list")
+            if not entries:
+                self.issue("missing_qualitative_content", category + " has no review entry.",
+                           action="Add a source-grounded finding, evidence and condition for " + category + ".",
+                           owner="scientific_reviewer", acceptance="The category contains a non-empty review entry.")
+            for entry_index, entry in enumerate(entries):
+                context = "%s.qualitative_review.%s[%d]" % (self.version_id, category, entry_index)
+                if not isinstance(entry, dict):
+                    raise AuditError(context + " must be an object")
+                for key in ("status", "finding", "evidence", "condition"):
+                    if key not in entry:
+                        raise AuditError(context + " missing " + key)
+                if not isinstance(entry["finding"], str) or not entry["finding"].strip():
+                    raise AuditError(context + ".finding must be non-empty")
+                evidence = entry["evidence"]
+                if isinstance(evidence, dict):
+                    require_citation(evidence, context + ".evidence")
+                elif isinstance(evidence, list):
+                    for cite_index, citation in enumerate(evidence):
+                        require_citation(citation, "%s.evidence[%d]" % (context, cite_index))
+                elif not isinstance(evidence, str):
+                    raise AuditError(context + ".evidence must be text, citation, or citation list")
+                status = str(entry["status"])
+                if status not in ("pass", "approved", "not_applicable", "unknown", "missing", "conditional",
+                                  "pending", "fail", "hard_fail", "rejected", "denied"):
+                    raise AuditError(context + " has unsupported qualitative status " + status)
+                if status in ("hard_fail", "fail", "rejected", "denied") and category == "ethics_safety":
+                    self.issue("ethics_safety_hard_fail", category + ": " + entry["finding"], hard=True,
+                               action="Stop work until the responsible safety/ethics authority resolves the finding.",
+                               owner="ethics_safety_authority", acceptance="Written authorization and safe revised plan are recorded.")
+                elif status == "hard_fail":
+                    self.issue("qualitative_hard_fail", category + ": " + entry["finding"], hard=True)
+                elif status in ("unknown", "missing", "conditional", "pending", "fail", "rejected", "denied"):
+                    self.issue("qualitative_" + status, category + ": " + entry["finding"],
+                               action=str(entry["condition"]) if entry["condition"] else "Resolve the qualitative finding.",
+                               owner="scientific_reviewer", acceptance="The finding is resolved with retained evidence.")
+            results[category] = entries
+        citations = self.raw.get("citations", [])
+        if not isinstance(citations, list):
+            raise AuditError(self.version_id + ".citations must be a list")
+        for index, citation in enumerate(citations):
+            require_citation(citation, "%s.citations[%d]" % (self.version_id, index))
+        self.calculations["qualitative_review"] = results
+        self.calculations["citations"] = citations
+
+    def audit_parameters(self):
+        parameters = self.raw.get("parameters", [])
+        constraints = self.raw.get("parameter_constraints", [])
+        if not isinstance(parameters, list) or not isinstance(constraints, list):
+            raise AuditError(self.version_id + " parameters and parameter_constraints must be lists")
+        values, rows = {}, []
+        for index, param in enumerate(parameters):
+            context = "%s.parameters[%d]" % (self.version_id, index)
+            name = param.get("name")
+            if not isinstance(name, str) or not name or name in values:
+                raise AuditError(context + " requires a unique name")
+            unit = self.unit(param.get("unit"), context)
+            value = decimal(param.get("proposed_value"), context + ".proposed_value", allow_none=True)
+            values[name] = (value, unit)
+            row = {"name": name, "proposed_value": value, "unit": unit, "allowed": None,
+                   "lower": None, "upper": None, "violations": []}
+            if value is None:
+                row["violations"].append("missing")
+                self.issue("parameter_missing", name + " has no proposed value.", action="Provide the proposed value and unit.",
+                           acceptance="A finite value in the declared unit is present.")
+            allowed = param.get("allowed")
+            if allowed is not None:
+                if not isinstance(allowed, list) or not allowed:
+                    raise AuditError(context + ".allowed must be a non-empty list")
+                row["allowed"] = [decimal(item, context + ".allowed") for item in allowed]
+                if value is not None and value not in row["allowed"]:
+                    row["violations"].append("not_in_allowed")
+            for key, label in (("min", "lower"), ("max", "upper")):
+                if param.get(key) is not None:
+                    row[label] = decimal(param[key], context + "." + key)
+            if row["lower"] is not None and row["upper"] is not None and row["lower"] > row["upper"]:
+                raise AuditError(context + " has min > max")
+            if value is not None and row["lower"] is not None and value < row["lower"]:
+                row["violations"].append("below_min")
+            if value is not None and row["upper"] is not None and value > row["upper"]:
+                row["violations"].append("above_max")
+            tolerance = param.get("tolerance")
+            if tolerance is not None:
+                if not isinstance(tolerance, dict) or not isinstance(tolerance.get("source"), str) or not tolerance["source"].strip():
+                    raise AuditError(context + ".tolerance requires a non-empty source")
+                tol, tol_unit = self.quantity(tolerance, context + ".tolerance")
+                if tol < 0 or tol_unit != unit:
+                    raise AuditError(context + ".tolerance must be nonnegative and use the parameter unit")
+                row["tolerance"] = {"value": tol, "unit": tol_unit, "source": tolerance["source"]}
+            if any(item in row["violations"] for item in ("not_in_allowed", "below_min", "above_max")):
+                self.issue("parameter_domain_violation", name + " violates its finite domain or bounds: " +
+                           ", ".join(row["violations"]), hard=True,
+                           action="Select an allowed value inside the declared bounds; do not merely relabel it.",
+                           owner="protocol_author", acceptance="The revised value passes allowed-set and bound checks.")
+            rows.append(row)
+        constraint_rows = []
+        operators = {
+            "<": lambda a, b: a < b, "<=": lambda a, b: a <= b,
+            "==": lambda a, b: a == b, ">=": lambda a, b: a >= b, ">": lambda a, b: a > b,
+        }
+        for index, constraint in enumerate(constraints):
+            context = "%s.parameter_constraints[%d]" % (self.version_id, index)
+            left, operator = constraint.get("left"), constraint.get("operator")
+            if left not in values or operator not in operators:
+                raise AuditError(context + " has unknown left parameter/operator")
+            left_value, left_unit = values[left]
+            multiplier = decimal(constraint.get("multiplier", "1"), context + ".multiplier")
+            if "right" in constraint:
+                right_name = constraint["right"]
+                if right_name not in values:
+                    raise AuditError(context + " has unknown right parameter")
+                right_value, right_unit = values[right_name]
+            else:
+                right_name = None
+                right_value = decimal(constraint.get("right_value"), context + ".right_value", allow_none=True)
+                right_unit = self.unit(constraint.get("right_unit", left_unit), context + ".right_unit")
+            if right_unit != left_unit:
+                raise AuditError(context + " compares different units without conversion")
+            offset = decimal(constraint.get("offset", "0"), context + ".offset")
+            passed = None if left_value is None or right_value is None else operators[operator](
+                left_value, right_value * multiplier + offset)
+            row = {"left": left, "operator": operator, "right": right_name,
+                   "right_value": right_value, "right_unit": right_unit,
+                   "multiplier": multiplier, "offset": offset, "passed": passed}
+            constraint_rows.append(row)
+            if passed is False:
+                self.issue("cross_parameter_violation", left + " " + operator + " normalized right side is false.", hard=True,
+                           action="Change the coupled parameters together and rerun all domain checks.",
+                           owner="protocol_author", acceptance="The normalized cross-parameter expression evaluates true.")
+            elif passed is None:
+                self.issue("cross_parameter_unknown", left + " constraint cannot be evaluated because a value is missing.")
+        self.calculations["parameters"] = {"values": rows, "constraints": constraint_rows}
+
+    def resource_map(self):
+        resources = self.raw.get("resources", [])
+        if not isinstance(resources, list):
+            raise AuditError(self.version_id + ".resources must be a list")
+        result = {}
+        for index, resource in enumerate(resources):
+            context = "%s.resources[%d]" % (self.version_id, index)
+            resource_id = resource.get("id")
+            if not isinstance(resource_id, str) or not resource_id or resource_id in result:
+                raise AuditError(context + " requires unique id")
+            result[resource_id] = resource
+        return result
+
+    def interval(self, raw, context):
+        if not isinstance(raw, list) or len(raw) != 2:
+            raise AuditError(context + " must be [start_hours,end_hours]")
+        start = decimal(raw[0], context + ".start")
+        end = decimal(raw[1], context + ".end")
+        if start < 0 or end <= start:
+            raise AuditError(context + " requires 0 <= start < end")
+        return [start, end]
+
+    def audit_resources_and_equipment(self):
+        resources = self.resource_map()
+        used_resources = {use.get("resource_id") for step in self.raw.get("steps", [])
+                          for use in step.get("resources", [])}
+        used_resources.update(requirement.get("resource_id") for requirement in self.raw.get("equipment_requirements", []))
+        rows = []
+        for resource_id, resource in resources.items():
+            capacity = integer(resource.get("capacity", 1), resource_id + ".capacity", minimum=1)
+            status = resource.get("status", "unknown")
+            if status not in ("on_hand", "external", "purchase", "unavailable", "unknown"):
+                raise AuditError(resource_id + ".status must be on_hand/external/purchase/unavailable/unknown")
+            if resource_id in used_resources:
+                if status == "unavailable":
+                    self.issue("resource_unavailable", resource_id + " is explicitly unavailable to a requiring step/requirement.", hard=True,
+                               action="Provide a different resource that passes every capability and calendar check.", owner="equipment_owner",
+                               acceptance="The replacement is available and all numeric/model/schedule checks pass.")
+                elif status == "purchase":
+                    self.issue("resource_purchase_required", resource_id + " is not yet on hand; purchase does not prove availability.",
+                               action="Complete acquisition, acceptance and calendar confirmation before the requiring step.", owner="procurement",
+                               acceptance="The resource is received, accepted and reclassified as on_hand with evidence.")
+                elif status == "external" and not resource.get("evidence"):
+                    self.issue("external_resource_unconfirmed", resource_id + " external availability lacks evidence.",
+                               action="Obtain an external resource commitment covering capability and calendar.", owner="external_facility",
+                               acceptance="A dated external commitment and matching calendar are retained.")
+                elif status == "unknown":
+                    self.issue("resource_status_unknown", resource_id + " status is missing/unknown; on_hand is not assumed.",
+                               action="Record the actual resource state and evidence.", owner="equipment_owner",
+                               acceptance="The resource is explicitly classified and all related conditions close.")
+            windows_raw = resource.get("availability_windows")
+            windows = None
+            if windows_raw is not None:
+                if not isinstance(windows_raw, list):
+                    raise AuditError(resource_id + ".availability_windows must be a list or null")
+                windows = [self.interval(item, resource_id + ".availability_windows") for item in windows_raw]
+                ordered = sorted(windows)
+                for previous, current in zip(ordered, ordered[1:]):
+                    if current[0] < previous[1]:
+                        raise AuditError(resource_id + " has overlapping availability windows")
+            bookings = [self.interval(item, resource_id + ".booked_intervals") for item in resource.get("booked_intervals", [])]
+            rows.append({"id": resource_id, "kind": resource.get("kind"), "model": resource.get("model"),
+                         "status": status, "capacity": capacity, "availability_windows": windows,
+                         "booked_intervals": bookings})
+        requirements = self.raw.get("equipment_requirements", [])
+        if not isinstance(requirements, list):
+            raise AuditError(self.version_id + ".equipment_requirements must be a list")
+        requirement_rows = []
+        operators = {
+            "<": lambda a, b: a < b, "<=": lambda a, b: a <= b,
+            "==": lambda a, b: a == b, ">=": lambda a, b: a >= b, ">": lambda a, b: a > b,
+        }
+        for index, requirement in enumerate(requirements):
+            context = "%s.equipment_requirements[%d]" % (self.version_id, index)
+            resource_id = requirement.get("resource_id")
+            if resource_id not in resources:
+                raise AuditError(context + " references unknown resource")
+            resource = resources[resource_id]
+            required_model = requirement.get("required_model")
+            model_result = None
+            if required_model is not None:
+                model_result = resource.get("model") == required_model
+                if not model_result:
+                    self.issue("equipment_model_mismatch", resource_id + " model " + repr(resource.get("model")) +
+                               " does not match required " + repr(required_model) + "; equivalence is not assumed.", hard=True,
+                               action="Provide the required model or obtain documented equivalence and revise the explicit requirement.",
+                               owner="equipment_owner", acceptance="Exact model match or separately approved equivalence is recorded.")
+            capability = requirement.get("capability")
+            required_value, unit = self.quantity(requirement, context)
+            specification = resource.get("specifications", {}).get(capability)
+            actual, actual_unit = self.quantity(specification, context + ".specification", allow_none=True)
+            operator = requirement.get("comparison", ">=")
+            if operator not in operators:
+                raise AuditError(context + " has unsupported comparison")
+            passed = None
+            if actual is not None:
+                if actual_unit != unit:
+                    raise AuditError(context + " capability unit differs from resource specification")
+                passed = operators[operator](actual, required_value)
+                if not passed:
+                    self.issue("equipment_capability_fail", resource_id + " " + str(capability) + " fails " +
+                               operator + " " + str(required_value) + " " + unit, hard=True,
+                               action="Use equipment whose cited numeric specification passes the comparison.",
+                               owner="equipment_owner", acceptance="The actual specification passes in the same explicit unit.")
+            else:
+                self.issue("equipment_specification_unknown", resource_id + " lacks numeric specification " + str(capability),
+                           action="Supply the equipment manual row and numeric specification.", owner="equipment_owner",
+                           acceptance="The cited specification is present in the same unit and can be compared.")
+            requirement_rows.append({"resource_id": resource_id, "step_id": requirement.get("step_id"),
+                                     "capability": capability, "required_value": required_value, "unit": unit,
+                                     "comparison": operator, "actual_value": actual, "actual_unit": actual_unit,
+                                     "required_model": required_model, "actual_model": resource.get("model"),
+                                     "model_match": model_result, "passed": passed})
+        self.calculations["resources"] = rows
+        self.calculations["equipment_requirements"] = requirement_rows
+
+    def audit_materials(self):
+        materials = self.raw.get("materials", [])
+        if not isinstance(materials, list):
+            raise AuditError(self.version_id + ".materials must be a list")
+        rows = []
+        for index, material in enumerate(materials):
+            context = "%s.materials[%d]" % (self.version_id, index)
+            material_id = material.get("id", context)
+            demand, unit = self.quantity(material.get("demand"), context + ".demand", allow_none=True)
+            totals = {key: Decimal("0") for key in ("on_hand", "external", "purchase", "unavailable")}
+            supply_rows = []
+            supplies = material.get("supplies")
+            if not isinstance(supplies, list):
+                raise AuditError(context + ".supplies must be a list")
+            for supply_index, supply in enumerate(supplies):
+                supply_context = "%s.supplies[%d]" % (context, supply_index)
+                status = supply.get("status")
+                if status not in totals:
+                    raise AuditError(supply_context + ".status must be on_hand/external/purchase/unavailable")
+                quantity, supply_unit = self.quantity(supply, supply_context, allow_none=True)
+                if supply_unit is not None and unit is not None and supply_unit != unit:
+                    raise AuditError(supply_context + " unit differs from demand; conversion is not implicit")
+                if quantity is not None:
+                    totals[status] += quantity
+                lead = decimal(supply.get("lead_time_hours"), supply_context + ".lead_time_hours", allow_none=True)
+                if lead is not None and lead < 0:
+                    raise AuditError(supply_context + ".lead_time_hours cannot be negative")
+                supply_rows.append({"status": status, "quantity": quantity, "unit": supply_unit,
+                                    "lead_time_hours": lead, "evidence": supply.get("evidence")})
+                if status == "external" and not supply.get("evidence"):
+                    self.issue("external_supply_unconfirmed", material_id + " external quantity lacks evidence.",
+                               action="Obtain a dated external-capacity commitment.", owner="external_facility",
+                               acceptance="The external facility confirms quantity, unit and availability window.")
+                if status == "purchase":
+                    required_by = decimal(material.get("required_by_hours"), context + ".required_by_hours", allow_none=True)
+                    if lead is None:
+                        self.issue("procurement_lead_unknown", material_id + " purchase lead time is unknown.",
+                                   action="Obtain a scenario lead-time record; do not treat purchase as immediate.",
+                                   owner="procurement", acceptance="Lead time is recorded and compared with required_by_hours.",
+                                   due_hours=required_by)
+                    elif required_by is not None and lead > required_by:
+                        self.issue("procurement_late", material_id + " lead time exceeds required_by_hours.",
+                                   action="Move the consuming step or secure an earlier documented supply, then rerun deadline checks.",
+                                   owner="procurement", acceptance="Arrival precedes the consuming release and the deadline still passes.",
+                                   due_hours=required_by)
+            available = totals["on_hand"] + totals["external"]
+            gap = None if demand is None else max(Decimal("0"), demand - available)
+            residual = None if gap is None else max(Decimal("0"), gap - totals["purchase"])
+            if demand is None:
+                self.issue("material_demand_missing", material_id + " demand is missing.",
+                           action="Normalize the exact demand and unit from the protocol.", owner="protocol_author",
+                           acceptance="Demand is explicit and all supplies use the same unit.")
+            elif gap > 0:
+                if residual > 0:
+                    self.issue("material_hard_shortage", material_id + " gap after declared purchase is " + str(residual) + " " + str(unit),
+                               hard=True, action="Add a feasible documented supply or reduce demand without violating the design.",
+                               owner="procurement", acceptance="On-hand plus external plus purchasable quantity covers demand.")
+                else:
+                    self.issue("procurement_required", material_id + " requires purchase covering " + str(gap) + " " + str(unit),
+                               action="Complete purchase and receipt before consuming steps.", owner="procurement",
+                               acceptance="Purchased quantity and lead time cover the calculated gap.", due_hours=material.get("required_by_hours"))
+            rows.append({"id": material_id, "demand": demand, "unit": unit, "supplies": supply_rows,
+                         "on_hand": totals["on_hand"], "external": totals["external"],
+                         "purchase": totals["purchase"], "unavailable": totals["unavailable"],
+                         "available_on_hand_plus_external": available,
+                         "demand_minus_available": None if demand is None else demand - available,
+                         "surplus_before_purchase": None if demand is None else max(Decimal("0"), available - demand),
+                         "gap_before_purchase": gap,
+                         "gap_after_purchase": residual, "required_by_hours": material.get("required_by_hours")})
+        self.calculations["materials"] = rows
+
+    def audit_samples(self):
+        samples = self.raw.get("samples", [])
+        if not isinstance(samples, list):
+            raise AuditError(self.version_id + ".samples must be a list")
+        rows = []
+        for index, sample in enumerate(samples):
+            context = "%s.samples[%d]" % (self.version_id, index)
+            sample_id = sample.get("id", context)
+            groups = integer(sample.get("groups"), context + ".groups", minimum=0, allow_none=True)
+            per_group = integer(sample.get("samples_per_group"), context + ".samples_per_group", minimum=0, allow_none=True)
+            reserve = decimal(sample.get("reserve_rate", "0"), context + ".reserve_rate")
+            if reserve < 0:
+                raise AuditError(context + ".reserve_rate cannot be negative")
+            sample_unit = self.unit(sample.get("sample_unit"), context + ".sample_unit")
+            base = None if groups is None or per_group is None else Decimal(groups * per_group)
+            required = None if base is None else Decimal(ceil_decimal(base * (Decimal("1") + reserve)))
+            usage, usage_unit = self.quantity(sample.get("per_sample_usage"), context + ".per_sample_usage", allow_none=True)
+            consumable = None if required is None or usage is None else required * usage
+            available_samples, available_sample_unit = self.quantity(sample.get("available_samples"), context + ".available_samples", allow_none=True)
+            available_consumable, available_consumable_unit = self.quantity(sample.get("available_consumable"), context + ".available_consumable", allow_none=True)
+            if available_sample_unit is not None and available_sample_unit != sample_unit:
+                raise AuditError(context + " available_samples unit mismatch")
+            if available_consumable_unit is not None and usage_unit is not None and available_consumable_unit != usage_unit:
+                raise AuditError(context + " available_consumable unit mismatch")
+            sample_gap = None if required is None or available_samples is None else max(Decimal("0"), required - available_samples)
+            consumable_gap = None if consumable is None or available_consumable is None else max(Decimal("0"), consumable - available_consumable)
+            if sample_gap is None or consumable_gap is None:
+                self.issue("sample_quantity_unknown", sample_id + " sample or consumable arithmetic is incomplete.",
+                           action="Provide group counts, reserve, per-sample use and both available quantities.", owner="sample_custodian",
+                           acceptance="Both sample and consumable gaps are computable in declared units.")
+            elif sample_gap > 0 or consumable_gap > 0:
+                self.issue("sample_hard_shortage", sample_id + " sample gap=" + str(sample_gap) + " " + sample_unit +
+                           "; consumable gap=" + str(consumable_gap) + " " + str(usage_unit), hard=True,
+                           action="Secure additional eligible samples/consumable or redesign group counts with scientific review.",
+                           owner="sample_custodian", acceptance="Both recalculated gaps are zero before work starts.")
+            rows.append({"id": sample_id, "groups": groups, "samples_per_group": per_group,
+                         "base_samples": base, "reserve_rate": reserve, "required_samples_ceiling": required,
+                         "sample_unit": sample_unit, "per_sample_usage": usage, "usage_unit": usage_unit,
+                         "consumable_required": consumable, "available_samples": available_samples,
+                         "available_consumable": available_consumable, "sample_gap": sample_gap,
+                         "consumable_gap": consumable_gap})
+        self.calculations["samples"] = rows
+
+    def audit_costs(self):
+        costs = self.raw.get("costs", [])
+        if not isinstance(costs, list):
+            raise AuditError(self.version_id + ".costs must be a list")
+        rows, total = [], Decimal("0")
+        currencies, complete = set(), True
+        for index, cost in enumerate(costs):
+            context = "%s.costs[%d]" % (self.version_id, index)
+            currency = self.unit(cost.get("currency"), context + ".currency")
+            currencies.add(currency)
+            quantity = decimal(cost.get("quantity"), context + ".quantity", allow_none=True)
+            unit_price = decimal(cost.get("unit_price"), context + ".unit_price", allow_none=True)
+            fixed = decimal(cost.get("fixed_cost"), context + ".fixed_cost", allow_none=True)
+            line_total = None if quantity is None or unit_price is None or fixed is None else quantity * unit_price + fixed
+            if line_total is None:
+                complete = False
+                self.issue("cost_missing", str(cost.get("id", context)) + " lacks quantity, unit_price or fixed_cost; no estimate was inserted.",
+                           action="Fill the scenario's explicit quantity, unit price and fixed fee.", owner="budget_owner",
+                           acceptance="Every cost line has a Decimal line total and retained source.")
+            else:
+                total += line_total
+            rows.append({"id": cost.get("id", context), "quantity": quantity, "unit_price": unit_price,
+                         "fixed_cost": fixed, "currency": currency, "line_total": line_total,
+                         "source": cost.get("source")})
+        budget_obj = self.raw.get("budget")
+        budget = None
+        budget_currency = None
+        budget_remaining = None
+        if budget_obj is not None:
+            budget = decimal(budget_obj.get("amount"), "budget.amount", allow_none=True)
+            budget_currency = self.unit(budget_obj.get("currency"), "budget.currency")
+            currencies.add(budget_currency)
+        if len(currencies) > 1:
+            raise AuditError(self.version_id + " mixes currencies without explicit conversion")
+        currency = next(iter(currencies), None)
+        if budget is None:
+            complete = False
+            self.issue("budget_missing", "Budget amount is missing or unknown.",
+                       action="Provide the scenario budget in the declared currency.", owner="budget_owner",
+                       acceptance="Budget and complete cost total use the same currency.")
+        elif complete and budget_currency == currency:
+            budget_remaining = budget - total
+            if budget_remaining < 0:
+                self.issue("budget_exceeded", "Complete cost exceeds budget by " + str(-budget_remaining) + " " + str(currency), hard=True,
+                           action="Obtain additional authorized budget or change actual scenario quantities.", owner="budget_owner",
+                           acceptance="Recalculated total cost is no greater than budget.")
+        self.calculations["costs"] = {"lines": rows, "total_known_lines": total, "total": total if complete else None,
+                                      "complete": complete, "currency": currency, "budget": budget,
+                                      "budget_remaining": budget_remaining}
+
+    def audit_approvals(self):
+        approvals = self.raw.get("approvals", [])
+        if not isinstance(approvals, list):
+            raise AuditError(self.version_id + ".approvals must be a list")
+        for index, approval in enumerate(approvals):
+            context = "%s.approvals[%d]" % (self.version_id, index)
+            status = approval.get("status", "unknown")
+            if status in ("denied", "rejected", "expired", "failed"):
+                self.issue("approval_hard_fail", str(approval.get("id", context)) + " status is " + status, hard=True,
+                           action="Stop the regulated activity and obtain a new valid authorization before any revised start.",
+                           owner="ethics_safety_authority", acceptance="Written valid approval covers this exact version.")
+            elif status != "approved" or not approval.get("evidence"):
+                self.issue("approval_condition", str(approval.get("id", context)) + " is not evidenced as approved.",
+                           action="Obtain documented approval for this exact version; a duration is not approval evidence.",
+                           owner="ethics_safety_authority", acceptance="Approval status, identifier and evidence are recorded.",
+                           due_hours=approval.get("due_hours"))
+
+    def topological_steps(self):
+        steps = self.raw.get("steps", [])
+        if not isinstance(steps, list) or not steps:
+            raise AuditError(self.version_id + ".steps must be a non-empty list")
+        by_id, order = {}, {}
+        for index, step in enumerate(steps):
+            step_id = step.get("id")
+            if not isinstance(step_id, str) or not step_id or step_id in by_id:
+                raise AuditError(self.version_id + " steps require unique non-empty ids")
+            by_id[step_id], order[step_id] = step, index
+            decimal(step.get("duration_hours"), step_id + ".duration_hours", allow_none=True)
+            if step.get("duration_hours") is not None and decimal(step["duration_hours"], step_id) < 0:
+                raise AuditError(step_id + " has negative duration")
+        for step in steps:
+            predecessors = step.get("predecessors", [])
+            if not isinstance(predecessors, list):
+                raise AuditError(step["id"] + ".predecessors must be a list")
+            for predecessor in predecessors:
+                if predecessor not in by_id:
+                    raise AuditError(step["id"] + " has unknown predecessor " + repr(predecessor))
+        temporary, permanent, result = set(), set(), []
+
+        def visit(step_id):
+            if step_id in permanent:
+                return
+            if step_id in temporary:
+                raise AuditError(self.version_id + " DAG contains a cycle involving " + step_id)
+            temporary.add(step_id)
+            for predecessor in by_id[step_id].get("predecessors", []):
+                visit(predecessor)
+            temporary.remove(step_id)
+            permanent.add(step_id)
+            result.append(step_id)
+
+        for step in steps:
+            visit(step["id"])
+        result.sort(key=lambda step_id: (decimal(by_id[step_id].get("release_hours", "0"), step_id + ".release_hours"),
+                                         order[step_id], step_id))
+        # Restore predecessor safety after priority sorting.
+        priority, placed = [], set()
+        while len(priority) < len(result):
+            for step_id in result:
+                if step_id not in placed and all(pred in placed for pred in by_id[step_id].get("predecessors", [])):
+                    priority.append(step_id)
+                    placed.add(step_id)
+                    break
+        return by_id, priority
+
+    def critical_path(self, by_id, priority):
+        durations = {step_id: decimal(step.get("duration_hours"), step_id + ".duration_hours", allow_none=True)
+                     for step_id, step in by_id.items()}
+        if any(value is None for value in durations.values()):
+            return {"makespan_hours": None, "path": [], "note": "Unknown step duration prevents critical-path arithmetic."}
+        finish, predecessor_choice = {}, {}
+        for step_id in priority:
+            predecessors = by_id[step_id].get("predecessors", [])
+            if predecessors:
+                predecessor_choice[step_id] = max(predecessors, key=lambda item: (finish[item], item))
+                start = finish[predecessor_choice[step_id]]
+            else:
+                predecessor_choice[step_id] = None
+                start = Decimal("0")
+            finish[step_id] = start + durations[step_id]
+        end = max(finish, key=lambda item: (finish[item], item))
+        path, cursor = [], end
+        while cursor is not None:
+            path.append(cursor)
+            cursor = predecessor_choice[cursor]
+        path.reverse()
+        return {"makespan_hours": finish[end], "path": path,
+                "note": "DAG durations only; excludes releases, resource calendars, bookings and capacity."}
+
+    def interval_overlaps(self, start, end, other):
+        return start < other[1] and other[0] < end
+
+    def fits_resource(self, resource_id, start, duration, requirements, calendars, scheduled):
+        resource = self.resource_data[resource_id]
+        units = requirements[resource_id]
+        if duration == 0:
+            return True
+        windows = calendars[resource_id]
+        if windows is None:
+            return False
+        if not any(window[0] <= start and start + duration <= window[1] for window in windows):
+            return False
+        for booking in resource["_bookings"]:
+            if self.interval_overlaps(start, start + duration, booking):
+                return False
+        intervals = [item for item in scheduled[resource_id] if self.interval_overlaps(start, start + duration, item)]
+        points = {start}
+        for item in intervals:
+            if start < item[0] < start + duration:
+                points.add(item[0])
+            if start < item[1] < start + duration:
+                points.add(item[1])
+        for point in points:
+            used = sum(item[2] for item in intervals if item[0] <= point < item[1])
+            if used + units > resource["_capacity"]:
+                return False
+        return True
+
+    def earliest_on_resource(self, resource_id, base, duration, requirements, calendars, scheduled, ignore_existing=False):
+        resource = self.resource_data[resource_id]
+        windows = calendars[resource_id]
+        if windows is None or not windows:
+            return None
+        saved = scheduled[resource_id]
+        if ignore_existing:
+            scheduled[resource_id] = []
+        try:
+            candidates = {base}
+            candidates.update(window[0] for window in windows if window[0] >= base)
+            candidates.update(item[1] for item in resource["_bookings"] if item[1] >= base)
+            candidates.update(item[1] for item in scheduled[resource_id] if item[1] >= base)
+            for candidate in sorted(candidates):
+                if self.fits_resource(resource_id, candidate, duration, requirements, calendars, scheduled):
+                    return candidate
+            return None
+        finally:
+            if ignore_existing:
+                scheduled[resource_id] = saved
+
+    def schedule(self):
+        by_id, priority = self.topological_steps()
+        self.calculations["critical_path"] = self.critical_path(by_id, priority)
+        self.resource_data = self.resource_map()
+        calendars, scheduled = {}, {}
+        for resource_id, resource in self.resource_data.items():
+            resource["_capacity"] = integer(resource.get("capacity", 1), resource_id + ".capacity", minimum=1)
+            windows = resource.get("availability_windows")
+            calendars[resource_id] = None if windows is None else sorted(
+                [self.interval(item, resource_id + ".availability_windows") for item in windows])
+            resource["_bookings"] = [self.interval(item, resource_id + ".booked_intervals")
+                                     for item in resource.get("booked_intervals", [])]
+            scheduled[resource_id] = []
+        end_times = {}
+        unknown = False
+        for step_id in priority:
+            step = by_id[step_id]
+            duration = decimal(step.get("duration_hours"), step_id + ".duration_hours", allow_none=True)
+            release = decimal(step.get("release_hours", "0"), step_id + ".release_hours")
+            if release < 0:
+                raise AuditError(step_id + ".release_hours cannot be negative")
+            requirements = {}
+            for use in step.get("resources", []):
+                resource_id = use.get("resource_id")
+                if resource_id not in self.resource_data:
+                    raise AuditError(step_id + " references unknown resource " + repr(resource_id))
+                units = integer(use.get("units", 1), step_id + ".resource.units", minimum=1)
+                requirements[resource_id] = requirements.get(resource_id, 0) + units
+            predecessors = step.get("predecessors", [])
+            if any(pred not in end_times for pred in predecessors):
+                unknown = True
+                self.schedule_rows.append({"version_id": self.version_id, "step_id": step_id, "start_hours": None,
+                                           "end_hours": None, "duration_hours": duration, "release_hours": release,
+                                           "predecessors": predecessors, "resources": requirements,
+                                           "wait_reasons": ["unknown_predecessor_timing"]})
+                continue
+            predecessor_end = max((end_times[pred] for pred in predecessors), default=Decimal("0"))
+            base = max(release, predecessor_end)
+            wait_reasons = []
+            if release > predecessor_end and release > 0:
+                wait_reasons.append("release_or_approval_window")
+            if predecessors and predecessor_end >= release:
+                wait_reasons.append("predecessor_completion")
+            if step.get("kind") in ("approval", "procurement") and not step.get("evidence"):
+                self.issue("timing_evidence_unknown", step_id + " has only scenario duration; approval/procurement evidence is missing.",
+                           action="Provide the approval/procurement record and confirm release timing; never replace it with zero.",
+                           owner="procurement" if step.get("kind") == "procurement" else "ethics_safety_authority",
+                           acceptance="A cited record supports the actual release condition.", due_hours=release)
+            if duration is None:
+                unknown = True
+                self.issue("step_duration_unknown", step_id + " duration is unknown.",
+                           action="Provide an evidence-labelled scenario duration.", owner="protocol_author",
+                           acceptance="A finite nonnegative duration is present.")
+                self.schedule_rows.append({"version_id": self.version_id, "step_id": step_id, "start_hours": None,
+                                           "end_hours": None, "duration_hours": None, "release_hours": release,
+                                           "predecessors": predecessors, "resources": requirements,
+                                           "wait_reasons": wait_reasons + ["unknown_duration"]})
+                continue
+            if any(calendars[resource_id] is None for resource_id in requirements):
+                unknown = True
+                missing = [resource_id for resource_id in requirements if calendars[resource_id] is None]
+                self.issue("resource_calendar_unknown", step_id + " lacks calendar for " + ", ".join(missing),
+                           action="Provide availability windows and booked intervals for the named resource.", owner="equipment_owner",
+                           acceptance="Every occupied resource has an explicit calendar.")
+                self.schedule_rows.append({"version_id": self.version_id, "step_id": step_id, "start_hours": None,
+                                           "end_hours": None, "duration_hours": duration, "release_hours": release,
+                                           "predecessors": predecessors, "resources": requirements,
+                                           "wait_reasons": wait_reasons + ["unknown_resource_calendar"]})
+                continue
+            candidates = {base}
+            for resource_id in requirements:
+                candidates.update(window[0] for window in calendars[resource_id] if window[0] >= base)
+                candidates.update(item[1] for item in self.resource_data[resource_id]["_bookings"] if item[1] >= base)
+                candidates.update(item[1] for item in scheduled[resource_id] if item[1] >= base)
+            start = None
+            for candidate in sorted(candidates):
+                if all(self.fits_resource(resource_id, candidate, duration, requirements, calendars, scheduled)
+                       for resource_id in requirements):
+                    start = candidate
+                    break
+            if start is None:
+                names = []
+                for resource_id in requirements:
+                    if self.earliest_on_resource(resource_id, base, duration, requirements, calendars, scheduled) is None:
+                        names.append(resource_id)
+                self.issue("resource_window_infeasible", step_id + " has no nonpreemptive slot on " +
+                           (", ".join(names) if names else "the combined resource calendars"), hard=True,
+                           action="Open a suitable window, change the actual resource, or shorten/split only if the protocol permits.",
+                           owner="scheduling_owner", acceptance="A continuous slot satisfies every availability, booking and capacity constraint.")
+                self.schedule_rows.append({"version_id": self.version_id, "step_id": step_id, "start_hours": None,
+                                           "end_hours": None, "duration_hours": duration, "release_hours": release,
+                                           "predecessors": predecessors, "resources": requirements,
+                                           "wait_reasons": wait_reasons + ["no_feasible_resource_window"]})
+                continue
+            if start > base:
+                for resource_id in requirements:
+                    resource_start = self.earliest_on_resource(resource_id, base, duration, requirements, calendars, scheduled)
+                    if resource_start is not None and resource_start > base:
+                        wait_reasons.append("resource_calendar_or_capacity:" + resource_id)
+            end = start + duration
+            end_times[step_id] = end
+            for resource_id, units in requirements.items():
+                if duration > 0:
+                    scheduled[resource_id].append([start, end, units, step_id])
+                    scheduled[resource_id].sort()
+            self.schedule_rows.append({"version_id": self.version_id, "step_id": step_id, "start_hours": start,
+                                       "end_hours": end, "duration_hours": duration, "release_hours": release,
+                                       "predecessors": predecessors, "resources": requirements,
+                                       "wait_reasons": wait_reasons})
+        if all(row["end_hours"] is not None for row in self.schedule_rows):
+            self.makespan = max((row["end_hours"] for row in self.schedule_rows), default=Decimal("0"))
+            self.schedule_status = "unknown" if unknown else "scheduled"
+        else:
+            self.schedule_status = "unknown" if unknown and not any(
+                issue["code"] == "resource_window_infeasible" for issue in self.issues) else "infeasible"
+        deadline = self.engine.deadline_for(self.raw)
+        if deadline is not None and self.makespan is not None:
+            self.deadline_slack = deadline - self.makespan
+            if self.deadline_slack < 0:
+                self.issue("deadline_missed", "Scheduled makespan exceeds deadline by " + str(-self.deadline_slack) + " hours.", hard=True,
+                           action="Change actual releases/resources or the authorized deadline, then rerun the schedule.",
+                           owner="study_manager", acceptance="Recalculated deadline_slack_hours is nonnegative.", due_hours=deadline)
+        self.calculations["schedule"] = self.schedule_rows
+        self.calculations["makespan_hours"] = self.makespan
+        self.calculations["deadline_slack_hours"] = self.deadline_slack
+
+    def audit_manual_corrections(self):
+        corrections = self.raw.get("corrections", [])
+        if not isinstance(corrections, list):
+            raise AuditError(self.version_id + ".corrections must be a list")
+        for index, correction in enumerate(corrections):
+            context = "%s.corrections[%d]" % (self.version_id, index)
+            for key in ("action", "owner", "acceptance_criterion", "due_hours"):
+                if key not in correction:
+                    raise AuditError(context + " missing " + key)
+            self.issues.append({"code": correction.get("code", "manual_condition"),
+                                "severity": correction.get("severity", "condition"),
+                                "message": correction.get("message", correction["action"]),
+                                "action": correction["action"], "owner": correction["owner"],
+                                "acceptance_criterion": correction["acceptance_criterion"],
+                                "due_hours": correction["due_hours"]})
+
+
+class AuditEngine:
+    def __init__(self, case, review):
+        if not isinstance(case, dict) or not isinstance(review, dict):
+            raise AuditError("case and review must be JSON objects")
+        if case.get("case_id") != review.get("case_id"):
+            raise AuditError("case_id mismatch between case and normalized review")
+        self.case, self.review = case, review
+        for key in ("sources", "uncertainty", "change_record"):
+            if not isinstance(review.get(key, []), list):
+                raise AuditError("normalized review." + key + " must be a list")
+        if not isinstance(case.get("units", {}), dict) or not isinstance(review.get("units", {}), dict):
+            raise AuditError("case.units and review.units must be objects")
+        self.units = dict(case.get("units", {}))
+        for unit, dimension in review.get("units", {}).items():
+            if unit in self.units and self.units[unit] != dimension:
+                raise AuditError("conflicting unit declaration: " + unit)
+            self.units[unit] = dimension
+        if not self.units:
+            raise AuditError("normalized review must declare units as {symbol: dimension}")
+        if "hour" not in self.units:
+            raise AuditError("units must declare hour for duration/release/window fields")
+
+    def deadline_for(self, version):
+        value = version.get("deadline_hours", self.case.get("deadline_hours"))
+        deadline = decimal(value, "deadline_hours", allow_none=True)
+        if deadline is not None and deadline < 0:
+            raise AuditError("deadline_hours cannot be negative")
+        return deadline
+
+    def run(self):
+        raw_versions = self.review.get("versions")
+        if not isinstance(raw_versions, list) or not raw_versions:
+            raise AuditError("normalized review.versions must be a non-empty list")
+        assessments, calculations, schedule_rows = [], [], []
+        identifiers = set()
+        for index, raw in enumerate(raw_versions):
+            if not isinstance(raw, dict):
+                raise AuditError("versions[%d] must be an object" % index)
+            audit = VersionAudit(self, raw, index)
+            if audit.version_id in identifiers:
+                raise AuditError("duplicate version_id " + audit.version_id)
+            identifiers.add(audit.version_id)
+            assessment = audit.run()
+            assessments.append(assessment)
+            calculations.append(audit.calculations)
+            schedule_rows.extend(audit.schedule_rows)
+        expected_ids = None
+        for key in ("plans", "versions", "candidates", "candidate_plans", "plan_versions"):
+            roster = self.case.get(key)
+            if not isinstance(roster, list) or not roster:
+                continue
+            candidate_ids = []
+            for item in roster:
+                if isinstance(item, str) and item:
+                    candidate_ids.append(item)
+                elif isinstance(item, dict):
+                    identifier = next((item.get(field) for field in ("plan_id", "version_id", "id")
+                                       if isinstance(item.get(field), str) and item.get(field)), None)
+                    if identifier is None:
+                        candidate_ids = []
+                        break
+                    candidate_ids.append(identifier)
+                else:
+                    candidate_ids = []
+                    break
+            if candidate_ids:
+                expected_ids = candidate_ids
+                break
+        if expected_ids is not None and set(expected_ids) != identifiers:
+            raise AuditError("normalized version roster differs from case: expected %s, got %s" %
+                             (expected_ids, sorted(identifiers)))
+        # Overall feasibility is the best version, never a numeric score.
+        overall = min((item["feasibility"] for item in assessments),
+                      key=lambda status: FEASIBILITY_RANK[status])
+        comparison = compare_versions(self.case, assessments)
+        selected = comparison["selected_version"] if comparison else None
+        return assessments, calculations, schedule_rows, overall, comparison, selected
+
+
+def compare_versions(case, assessments):
+    if not case.get("compare_versions", False):
+        return None
+    default = ["feasibility", "hard_failures", "deadline_slack", "cost", "version_id"]
+    priority = case.get("comparison_priority", default)
+    if not isinstance(priority, list) or not priority:
+        raise AuditError("comparison_priority must be a non-empty list")
+    rules = []
+    for item in priority:
+        if isinstance(item, str):
+            field, direction = item, None
+        elif isinstance(item, dict):
+            field, direction = item.get("field"), item.get("direction")
+        else:
+            raise AuditError("invalid comparison priority")
+        if field not in default:
+            raise AuditError("unsupported comparison field " + str(field))
+        if direction is None:
+            direction = "desc" if field == "deadline_slack" else "asc"
+        if direction not in ("asc", "desc"):
+            raise AuditError("comparison direction must be asc/desc")
+        rules.append((field, direction))
+
+    def value(assessment, field):
+        if field == "feasibility":
+            return FEASIBILITY_RANK[assessment["feasibility"]]
+        if field == "hard_failures":
+            return assessment["hard_failure_count"]
+        if field == "deadline_slack":
+            return assessment["deadline_slack_hours"]
+        if field == "cost":
+            return assessment["total_cost"]
+        return assessment["version_id"]
+
+    def compare(left, right):
+        for field, direction in rules:
+            a, b = value(left, field), value(right, field)
+            if a is None or b is None:
+                if a is None and b is None:
+                    continue
+                return 1 if a is None else -1  # unknown always last
+            if a != b:
+                result = -1 if a < b else 1
+                return result if direction == "asc" else -result
+        return 0
+
+    ordered = list(assessments)
+    # Stable insertion sort avoids functools.cmp_to_key and is deterministic.
+    for index in range(1, len(ordered)):
+        item = ordered[index]
+        position = index
+        while position > 0 and compare(item, ordered[position - 1]) < 0:
+            ordered[position] = ordered[position - 1]
+            position -= 1
+        ordered[position] = item
+    best = ordered[0]
+    startable = best["feasibility"] in ("feasible", "conditionally_feasible")
+    note = "Transparent lexicographic ordering; unknown values last; not a subjective score or global optimization proof."
+    if not startable:
+        note += " No version is recommended for start because every version is infeasible or undetermined."
+    return {"priority": [{"field": field, "direction": direction} for field, direction in rules],
+            "ordered_versions": [item["version_id"] for item in ordered],
+            "selected_version": best["version_id"] if startable else None,
+            "note": note}
+
+
+def all_citations(review):
+    citations = []
+    for citation in review.get("sources", []):
+        require_citation(citation, "review.sources")
+        citations.append(citation)
+    for version in review.get("versions", []):
+        for citation in version.get("citations", []):
+            citations.append(citation)
+        qualitative = version.get("qualitative_review", {})
+        for category in CATEGORIES:
+            for entry in qualitative.get(category, []):
+                evidence = entry.get("evidence")
+                if isinstance(evidence, dict):
+                    citations.append(evidence)
+                elif isinstance(evidence, list):
+                    citations.extend(item for item in evidence if isinstance(item, dict))
+    unique, seen = [], set()
+    for citation in citations:
+        key = (citation["source"], citation["locator"], citation["quote"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(citation)
+    return unique
+
+
+def markdown_report(assessments, calculations, schedule_rows, comparison, selected, case_sources):
+    lines = ["# Resource feasibility report", "", "Quantitative passage is not scientific validation, ethics approval, or a supplier commitment.",
+             "The serial schedule is deterministic and nonpreemptive; it does not prove global optimality.", "",
+             "## Case-level retained citations", ""]
+    if not case_sources:
+        lines += ["No case-level citations supplied.", ""]
+    for citation in case_sources:
+        lines += ["- Source: " + citation["source"] + " | Locator: " + citation["locator"] +
+                  " | Quote: “" + citation["quote"] + "”"]
+    lines.append("")
+    if comparison:
+        selection = ("**" + str(selected) + "**" if selected is not None else
+                     "No version recommended for start; ordering is retained for diagnosis only")
+        lines += ["## Version comparison", "", "Selection by declared lexicographic rules: " + selection, "",
+                  "Order: " + " → ".join(comparison["ordered_versions"]), "", comparison["note"], ""]
+    for assessment, calculation in zip(assessments, calculations):
+        version = assessment["version_id"]
+        lines += ["## " + version, "", "**Feasibility: " + assessment["feasibility"] + "**", "",
+                  "- Makespan (hours): " + dec_text(assessment["makespan_hours"]),
+                  "- Deadline slack (hours): " + dec_text(assessment["deadline_slack_hours"]),
+                  "- Total cost: " + dec_text(assessment["total_cost"]) + " " + str(assessment.get("currency") or ""),
+                  "- Hard failures: " + str(assessment["hard_failure_count"]),
+                  "- Conditions/unknowns: " + str(assessment["condition_count"]), ""]
+        critical = calculation.get("critical_path", {})
+        lines += ["### DAG critical path versus actual calendar", "",
+                  "Theoretical critical path (hours): " + dec_text(critical.get("makespan_hours")) +
+                  "; path: " + " → ".join(critical.get("path", [])),
+                  "Actual scheduled makespan (hours): " + dec_text(assessment["makespan_hours"]) +
+                  ". The former excludes releases, bookings and capacity; any excess is calendar/resource delay.", ""]
+        lines += ["### Corrective conditions", ""]
+        if not assessment["issues"]:
+            lines += ["No unresolved condition was identified from the normalized inputs.", ""]
+        for issue in assessment["issues"]:
+            lines += ["- **" + issue["severity"] + " / " + issue["code"] + "**: " + issue["message"],
+                      "  - Action: " + str(issue["action"]), "  - Owner: " + str(issue["owner"]),
+                      "  - Acceptance: " + str(issue["acceptance_criterion"]),
+                      "  - Due hours: " + dec_text(issue["due_hours"])]
+        lines += ["", "### Retained citations", ""]
+        citations = list(calculation.get("citations", []))
+        for category in CATEGORIES:
+            for entry in calculation["qualitative_review"][category]:
+                evidence = entry.get("evidence")
+                if isinstance(evidence, dict):
+                    citations.append(evidence)
+                elif isinstance(evidence, list):
+                    citations.extend(item for item in evidence if isinstance(item, dict))
+        unique_citations, seen_citations = [], set()
+        for citation in citations:
+            key = (citation["source"], citation["locator"], citation["quote"])
+            if key not in seen_citations:
+                seen_citations.add(key)
+                unique_citations.append(citation)
+        if not unique_citations:
+            lines += ["No version-level citations supplied.", ""]
+        for citation in unique_citations:
+            lines += ["- Source: " + citation["source"] + " | Locator: " + citation["locator"] +
+                      " | Quote: “" + citation["quote"] + "”"]
+        lines.append("")
+    return "\n".join(lines)
+
+
+def markdown_ledger(calculations):
+    lines = ["# Resource ledger", "", "All arithmetic uses Decimal. Quantities are never silently converted between units.", ""]
+    for calc in calculations:
+        lines += ["## " + calc["version_id"], "", "### Parameters", "",
+                  "| Parameter | Proposed | Allowed | Min | Max | Result |", "|---|---:|---|---:|---:|---|"]
+        for row in calc["parameters"]["values"]:
+            result = ", ".join(row["violations"]) if row["violations"] else "pass"
+            lines.append("| %s | %s %s | %s | %s | %s | %s |" % (
+                row["name"], dec_text(row["proposed_value"]), row["unit"],
+                dec_text(row["allowed"]), dec_text(row["lower"]), dec_text(row["upper"]), result))
+        lines += ["", "### Materials", "", "| Material | Demand | On hand | External | Demand−available | Purchase | Unavailable | Gap before purchase | Gap after purchase |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for row in calc["materials"]:
+            unit = row["unit"] or ""
+            lines.append("| %s | %s %s | %s | %s | %s | %s | %s | %s | %s |" % (
+                row["id"], dec_text(row["demand"]), unit, dec_text(row["on_hand"]), dec_text(row["external"]),
+                dec_text(row["demand_minus_available"]), dec_text(row["purchase"]), dec_text(row["unavailable"]),
+                dec_text(row["gap_before_purchase"]), dec_text(row["gap_after_purchase"])))
+        lines += ["", "### Samples and consumables", "", "| Group | Base samples | Required after reserve | Consumable required | Sample gap | Consumable gap |",
+                  "|---|---:|---:|---:|---:|---:|"]
+        for row in calc["samples"]:
+            lines.append("| %s | %s | %s %s | %s %s | %s | %s %s |" % (
+                row["id"], dec_text(row["base_samples"]), dec_text(row["required_samples_ceiling"]), row["sample_unit"],
+                dec_text(row["consumable_required"]), row["usage_unit"] or "", dec_text(row["sample_gap"]),
+                dec_text(row["consumable_gap"]), row["usage_unit"] or ""))
+        lines += ["", "### Resource states and calendars", "", "| Resource | Kind | Model | State | Capacity | Availability hours | Booked hours |",
+                  "|---|---|---|---|---:|---|---|"]
+        for row in calc["resources"]:
+            lines.append("| %s | %s | %s | %s | %s | %s | %s |" % (
+                row["id"], str(row["kind"]), str(row["model"]), row["status"], row["capacity"],
+                dec_text(row["availability_windows"]), dec_text(row["booked_intervals"])))
+        lines += ["", "### Equipment capability comparisons", "", "| Resource | Capability | Required | Actual | Model match | Result |",
+                  "|---|---|---:|---:|---|---|"]
+        for row in calc["equipment_requirements"]:
+            lines.append("| %s | %s | %s %s %s | %s %s | %s | %s |" % (
+                row["resource_id"], row["capability"], row["comparison"], dec_text(row["required_value"]), row["unit"],
+                dec_text(row["actual_value"]), row["actual_unit"] or "unknown", str(row["model_match"]), str(row["passed"])))
+        cost = calc["costs"]
+        lines += ["", "### Cost recomputation", "", "| Line | Quantity × unit price + fixed | Total |", "|---|---:|---:|"]
+        for row in cost["lines"]:
+            lines.append("| %s | %s × %s + %s %s | %s |" % (
+                row["id"], dec_text(row["quantity"]), dec_text(row["unit_price"]), dec_text(row["fixed_cost"]),
+                row["currency"], dec_text(row["line_total"])))
+        lines += ["", "Complete total: " + dec_text(cost["total"]) + " " + str(cost["currency"] or "") +
+                  "; budget: " + dec_text(cost["budget"]) + "; remaining: " + dec_text(cost["budget_remaining"]), ""]
+    return "\n".join(lines)
+
+
+def write_schedule(path, rows):
+    fields = ["version_id", "step_id", "start_hours", "end_hours", "duration_hours", "release_hours",
+              "predecessors", "resources", "wait_reasons"]
+    with Path(path).open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        for row in rows:
+            output = dict(row)
+            output["predecessors"] = ";".join(row["predecessors"])
+            output["resources"] = ";".join("%s:%s" % (key, value) for key, value in sorted(row["resources"].items()))
+            output["wait_reasons"] = ";".join(row["wait_reasons"])
+            for key in ("start_hours", "end_hours", "duration_hours", "release_hours"):
+                output[key] = dec_text(output[key])
+            writer.writerow(output)
+
+
+def contract_json_value(value):
+    """Preserve contract JSON types; Decimal is used for parsing/arithmetic, never float summation."""
+    if isinstance(value, Decimal):
+        return int(value) if value == value.to_integral_value() else float(value)
+    if isinstance(value, list):
+        return [contract_json_value(item) for item in value]
+    if isinstance(value, dict):
+        return {key: contract_json_value(item) for key, item in value.items()}
+    return value
+
+
+def finalize_result(case, review, assessments, overall, comparison, selected, sources):
+    result = base_result(case)
+    fields, order = contract_fields(case.get("output_contract"))
+    supplied = review.get("contract_results", {})
+    if not isinstance(supplied, dict):
+        raise AuditError("normalized review.contract_results must be an object")
+    common = {
+        "case_id": case["case_id"], "feasibility": overall, "version_assessments": assessments,
+        "versions": assessments, "selected_version": selected, "recommendation": selected,
+        "comparison": comparison,
+    }
+    missing = []
+    for name in order:
+        if name in supplied:
+            value = supplied[name]
+        elif name in common:
+            value = common[name]
+        else:
+            value = None
+        if value is None:
+            missing.append(name)
+        check_json_type(value, fields[name].get("type"), "contract_results." + name)
+        if name in supplied:
+            value = contract_json_value(value)
+        result[name] = value
+        result["contract_results"][name] = value
+    result.update({
+        "case_id": case["case_id"], "status": "partial" if missing else "success",
+        "feasibility": overall, "version_assessments": assessments,
+        "selected_version": selected, "comparison": comparison, "sources": sources,
+        "uncertainty": review.get("uncertainty", []),
+        "change_record": review.get("change_record", []) + [
+            {"action": "finalize", "detail": "Resource arithmetic, qualitative completeness and deterministic schedule finalized."}],
+        "artifacts": ["resource_ledger.md", "schedule.csv", "calculations.json", "feasibility_report.md"],
+        "missing_contract_fields": missing,
+    })
+    if missing:
+        result["uncertainty"] = list(result["uncertainty"]) + ["Missing contract fields retained as null: " + ", ".join(missing)]
+    return result
+
+
+def command_finalize(args):
+    case = load_json(args.case)
+    review = load_json(args.review)
+    output = Path(args.output_dir)
+    output.mkdir(parents=True, exist_ok=True)
+    if not (output / "result.json").exists():
+        write_json(output / "result.json", base_result(case))
+    engine = AuditEngine(case, review)
+    assessments, calculations, schedule_rows, overall, comparison, selected = engine.run()
+    sources = all_citations(review)
+    write_json(output / "calculations.json", {"case_id": case["case_id"], "units": engine.units,
+                                             "versions": calculations, "comparison": comparison})
+    write_schedule(output / "schedule.csv", schedule_rows)
+    (output / "resource_ledger.md").write_text(markdown_ledger(calculations), encoding="utf-8")
+    (output / "feasibility_report.md").write_text(
+        markdown_report(assessments, calculations, schedule_rows, comparison, selected, review.get("sources", [])),
+        encoding="utf-8")
+    result = finalize_result(case, review, assessments, overall, comparison, selected, sources)
+    write_json(output / "result.json", result)
+    print("finalized %d versions; run status=%s; best feasibility=%s" % (len(assessments), result["status"], overall))
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(description=__doc__)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    for name in ("init", "finalize"):
+        sub = subparsers.add_parser(name)
+        sub.add_argument("--case", required=True)
+        sub.add_argument("--output-dir", required=True)
+        if name == "finalize":
+            sub.add_argument("--review", required=True)
+    return parser
+
+
+def main():
+    parser = build_parser()
+    args = parser.parse_args()
+    try:
+        if args.command == "init":
+            command_init(args)
+        else:
+            command_finalize(args)
+    except (AuditError, OSError, KeyError, TypeError, AttributeError, ArithmeticError) as exc:
+        try:
+            output = Path(args.output_dir)
+            output.mkdir(parents=True, exist_ok=True)
+            existing = output / "result.json"
+            if existing.exists():
+                result = load_json(existing)
+            else:
+                case = load_json(args.case)
+                result = base_result(case)
+            result["status"] = "partial"
+            result["error"] = str(exc)
+            result["uncertainty"] = list(result.get("uncertainty", [])) + ["Finalization failed; outputs are not a completed audit."]
+            write_json(existing, result)
+        except Exception:
+            pass
+        print("resource_audit error: " + str(exc), file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

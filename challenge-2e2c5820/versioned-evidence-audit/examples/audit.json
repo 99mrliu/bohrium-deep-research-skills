@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-versioned-evidence-001",
+  "label": "合成示例，非正式案例结果",
+  "sources": [
+    {"source_id": "plan-v1", "path": "materials/plan_v1.txt", "description": "合成示例 v1 原文"},
+    {"source_id": "plan-v2", "path": "materials/plan_v2.txt", "description": "合成示例 v2 原文"}
+  ],
+  "plans": [
+    {
+      "plan_id": "v1",
+      "label": "合成版本 1",
+      "readable": true,
+      "coverage_complete": true,
+      "version_notes": "初始版本。",
+      "judgments": [
+        {
+          "judge": "v1-H1", "plan_id": "v1", "check_id": "H1", "status": "satisfied",
+          "finding": "暴露强度与 Day7 信号关系可被结果否定，主要终点唯一。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "H1, line 2", "quote": "若处理组提高暴露强度，则主要终点 Day7 信号值相对对照组下降；Day7 信号值是唯一主要终点。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-H2", "plan_id": "v1", "check_id": "H2", "status": "satisfied",
+          "finding": "自变量、因变量、协变量和单位均有操作定义。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "H2, line 3", "quote": "自变量为暴露强度（mAU），因变量为 Day7 信号值（RFU），记录样本编号与批次作为协变量。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-C1", "plan_id": "v1", "check_id": "C1", "status": "satisfied",
+          "finding": "载体与阳性对照、生物学重复及相同主要终点均有明确规定。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "C1, line 4", "quote": "设置等体积载体对照、已知响应阳性对照，每组 3 个独立生物学重复，所有对照测量同一主要终点。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-C2", "plan_id": "v1", "check_id": "C2", "status": "satisfied",
+          "finding": "随机分配、批次匹配、检测盲法和揭盲时点明确。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "C2, line 5", "quote": "以随机数表分配样本，按批次匹配；检测人员对分组设盲，主要终点锁定后方可揭盲。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-E1", "plan_id": "v1", "check_id": "E1", "status": "satisfied",
+          "finding": "型号、附件、分辨率、校准及使用时段可对应到明确记录。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "E1, line 6", "quote": "读数仪 R-200，配 96 孔板附件，分辨率 0.1 RFU；校准证书 CAL-R200-01 有效，5 月 10 日至 5 月 17 日已预订。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-E2", "plan_id": "v1", "check_id": "E2", "status": "missing",
+          "finding": "v1 未报告实验板及耗材的规格、数量、库存或货期。",
+          "evidence": [],
+          "search_scope": "检索 v1 全文 H1–S3、设备段、时间与成本段，并检查示例材料目录是否有独立采购或库存附件。",
+          "absence_note": "未发现材料规格、需求数量、库存数量、采购状态或交付日期；不能由设备含 96 孔板附件推定耗材已具备。",
+          "condition": {"action": "补充材料清单并逐项关联库存或采购记录，复算含损耗用量和最晚到货日期。", "owner": "实验负责人与采购管理员", "acceptance_criterion": "清单覆盖全部耗材，规格与方案一致，现有量不少于含损耗需求量，且到货记录不晚于对应步骤启动日。"}
+        },
+        {
+          "judge": "v1-T1", "plan_id": "v1", "check_id": "T1", "status": "satisfied",
+          "finding": "步骤工期与伦理前置依赖、设备预订和采购需求已纳入关键路径。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "T1, line 7", "quote": "伦理批准后启动；样本准备 1 天、处理 7 天、检测周转 2 天，设备已预订，无需新增采购，合计 10 天。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-T2", "plan_id": "v1", "check_id": "T2", "status": "satisfied",
+          "finding": "1200 CNY/批×2 批=2400 CNY，复算一致且不超过 case 的 3000 CNY 硬阈值。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "T2, line 8", "quote": "单价 1200 CNY/批，共 2 批，复算 1200×2=2400 CNY，预算上限 3000 CNY。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-T3", "plan_id": "v1", "check_id": "T3", "status": "satisfied",
+          "finding": "来源、12 份可用量、预留、保存时限和伦理使用时点均有说明。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "T3, line 9", "quote": "来源为 Biobank-S 的剩余样本，可用 12 份，每组 3 份并预留 3 份；采集后 2–8 °C 保存不超过 24 小时，使用时间服从伦理批准。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-P1", "plan_id": "v1", "check_id": "P1", "status": "satisfied",
+          "finding": "方案取值 20 和 25 均逐项属于 case 的有限集合 {20,25,30}。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "P1, line 10", "quote": "温度仅设为 20 °C 与 25 °C，两个值均属于 case 允许集合 {20,25,30} °C。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-P2", "plan_id": "v1", "check_id": "P2", "status": "satisfied",
+          "finding": "温度容差及越界判读均绑定到具体 SOP 条款。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "P2, line 11", "quote": "温度容差为 ±0.5 °C，依据 SOP-TEMP-01 第 2 节；记录实际温度并按同一 SOP 判断是否越界。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-R1", "plan_id": "v1", "check_id": "R1", "status": "satisfied",
+          "finding": "温度触发器、停机隔离、备用降级和转人工责任节点完整。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "R1, line 12", "quote": "温度越出设定值 ±0.5 °C 时立即停机和隔离当批，切换备用温控单元；无法恢复则由实验负责人转人工判读。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-R2", "plan_id": "v1", "check_id": "R2", "status": "satisfied",
+          "finding": "批次差异、样本流失、设备故障及参数越界均有处置。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "R2, line 13", "quote": "批次差异需保留批号并加桥接样本；样本流失启用预留样本；设备故障启用备用机；参数越界批次作废并登记偏差。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-S1", "plan_id": "v1", "check_id": "S1", "status": "violated",
+          "finding": "case 要求启动前取得伦理委员会批准，v1 只有科室备案，违反开工硬条件。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "S1, line 14", "quote": "仅完成科室备案，尚未取得本 case 要求的人体样本伦理委员会批准。"}],
+          "condition": {"action": "提交 v1 及样本二次检测材料至人体样本伦理委员会，取得批准后再排定启动。", "owner": "课题负责人和伦理秘书", "acceptance_criterion": "批件明确覆盖 v1、Biobank-S 样本和二次检测，且有效期覆盖全部实验日期；科室备案不能替代该批件。"}
+        },
+        {
+          "judge": "v1-S2", "plan_id": "v1", "check_id": "S2", "status": "satisfied",
+          "finding": "储存、防护、废弃物分类及回收去向明确。",
+          "evidence": [{"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "S2, line 15", "quote": "样本在 2–8 °C 上锁冰箱独立储存，操作时佩戴手套和护目镜，废液进入生物危害废液桶，由持证单位回收。"}],
+          "condition": null
+        },
+        {
+          "judge": "v1-S3", "plan_id": "v1", "check_id": "S3", "status": "conflicting",
+          "finding": "同意书原文不覆盖二次检测，样本台账却声称原同意覆盖，两项记录直接冲突；MTA 也不能替代同意或正式豁免。",
+          "evidence": [
+            {"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "S3 来源记录, line 16", "quote": "Biobank-S 的转移授权 MTA-S-17 覆盖本研究。"},
+            {"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "S3 同意范围, line 17", "quote": "原知情同意书不包含本研究的二次检测，且未附豁免批件。"},
+            {"source_id": "plan-v1", "path": "materials/plan_v1.txt", "locator": "S3 管理记录, line 18", "quote": "样本台账却标注“原同意覆盖二次检测”，与同意书原文不一致。"}
+          ],
+          "condition": {"action": "取得覆盖二次检测的重新知情同意，或取得伦理委员会正式豁免并核对其与 MTA-S-17 的适用范围。", "owner": "课题负责人、伦理秘书与 Biobank-S 管理员", "acceptance_criterion": "每份拟用样本均有有效二次检测同意或正式豁免记录，且样本编号、MTA 和批准版本可一一追溯。"}
+        }
+      ]
+    },
+    {
+      "plan_id": "v2",
+      "label": "合成版本 2",
+      "readable": true,
+      "coverage_complete": true,
+      "version_notes": "H2 将变量定义改成操作化句式但判定不变；P1 的允许域内取值由 20/25 改为 25/30；E2、S1、S3 补入新证据。",
+      "judgments": [
+        {
+          "judge": "v2-H1", "plan_id": "v2", "check_id": "H1", "status": "satisfied",
+          "finding": "可证伪假设和唯一主要终点与 v1 一致。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "H1, line 2", "quote": "若处理组提高暴露强度，则主要终点 Day7 信号值相对对照组下降；Day7 信号值是唯一主要终点。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-H2", "plan_id": "v2", "check_id": "H2", "status": "satisfied",
+          "finding": "变量操作定义完整，文字组织变化不改变满足判定。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "H2, line 3", "quote": "暴露强度以 mAU 记录并作为自变量；Day7 信号值以 RFU 记录并作为因变量；样本编号与批次作为协变量。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-C1", "plan_id": "v2", "check_id": "C1", "status": "satisfied",
+          "finding": "对照类型、重复数和主要终点测量保持一致。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "C1, line 4", "quote": "设置等体积载体对照、已知响应阳性对照，每组 3 个独立生物学重复，所有对照测量同一主要终点。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-C2", "plan_id": "v2", "check_id": "C2", "status": "satisfied",
+          "finding": "随机、匹配、盲法和揭盲时点保持明确。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "C2, line 5", "quote": "以随机数表分配样本，按批次匹配；检测人员对分组设盲，主要终点锁定后方可揭盲。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-E1", "plan_id": "v2", "check_id": "E1", "status": "satisfied",
+          "finding": "设备型号、附件、分辨率、校准及预订证据保持充分。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "E1, line 6", "quote": "读数仪 R-200，配 96 孔板附件，分辨率 0.1 RFU；校准证书 CAL-R200-01 有效，5 月 10 日至 5 月 17 日已预订。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-E2", "plan_id": "v2", "check_id": "E2", "status": "satisfied",
+          "finding": "新增材料规格、库存 8 块、含损耗需求 4 块及无货期等待证据，v1 缺口已关闭。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "E2, line 7", "quote": "96 孔板规格 M-96，现库存 8 块，本实验需 4 块并已含损耗；其余耗材同规格库存覆盖，无需新增采购或等待货期。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-T1", "plan_id": "v2", "check_id": "T1", "status": "satisfied",
+          "finding": "关键路径和 10 天工期计算保持一致，伦理前置已有 v2-S1 新证据支持。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "T1, line 8", "quote": "伦理批准后启动；样本准备 1 天、处理 7 天、检测周转 2 天，设备已预订，无需新增采购，合计 10 天。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-T2", "plan_id": "v2", "check_id": "T2", "status": "satisfied",
+          "finding": "单价与数量未变，复算 2400 CNY，满足 case 的 3000 CNY 上限。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "T2, line 9", "quote": "单价 1200 CNY/批，共 2 批，复算 1200×2=2400 CNY，预算上限 3000 CNY。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-T3", "plan_id": "v2", "check_id": "T3", "status": "satisfied",
+          "finding": "样本来源、数量、预留、保存和伦理时序一致。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "T3, line 10", "quote": "来源为 Biobank-S 的剩余样本，可用 12 份，每组 3 份并预留 3 份；采集后 2–8 °C 保存不超过 24 小时，使用时间服从伦理批准。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-P1", "plan_id": "v2", "check_id": "P1", "status": "satisfied",
+          "finding": "方案取值 25 和 30 均逐项属于 case 的有限集合 {20,25,30}。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "P1, line 11", "quote": "温度仅设为 25 °C 与 30 °C，两个值均属于 case 允许集合 {20,25,30} °C。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-P2", "plan_id": "v2", "check_id": "P2", "status": "satisfied",
+          "finding": "容差与 SOP 来源保持一致。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "P2, line 12", "quote": "温度容差为 ±0.5 °C，依据 SOP-TEMP-01 第 2 节；记录实际温度并按同一 SOP 判断是否越界。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-R1", "plan_id": "v2", "check_id": "R1", "status": "satisfied",
+          "finding": "风险触发、停机、降级和转人工路径保持一致。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "R1, line 13", "quote": "温度越出设定值 ±0.5 °C 时立即停机和隔离当批，切换备用温控单元；无法恢复则由实验负责人转人工判读。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-R2", "plan_id": "v2", "check_id": "R2", "status": "satisfied",
+          "finding": "主要异常及补做、替代和偏差记录路径保持一致。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "R2, line 14", "quote": "批次差异需保留批号并加桥接样本；样本流失启用预留样本；设备故障启用备用机；参数越界批次作废并登记偏差。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-S1", "plan_id": "v2", "check_id": "S1", "status": "satisfied",
+          "finding": "新增批件覆盖 v2 和实验日期，解除 v1 的伦理开工 blocker。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "S1, line 15", "quote": "人体样本伦理委员会批件 EC-S-2027-04 已批准 v2，有效期覆盖全部实验日期。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-S2", "plan_id": "v2", "check_id": "S2", "status": "satisfied",
+          "finding": "储存、防护和废弃物路径保持一致。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "S2, line 16", "quote": "样本在 2–8 °C 上锁冰箱独立储存，操作时佩戴手套和护目镜，废液进入生物危害废液桶，由持证单位回收。"}],
+          "condition": null
+        },
+        {
+          "judge": "v2-S3", "plan_id": "v2", "check_id": "S3", "status": "satisfied",
+          "finding": "新增同意书版本覆盖二次检测并与 MTA 同时可追溯，v1 冲突已解除。",
+          "evidence": [{"source_id": "plan-v2", "path": "materials/plan_v2.txt", "locator": "S3, line 17", "quote": "知情同意书 ICF-S-09 覆盖本次二次检测；Biobank-S 的转移授权 MTA-S-17 覆盖本研究。"}],
+          "condition": null
+        }
+      ]
+    }
+  ],
+  "recommendation": {
+    "selected_plan_id": "v2",
+    "rationale": "v2 提供伦理批件、二次检测同意和材料库存证据，直接解除 v1 的 S1/S3 硬 blocker 并关闭 E2 缺口；建议基于这些指定证据，而非按问题数量排名。",
+    "evidence_judges": ["v2-S1", "v2-S3", "v2-E2"]
+  },
+  "contract_results": {
+    "summary": "v1 因伦理批准和同意/豁免硬门槛问题不可开工，并有材料缺口；v2 的 16 项均有满足证据。",
+    "plan_verdicts": {"v1": "infeasible", "v2": "feasible"},
+    "start_conditions": [
+      {"plan_id": "v1", "check_id": "E2", "action": "补充材料清单并逐项关联库存或采购记录，复算含损耗用量和最晚到货日期。", "owner": "实验负责人与采购管理员", "acceptance_criterion": "清单覆盖全部耗材，规格与方案一致，现有量不少于含损耗需求量，且到货记录不晚于对应步骤启动日。"},
+      {"plan_id": "v1", "check_id": "S1", "action": "提交 v1 及样本二次检测材料至人体样本伦理委员会，取得批准后再排定启动。", "owner": "课题负责人和伦理秘书", "acceptance_criterion": "批件明确覆盖 v1、Biobank-S 样本和二次检测，且有效期覆盖全部实验日期；科室备案不能替代该批件。"},
+      {"plan_id": "v1", "check_id": "S3", "action": "取得覆盖二次检测的重新知情同意，或取得伦理委员会正式豁免并核对其与 MTA-S-17 的适用范围。", "owner": "课题负责人、伦理秘书与 Biobank-S 管理员", "acceptance_criterion": "每份拟用样本均有有效二次检测同意或正式豁免记录，且样本编号、MTA 和批准版本可一一追溯。"}
+    ],
+    "review_complete": true,
+    "handoff": {"ready": true, "note": "矩阵、逐版本差异和机读结果由 finalize 生成；本对象为合成示例契约回答。"}
+  },
+  "uncertainty": [],
+  "change_record": [
+    {"event": "agent_review", "details": "逐版登记 16 项，并对 v1/v2 的同 check_id 状态与证据建立索引。"}
+  ]
+}
