@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "case_id": "SYNTH-ECG-001",
+  "created_at": "2026-01-01T00:00:00Z",
+  "task_analysis": {
+    "registration_complete": true,
+    "task_sha256": "d9a7fa9efb991672957459786c6dcfc82830966fac9652799a0c67b06b1be703",
+    "registration_notes": "逐句登记六条论文审查要求和一条交付覆盖要求；首句仅限定证据范围与不复算边界。",
+    "unmapped_task_points": []
+  },
+  "output_contract": {
+    "status": "string",
+    "summary": "string",
+    "severity_gate": "string",
+    "requirements": "array",
+    "findings": "array",
+    "missing_materials": "array",
+    "limitations": "array",
+    "recommendations": "array",
+    "sources": "array",
+    "audit_metadata": "object"
+  },
+  "sources": [
+    {
+      "document": "task.md",
+      "role": "task",
+      "extraction_status": "extracted",
+      "sha256": "d9a7fa9efb991672957459786c6dcfc82830966fac9652799a0c67b06b1be703",
+      "characters": 275,
+      "lines": 10,
+      "extraction_path": "extracted/task.md"
+    },
+    {
+      "document": "manuscript.md",
+      "role": "source",
+      "extraction_status": "extracted",
+      "sha256": "edcf1961a7e4a766a142fc8f428219d524ff273fe2812513b2d9c654e08b9862",
+      "characters": 300,
+      "lines": 20,
+      "extraction_path": "extracted/manuscript.md"
+    }
+  ],
+  "initialization_errors": [],
+  "requirements": [
+    {
+      "requirement_id": "R-001",
+      "requirement": "确认研究设计、研究场所和纳入人群是否明确。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第1条审查要求"},
+      "source_quote": "确认研究设计、研究场所和纳入人群是否明确。",
+      "applicability": "applicable",
+      "rationale": "任务独立要求，检查设计、场所和人群三项。"
+    },
+    {
+      "requirement_id": "R-002",
+      "requirement": "审查随机化、分配隐藏及方案可核实性；方案未提供时必须降级。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第2条审查要求"},
+      "source_quote": "审查随机化、分配隐藏及方案可核实性；方案未提供时必须降级。",
+      "applicability": "applicable",
+      "rationale": "随机试验适用，且任务明确要求缺方案降级。"
+    },
+    {
+      "requirement_id": "R-003",
+      "requirement": "检查主要结局的操作性定义、测量工具和评估时点。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第3条审查要求"},
+      "source_quote": "检查主要结局的操作性定义、测量工具和评估时点。",
+      "applicability": "applicable",
+      "rationale": "主要结局报告完整性检查。"
+    },
+    {
+      "requirement_id": "R-004",
+      "requirement": "检查样本量估计是否报告主要结局、预期效应、变异、显著性水平、把握度及失访考虑，不要重新计算样本量。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第4条审查要求"},
+      "source_quote": "检查样本量估计是否报告主要结局、预期效应、变异、显著性水平、把握度及失访考虑，不要重新计算样本量。",
+      "applicability": "applicable",
+      "rationale": "只审查报告要素，不执行数值复算。"
+    },
+    {
+      "requirement_id": "R-005",
+      "requirement": "检查结果是否报告各组分析分母、效应估计和置信区间，并审查统计学意义解释。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第5条审查要求"},
+      "source_quote": "检查结果是否报告各组分析分母、效应估计和置信区间，并审查统计学意义解释。",
+      "applicability": "applicable",
+      "rationale": "结果报告与解释检查，不验证数值。"
+    },
+    {
+      "requirement_id": "R-006",
+      "requirement": "检查引用能否支持安全性主张，以及结论是否越过研究人群和设计边界。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第6条审查要求"},
+      "source_quote": "检查引用能否支持安全性主张，以及结论是否越过研究人群和设计边界。",
+      "applicability": "applicable",
+      "rationale": "引用支撑与论证边界两个相关子项。"
+    },
+    {
+      "requirement_id": "R-007",
+      "requirement": "输出每条要求的检查状态、实际证据和关联 finding，并明确缺失材料。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "交付要求"},
+      "source_quote": "输出每条要求的检查状态、实际证据和关联 finding，并明确缺失材料。",
+      "applicability": "applicable",
+      "rationale": "由结构化矩阵和 finalize 双向校验共同检查。"
+    }
+  ]
+}

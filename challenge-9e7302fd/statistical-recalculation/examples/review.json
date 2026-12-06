@@ -1,0 +1,120 @@
+{
+  "status": "complete",
+  "summary": "合成示例检出主要推断与数值一致性问题：治疗效应未以组间变化差估计，组内配对 p 值无法复算；样本量取整和图1标称值亦不一致。以下为流程演示，不是正式案例结论。",
+  "findings": [
+    {
+      "id": "F001",
+      "facet": "result_reporting",
+      "category": "factual_error",
+      "severity": "major",
+      "source_file": "manuscript.md",
+      "location": "结果，干预组配对分析",
+      "original_text": "干预组的平均变化差为 -8.0 mmHg，个体内差值 SD=12.0 mmHg，n=34，配对 t 检验报告 p=0.031，95% CI [-12.1, -3.9]。",
+      "claim": "所报配对 t 检验 p=0.031 与同句给出的均值差、差值 SD 和 n 不自洽。",
+      "evidence": "S001 按双侧配对 t 检验复算，df=33，p 约为 0.00046，超过 0.0005 的绝对容差；同句 CI 在 0.1 mmHg 容差内与复算一致，支持 p 值需专项核对。",
+      "revision": "回查原统计分析输出，报告正确的 t 值、df、精确 p 值，并确认 CI 与检验对应同一分析。",
+      "status": "confirmed",
+      "computation_ids": ["S001"]
+    },
+    {
+      "id": "F002",
+      "facet": "statistical_method",
+      "category": "evidence_insufficient",
+      "severity": "major",
+      "source_file": "manuscript.md",
+      "location": "方法，统计分析；讨论",
+      "original_text": "对每组基线与 12 周测量进行配对 t 检验，报告组内 p 值；未描述缺失值处理，也未报告组间变化差的回归模型。",
+      "claim": "组内配对检验不能直接估计随机试验的组间治疗效应，现有报告不足以支持干预优于对照的结论。",
+      "evidence": "平行随机试验的比较目标是两组变化差；干预组显著而对照组信息不足并不等价于组间差异显著。",
+      "revision": "报告两组变化差及其 95% CI 和双侧 p 值，说明调整变量与分析集；如采用 ANCOVA，应以 12 周值为结局并调整基线。",
+      "status": "confirmed",
+      "computation_ids": []
+    },
+    {
+      "id": "F003",
+      "facet": "sample_size",
+      "category": "factual_error",
+      "severity": "minor",
+      "source_file": "manuscript.md",
+      "location": "方法，样本量",
+      "original_text": "样本量按双侧 alpha=0.05、power=0.80、组间均值差 8 mmHg、共同 SD 12 mmHg、1:1 分配估算，得每组 34 例，未考虑失访。",
+      "claim": "按所列正态近似参数，样本量结果每组 34 例与复算的 36 例不一致。",
+      "evidence": "S002 使用双侧 0.05、80% 把握度和共同 SD 的常规两独立均值公式，向上取整为每组 36 例；该判断仅限这一明示公式。",
+      "revision": "给出样本量软件和公式，核对取整过程；若采用其他方法，说明方法差异及参数。",
+      "status": "confirmed",
+      "computation_ids": ["S002"]
+    },
+    {
+      "id": "F004",
+      "facet": "factual_verification",
+      "category": "factual_error",
+      "severity": "minor",
+      "source_file": "manuscript.md",
+      "location": "结果与图1",
+      "original_text": "图 1 中干预组柱高标注为 -6.5 mmHg；正文标称值为 -8.0 mmHg。",
+      "claim": "图1与正文的干预组平均变化相差 1.5 mmHg。",
+      "evidence": "合成图数值对账 FIG1-C1 在 0.1 mmHg 容差下为 mismatch，且两值针对同一组、同一时间点与同一单位。",
+      "revision": "核对绘图数据表和正文结果，统一数值，并标明误差棒类型与样本量。",
+      "status": "confirmed",
+      "computation_ids": []
+    },
+    {
+      "id": "F005",
+      "facet": "variable_definition",
+      "category": "evidence_insufficient",
+      "severity": "major",
+      "source_file": "manuscript.md",
+      "location": "方法，统计分析；结果，分析集",
+      "original_text": "每组 36 例随机化，每组 34 例完成随访并进入配对分析。",
+      "claim": "随机化人数与完成者分析集不同，但未报告两例/组缺失的原因及敏感性分析。",
+      "evidence": "完成者分析可能改变组间可比性；现有文本无法判断缺失机制或对主要效应的影响。",
+      "revision": "按组报告失访原因，明确主要分析集与缺失值处理，并给出合适的敏感性分析。",
+      "status": "confirmed",
+      "computation_ids": []
+    },
+    {
+      "id": "F006",
+      "facet": "argumentation",
+      "category": "factual_error",
+      "severity": "major",
+      "source_file": "manuscript.md",
+      "location": "讨论",
+      "original_text": "干预组内显著下降证明该干预优于对照，并可推广至所有高血压人群。",
+      "claim": "组内显著性被解释为组间优效，且单中心样本被无条件推广至所有人群。",
+      "evidence": "组内检验不估计组间效应；样本来源和随访时长限制了外部有效性，结论强度超过现有证据。",
+      "revision": "将结论限定于本研究人群和 12 周结局，并以正式组间效应及 CI 表述优效性。",
+      "status": "confirmed",
+      "computation_ids": []
+    },
+    {
+      "id": "F007",
+      "facet": "result_reporting",
+      "category": "normative_issue",
+      "severity": "major",
+      "source_file": "manuscript.md",
+      "location": "方法，次要结局；讨论",
+      "original_text": "三个次要结局的原始 p 值依次为 0.01、0.04、0.03，未进行多重性调整。",
+      "claim": "三个次要结局被作为确证性结论，但未控制检验族错误率。",
+      "evidence": "S003 显示 Holm 调整后 p 值分别约为 0.03、0.06、0.06；按共同确证性检验族解释时，后两项不再达到 0.05。",
+      "revision": "预先界定次要结局检验族并报告 Holm 调整结果，或明确标为探索性且收缩结论。",
+      "status": "confirmed",
+      "computation_ids": ["S003"]
+    }
+  ],
+  "coverage": {
+    "research_design": {"status": "issues_found", "notes": "核查随机分组、对照和主要结局；分配隐藏未报告已构成局部证据缺口，主要因果推断问题见F002/F006。"},
+    "variable_definition": {"status": "issues_found", "notes": "核查收缩压变化方向、单位、测量时点与分析集；缺失处理见F005。"},
+    "statistical_method": {"status": "issues_found", "notes": "核查配对结构、组间 estimand 与多重性；见F002/F007。"},
+    "sample_size": {"status": "issues_found", "notes": "全部计划参数明确，S002复算；见F003，未把失访未预留夸大为critical。"},
+    "result_reporting": {"status": "issues_found", "notes": "复核p、CI、分析n和次要结局；见F001/F007。"},
+    "factual_verification": {"status": "issues_found", "notes": "对照正文与图1标称值，见F004。"},
+    "citation_support": {"status": "not_applicable", "notes": "合成稿只有一条演示性背景文献，无外部事实主张需实质全文核验；未声称读过该虚构文献。"},
+    "argumentation": {"status": "issues_found", "notes": "比较组内结果与优效、推广结论，见F006。"},
+    "academic_norms": {"status": "partially_checked", "notes": "可核查图表编号和引用位置；合成短稿未含伦理、注册、数据可用性部分，无法评价这些项目。"}
+  },
+  "uncertainty": [
+    "本例全部为合成数据，仅验证流程；图形是数值重建而非论文原图。",
+    "样本量复算限定为常规正态近似，不排除作者使用未报告的其他方法。"
+  ],
+  "change_log": ["agent: 按任务要求完成九面检查并记录合成示例边界"]
+}

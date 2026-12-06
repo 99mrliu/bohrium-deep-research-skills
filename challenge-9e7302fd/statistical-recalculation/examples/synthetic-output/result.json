@@ -1,0 +1,411 @@
+{
+  "case_id": "synthetic-statistical-audit-001",
+  "change_log": [
+    "init: source inventory and fallback result",
+    "agent: review and explicitly sourced parameters supplied",
+    "finalize: quotes anchored, coverage checked, statistics recalculated, result rendered",
+    "agent: 按任务要求完成九面检查并记录合成示例边界"
+  ],
+  "coverage": {
+    "academic_norms": {
+      "notes": "可核查图表编号和引用位置；合成短稿未含伦理、注册、数据可用性部分，无法评价这些项目。",
+      "status": "partially_checked"
+    },
+    "argumentation": {
+      "notes": "比较组内结果与优效、推广结论，见F006。",
+      "status": "issues_found"
+    },
+    "citation_support": {
+      "notes": "合成稿只有一条演示性背景文献，无外部事实主张需实质全文核验；未声称读过该虚构文献。",
+      "status": "not_applicable"
+    },
+    "factual_verification": {
+      "notes": "对照正文与图1标称值，见F004。",
+      "status": "issues_found"
+    },
+    "research_design": {
+      "notes": "核查随机分组、对照和主要结局；分配隐藏未报告已构成局部证据缺口，主要因果推断问题见F002/F006。",
+      "status": "issues_found"
+    },
+    "result_reporting": {
+      "notes": "复核p、CI、分析n和次要结局；见F001/F007。",
+      "status": "issues_found"
+    },
+    "sample_size": {
+      "notes": "全部计划参数明确，S002复算；见F003，未把失访未预留夸大为critical。",
+      "status": "issues_found"
+    },
+    "statistical_method": {
+      "notes": "核查配对结构、组间 estimand 与多重性；见F002/F007。",
+      "status": "issues_found"
+    },
+    "variable_definition": {
+      "notes": "核查收缩压变化方向、单位、测量时点与分析集；缺失处理见F005。",
+      "status": "issues_found"
+    }
+  },
+  "figure_audit": {
+    "comparisons": [
+      {
+        "comparison_id": "FIG1-C1",
+        "difference_plotted_minus_reported": 1.5,
+        "label": "干预组12周变化",
+        "location": "结果与图1",
+        "plotted_value": -6.5,
+        "reported_value": -8.0,
+        "source_quote": "图 1 中干预组柱高标注为 -6.5 mmHg；正文标称值为 -8.0 mmHg。",
+        "status": "mismatch",
+        "tolerance": 0.1,
+        "unit": "mmHg"
+      }
+    ],
+    "figure_id": "synthetic-figure-1",
+    "reconstruction": "reconstruction.png",
+    "render_error": null,
+    "scope": "Reconstruction from explicitly extracted summaries; not the original figure and not pixel-level provenance.",
+    "status": "issues_found",
+    "title": "合成示例：12 周收缩压变化（数值重建，非论文原图）"
+  },
+  "findings": [
+    {
+      "category": "factual_error",
+      "claim": "所报配对 t 检验 p=0.031 与同句给出的均值差、差值 SD 和 n 不自洽。",
+      "computation_ids": [
+        "S001"
+      ],
+      "evidence": "S001 按双侧配对 t 检验复算，df=33，p 约为 0.00046，超过 0.0005 的绝对容差；同句 CI 在 0.1 mmHg 容差内与复算一致，支持 p 值需专项核对。",
+      "evidence_anchor": {
+        "matched_file": "manuscript.md",
+        "status": "verified"
+      },
+      "facet": "result_reporting",
+      "id": "F001",
+      "location": "结果，干预组配对分析",
+      "original_text": "干预组的平均变化差为 -8.0 mmHg，个体内差值 SD=12.0 mmHg，n=34，配对 t 检验报告 p=0.031，95% CI [-12.1, -3.9]。",
+      "revision": "回查原统计分析输出，报告正确的 t 值、df、精确 p 值，并确认 CI 与检验对应同一分析。",
+      "severity": "major",
+      "source_file": "manuscript.md",
+      "status": "confirmed"
+    },
+    {
+      "category": "evidence_insufficient",
+      "claim": "组内配对检验不能直接估计随机试验的组间治疗效应，现有报告不足以支持干预优于对照的结论。",
+      "computation_ids": [],
+      "evidence": "平行随机试验的比较目标是两组变化差；干预组显著而对照组信息不足并不等价于组间差异显著。",
+      "evidence_anchor": {
+        "matched_file": "manuscript.md",
+        "status": "verified"
+      },
+      "facet": "statistical_method",
+      "id": "F002",
+      "location": "方法，统计分析；讨论",
+      "original_text": "对每组基线与 12 周测量进行配对 t 检验，报告组内 p 值；未描述缺失值处理，也未报告组间变化差的回归模型。",
+      "revision": "报告两组变化差及其 95% CI 和双侧 p 值，说明调整变量与分析集；如采用 ANCOVA，应以 12 周值为结局并调整基线。",
+      "severity": "major",
+      "source_file": "manuscript.md",
+      "status": "confirmed"
+    },
+    {
+      "category": "factual_error",
+      "claim": "按所列正态近似参数，样本量结果每组 34 例与复算的 36 例不一致。",
+      "computation_ids": [
+        "S002"
+      ],
+      "evidence": "S002 使用双侧 0.05、80% 把握度和共同 SD 的常规两独立均值公式，向上取整为每组 36 例；该判断仅限这一明示公式。",
+      "evidence_anchor": {
+        "matched_file": "manuscript.md",
+        "status": "verified"
+      },
+      "facet": "sample_size",
+      "id": "F003",
+      "location": "方法，样本量",
+      "original_text": "样本量按双侧 alpha=0.05、power=0.80、组间均值差 8 mmHg、共同 SD 12 mmHg、1:1 分配估算，得每组 34 例，未考虑失访。",
+      "revision": "给出样本量软件和公式，核对取整过程；若采用其他方法，说明方法差异及参数。",
+      "severity": "minor",
+      "source_file": "manuscript.md",
+      "status": "confirmed"
+    },
+    {
+      "category": "factual_error",
+      "claim": "图1与正文的干预组平均变化相差 1.5 mmHg。",
+      "computation_ids": [],
+      "evidence": "合成图数值对账 FIG1-C1 在 0.1 mmHg 容差下为 mismatch，且两值针对同一组、同一时间点与同一单位。",
+      "evidence_anchor": {
+        "matched_file": "manuscript.md",
+        "status": "verified"
+      },
+      "facet": "factual_verification",
+      "id": "F004",
+      "location": "结果与图1",
+      "original_text": "图 1 中干预组柱高标注为 -6.5 mmHg；正文标称值为 -8.0 mmHg。",
+      "revision": "核对绘图数据表和正文结果，统一数值，并标明误差棒类型与样本量。",
+      "severity": "minor",
+      "source_file": "manuscript.md",
+      "status": "confirmed"
+    },
+    {
+      "category": "evidence_insufficient",
+      "claim": "随机化人数与完成者分析集不同，但未报告两例/组缺失的原因及敏感性分析。",
+      "computation_ids": [],
+      "evidence": "完成者分析可能改变组间可比性；现有文本无法判断缺失机制或对主要效应的影响。",
+      "evidence_anchor": {
+        "matched_file": "manuscript.md",
+        "status": "verified"
+      },
+      "facet": "variable_definition",
+      "id": "F005",
+      "location": "方法，统计分析；结果，分析集",
+      "original_text": "每组 36 例随机化，每组 34 例完成随访并进入配对分析。",
+      "revision": "按组报告失访原因，明确主要分析集与缺失值处理，并给出合适的敏感性分析。",
+      "severity": "major",
+      "source_file": "manuscript.md",
+      "status": "confirmed"
+    },
+    {
+      "category": "factual_error",
+      "claim": "组内显著性被解释为组间优效，且单中心样本被无条件推广至所有人群。",
+      "computation_ids": [],
+      "evidence": "组内检验不估计组间效应；样本来源和随访时长限制了外部有效性，结论强度超过现有证据。",
+      "evidence_anchor": {
+        "matched_file": "manuscript.md",
+        "status": "verified"
+      },
+      "facet": "argumentation",
+      "id": "F006",
+      "location": "讨论",
+      "original_text": "干预组内显著下降证明该干预优于对照，并可推广至所有高血压人群。",
+      "revision": "将结论限定于本研究人群和 12 周结局，并以正式组间效应及 CI 表述优效性。",
+      "severity": "major",
+      "source_file": "manuscript.md",
+      "status": "confirmed"
+    },
+    {
+      "category": "normative_issue",
+      "claim": "三个次要结局被作为确证性结论，但未控制检验族错误率。",
+      "computation_ids": [
+        "S003"
+      ],
+      "evidence": "S003 显示 Holm 调整后 p 值分别约为 0.03、0.06、0.06；按共同确证性检验族解释时，后两项不再达到 0.05。",
+      "evidence_anchor": {
+        "matched_file": "manuscript.md",
+        "status": "verified"
+      },
+      "facet": "result_reporting",
+      "id": "F007",
+      "location": "方法，次要结局；讨论",
+      "original_text": "三个次要结局的原始 p 值依次为 0.01、0.04、0.03，未进行多重性调整。",
+      "revision": "预先界定次要结局检验族并报告 Holm 调整结果，或明确标为探索性且收缩结论。",
+      "severity": "major",
+      "source_file": "manuscript.md",
+      "status": "confirmed"
+    }
+  ],
+  "null_reasons": {},
+  "review_report": "# 研究方法与统计审查：synthetic-statistical-audit-001\n\n- 运行状态：**partial**\n- 确认问题：7；待复核：0\n\n## 总体判断\n\n合成示例检出主要推断与数值一致性问题：治疗效应未以组间变化差估计，组内配对 p 值无法复算；样本量取整和图1标称值亦不一致。以下为流程演示，不是正式案例结论。\n\n## 检查面覆盖\n\n| 检查面 | 状态 | 实际检查与边界 |\n|---|---|---|\n| 研究设计 | issues_found | 核查随机分组、对照和主要结局；分配隐藏未报告已构成局部证据缺口，主要因果推断问题见F002/F006。 |\n| 变量定义 | issues_found | 核查收缩压变化方向、单位、测量时点与分析集；缺失处理见F005。 |\n| 统计方法 | issues_found | 核查配对结构、组间 estimand 与多重性；见F002/F007。 |\n| 样本量与检验效能 | issues_found | 全部计划参数明确，S002复算；见F003，未把失访未预留夸大为critical。 |\n| 结果报告 | issues_found | 复核p、CI、分析n和次要结局；见F001/F007。 |\n| 事实核验 | issues_found | 对照正文与图1标称值，见F004。 |\n| 引用支持 | not_applicable | 合成稿只有一条演示性背景文献，无外部事实主张需实质全文核验；未声称读过该虚构文献。 |\n| 论证链 | issues_found | 比较组内结果与优效、推广结论，见F006。 |\n| 学术规范 | partially_checked | 可核查图表编号和引用位置；合成短稿未含伦理、注册、数据可用性部分，无法评价这些项目。 |\n\n## 逐条审查单\n\n### F001：所报配对 t 检验 p=0.031 与同句给出的均值差、差值 SD 和 n 不自洽。\n\n- 检查面：result_reporting；类型：factual_error；严重度：major；状态：confirmed\n- 位置：结果，干预组配对分析\n- 原文：> 干预组的平均变化差为 -8.0 mmHg，个体内差值 SD=12.0 mmHg，n=34，配对 t 检验报告 p=0.031，95% CI [-12.1, -3.9]。\n- 判断依据：S001 按双侧配对 t 检验复算，df=33，p 约为 0.00046，超过 0.0005 的绝对容差；同句 CI 在 0.1 mmHg 容差内与复算一致，支持 p 值需专项核对。\n- 修改建议：回查原统计分析输出，报告正确的 t 值、df、精确 p 值，并确认 CI 与检验对应同一分析。\n- 关联复算：S001\n\n### F002：组内配对检验不能直接估计随机试验的组间治疗效应，现有报告不足以支持干预优于对照的结论。\n\n- 检查面：statistical_method；类型：evidence_insufficient；严重度：major；状态：confirmed\n- 位置：方法，统计分析；讨论\n- 原文：> 对每组基线与 12 周测量进行配对 t 检验，报告组内 p 值；未描述缺失值处理，也未报告组间变化差的回归模型。\n- 判断依据：平行随机试验的比较目标是两组变化差；干预组显著而对照组信息不足并不等价于组间差异显著。\n- 修改建议：报告两组变化差及其 95% CI 和双侧 p 值，说明调整变量与分析集；如采用 ANCOVA，应以 12 周值为结局并调整基线。\n\n### F003：按所列正态近似参数，样本量结果每组 34 例与复算的 36 例不一致。\n\n- 检查面：sample_size；类型：factual_error；严重度：minor；状态：confirmed\n- 位置：方法，样本量\n- 原文：> 样本量按双侧 alpha=0.05、power=0.80、组间均值差 8 mmHg、共同 SD 12 mmHg、1:1 分配估算，得每组 34 例，未考虑失访。\n- 判断依据：S002 使用双侧 0.05、80% 把握度和共同 SD 的常规两独立均值公式，向上取整为每组 36 例；该判断仅限这一明示公式。\n- 修改建议：给出样本量软件和公式，核对取整过程；若采用其他方法，说明方法差异及参数。\n- 关联复算：S002\n\n### F004：图1与正文的干预组平均变化相差 1.5 mmHg。\n\n- 检查面：factual_verification；类型：factual_error；严重度：minor；状态：confirmed\n- 位置：结果与图1\n- 原文：> 图 1 中干预组柱高标注为 -6.5 mmHg；正文标称值为 -8.0 mmHg。\n- 判断依据：合成图数值对账 FIG1-C1 在 0.1 mmHg 容差下为 mismatch，且两值针对同一组、同一时间点与同一单位。\n- 修改建议：核对绘图数据表和正文结果，统一数值，并标明误差棒类型与样本量。\n\n### F005：随机化人数与完成者分析集不同，但未报告两例/组缺失的原因及敏感性分析。\n\n- 检查面：variable_definition；类型：evidence_insufficient；严重度：major；状态：confirmed\n- 位置：方法，统计分析；结果，分析集\n- 原文：> 每组 36 例随机化，每组 34 例完成随访并进入配对分析。\n- 判断依据：完成者分析可能改变组间可比性；现有文本无法判断缺失机制或对主要效应的影响。\n- 修改建议：按组报告失访原因，明确主要分析集与缺失值处理，并给出合适的敏感性分析。\n\n### F006：组内显著性被解释为组间优效，且单中心样本被无条件推广至所有人群。\n\n- 检查面：argumentation；类型：factual_error；严重度：major；状态：confirmed\n- 位置：讨论\n- 原文：> 干预组内显著下降证明该干预优于对照，并可推广至所有高血压人群。\n- 判断依据：组内检验不估计组间效应；样本来源和随访时长限制了外部有效性，结论强度超过现有证据。\n- 修改建议：将结论限定于本研究人群和 12 周结局，并以正式组间效应及 CI 表述优效性。\n\n### F007：三个次要结局被作为确证性结论，但未控制检验族错误率。\n\n- 检查面：result_reporting；类型：normative_issue；严重度：major；状态：confirmed\n- 位置：方法，次要结局；讨论\n- 原文：> 三个次要结局的原始 p 值依次为 0.01、0.04、0.03，未进行多重性调整。\n- 判断依据：S003 显示 Holm 调整后 p 值分别约为 0.03、0.06、0.06；按共同确证性检验族解释时，后两项不再达到 0.05。\n- 修改建议：预先界定次要结局检验族并报告 Holm 调整结果，或明确标为探索性且收缩结论。\n- 关联复算：S003\n\n## 独立统计复算\n\n以下结果只检验所报摘要数值的算术一致性，不单独证明模型选择正确。\n\n### S001（paired_mean_difference）\n\n- 状态：evaluated；位置：结果，干预组配对分析；证据：verified\n```json\n{\n  \"assumptions\": [\n    \"summary statistics identify the stated analysis\",\n    \"two-sided test and CI\",\n    \"same effect direction as source\"\n  ],\n  \"ci_comparison\": {\n    \"differences\": [\n      -0.08699793956022539,\n      0.08699793956022406\n    ],\n    \"reported_ci\": [\n      -12.1,\n      -3.9\n    ],\n    \"status\": \"match\",\n    \"tolerance\": 0.1\n  },\n  \"confidence_interval\": [\n    -12.186997939560225,\n    -3.813002060439776\n  ],\n  \"df\": 33.0,\n  \"effect\": -8.0,\n  \"method\": \"paired mean difference\",\n  \"p_comparison\": {\n    \"difference\": -0.030537238337015958,\n    \"reported_p\": 0.031,\n    \"reported_p_text\": null,\n    \"status\": \"mismatch\",\n    \"tolerance\": 0.0005\n  },\n  \"p_value\": 0.0004627616629840423,\n  \"standard_error\": 2.057983021710106,\n  \"t\": -3.8873012632302006\n}\n```\n\n### S002（sample_size_two_means）\n\n- 状态：evaluated；位置：方法，样本量；证据：verified\n```json\n{\n  \"formula_inputs\": {\n    \"allocation_ratio_n2_over_n1\": 1.0,\n    \"alpha\": 0.05,\n    \"effect\": 8.0,\n    \"power\": 0.8,\n    \"sd\": 12.0\n  },\n  \"method\": \"normal approximation for two independent means, two-sided alpha\",\n  \"reported_n_per_group\": 34.0,\n  \"required_n1\": 36,\n  \"required_n2\": 36,\n  \"status\": \"mismatch\",\n  \"total_before_attrition\": 72\n}\n```\n\n### S003（multiplicity）\n\n- 状态：evaluated；位置：方法，统计分析，次要结局；证据：verified\n```json\n{\n  \"alpha\": 0.05,\n  \"method\": \"holm\",\n  \"tests\": [\n    {\n      \"adjusted_p\": 0.03,\n      \"label\": \"次要结局1\",\n      \"p_value\": 0.01,\n      \"significant_after_adjustment\": true\n    },\n    {\n      \"adjusted_p\": 0.06,\n      \"label\": \"次要结局2\",\n      \"p_value\": 0.04,\n      \"significant_after_adjustment\": false\n    },\n    {\n      \"adjusted_p\": 0.06,\n      \"label\": \"次要结局3\",\n      \"p_value\": 0.03,\n      \"significant_after_adjustment\": false\n    }\n  ]\n}\n```\n\n## 图形数值对账\n\n- 状态：issues_found\n- 重建图：reconstruction.png\n- 数值比较：1 项；仅供与原图人工复核，不冒充原图。\n\n## 不确定性与未检查边界\n\n- 本例全部为合成数据，仅验证流程；图形是数值重建而非论文原图。\n- 样本量复算限定为常规正态近似，不排除作者使用未报告的其他方法。\n\n## 变更记录\n\n- init: source inventory and fallback result\n- agent: review and explicitly sourced parameters supplied\n- finalize: quotes anchored, coverage checked, statistics recalculated, result rendered\n- agent: 按任务要求完成九面检查并记录合成示例边界\n",
+  "sources": [
+    {
+      "bytes": 276,
+      "characters": 232,
+      "extract_method": "utf-8 direct read",
+      "extract_status": "ok",
+      "extracted_file": "extracted/000-case.json.txt",
+      "file": "case.json",
+      "note": null,
+      "sha256": "13da3b1737233ad26c356106d77c67ff28c1b52601efca7bbf804d2a08eb7c07"
+    },
+    {
+      "bytes": 1618,
+      "characters": 716,
+      "extract_method": "utf-8 direct read",
+      "extract_status": "ok",
+      "extracted_file": "extracted/001-manuscript.md.txt",
+      "file": "manuscript.md",
+      "note": null,
+      "sha256": "dff926ee8f04040587f499fca0b094967c7a62ba0ca199815fa510a35b241260"
+    },
+    {
+      "bytes": 287,
+      "characters": 103,
+      "extract_method": "utf-8 direct read",
+      "extract_status": "ok",
+      "extracted_file": "extracted/002-task.md.txt",
+      "file": "task.md",
+      "note": null,
+      "sha256": "8e835f40f42fa49ebc526dd2e44e21fdb86d38a30c29dce1ae2bd0c8f0fcd964"
+    }
+  ],
+  "statistical_audit": {
+    "engine_version": "1.0",
+    "results": [
+      {
+        "calculation": {
+          "assumptions": [
+            "summary statistics identify the stated analysis",
+            "two-sided test and CI",
+            "same effect direction as source"
+          ],
+          "ci_comparison": {
+            "differences": [
+              -0.08699793956022539,
+              0.08699793956022406
+            ],
+            "reported_ci": [
+              -12.1,
+              -3.9
+            ],
+            "status": "match",
+            "tolerance": 0.1
+          },
+          "confidence_interval": [
+            -12.186997939560225,
+            -3.813002060439776
+          ],
+          "df": 33.0,
+          "effect": -8.0,
+          "method": "paired mean difference",
+          "p_comparison": {
+            "difference": -0.030537238337015958,
+            "reported_p": 0.031,
+            "reported_p_text": null,
+            "status": "mismatch",
+            "tolerance": 0.0005
+          },
+          "p_value": 0.0004627616629840423,
+          "standard_error": 2.057983021710106,
+          "t": -3.8873012632302006
+        },
+        "check_id": "S001",
+        "evidence": {
+          "matched_file": "manuscript.md",
+          "status": "verified"
+        },
+        "location": "结果，干预组配对分析",
+        "parameters": {
+          "ci_tolerance": 0.1,
+          "mean_difference": -8.0,
+          "n": 34,
+          "p_tolerance": 0.0005,
+          "reported_ci": [
+            -12.1,
+            -3.9
+          ],
+          "reported_p": 0.031,
+          "sd_difference": 12.0
+        },
+        "source_file": "manuscript.md",
+        "source_quote": "干预组的平均变化差为 -8.0 mmHg，个体内差值 SD=12.0 mmHg，n=34，配对 t 检验报告 p=0.031，95% CI [-12.1, -3.9]。",
+        "status": "evaluated",
+        "type": "paired_mean_difference"
+      },
+      {
+        "calculation": {
+          "formula_inputs": {
+            "allocation_ratio_n2_over_n1": 1.0,
+            "alpha": 0.05,
+            "effect": 8.0,
+            "power": 0.8,
+            "sd": 12.0
+          },
+          "method": "normal approximation for two independent means, two-sided alpha",
+          "reported_n_per_group": 34.0,
+          "required_n1": 36,
+          "required_n2": 36,
+          "status": "mismatch",
+          "total_before_attrition": 72
+        },
+        "check_id": "S002",
+        "evidence": {
+          "matched_file": "manuscript.md",
+          "status": "verified"
+        },
+        "location": "方法，样本量",
+        "parameters": {
+          "allocation_ratio": 1,
+          "alpha": 0.05,
+          "effect": 8,
+          "power": 0.8,
+          "reported_n_per_group": 34,
+          "sd": 12
+        },
+        "source_file": "manuscript.md",
+        "source_quote": "样本量按双侧 alpha=0.05、power=0.80、组间均值差 8 mmHg、共同 SD 12 mmHg、1:1 分配估算，得每组 34 例，未考虑失访。",
+        "status": "evaluated",
+        "type": "sample_size_two_means"
+      },
+      {
+        "calculation": {
+          "alpha": 0.05,
+          "method": "holm",
+          "tests": [
+            {
+              "adjusted_p": 0.03,
+              "label": "次要结局1",
+              "p_value": 0.01,
+              "significant_after_adjustment": true
+            },
+            {
+              "adjusted_p": 0.06,
+              "label": "次要结局2",
+              "p_value": 0.04,
+              "significant_after_adjustment": false
+            },
+            {
+              "adjusted_p": 0.06,
+              "label": "次要结局3",
+              "p_value": 0.03,
+              "significant_after_adjustment": false
+            }
+          ]
+        },
+        "check_id": "S003",
+        "evidence": {
+          "matched_file": "manuscript.md",
+          "status": "verified"
+        },
+        "location": "方法，统计分析，次要结局",
+        "parameters": {
+          "alpha": 0.05,
+          "labels": [
+            "次要结局1",
+            "次要结局2",
+            "次要结局3"
+          ],
+          "method": "holm",
+          "p_values": [
+            0.01,
+            0.04,
+            0.03
+          ]
+        },
+        "source_file": "manuscript.md",
+        "source_quote": "三个次要结局的原始 p 值依次为 0.01、0.04、0.03，未进行多重性调整。",
+        "status": "evaluated",
+        "type": "multiplicity"
+      }
+    ],
+    "scipy_available": true,
+    "scope": "Arithmetic consistency of supplied summaries; not proof of model adequacy.",
+    "summary": {
+      "evaluated": 3,
+      "not_evaluable": 0,
+      "total": 3
+    }
+  },
+  "status": "partial",
+  "status_reason": "See validation and uncertainty; incomplete checks, missing summary, or unverified evidence remain",
+  "summary": "合成示例检出主要推断与数值一致性问题：治疗效应未以组间变化差估计，组内配对 p 值无法复算；样本量取整和图1标称值亦不一致。以下为流程演示，不是正式案例结论。",
+  "uncertainty": [
+    "本例全部为合成数据，仅验证流程；图形是数值重建而非论文原图。",
+    "样本量复算限定为常规正态近似，不排除作者使用未报告的其他方法。"
+  ],
+  "validation": {
+    "contract_nulls": [],
+    "coverage_gaps": [
+      "academic_norms"
+    ],
+    "duplicate_check_ids": [],
+    "invalid_computation_references": [],
+    "invalid_findings": [],
+    "quote_failures": []
+  }
+}

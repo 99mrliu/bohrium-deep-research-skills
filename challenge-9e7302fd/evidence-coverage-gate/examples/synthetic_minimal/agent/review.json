@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0",
+  "case_id": "SYNTH-ECG-001",
+  "task_coverage_confirmed": true,
+  "unmapped_task_points": [],
+  "summary": "研究设计、两所门诊场所和成年人群有明确原文依据；主要结局、样本量假设、效应估计及引用/结论边界存在重大报告或论证问题。研究方案和分析计划未提供，随机化实施与预设分析只能部分审查，因此完成状态必须为 partial。",
+  "requirements": [
+    {
+      "requirement_id": "R-001",
+      "requirement": "确认研究设计、研究场所和纳入人群是否明确。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第1条审查要求"},
+      "source_quote": "确认研究设计、研究场所和纳入人群是否明确。",
+      "applicability": "applicable",
+      "rationale": "任务独立要求，检查设计、场所和人群三项。",
+      "check_status": "checked_clean",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 1},
+          "quote": "这项随机对照试验于2024年在两所门诊开展。符合条件的成年人按随机数字表分为干预组和常规照护组。",
+          "supports": "同一段明确给出随机对照设计、两所门诊场所和符合条件的成年人群，足以支持这一限定范围的 clean；不代表随机化实施已充分。"
+        }
+      ],
+      "finding_ids": []
+    },
+    {
+      "requirement_id": "R-002",
+      "requirement": "审查随机化、分配隐藏及方案可核实性；方案未提供时必须降级。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第2条审查要求"},
+      "source_quote": "审查随机化、分配隐藏及方案可核实性；方案未提供时必须降级。",
+      "applicability": "applicable",
+      "rationale": "随机试验适用，且任务明确要求缺方案降级。",
+      "check_status": "partial",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 1},
+          "quote": "符合条件的成年人按随机数字表分为干预组和常规照护组。分组信息装在密封信封中，由招募人员打开。",
+          "supports": "已报告随机数字表和密封信封，但未说明信封是否不透明、连续编号及防拆阅，实施链条仍不完整。"
+        },
+        {
+          "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 4},
+          "quote": "研究方案和分析计划未随稿提供。",
+          "supports": "直接证明材料缺口，无法核实预设随机化、分配隐藏和分析计划，必须 partial。"
+        }
+      ],
+      "finding_ids": ["F-001"],
+      "gap_reason": "缺研究方案与统计分析计划，预设性和完整实施不可核实。"
+    },
+    {
+      "requirement_id": "R-003",
+      "requirement": "检查主要结局的操作性定义、测量工具和评估时点。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第3条审查要求"},
+      "source_quote": "检查主要结局的操作性定义、测量工具和评估时点。",
+      "applicability": "applicable",
+      "rationale": "主要结局报告完整性检查。",
+      "check_status": "checked_with_findings",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 2},
+          "quote": "主要结局是第12周的健康相关生活质量，使用问卷评估。",
+          "supports": "时点与结局构念已给出，但量表名称、版本、评分范围、方向和操作性算法均未提供。"
+        }
+      ],
+      "finding_ids": ["F-002"]
+    },
+    {
+      "requirement_id": "R-004",
+      "requirement": "检查样本量估计是否报告主要结局、预期效应、变异、显著性水平、把握度及失访考虑，不要重新计算样本量。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第4条审查要求"},
+      "source_quote": "检查样本量估计是否报告主要结局、预期效应、变异、显著性水平、把握度及失访考虑，不要重新计算样本量。",
+      "applicability": "applicable",
+      "rationale": "只审查报告要素，不执行数值复算。",
+      "check_status": "checked_with_findings",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 3},
+          "quote": "样本量基于预期组间差异估算，共纳入80人，每组40人。",
+          "supports": "只笼统称预期差异并给出人数，缺少主要结局对应关系、效应值、变异、alpha、把握度和失访考虑；不复算80人的充分性。"
+        }
+      ],
+      "finding_ids": ["F-003"]
+    },
+    {
+      "requirement_id": "R-005",
+      "requirement": "检查结果是否报告各组分析分母、效应估计和置信区间，并审查统计学意义解释。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第5条审查要求"},
+      "source_quote": "检查结果是否报告各组分析分母、效应估计和置信区间，并审查统计学意义解释。",
+      "applicability": "applicable",
+      "rationale": "结果报告与解释检查，不验证数值。",
+      "check_status": "checked_with_findings",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "结果", "paragraph": 1},
+          "quote": "80名参与者均纳入分析。第12周时，干预组问卷得分高于常规照护组（P=0.04）。研究未报告效应值及其置信区间。",
+          "supports": "总分析人数为80，但未分别给各组分母；原文明确承认缺效应值及置信区间，P值不能提供效应大小和精度。"
+        }
+      ],
+      "finding_ids": ["F-004"]
+    },
+    {
+      "requirement_id": "R-006",
+      "requirement": "检查引用能否支持安全性主张，以及结论是否越过研究人群和设计边界。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "第6条审查要求"},
+      "source_quote": "检查引用能否支持安全性主张，以及结论是否越过研究人群和设计边界。",
+      "applicability": "applicable",
+      "rationale": "引用支撑与论证边界两个相关子项。",
+      "check_status": "checked_with_findings",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "讨论", "paragraph": 1},
+          "quote": "因此，该干预能改善所有成年人的生活质量。既往研究已证明该干预无任何风险[1]。",
+          "supports": "结论扩展到所有成年人并声称无任何风险，超过两所门诊、12周、特定纳入标准的证据边界。"
+        },
+        {
+          "locator": {"document": "manuscript.md", "section": "参考文献", "paragraph": 1},
+          "quote": "[1] 示例文献：一项单组观察性研究。",
+          "supports": "所给引文是单组观察性研究，缺少对照且不能证明绝无风险，支撑范围与强安全主张不匹配。"
+        }
+      ],
+      "finding_ids": ["F-005", "F-006"]
+    },
+    {
+      "requirement_id": "R-007",
+      "requirement": "输出每条要求的检查状态、实际证据和关联 finding，并明确缺失材料。",
+      "source": "task",
+      "source_locator": {"document": "task.md", "section": "交付要求"},
+      "source_quote": "输出每条要求的检查状态、实际证据和关联 finding，并明确缺失材料。",
+      "applicability": "applicable",
+      "rationale": "由结构化矩阵和 finalize 双向校验共同检查。",
+      "check_status": "checked_clean",
+      "evidence": [
+        {
+          "locator": {"document": "task.md", "section": "交付要求"},
+          "quote": "输出每条要求的检查状态、实际证据和关联 finding，并明确缺失材料。",
+          "supports": "本 review 的 R-001 至 R-007 均含 check_status/evidence/finding_ids，M-001 明记缺失材料；coverage_audited 与 finalize 对实际结构、双向引用及 quote 进行机器门控。"
+        }
+      ],
+      "finding_ids": []
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "title": "方案缺失且分配隐藏实施信息不足，预设性无法核实",
+      "requirement_id": "R-002",
+      "defect_type": "methodological_transparency",
+      "severity": "major",
+      "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 4},
+      "quote": "研究方案和分析计划未随稿提供。",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 1},
+          "quote": "分组信息装在密封信封中，由招募人员打开。",
+          "supports": "密封信封不是完整的分配隐藏说明；不透明、连续编号和开启时点未知。"
+        },
+        {
+          "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 4},
+          "quote": "研究方案和分析计划未随稿提供。",
+          "supports": "无法以方案核对预设随机化、分配隐藏或分析，因此 finding 保持 unresolved，而非推断实施错误。"
+        }
+      ],
+      "recommendation": "提供研究方案、统计分析计划及注册信息；补充分配序列生成者、信封不透明/连续编号/防拆阅特征、保管者和开启时点。",
+      "status": "unresolved"
+    },
+    {
+      "finding_id": "F-002",
+      "title": "主要结局缺少可重复的测量与评分定义",
+      "requirement_id": "R-003",
+      "defect_type": "variable_definition",
+      "severity": "major",
+      "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 2},
+      "quote": "主要结局是第12周的健康相关生活质量，使用问卷评估。",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 2},
+          "quote": "主要结局是第12周的健康相关生活质量，使用问卷评估。",
+          "supports": "只有构念、笼统问卷和时点，没有工具、版本、评分算法、分数范围或方向，主要结局不能独立复现。"
+        }
+      ],
+      "recommendation": "补充量表全名与版本、维度、评分算法、范围和方向、最小临床重要差异（如解释需要）、评估者及第12周时间窗。",
+      "status": "confirmed"
+    },
+    {
+      "finding_id": "F-003",
+      "title": "样本量估计的关键假设未报告",
+      "requirement_id": "R-004",
+      "defect_type": "sample_size_reporting",
+      "severity": "major",
+      "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 3},
+      "quote": "样本量基于预期组间差异估算，共纳入80人，每组40人。",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 3},
+          "quote": "样本量基于预期组间差异估算，共纳入80人，每组40人。",
+          "supports": "原文未给主要结局对应的目标效应、变异、alpha、把握度、检验方法和失访膨胀；该判断针对透明度，不是对80人进行事后复算。"
+        }
+      ],
+      "recommendation": "按主要结局补充样本量计算的全部假设、计算方法及失访调整，并区分计划样本与实际纳入/分析人数。",
+      "status": "confirmed"
+    },
+    {
+      "finding_id": "F-004",
+      "title": "主要结果只有P值，缺少效应大小、精度和分组分母",
+      "requirement_id": "R-005",
+      "defect_type": "statistical_reporting",
+      "severity": "major",
+      "locator": {"document": "manuscript.md", "section": "结果", "paragraph": 1},
+      "quote": "研究未报告效应值及其置信区间。",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "结果", "paragraph": 1},
+          "quote": "80名参与者均纳入分析。第12周时，干预组问卷得分高于常规照护组（P=0.04）。研究未报告效应值及其置信区间。",
+          "supports": "P=0.04 只涉及统计显著性；缺组间效应和区间无法评价大小与精度，总人数也未明确各组实际分析分母。"
+        }
+      ],
+      "recommendation": "报告各组第12周实际分析人数、各组汇总、预设组间效应估计及95%置信区间，并避免只按P值判断临床意义。",
+      "status": "confirmed"
+    },
+    {
+      "finding_id": "F-005",
+      "title": "单组观察性引文不能证明“无任何风险”",
+      "requirement_id": "R-006",
+      "defect_type": "citation_support",
+      "severity": "major",
+      "locator": {"document": "manuscript.md", "section": "讨论", "paragraph": 1},
+      "quote": "既往研究已证明该干预无任何风险[1]。",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "参考文献", "paragraph": 1},
+          "quote": "[1] 示例文献：一项单组观察性研究。",
+          "supports": "单组观察性设计缺少对照，且观察性证据不能排除所有风险；引文设计与“证明无任何风险”的绝对主张不匹配。"
+        }
+      ],
+      "recommendation": "删除“证明无任何风险”，按引文实际研究设计、样本和随访限定安全性表述；补充适当对照和不良事件证据，或明确证据不足。",
+      "status": "confirmed"
+    },
+    {
+      "finding_id": "F-006",
+      "title": "结论外推至所有成年人并越过12周证据边界",
+      "requirement_id": "R-006",
+      "defect_type": "reasoning_overreach",
+      "severity": "major",
+      "locator": {"document": "manuscript.md", "section": "讨论", "paragraph": 1},
+      "quote": "因此，该干预能改善所有成年人的生活质量。",
+      "evidence": [
+        {
+          "locator": {"document": "manuscript.md", "section": "方法", "paragraph": 1},
+          "quote": "这项随机对照试验于2024年在两所门诊开展。符合条件的成年人按随机数字表分为干预组和常规照护组。",
+          "supports": "证据限于两所门诊及符合纳入条件者，不能直接推广到所有成年人。"
+        },
+        {
+          "locator": {"document": "manuscript.md", "section": "结果", "paragraph": 1},
+          "quote": "研究未报告效应值及其置信区间。",
+          "supports": "效应大小和精度未知，进一步限制确定性改善主张。"
+        }
+      ],
+      "recommendation": "将结论限定为本研究纳入人群、门诊场景和12周随访，使用带不确定性的表述，并讨论外部效度。",
+      "status": "confirmed"
+    }
+  ],
+  "missing_materials": [
+    {
+      "material_id": "M-001",
+      "material": "研究方案、统计分析计划及注册记录",
+      "status": "not_provided",
+      "reason": "全文明确写明研究方案和分析计划未随稿提供，也未附注册记录。",
+      "impact": "只能审查文中随机化和信封描述，无法核实预设分配流程、结局和分析；R-002 保持 partial。",
+      "requirement_ids": ["R-002"]
+    }
+  ],
+  "limitations": [
+    "R-002 受 M-001 限制：未提供方案、分析计划和注册记录，不能核实预设性或声称其余随机化实施 clean。",
+    "仅审查合成全文中的方法、报告、引用和论证；未获取参考文献[1]的完整论文，因此结论限于所给引文设计描述与主张的匹配。",
+    "未进行P值、置信区间、效应量或样本量的统计数值复算。"
+  ],
+  "recommendations": [
+    "优先补齐方案、统计分析计划、注册信息及随机化/分配隐藏实施细节，以解除 R-002 的 partial。",
+    "完善主要结局测量定义、样本量假设、分组分母、效应估计及置信区间。",
+    "收窄所有成年人和无风险的绝对结论，使引文、设计和随访范围与主张一致。"
+  ],
+  "contract_values": {}
+}

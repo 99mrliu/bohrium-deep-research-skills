@@ -1,0 +1,47 @@
+# 统计复算输入规范
+
+顶层为 `{"checks":[...]}`。每项共同字段：
+
+- `check_id`：唯一标识；finding 用 `computation_ids` 引用。
+- `type`：下表类型之一。
+- `location`：章节、表图号、页码（已知时）。
+- `source_file`：输入目录内相对路径；可省略，省略则搜索全部抽取文本。
+- `source_quote`：包含全部输入参数的逐字原文。参数分散在多处时，拆成多个 check 或在 finding 的 evidence 中分别引用，不能把不相邻文本拼成假引文。
+
+默认双侧检验，`alpha=0.05`。`reported_p` 是数值；`reported_p_text` 保存 `<0.05` 等原文形式。默认精确 p 容差为 0.0005，可用 `p_tolerance` 按原文舍入精度覆盖。所有容差必须使用与所比较量一致的单位。
+
+## `welch_two_means`
+
+字段：`mean1, sd1, n1, mean2, sd2, n2`；可选 `reported_p/reported_p_text, reported_ci, alpha, ci_tolerance`（默认 0.005）。计算组 1 减组 2 的 Welch t、Satterthwaite df 和 CI。仅适用于独立组的未调整摘要；配对或聚类数据不能使用。
+
+## `paired_mean_difference`
+
+字段：`mean_difference, sd_difference, n`；可选项同上。这里的 SD 必须是个体内差值的 SD，而非两个时间点各自 SD。计算配对均值差的 t、df=n−1 和 CI。
+
+## `two_proportions`
+
+字段：`x1, n1, x2, n2`；可选 `reported_p/reported_p_text, reported_ci, alpha, ci_tolerance`（默认 0.0005）。计算两独立比例、无连续性校正的 z 检验和风险差 Wald CI。`reported_ci` 必须是风险差的 CI，不能填 RR/OR 的 CI。小样本或零事件时，该近似可能不适合评价论文所用的精确检验。
+
+## `count_percentage`
+
+字段：`count, denominator, reported_percent`；可选 `percentage_point_tolerance`（默认 0.05 个百分点）。计算 `100*count/denominator`，差异单位为百分点。
+
+## `ci_p_consistency`
+
+字段：`effect, reported_ci:[lower,upper]`，以及 `reported_p` 或 `reported_p_text`；可选 `alpha, df, p_tolerance, symmetry_tolerance`。由关于效应点估计对称的 raw-scale Wald CI 反推 SE 和双侧 p。RR/OR/HR 须先确认对数尺度，不能把不对称区间直接输入本项。回归调整 CI 不应与未调整 p 值比较。
+
+## `sample_size_two_means`
+
+字段：`effect`（组间均值差绝对值）、`sd`；可选 `alpha, power`（默认 0.8）、`allocation_ratio`（n2/n1，默认 1）、`reported_n_per_group`、`attrition_fraction`。用双侧正态近似计算两组样本量，并分别向上取整。它是计划参数的复算，不是事后效能分析。若论文用 t 迭代、非劣设计、聚类或脱落膨胀规则不同，应标为方法差异而非直接报错。
+
+## `multiplicity`
+
+字段：`p_values:[...]`、`method:"holm"|"bh"`；可选等长 `labels` 和 `alpha`。输出单调调整后的 p 值及显著性。Holm 控制 FWER，BH 控制 FDR，两者目标和结论不能互换。输入列表必须属于原文定义的同一检验族，不能任意收集全文所有 p 值。
+
+## `correlation`
+
+字段：`r,n`；可选 `reported_p/reported_p_text, reported_ci, alpha, ci_tolerance`。计算 Pearson r 的 t 检验与 Fisher-z CI。重复测量、聚类或严重偏离双变量正态时，这只用于算术核对，不能证明推断适用。
+
+## 结果解释
+
+每项返回 `evaluated` 或 `not_evaluable`，保留输入和假设。嵌套的 `p_comparison`、`ci_comparison` 可分别为 `match/mismatch/not_reported/not_evaluable`。`evaluated` 不表示全部比较均 match。审查人必须读取嵌套状态、差异和容差；不同检验方法的差异应写成方法待复核，而不是宣称论文算错。
