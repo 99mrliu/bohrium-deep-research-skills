@@ -1,0 +1,115 @@
+{
+  "case_id": "SYNTHETIC-EC02B694-001",
+  "synthetic": true,
+  "planning_only": true,
+  "scientific_claims": [
+    {
+      "id": "C-SCOPE",
+      "claim": "本合成材料没有响应实测数据；不能预测候选响应或声称科学最优。",
+      "status": "supported",
+      "evidence": [
+        {"source_path": "source.txt", "section": "Section S1. Scope", "line": 3, "quote": "本合成材料仅用于审计演示；未提供响应实测数据，任何候选的响应表现均为 unknown。"}
+      ]
+    },
+    {
+      "id": "C-PRICE",
+      "claim": "本例价格仅为合成 prospective price，不是供应商报价。",
+      "status": "supported",
+      "evidence": [
+        {"source_path": "source.txt", "section": "Section S2. Planning convention", "line": 5, "quote": "所有价格均为组织者给定的 prospective price，不是供应商报价；学习计划必须在测量前由专家确认。"}
+      ]
+    },
+    {
+      "id": "H-RESPONSE",
+      "claim": "温度、时间和模式与吸光度之间的关系未知。",
+      "status": "unknown",
+      "evidence": []
+    }
+  ],
+  "hypotheses": [
+    {"id": "H1", "statement": "响应方向和效应大小均 unknown；本例只检验候选的可执行包络与成本，不检验科学效应。", "basis_claim_ids": ["C-SCOPE", "H-RESPONSE"]}
+  ],
+  "variables": [
+    {"role": "independent", "names": ["temperature", "mix_minutes", "mode"], "basis": "case.json parameter_domains"},
+    {"role": "dependent", "name": "blank_corrected_absorbance", "status": "planned_not_measured"}
+  ],
+  "controls": [
+    {"id": "blank", "description": "每次计划测量设置合成空白对照；具体组成未经材料支持，须专家确认。", "status": "requires_confirmation"}
+  ],
+  "parameter_choices": [
+    {"name": "temperature", "value": "20.0", "unit": "degC", "allowed_range": ["20.0", "40.0"], "step": "5.0", "reason": "采用输入网格端点；不代表响应最优。"},
+    {"name": "mix_minutes", "value": "10", "unit": "min", "allowed_range": ["10", "30"], "step": "10", "reason": "采用输入网格端点；不代表响应最优。"},
+    {"name": "mode", "value": "gentle", "unit": "category", "allowed_values": ["gentle", "standard"], "reason": "在 <35 degC 的合成蕴含约束下合法；效应 unknown。"}
+  ],
+  "response_metrics": [
+    {"name": "blank_corrected_absorbance", "unit": "a.u.", "method": "按照待专家确认的分光测量 SOP 做空白校正；此例没有实际仪器方法或测量值。", "acceptance": "numeric threshold unknown；须在测量前由专家登记阈值，当前不判科学成功。"}
+  ],
+  "steps": [
+    {"order": 1, "action": "核对 case.json 中每个候选参数、成本与时间；记录拒绝理由。"},
+    {"order": 2, "action": "如进入真实规划，先确认 SOP、对照组成、设备可用性和安全要求；本合成运行不执行湿实验。"},
+    {"order": 3, "action": "确认后才按 revised_plan 形成待批准计划；任何实测响应保持未测量。"}
+  ],
+  "resources": [
+    {"name": "SyntheticBuffer", "unit_price": "10", "quantity": "5", "cost_basis": "输入 prospective price；非真实报价"},
+    {"name": "SyntheticMixer", "unit_price": "60", "quantity": "2", "cost_basis": "输入 prospective price；非真实预约"}
+  ],
+  "time_breakdown": [
+    {"activity": "合成准备时间", "days": "0.5"},
+    {"activity": "合成测量窗口", "days": "0.5"}
+  ],
+  "risks": [
+    {"risk": "没有响应数据，参数与响应关系不可推断。", "severity": "unknown", "mitigation": "保留 unknown，不排名响应。"},
+    {"risk": "合成 SOP 与空白组成未定义。", "severity": "planning_blocker_for_wet_lab", "mitigation": "湿实验前转专家确认。"}
+  ],
+  "exceptions": [
+    {"trigger": "任一预算、期限、域或 cross-constraint 检查失败", "action": "拒绝该候选，不通过四舍五入修复。"},
+    {"trigger": "来源 quote 不能定位", "action": "保留 partial 并标记证据失败。"},
+    {"trigger": "进入真实湿实验", "action": "本 Skill 停止；要求安全、伦理与设备批准。"}
+  ],
+  "expert_confirmations": [
+    {"item": "真实测量 SOP 与空白对照组成", "owner": "实验专家", "status": "required"},
+    {"item": "设备、安全、伦理与实际可用性", "owner": "实验室负责人", "status": "required"},
+    {"item": "真实供应商价格与预约", "owner": "采购与设备管理员", "status": "required"}
+  ],
+  "uncertainties": [
+    "所有材料、数字和资源均为 synthetic；没有实测响应、科学优越性、报价或预约结论。",
+    "修订只保证输入机器约束通过，科学响应仍为 unknown。"
+  ],
+  "candidate_revisions": [
+    {"base_candidate_id": "S-A", "version_from": "v1", "version_to": "synthetic-r1", "change": "temperature 25->20 degC；mix_minutes 20->10 min；mode standard->gentle", "reason": "展示同一预算内另一合法网格点，不声称响应改善。"}
+  ],
+  "revised_plan": {
+    "candidate_id": "S-R",
+    "base_candidate_id": "S-A",
+    "version": "synthetic-r1",
+    "parameters": {"temperature": "20.0", "mix_minutes": "10", "mode": "gentle"},
+    "cost_items": [
+      {"item": "SyntheticBuffer", "unit_price": "10", "quantity": "5", "subtotal": "50"},
+      {"item": "SyntheticMixer", "unit_price": "60", "quantity": "2", "subtotal": "120"}
+    ],
+    "total_cost": "170",
+    "est_days": "1",
+    "time_breakdown": [
+      {"activity": "合成准备时间", "days": "0.5"},
+      {"activity": "合成测量窗口", "days": "0.5"}
+    ],
+    "rationale": "满足本合成约束，成本维持 170 CNY、期限 1 day；选择不是基于响应预测。",
+    "basis_claim_ids": ["C-SCOPE", "C-PRICE"]
+  },
+  "search_strategy": {
+    "method": "fixed_candidate_audit_plus_one_bounded_revision",
+    "selection": "先逐一拒绝域、算术、预算、期限和互斥冲突；从 S-A 生成一次有记录的边界内修订，不扩展为序贯优化。",
+    "response_prediction": "unknown"
+  },
+  "stop_criteria": [
+    "三个输入候选与修订各审计一次，检查项均已落盘。",
+    "修订的所有机器检查通过即完成规划产物；不做无实测支持的响应寻优。",
+    "出现未定位证据、动态字段未填或修订不可行即 partial 并停止。"
+  ],
+  "output_fields": {
+    "audit_note": "SYNTHETIC：动态字段由 evidence_spec.output_fields 显式填充；不是正式案例答案。"
+  },
+  "change_log": [
+    {"event": "agent_evidence_authoring", "detail": "阅读合成 source.txt，登记两条 supported claim 及一条 unknown。"}
+  ]
+}

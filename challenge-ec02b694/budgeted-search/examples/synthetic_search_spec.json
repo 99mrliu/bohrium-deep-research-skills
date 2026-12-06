@@ -1,0 +1,317 @@
+{
+  "schema_version": "budgeted-search-spec/1.0",
+  "case_id": "SYNTH-EC02B694-001",
+  "hypotheses": [
+    {
+      "id": "SYNTH-H1",
+      "statement": "For algorithm illustration only, synthetic yield and impurity values vary across factor combinations; no physical causal claim is made.",
+      "source_refs": []
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "SYNTH-A1",
+      "statement": "Every numeric response labelled synthetic_example was deliberately constructed for this fixture, not measured and not predicted by a fitted scientific model."
+    },
+    {
+      "id": "SYNTH-A2",
+      "statement": "Synthetic resource prices and days are prospective arithmetic inputs, not actual bookings, quotes or spend."
+    }
+  ],
+  "variables": [
+    {
+      "name": "temperature_c",
+      "role": "factor",
+      "unit": "degree_C",
+      "source_refs": [
+        "S001"
+      ]
+    },
+    {
+      "name": "ph",
+      "role": "factor",
+      "unit": "pH",
+      "source_refs": [
+        "S001"
+      ]
+    },
+    {
+      "name": "substrate",
+      "role": "categorical_factor",
+      "unit": "synthetic_level",
+      "source_refs": [
+        "S001"
+      ]
+    },
+    {
+      "name": "synthetic mixing time",
+      "role": "held_constant_control",
+      "value": "10 min",
+      "source_refs": []
+    }
+  ],
+  "controls": [
+    {
+      "id": "SYNTH-CONTROL-REFERENCE",
+      "parameters_or_condition": "P-A alongside each synthetic batch",
+      "purpose": "Illustrate an explicit reference control; actual laboratory suitability is unassessed."
+    },
+    {
+      "id": "SYNTH-CONTROL-BLANK",
+      "parameters_or_condition": "No-enzyme synthetic blank at the same substrate level",
+      "purpose": "Illustrate background subtraction planning only."
+    }
+  ],
+  "response_metrics": [
+    {
+      "metric_id": "yield",
+      "name": "Synthetic yield response",
+      "unit": "%",
+      "direction": "maximize",
+      "target": "95",
+      "acceptable_tolerance": "0",
+      "dominance_tolerance": "0.1",
+      "measurement_method": "SYNTHETIC value entry only; no real analytical method or future measurement is claimed.",
+      "acceptance_rule": "For real use require independently calibrated measurement and predeclared QC; this fixture does not satisfy that requirement.",
+      "source_refs": []
+    },
+    {
+      "metric_id": "impurity",
+      "name": "Synthetic impurity response",
+      "unit": "%",
+      "direction": "minimize",
+      "target": "1",
+      "acceptable_tolerance": "0.1",
+      "dominance_tolerance": "0.1",
+      "measurement_method": "SYNTHETIC value entry only; not real chromatography or experimental evidence.",
+      "acceptance_rule": "For real use require validated analytical QC and batch blank checks; this fixture does not satisfy that requirement.",
+      "source_refs": []
+    }
+  ],
+  "objectives": [
+    {
+      "metric_id": "yield",
+      "weight": "0.55"
+    },
+    {
+      "metric_id": "impurity",
+      "weight": "0.25"
+    }
+  ],
+  "scalarization": {
+    "cost_weight": "0.12",
+    "time_weight": "0.08",
+    "cost_tolerance": "0",
+    "time_tolerance": "0"
+  },
+  "hard_constraints": [
+    {
+      "id": "SYNTH-EQUIPMENT-TMAX",
+      "parameter": "temperature_c",
+      "op": "<=",
+      "value": "75",
+      "description": "Synthetic equipment limit; overrides the deliberately broader raw search domain and excludes P-C.",
+      "source_refs": [
+        "S002"
+      ]
+    }
+  ],
+  "candidate_responses": {
+    "P-A": {
+      "yield": {
+        "value": "70",
+        "basis": "synthetic_example",
+        "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+        "source_refs": []
+      },
+      "impurity": {
+        "value": "2.0",
+        "basis": "synthetic_example",
+        "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+        "source_refs": []
+      }
+    },
+    "P-B": {
+      "yield": {
+        "value": "82",
+        "basis": "synthetic_example",
+        "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+        "source_refs": []
+      },
+      "impurity": {
+        "value": "2.8",
+        "basis": "synthetic_example",
+        "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+        "source_refs": []
+      }
+    },
+    "P-C": {
+      "yield": {
+        "value": "90",
+        "basis": "synthetic_example",
+        "rationale": "Fixture value attached to an infeasible candidate to verify hard-constraint exclusion; never measured.",
+        "source_refs": []
+      },
+      "impurity": {
+        "value": "4.2",
+        "basis": "synthetic_example",
+        "rationale": "Fixture value attached to an infeasible candidate to verify hard-constraint exclusion; never measured.",
+        "source_refs": []
+      }
+    }
+  },
+  "observations": [
+    {
+      "observation_id": "SYNTH-R2-LOW-IMP",
+      "round": 2,
+      "parameters": {
+        "temperature_c": "70",
+        "ph": "6.0",
+        "substrate": "SYNTH_A"
+      },
+      "responses": {
+        "yield": {
+          "value": "78",
+          "basis": "synthetic_example",
+          "rationale": "Synthetic round-2 Pareto fixture; never measured.",
+          "source_refs": []
+        },
+        "impurity": {
+          "value": "1.5",
+          "basis": "synthetic_example",
+          "rationale": "Synthetic round-2 Pareto fixture; never measured.",
+          "source_refs": []
+        }
+      }
+    },
+    {
+      "observation_id": "SYNTH-R2-HIGH-YIELD",
+      "round": 2,
+      "parameters": {
+        "temperature_c": "70",
+        "ph": "8.0",
+        "substrate": "SYNTH_B"
+      },
+      "responses": {
+        "yield": {
+          "value": "88",
+          "basis": "synthetic_example",
+          "rationale": "Synthetic round-2 Pareto fixture; never measured.",
+          "source_refs": []
+        },
+        "impurity": {
+          "value": "2.4",
+          "basis": "synthetic_example",
+          "rationale": "Synthetic round-2 Pareto fixture; never measured.",
+          "source_refs": []
+        }
+      }
+    },
+    {
+      "observation_id": "SYNTH-R3-BALANCED",
+      "round": 3,
+      "parameters": {
+        "temperature_c": "70",
+        "ph": "7.0",
+        "substrate": "SYNTH_B"
+      },
+      "responses": {
+        "yield": {
+          "value": "86",
+          "basis": "synthetic_example",
+          "rationale": "Synthetic round-3 trade-off fixture; never measured.",
+          "source_refs": []
+        },
+        "impurity": {
+          "value": "2.0",
+          "basis": "synthetic_example",
+          "rationale": "Synthetic round-3 trade-off fixture; never measured.",
+          "source_refs": []
+        }
+      }
+    }
+  ],
+  "search": {
+    "max_enumerated_points": 64,
+    "batch_size": 2,
+    "max_rounds": 4,
+    "next_point_rule": "maximin",
+    "replicate_policy": "SYNTHETIC protocol placeholder: three independent runs per point would be required, but costs here are per single fixture evaluation; not sufficient for execution.",
+    "randomization_blocking": "SYNTHETIC placeholder: randomize within a block and include P-A reference; no actual random seed or batch was used.",
+    "measurement_blinding": "Synthetic fixture has no real measurement; real execution requires an assessor-blinding decision.",
+    "per_point_cost_model": {
+      "currency": "CNY",
+      "cost_items": [
+        {
+          "item": "synthetic enzyme",
+          "unit": "portion",
+          "unit_price": "20",
+          "quantity": "1",
+          "subtotal": "20",
+          "source_refs": []
+        },
+        {
+          "item": "synthetic instrument allocation",
+          "unit": "run",
+          "unit_price": "40",
+          "quantity": "1",
+          "subtotal": "40",
+          "source_refs": []
+        }
+      ],
+      "total_cost": "60",
+      "est_days": "1"
+    }
+  },
+  "stop_criteria": {
+    "stable_rounds": 2,
+    "min_utility_gain": "0.001"
+  },
+  "experimental_steps": [
+    "SYNTHETIC step 1: an expert must replace this illustrative protocol with a validated local SOP and approvals; do not execute this fixture.",
+    "SYNTHETIC step 2: conceptually prepare reference, blank and treatment conditions; randomize within the prospective block.",
+    "SYNTHETIC step 3: apply the exact next-point parameter mapping and record any deviation instead of silently snapping a failed setpoint.",
+    "SYNTHETIC step 4: obtain real measurements with a validated method, source locator, QC outcome and actual replicate count; return null if unavailable.",
+    "SYNTHETIC step 5: append measured observations and rerun; do not reuse synthetic responses in formal analysis."
+  ],
+  "risks": [
+    {
+      "risk": "Synthetic P-C violates the synthetic 75 degree C equipment ceiling.",
+      "trigger": "temperature_c > 75 or actual equipment deviation",
+      "action": "Exclude/pause; do not silently clip or relax the limit; request expert review."
+    },
+    {
+      "risk": "Synthetic values may be mistaken for scientific observations.",
+      "trigger": "Any use outside algorithm regression testing",
+      "action": "Reject formal use; all such rows require --synthetic and result status remains partial."
+    },
+    {
+      "risk": "Illustrative QC and replicate policy is not a real protocol.",
+      "trigger": "Before any laboratory execution",
+      "action": "Replace with validated source-grounded methods and reconcile replicate cost/time before approval."
+    }
+  ],
+  "expert_confirmations": [
+    "SYNTHETIC ONLY: an actual execution would require safety/ethics and equipment-owner review.",
+    "Confirm real measurement methods, acceptance criteria, replication, resource quantities, price/booking and cumulative cost accounting.",
+    "Resolve the deliberately infeasible P-C candidate instead of accepting its exclusion as an equipment approval."
+  ],
+  "source_locators": [
+    {
+      "source_id": "S001",
+      "path": "examples/synthetic_case.json",
+      "sha256": "2270a4ed808b0c2f05f54178013488ddf9872514ac01f5d0b43907c933fc8517",
+      "locator": "JSON pointers /parameter_domains and /candidate_plans",
+      "supports": "Synthetic domains and candidate parameters/cost arithmetic only.",
+      "quote": "SYNTHETIC ONLY"
+    },
+    {
+      "source_id": "S002",
+      "path": "examples/synthetic_task.md",
+      "sha256": "55fa89ecff435a38a60c17b0b06d4683bcf92c401f6fea177be5b335fee2548d",
+      "locator": "Paragraph 2",
+      "supports": "Deliberate synthetic 75 degree C conflict and exclusion instruction only.",
+      "quote": "The evaluator must exclude that point rather than silently change it."
+    }
+  ]
+}

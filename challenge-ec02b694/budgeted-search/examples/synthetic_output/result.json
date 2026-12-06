@@ -1,0 +1,653 @@
+{
+  "candidate_assessment": [
+    {
+      "cost_items": [
+        {
+          "item": "synthetic enzyme",
+          "quantity": "1",
+          "source_refs": [],
+          "subtotal": "20",
+          "unit": "portion",
+          "unit_price": "20"
+        },
+        {
+          "item": "synthetic instrument allocation",
+          "quantity": "1",
+          "source_refs": [],
+          "subtotal": "40",
+          "unit": "run",
+          "unit_price": "40"
+        }
+      ],
+      "cost_semantics": "prospective_planning_estimate_not_vendor_quote_or_actual_spend",
+      "domain_and_arithmetic_valid": true,
+      "dominated_by": [
+        "SYNTH-R2-LOW-IMP",
+        "SYNTH-R3-BALANCED"
+      ],
+      "est_days": "1",
+      "hard_constraint_violations": [],
+      "individually_budget_feasible": true,
+      "observation_ids": [
+        "candidate:P-A:round1"
+      ],
+      "parameters": {
+        "ph": "6",
+        "substrate": "SYNTH_A",
+        "temperature_c": "60"
+      },
+      "pareto_layer": 2,
+      "plan_id": "P-A",
+      "ranking_status": "ranked_on_supplied_values",
+      "representative_observation_id": "candidate:P-A:round1",
+      "responses": {
+        "impurity": {
+          "basis": "synthetic_example",
+          "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+          "source_refs": [],
+          "unit": "%",
+          "value": "2"
+        },
+        "yield": {
+          "basis": "synthetic_example",
+          "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+          "source_refs": [],
+          "unit": "%",
+          "value": "70"
+        }
+      },
+      "total_cost": "60",
+      "version": "synthetic-v1",
+      "weighted_utility": "0.353846153846153846153846153846153846153846153846153846153846"
+    },
+    {
+      "cost_items": [
+        {
+          "item": "synthetic enzyme",
+          "quantity": "2",
+          "source_refs": [],
+          "subtotal": "40",
+          "unit": "portion",
+          "unit_price": "20"
+        },
+        {
+          "item": "synthetic instrument allocation",
+          "quantity": "1",
+          "source_refs": [],
+          "subtotal": "40",
+          "unit": "run",
+          "unit_price": "40"
+        }
+      ],
+      "cost_semantics": "prospective_planning_estimate_not_vendor_quote_or_actual_spend",
+      "domain_and_arithmetic_valid": true,
+      "dominated_by": [
+        "SYNTH-R2-HIGH-YIELD",
+        "SYNTH-R3-BALANCED"
+      ],
+      "est_days": "1",
+      "hard_constraint_violations": [],
+      "individually_budget_feasible": true,
+      "observation_ids": [
+        "candidate:P-B:round1"
+      ],
+      "parameters": {
+        "ph": "7",
+        "substrate": "SYNTH_A",
+        "temperature_c": "70"
+      },
+      "pareto_layer": 2,
+      "plan_id": "P-B",
+      "ranking_status": "ranked_on_supplied_values",
+      "representative_observation_id": "candidate:P-B:round1",
+      "responses": {
+        "impurity": {
+          "basis": "synthetic_example",
+          "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+          "source_refs": [],
+          "unit": "%",
+          "value": "2.8"
+        },
+        "yield": {
+          "basis": "synthetic_example",
+          "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+          "source_refs": [],
+          "unit": "%",
+          "value": "82"
+        }
+      },
+      "total_cost": "80",
+      "version": "synthetic-v2",
+      "weighted_utility": "0.446666666666666666666666666666666666666666666666666666666667"
+    },
+    {
+      "cost_items": [
+        {
+          "item": "synthetic enzyme",
+          "quantity": "2",
+          "source_refs": [],
+          "subtotal": "40",
+          "unit": "portion",
+          "unit_price": "20"
+        },
+        {
+          "item": "synthetic instrument allocation",
+          "quantity": "2",
+          "source_refs": [],
+          "subtotal": "80",
+          "unit": "run",
+          "unit_price": "40"
+        }
+      ],
+      "cost_semantics": "prospective_planning_estimate_not_vendor_quote_or_actual_spend",
+      "domain_and_arithmetic_valid": true,
+      "dominated_by": [],
+      "est_days": "2",
+      "hard_constraint_violations": [
+        "SYNTH-EQUIPMENT-TMAX"
+      ],
+      "individually_budget_feasible": true,
+      "observation_ids": [],
+      "parameters": {
+        "ph": "8",
+        "substrate": "SYNTH_B",
+        "temperature_c": "80"
+      },
+      "pareto_layer": null,
+      "plan_id": "P-C",
+      "ranking_status": "unranked_missing_or_infeasible_responses",
+      "representative_observation_id": null,
+      "responses": {
+        "impurity": {
+          "basis": "unmeasured",
+          "unit": "%",
+          "value": null
+        },
+        "yield": {
+          "basis": "unmeasured",
+          "unit": "%",
+          "value": null
+        }
+      },
+      "total_cost": "120",
+      "version": "synthetic-v3",
+      "weighted_utility": null
+    }
+  ],
+  "case_id": "SYNTH-EC02B694-001",
+  "change_log": [
+    {
+      "change": "bootstrap",
+      "detail": "Read actual case/task/material paths; hashed sources; ran pdftotext -layout when available; saved early partial result."
+    },
+    {
+      "change": "grounded_spec",
+      "detail": "Validated Agent-supplied hypotheses, constraints, metrics, sources, response basis, round and stopping rules without inventing responses."
+    },
+    {
+      "change": "evaluate",
+      "detail": "Enumerated deterministic finite set, checked Decimal grids/costs, computed Pareto layers and normalized weighted trade-offs, selected next maximin point(s) within remaining resources."
+    },
+    {
+      "change": "artifacts",
+      "detail": "Wrote search_trace.json, plan.json, plan.md, tradeoff.svg and result.json deterministically."
+    }
+  ],
+  "confirmation_items": [
+    "SYNTHETIC ONLY: an actual execution would require safety/ethics and equipment-owner review.",
+    "Confirm real measurement methods, acceptance criteria, replication, resource quantities, price/booking and cumulative cost accounting.",
+    "Resolve the deliberately infeasible P-C candidate instead of accepting its exclusion as an equipment approval."
+  ],
+  "revised_plan": {
+    "approval_gate": "Do not commence execution until applicable safety, ethics, equipment, booking, price, and expert confirmations are resolved. Prospective constraints are not approvals.",
+    "assumptions": [
+      {
+        "id": "SYNTH-A1",
+        "statement": "Every numeric response labelled synthetic_example was deliberately constructed for this fixture, not measured and not predicted by a fitted scientific model."
+      },
+      {
+        "id": "SYNTH-A2",
+        "statement": "Synthetic resource prices and days are prospective arithmetic inputs, not actual bookings, quotes or spend."
+      }
+    ],
+    "best_supplied_observation": {
+      "est_days": "1",
+      "observation_id": "SYNTH-R3-BALANCED",
+      "parameters": {
+        "ph": "7",
+        "substrate": "SYNTH_B",
+        "temperature_c": "70"
+      },
+      "plan_id": null,
+      "recommendation_scope": "best_supplied_observation_under_explicit_weights_not_global_optimum",
+      "responses": {
+        "impurity": {
+          "basis": "synthetic_example",
+          "rationale": "Synthetic round-3 trade-off fixture; never measured.",
+          "source_refs": [],
+          "unit": "%",
+          "value": "2"
+        },
+        "yield": {
+          "basis": "synthetic_example",
+          "rationale": "Synthetic round-3 trade-off fixture; never measured.",
+          "source_refs": [],
+          "unit": "%",
+          "value": "86"
+        }
+      },
+      "target_status": {
+        "all_met": false,
+        "metrics": {
+          "impurity": {
+            "acceptable_tolerance": "0.1",
+            "met": false,
+            "target": "1",
+            "value": "2"
+          },
+          "yield": {
+            "acceptable_tolerance": "0",
+            "met": false,
+            "target": "95",
+            "value": "86"
+          }
+        }
+      },
+      "total_cost": "60"
+    },
+    "budget_trace": {
+      "admitted_evaluation_count": 5,
+      "all_listed_evaluations_would_be_cost": "440",
+      "all_listed_evaluations_would_be_days": "7",
+      "budget_cap": "700",
+      "currency": "CNY",
+      "deadline_days": "15",
+      "planned_cumulative_cost": "320",
+      "planned_cumulative_days": "5",
+      "rejected_evaluation_count": 1,
+      "remaining_cost": "380",
+      "remaining_days": "10",
+      "semantics": "prospective execution arithmetic over admitted evaluations only; rejected comparisons never consume remaining resources; not actual spend, booking, or procurement"
+    },
+    "case_id": "SYNTH-EC02B694-001",
+    "completion_scope": "machine_checkable_planning_and_search_only_not_experimental_completion",
+    "controls": [
+      {
+        "id": "SYNTH-CONTROL-REFERENCE",
+        "parameters_or_condition": "P-A alongside each synthetic batch",
+        "purpose": "Illustrate an explicit reference control; actual laboratory suitability is unassessed."
+      },
+      {
+        "id": "SYNTH-CONTROL-BLANK",
+        "parameters_or_condition": "No-enzyme synthetic blank at the same substrate level",
+        "purpose": "Illustrate background subtraction planning only."
+      }
+    ],
+    "experimental_steps": [
+      "SYNTHETIC step 1: an expert must replace this illustrative protocol with a validated local SOP and approvals; do not execute this fixture.",
+      "SYNTHETIC step 2: conceptually prepare reference, blank and treatment conditions; randomize within the prospective block.",
+      "SYNTHETIC step 3: apply the exact next-point parameter mapping and record any deviation instead of silently snapping a failed setpoint.",
+      "SYNTHETIC step 4: obtain real measurements with a validated method, source locator, QC outcome and actual replicate count; return null if unavailable.",
+      "SYNTHETIC step 5: append measured observations and rerun; do not reuse synthetic responses in formal analysis."
+    ],
+    "expert_confirmations": [
+      "SYNTHETIC ONLY: an actual execution would require safety/ethics and equipment-owner review.",
+      "Confirm real measurement methods, acceptance criteria, replication, resource quantities, price/booking and cumulative cost accounting.",
+      "Resolve the deliberately infeasible P-C candidate instead of accepting its exclusion as an equipment approval."
+    ],
+    "hard_constraints": [
+      {
+        "description": "Synthetic equipment limit; overrides the deliberately broader raw search domain and excludes P-C.",
+        "id": "SYNTH-EQUIPMENT-TMAX",
+        "op": "<=",
+        "parameter": "temperature_c",
+        "source_refs": [
+          "S002"
+        ],
+        "value": "75"
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "SYNTH-H1",
+        "source_refs": [],
+        "statement": "For algorithm illustration only, synthetic yield and impurity values vary across factor combinations; no physical causal claim is made."
+      }
+    ],
+    "next_experiments": [
+      {
+        "cost_items": [
+          {
+            "item": "synthetic enzyme",
+            "quantity": "1",
+            "source_refs": [],
+            "subtotal": "20",
+            "unit": "portion",
+            "unit_price": "20"
+          },
+          {
+            "item": "synthetic instrument allocation",
+            "quantity": "1",
+            "source_refs": [],
+            "subtotal": "40",
+            "unit": "run",
+            "unit_price": "40"
+          }
+        ],
+        "estimated_incremental_cost": "60",
+        "estimated_incremental_days": "1",
+        "minimum_normalized_distance_squared": "0.5",
+        "parameters": {
+          "ph": "6",
+          "substrate": "SYNTH_B",
+          "temperature_c": "60"
+        },
+        "response_prediction_status": "unknown_until_actual_measurement",
+        "responses": "unmeasured_no_surrogate_prediction",
+        "selection_rule": "maximum minimum Euclidean distance in min-max normalized factor space; categorical levels use ordinal positions solely for spacing"
+      },
+      {
+        "cost_items": [
+          {
+            "item": "synthetic enzyme",
+            "quantity": "1",
+            "source_refs": [],
+            "subtotal": "20",
+            "unit": "portion",
+            "unit_price": "20"
+          },
+          {
+            "item": "synthetic instrument allocation",
+            "quantity": "1",
+            "source_refs": [],
+            "subtotal": "40",
+            "unit": "run",
+            "unit_price": "40"
+          }
+        ],
+        "estimated_incremental_cost": "60",
+        "estimated_incremental_days": "1",
+        "minimum_normalized_distance_squared": "0.5",
+        "parameters": {
+          "ph": "8",
+          "substrate": "SYNTH_A",
+          "temperature_c": "60"
+        },
+        "response_prediction_status": "unknown_until_actual_measurement",
+        "responses": "unmeasured_no_surrogate_prediction",
+        "selection_rule": "maximum minimum Euclidean distance in min-max normalized factor space; categorical levels use ordinal positions solely for spacing"
+      }
+    ],
+    "next_point_cost_model": {
+      "cost_items": [
+        {
+          "item": "synthetic enzyme",
+          "quantity": "1",
+          "source_refs": [],
+          "subtotal": "20",
+          "unit": "portion",
+          "unit_price": "20"
+        },
+        {
+          "item": "synthetic instrument allocation",
+          "quantity": "1",
+          "source_refs": [],
+          "subtotal": "40",
+          "unit": "run",
+          "unit_price": "40"
+        }
+      ],
+      "cost_semantics": "prospective_planning_estimate_not_vendor_quote_or_actual_spend",
+      "est_days": "1",
+      "total_cost": "60"
+    },
+    "parameter_domains": [
+      {
+        "grid_size": 3,
+        "kind": "range",
+        "max": "8",
+        "max_is_on_grid": true,
+        "min": "6",
+        "name": "ph",
+        "step": "1",
+        "unit": "pH"
+      },
+      {
+        "grid_size": 2,
+        "kind": "enum",
+        "name": "substrate",
+        "unit": "",
+        "values": [
+          "SYNTH_A",
+          "SYNTH_B"
+        ]
+      },
+      {
+        "grid_size": 3,
+        "kind": "range",
+        "max": "80",
+        "max_is_on_grid": true,
+        "min": "60",
+        "name": "temperature_c",
+        "step": "10",
+        "unit": "degree_C"
+      }
+    ],
+    "research_goal": "SYNTHETIC ONLY: demonstrate constrained enzyme-response planning; these are not real experimental data or an official benchmark case.",
+    "resource_contract": {
+      "budget_cap": "700",
+      "currency": "CNY",
+      "deadline_days": "15",
+      "equipment": [
+        {
+          "equipment_id": "SYNTH-REACTOR",
+          "status": "prospective synthetic equipment contract; not booked or approved",
+          "temperature_max_c": "75"
+        }
+      ],
+      "note": "All resource names, prices, limits, durations and availability are synthetic planning inputs, never vendor quotes or actual spend.",
+      "reagents": [
+        {
+          "booking_status": "synthetic assumption only",
+          "prospective_unit_price": "20",
+          "resource_id": "SYNTH-ENZYME",
+          "unit": "portion"
+        }
+      ]
+    },
+    "response_metrics": [
+      {
+        "acceptable_tolerance": "0",
+        "acceptance_rule": "For real use require independently calibrated measurement and predeclared QC; this fixture does not satisfy that requirement.",
+        "direction": "maximize",
+        "dominance_tolerance": "0.1",
+        "measurement_method": "SYNTHETIC value entry only; no real analytical method or future measurement is claimed.",
+        "metric_id": "yield",
+        "name": "Synthetic yield response",
+        "source_refs": [],
+        "target": "95",
+        "unit": "%"
+      },
+      {
+        "acceptable_tolerance": "0.1",
+        "acceptance_rule": "For real use require validated analytical QC and batch blank checks; this fixture does not satisfy that requirement.",
+        "direction": "minimize",
+        "dominance_tolerance": "0.1",
+        "measurement_method": "SYNTHETIC value entry only; not real chromatography or experimental evidence.",
+        "metric_id": "impurity",
+        "name": "Synthetic impurity response",
+        "source_refs": [],
+        "target": "1",
+        "unit": "%"
+      }
+    ],
+    "risks": [
+      {
+        "action": "Exclude/pause; do not silently clip or relax the limit; request expert review.",
+        "risk": "Synthetic P-C violates the synthetic 75 degree C equipment ceiling.",
+        "trigger": "temperature_c > 75 or actual equipment deviation"
+      },
+      {
+        "action": "Reject formal use; all such rows require --synthetic and result status remains partial.",
+        "risk": "Synthetic values may be mistaken for scientific observations.",
+        "trigger": "Any use outside algorithm regression testing"
+      },
+      {
+        "action": "Replace with validated source-grounded methods and reconcile replicate cost/time before approval.",
+        "risk": "Illustrative QC and replicate policy is not a real protocol.",
+        "trigger": "Before any laboratory execution"
+      }
+    ],
+    "round_protocol": {
+      "batch_size": 2,
+      "data_return_schema": "For each executed point return actual parameters, response value/unit/basis=measured, source_refs, cost, days, deviations; never replace missing values with predictions.",
+      "max_rounds": 4,
+      "measurement_blinding": "Synthetic fixture has no real measurement; real execution requires an assessor-blinding decision.",
+      "next_point_rule": "maximin",
+      "randomization_blocking": "SYNTHETIC placeholder: randomize within a block and include P-A reference; no actual random seed or batch was used.",
+      "replicate_policy": "SYNTHETIC protocol placeholder: three independent runs per point would be required, but costs here are per single fixture evaluation; not sufficient for execution."
+    },
+    "schema_version": "budgeted-search-plan/1.0",
+    "source_locators": [
+      {
+        "locator": "JSON pointers /parameter_domains and /candidate_plans",
+        "path": "examples/synthetic_case.json",
+        "quote": "SYNTHETIC ONLY",
+        "sha256": "2270a4ed808b0c2f05f54178013488ddf9872514ac01f5d0b43907c933fc8517",
+        "source_id": "S001",
+        "supports": "Synthetic domains and candidate parameters/cost arithmetic only."
+      },
+      {
+        "locator": "Paragraph 2",
+        "path": "examples/synthetic_task.md",
+        "quote": "The evaluator must exclude that point rather than silently change it.",
+        "sha256": "55fa89ecff435a38a60c17b0b06d4683bcf92c401f6fea177be5b335fee2548d",
+        "source_id": "S002",
+        "supports": "Deliberate synthetic 75 degree C conflict and exclusion instruction only."
+      }
+    ],
+    "stop": {
+      "codes": [
+        "awaiting_next_round"
+      ],
+      "configuration": {
+        "max_rounds": 4,
+        "min_utility_gain": "0.001",
+        "stable_rounds": 2,
+        "target_rule": "maximize: value>=target-acceptable_tolerance; minimize: value<=target+acceptable_tolerance; all metrics required"
+      },
+      "primary_code": "awaiting_next_round",
+      "reasons": [
+        "Next point(s) are proposed; their responses remain unknown until measurement."
+      ]
+    },
+    "synthetic_example": true,
+    "tool_version": "1.0.0",
+    "variables": [
+      {
+        "name": "temperature_c",
+        "role": "factor",
+        "source_refs": [
+          "S001"
+        ],
+        "unit": "degree_C"
+      },
+      {
+        "name": "ph",
+        "role": "factor",
+        "source_refs": [
+          "S001"
+        ],
+        "unit": "pH"
+      },
+      {
+        "name": "substrate",
+        "role": "categorical_factor",
+        "source_refs": [
+          "S001"
+        ],
+        "unit": "synthetic_level"
+      },
+      {
+        "name": "synthetic mixing time",
+        "role": "held_constant_control",
+        "source_refs": [],
+        "value": "10 min"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "kind": "case",
+      "locators": [
+        {
+          "locator": "JSON pointers /parameter_domains and /candidate_plans",
+          "quote": "SYNTHETIC ONLY",
+          "supports": "Synthetic domains and candidate parameters/cost arithmetic only."
+        }
+      ],
+      "path": "examples/synthetic_case.json",
+      "sha256": "2270a4ed808b0c2f05f54178013488ddf9872514ac01f5d0b43907c933fc8517",
+      "size_bytes": 3522,
+      "source_id": "S001"
+    },
+    {
+      "kind": "task",
+      "locators": [
+        {
+          "locator": "Paragraph 2",
+          "quote": "The evaluator must exclude that point rather than silently change it.",
+          "supports": "Deliberate synthetic 75 degree C conflict and exclusion instruction only."
+        }
+      ],
+      "path": "examples/synthetic_task.md",
+      "sha256": "55fa89ecff435a38a60c17b0b06d4683bcf92c401f6fea177be5b335fee2548d",
+      "size_bytes": 589,
+      "source_id": "S002"
+    }
+  ],
+  "status": "partial",
+  "uncertainty": [
+    "Costs, days, equipment bookings and resource prices are prospective planning inputs, not actual expenditure or vendor confirmation.",
+    "No future measured responses are generated; weighted utility is a decision rule over supplied values, not proof of scientific optimality.",
+    "SYNTHETIC EXAMPLE: every response labelled synthetic_example is invented solely for algorithm demonstration and is not benchmark or laboratory evidence.",
+    "Scenario/assumed responses affect rankings for observation IDs: SYNTH-R2-HIGH-YIELD, SYNTH-R2-LOW-IMP, SYNTH-R3-BALANCED, candidate:P-A:round1, candidate:P-B:round1",
+    "synthetic demonstration is not a formal case result",
+    "no fully measured, budget-admitted, response-complete observation set"
+  ],
+  "validation": {
+    "artifact_hashes": {
+      "plan.json": "e7f6e525069cf11c48903a0c367556883c00959bab758e602ccbc939543cc4da",
+      "plan.md": "66ea2371d04fdb90860e7ab6b295aa35dc65cde48522f575dbeede492d000067",
+      "search_trace.json": "86471c1f1918003d06ade59fc280099e8c1a450e3e74994a20770fd57c87eda4",
+      "tradeoff.svg": "21d67eec65b49d4b8128ee8c7f7ddc670757c18b5c45a3de3a20cbe3aa0712be"
+    },
+    "candidate_plan_count": 3,
+    "checks_not_performed": [
+      "physical experiment",
+      "vendor quote confirmation",
+      "equipment booking",
+      "safety or ethics approval"
+    ],
+    "complete_enumeration": true,
+    "cost_item_subtotals_and_totals_exact": true,
+    "dynamic_contract_fields": {
+      "candidate_assessment": "handled",
+      "case_id": "handled",
+      "change_log": "handled",
+      "confirmation_items": "handled",
+      "revised_plan": "handled",
+      "sources": "handled",
+      "status": "handled",
+      "uncertainty": "handled",
+      "validation": "handled"
+    },
+    "feasible_examined_point_count": 12,
+    "fully_response_complete_budget_admitted_observation_count": 5,
+    "partial_reasons": [
+      "synthetic demonstration is not a formal case result",
+      "no fully measured, budget-admitted, response-complete observation set"
+    ],
+    "valid_decimal_domains_and_candidate_grids": true
+  }
+}

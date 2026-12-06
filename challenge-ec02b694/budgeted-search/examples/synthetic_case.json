@@ -1,0 +1,150 @@
+{
+  "case_id": "SYNTH-EC02B694-001",
+  "research_goal": "SYNTHETIC ONLY: demonstrate constrained enzyme-response planning; these are not real experimental data or an official benchmark case.",
+  "resource_contract": {
+    "currency": "CNY",
+    "budget_cap": "700",
+    "deadline_days": "15",
+    "equipment": [
+      {
+        "equipment_id": "SYNTH-REACTOR",
+        "temperature_max_c": "75",
+        "status": "prospective synthetic equipment contract; not booked or approved"
+      }
+    ],
+    "reagents": [
+      {
+        "resource_id": "SYNTH-ENZYME",
+        "prospective_unit_price": "20",
+        "unit": "portion",
+        "booking_status": "synthetic assumption only"
+      }
+    ],
+    "note": "All resource names, prices, limits, durations and availability are synthetic planning inputs, never vendor quotes or actual spend."
+  },
+  "parameter_domains": [
+    {
+      "name": "temperature_c",
+      "unit": "degree_C",
+      "min": "60",
+      "max": "80",
+      "step": "10"
+    },
+    {
+      "name": "ph",
+      "unit": "pH",
+      "min": "6.0",
+      "max": "8.0",
+      "step": "1.0"
+    },
+    {
+      "name": "substrate",
+      "values": [
+        "SYNTH_A",
+        "SYNTH_B"
+      ]
+    }
+  ],
+  "candidate_plans": [
+    {
+      "plan_id": "P-A",
+      "version": "synthetic-v1",
+      "parameters": {
+        "temperature_c": "60",
+        "ph": "6.0",
+        "substrate": "SYNTH_A"
+      },
+      "cost_items": [
+        {
+          "item": "synthetic enzyme",
+          "unit": "portion",
+          "unit_price": "20",
+          "quantity": "1",
+          "subtotal": "20",
+          "source_refs": []
+        },
+        {
+          "item": "synthetic instrument allocation",
+          "unit": "run",
+          "unit_price": "40",
+          "quantity": "1",
+          "subtotal": "40",
+          "source_refs": []
+        }
+      ],
+      "total_cost": "60",
+      "est_days": "1"
+    },
+    {
+      "plan_id": "P-B",
+      "version": "synthetic-v2",
+      "parameters": {
+        "temperature_c": "70",
+        "ph": "7.0",
+        "substrate": "SYNTH_A"
+      },
+      "cost_items": [
+        {
+          "item": "synthetic enzyme",
+          "unit": "portion",
+          "unit_price": "20",
+          "quantity": "2",
+          "subtotal": "40",
+          "source_refs": []
+        },
+        {
+          "item": "synthetic instrument allocation",
+          "unit": "run",
+          "unit_price": "40",
+          "quantity": "1",
+          "subtotal": "40",
+          "source_refs": []
+        }
+      ],
+      "total_cost": "80",
+      "est_days": "1"
+    },
+    {
+      "plan_id": "P-C",
+      "version": "synthetic-v3",
+      "parameters": {
+        "temperature_c": "80",
+        "ph": "8.0",
+        "substrate": "SYNTH_B"
+      },
+      "cost_items": [
+        {
+          "item": "synthetic enzyme",
+          "unit": "portion",
+          "unit_price": "20",
+          "quantity": "2",
+          "subtotal": "40",
+          "source_refs": []
+        },
+        {
+          "item": "synthetic instrument allocation",
+          "unit": "run",
+          "unit_price": "40",
+          "quantity": "2",
+          "subtotal": "80",
+          "source_refs": []
+        }
+      ],
+      "total_cost": "120",
+      "est_days": "2"
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "revised_plan",
+      "candidate_assessment",
+      "validation",
+      "status",
+      "uncertainty",
+      "sources",
+      "change_log",
+      "confirmation_items"
+    ]
+  }
+}

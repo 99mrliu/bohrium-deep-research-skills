@@ -1,0 +1,487 @@
+{
+  "status": "passed",
+  "failure_category": null,
+  "scope": "planning_and_arithmetic_only",
+  "scientific_validation": "not_performed",
+  "interpretation": "COMPLETE 仅表示规划与审计产物完整；不表示科学有效、湿实验批准、真实报价、预约或未来实测表现。",
+  "candidate_count_check": {
+    "id": "candidate_plans.count",
+    "status": "pass",
+    "detail": "组织方通常提供 3 个版本化候选",
+    "actual": 3,
+    "expected": 3
+  },
+  "revised_plan_feasible": true,
+  "verified_supported_claims": 2,
+  "blockers": [],
+  "checks": [
+    {
+      "id": "domain.temperature",
+      "status": "pass",
+      "detail": "十进制网格端点及步进精确有效",
+      "min": "20.0",
+      "max": "40.0",
+      "step": "5.0",
+      "unit": "degC"
+    },
+    {
+      "id": "domain.mix_minutes",
+      "status": "pass",
+      "detail": "十进制网格端点及步进精确有效",
+      "min": "10",
+      "max": "30",
+      "step": "10",
+      "unit": "min"
+    },
+    {
+      "id": "domain.mode",
+      "status": "pass",
+      "detail": "enum 已精确记录",
+      "values": [
+        "gentle",
+        "standard"
+      ]
+    },
+    {
+      "id": "candidate_plans.count",
+      "status": "pass",
+      "detail": "组织方通常提供 3 个版本化候选",
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "id": "S-A.domain.temperature",
+      "status": "pass",
+      "detail": "精确落在 Decimal 网格",
+      "value": "25.0",
+      "grid_index": "1",
+      "unit": "degC"
+    },
+    {
+      "id": "S-A.domain.mix_minutes",
+      "status": "pass",
+      "detail": "精确落在 Decimal 网格",
+      "value": "20",
+      "grid_index": "1",
+      "unit": "min"
+    },
+    {
+      "id": "S-A.domain.mode",
+      "status": "pass",
+      "detail": "enum 精确匹配",
+      "value": "standard"
+    },
+    {
+      "id": "S-A.cost.item[0].subtotal",
+      "status": "pass",
+      "detail": "unit_price*quantity 精确相等",
+      "expected": "50",
+      "actual": "50",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-A.cost.item[0].prospective_price",
+      "status": "pass",
+      "detail": "单价与输入 prospective price 一致",
+      "expected": "10",
+      "actual": "10"
+    },
+    {
+      "id": "S-A.cost.item[1].subtotal",
+      "status": "pass",
+      "detail": "unit_price*quantity 精确相等",
+      "expected": "120",
+      "actual": "120",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-A.cost.item[1].prospective_price",
+      "status": "pass",
+      "detail": "单价与输入 prospective price 一致",
+      "expected": "60",
+      "actual": "60"
+    },
+    {
+      "id": "S-A.cost.total",
+      "status": "pass",
+      "detail": "total_cost 等于各 subtotal 精确之和",
+      "expected": "170",
+      "actual": "170",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-A.budget",
+      "status": "pass",
+      "detail": "预算内且成本算术有效",
+      "budget_cap": "900",
+      "remaining": "730",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-A.deadline",
+      "status": "pass",
+      "detail": "期限内",
+      "est_days": "1",
+      "deadline_days": "3",
+      "remaining_days": "2"
+    },
+    {
+      "id": "S-A.constraint.hot-needs-standard",
+      "status": "pass",
+      "detail": "约束满足或蕴含前提不成立"
+    },
+    {
+      "id": "S-B.domain.temperature",
+      "status": "fail",
+      "detail": "非有限数值或超出 range",
+      "value": "42.5"
+    },
+    {
+      "id": "S-B.domain.mix_minutes",
+      "status": "fail",
+      "detail": "非有限数值或超出 range",
+      "value": "35"
+    },
+    {
+      "id": "S-B.domain.mode",
+      "status": "pass",
+      "detail": "enum 精确匹配",
+      "value": "standard"
+    },
+    {
+      "id": "S-B.cost.item[0].subtotal",
+      "status": "pass",
+      "detail": "unit_price*quantity 精确相等",
+      "expected": "50",
+      "actual": "50",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-B.cost.item[0].prospective_price",
+      "status": "pass",
+      "detail": "单价与输入 prospective price 一致",
+      "expected": "10",
+      "actual": "10"
+    },
+    {
+      "id": "S-B.cost.item[1].subtotal",
+      "status": "pass",
+      "detail": "unit_price*quantity 精确相等",
+      "expected": "120",
+      "actual": "120",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-B.cost.item[1].prospective_price",
+      "status": "pass",
+      "detail": "单价与输入 prospective price 一致",
+      "expected": "60",
+      "actual": "60"
+    },
+    {
+      "id": "S-B.cost.total",
+      "status": "fail",
+      "detail": "total_cost 校验失败",
+      "expected": "170",
+      "actual": "310",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-B.budget",
+      "status": "fail",
+      "detail": "超预算或成本无效",
+      "budget_cap": "900",
+      "remaining": "590",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-B.deadline",
+      "status": "pass",
+      "detail": "期限内",
+      "est_days": "1",
+      "deadline_days": "3",
+      "remaining_days": "2"
+    },
+    {
+      "id": "S-B.constraint.hot-needs-standard",
+      "status": "pass",
+      "detail": "约束满足或蕴含前提不成立"
+    },
+    {
+      "id": "S-C.domain.temperature",
+      "status": "pass",
+      "detail": "精确落在 Decimal 网格",
+      "value": "40.0",
+      "grid_index": "4",
+      "unit": "degC"
+    },
+    {
+      "id": "S-C.domain.mix_minutes",
+      "status": "pass",
+      "detail": "精确落在 Decimal 网格",
+      "value": "30",
+      "grid_index": "2",
+      "unit": "min"
+    },
+    {
+      "id": "S-C.domain.mode",
+      "status": "pass",
+      "detail": "enum 精确匹配",
+      "value": "standard"
+    },
+    {
+      "id": "S-C.cost.item[0].subtotal",
+      "status": "pass",
+      "detail": "unit_price*quantity 精确相等",
+      "expected": "50",
+      "actual": "50",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-C.cost.item[0].prospective_price",
+      "status": "pass",
+      "detail": "单价与输入 prospective price 一致",
+      "expected": "10",
+      "actual": "10"
+    },
+    {
+      "id": "S-C.cost.item[1].subtotal",
+      "status": "pass",
+      "detail": "unit_price*quantity 精确相等",
+      "expected": "900",
+      "actual": "900",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-C.cost.item[1].prospective_price",
+      "status": "pass",
+      "detail": "单价与输入 prospective price 一致",
+      "expected": "60",
+      "actual": "60"
+    },
+    {
+      "id": "S-C.cost.total",
+      "status": "pass",
+      "detail": "total_cost 等于各 subtotal 精确之和",
+      "expected": "950",
+      "actual": "950",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-C.budget",
+      "status": "fail",
+      "detail": "超预算或成本无效",
+      "budget_cap": "900",
+      "remaining": "-50",
+      "currency": "CNY"
+    },
+    {
+      "id": "S-C.deadline",
+      "status": "fail",
+      "detail": "超过期限",
+      "est_days": "4",
+      "deadline_days": "3",
+      "remaining_days": "-1"
+    },
+    {
+      "id": "S-C.constraint.hot-needs-standard",
+      "status": "pass",
+      "detail": "约束满足或蕴含前提不成立"
+    },
+    {
+      "id": "revised_plan.domain.temperature",
+      "status": "pass",
+      "detail": "精确落在 Decimal 网格",
+      "value": "20.0",
+      "grid_index": "0",
+      "unit": "degC"
+    },
+    {
+      "id": "revised_plan.domain.mix_minutes",
+      "status": "pass",
+      "detail": "精确落在 Decimal 网格",
+      "value": "10",
+      "grid_index": "0",
+      "unit": "min"
+    },
+    {
+      "id": "revised_plan.domain.mode",
+      "status": "pass",
+      "detail": "enum 精确匹配",
+      "value": "gentle"
+    },
+    {
+      "id": "revised_plan.cost.item[0].subtotal",
+      "status": "pass",
+      "detail": "unit_price*quantity 精确相等",
+      "expected": "50",
+      "actual": "50",
+      "currency": "CNY"
+    },
+    {
+      "id": "revised_plan.cost.item[0].prospective_price",
+      "status": "pass",
+      "detail": "单价与输入 prospective price 一致",
+      "expected": "10",
+      "actual": "10"
+    },
+    {
+      "id": "revised_plan.cost.item[1].subtotal",
+      "status": "pass",
+      "detail": "unit_price*quantity 精确相等",
+      "expected": "120",
+      "actual": "120",
+      "currency": "CNY"
+    },
+    {
+      "id": "revised_plan.cost.item[1].prospective_price",
+      "status": "pass",
+      "detail": "单价与输入 prospective price 一致",
+      "expected": "60",
+      "actual": "60"
+    },
+    {
+      "id": "revised_plan.cost.total",
+      "status": "pass",
+      "detail": "total_cost 等于各 subtotal 精确之和",
+      "expected": "170",
+      "actual": "170",
+      "currency": "CNY"
+    },
+    {
+      "id": "revised_plan.budget",
+      "status": "pass",
+      "detail": "预算内且成本算术有效",
+      "budget_cap": "900",
+      "remaining": "730",
+      "currency": "CNY"
+    },
+    {
+      "id": "revised_plan.deadline",
+      "status": "pass",
+      "detail": "期限内",
+      "est_days": "1",
+      "deadline_days": "3",
+      "remaining_days": "2"
+    },
+    {
+      "id": "revised_plan.time_breakdown",
+      "status": "pass",
+      "detail": "days 精确求和",
+      "expected": "1.0",
+      "actual": "1"
+    },
+    {
+      "id": "revised_plan.constraint.hot-needs-standard",
+      "status": "pass",
+      "detail": "约束满足或蕴含前提不成立"
+    },
+    {
+      "id": "C-SCOPE.evidence[0]",
+      "status": "pass",
+      "detail": "exact quote 与页/行定位通过",
+      "source_path": "source.txt",
+      "page": null,
+      "line": 3
+    },
+    {
+      "id": "C-PRICE.evidence[0]",
+      "status": "pass",
+      "detail": "exact quote 与页/行定位通过",
+      "source_path": "source.txt",
+      "page": null,
+      "line": 5
+    },
+    {
+      "id": "claims.verified_minimum",
+      "status": "pass",
+      "detail": "已核验 supported claims: 2"
+    },
+    {
+      "id": "section.hypotheses",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.variables",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.controls",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.parameter_choices",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.response_metrics",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.steps",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.resources",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.time_breakdown",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.risks",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.exceptions",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.expert_confirmations",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.search_strategy",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.stop_criteria",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.uncertainties",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "section.revised_plan",
+      "status": "pass",
+      "detail": "已填写"
+    },
+    {
+      "id": "revised_plan.claim.C-SCOPE",
+      "status": "pass",
+      "detail": "依据引用已核验"
+    },
+    {
+      "id": "revised_plan.claim.C-PRICE",
+      "status": "pass",
+      "detail": "依据引用已核验"
+    }
+  ],
+  "prospective_notice": "价格与预约字段来自输入合同，仅供本规划情景，不是供应商承诺。"
+}

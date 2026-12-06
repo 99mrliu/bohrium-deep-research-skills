@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "skill_relative_invocation": "sh examples/invoke.sh",
+  "manual_equivalent": [
+    "python3 scripts/ledger.py bootstrap --input examples/input --work WORK --output examples/output",
+    "cp examples/evidence_spec.json WORK/evidence_spec.json",
+    "python3 scripts/ledger.py verify --input examples/input --work WORK --output examples/output"
+  ],
+  "actual_runner": "scripts/run_example.py",
+  "positive_exit": 0,
+  "version_only_exit": 0,
+  "duplicate_identity_exit": 4,
+  "negative_exit": 4,
+  "missing_spec_exit": 2
+}

@@ -1,0 +1,95 @@
+{
+  "synthetic": true,
+  "warning": "纯合成运行记录，不是正式案例答案或测评分数。",
+  "runs": [
+    {
+      "label": "positive-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/positive-work/evidence_spec.template.json\", \"result\": \"<SKILL_DIR>/examples/output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "positive-complete",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"verify\", \"status\": \"complete\", \"feasible_candidates\": 1, \"verified_claims\": 2, \"result\": \"<SKILL_DIR>/examples/output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "version-only-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/version-only-work/evidence_spec.template.json\", \"result\": \"<TEMP>/version-only-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "version-only-base-reference",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"verify\", \"status\": \"complete\", \"feasible_candidates\": 1, \"verified_claims\": 2, \"result\": \"<TEMP>/version-only-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "duplicate-identity-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/duplicate-identity-work/evidence_spec.template.json\", \"result\": \"<TEMP>/duplicate-identity-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "duplicate-identity-rejected",
+      "exit_code": 4,
+      "expected_exit": 4,
+      "stdout": "",
+      "stderr": "{\"event\": \"verify\", \"status\": \"partial\", \"failure_category\": \"audit_rejected_or_incomplete\", \"blocker_count\": 3}"
+    },
+    {
+      "label": "negative-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/negative-work/evidence_spec.template.json\", \"result\": \"<SKILL_DIR>/examples/output/negative/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "negative-arithmetic-and-provenance",
+      "exit_code": 4,
+      "expected_exit": 4,
+      "stdout": "",
+      "stderr": "{\"event\": \"verify\", \"status\": \"partial\", \"failure_category\": \"audit_rejected_or_incomplete\", \"blocker_count\": 4}"
+    },
+    {
+      "label": "early-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/early-work/evidence_spec.template.json\", \"result\": \"<SKILL_DIR>/examples/output/early-partial/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "missing-spec-remains-partial",
+      "exit_code": 2,
+      "expected_exit": 2,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "assertions": {
+    "positive_complete": true,
+    "negative_rejected": true,
+    "missing_spec_partial": true,
+    "version_only_base_reference": true,
+    "duplicate_identity_rejected": true,
+    "dynamic_required_fields_preserved": true,
+    "svg_generated": true,
+    "exact_revised_total": "170"
+  },
+  "artifact_set": [
+    "result.json",
+    "revised_plan.json",
+    "plan.md",
+    "validation.json",
+    "evidence_ledger.json",
+    "sources.json",
+    "feasibility.svg"
+  ]
+}

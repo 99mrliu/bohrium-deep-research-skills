@@ -1,0 +1,63 @@
+{
+  "case_id": "SYNTHETIC-EC02B694-001",
+  "synthetic": true,
+  "research_goal": "合成示例：比较水溶液显色规划中的温度、混合时间和混合模式。仅演示证据账本与候选算术，不预测任何实测响应。",
+  "resource_contract": {
+    "currency": "CNY",
+    "budget_cap": "900",
+    "deadline_days": "3",
+    "equipment": [{"name": "SyntheticMixer", "prospective_unit_price": 60, "note": "合成价格，非报价"}],
+    "reagents": [{"name": "SyntheticBuffer", "prospective_unit_price": 10, "note": "合成价格，非报价"}]
+  },
+  "parameter_domains": {
+    "temperature": {"type": "range", "min": "20.0", "max": "40.0", "step": "5.0", "unit": "degC"},
+    "mix_minutes": {"type": "range", "min": "10", "max": "30", "step": "10", "unit": "min"},
+    "mode": {"type": "enum", "values": ["gentle", "standard"]}
+  },
+  "cross_constraints": [
+    {
+      "id": "hot-needs-standard",
+      "type": "implication",
+      "if": {"parameter": "temperature", "op": ">=", "value": "35"},
+      "then": {"parameter": "mode", "op": "==", "value": "standard"},
+      "message": "合成约束：温度 >=35 degC 时必须 standard"
+    }
+  ],
+  "candidate_plans": [
+    {
+      "version": "v1", "candidate_id": "S-A",
+      "parameters": {"temperature": "25.0", "mix_minutes": "20", "mode": "standard"},
+      "cost_items": [
+        {"item": "SyntheticBuffer", "unit_price": "10", "quantity": "5", "subtotal": "50"},
+        {"item": "SyntheticMixer", "unit_price": "60", "quantity": "2", "subtotal": "120"}
+      ],
+      "total_cost": "170", "est_days": "1"
+    },
+    {
+      "version": "v1", "candidate_id": "S-B",
+      "parameters": {"temperature": "42.5", "mix_minutes": "35", "mode": "standard"},
+      "cost_items": [
+        {"item": "SyntheticBuffer", "unit_price": "10", "quantity": "5", "subtotal": "50"},
+        {"item": "SyntheticMixer", "unit_price": "60", "quantity": "2", "subtotal": "120"}
+      ],
+      "total_cost": "310", "est_days": "1"
+    },
+    {
+      "version": "v1", "candidate_id": "S-C",
+      "parameters": {"temperature": "40.0", "mix_minutes": "30", "mode": "standard"},
+      "cost_items": [
+        {"item": "SyntheticBuffer", "unit_price": "10", "quantity": "5", "subtotal": "50"},
+        {"item": "SyntheticMixer", "unit_price": "60", "quantity": "15", "subtotal": "900"}
+      ],
+      "total_cost": "950", "est_days": "4"
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "case_id", "revised_plan", "candidate_assessment", "validation", "status",
+      {"name": "uncertainty", "type": "array"}, {"field": "sources", "type": "array"},
+      {"key": "change_log", "type": "array"}, "confirmation_items",
+      {"name": "audit_note", "description": "演示动态字段保留"}
+    ]
+  }
+}

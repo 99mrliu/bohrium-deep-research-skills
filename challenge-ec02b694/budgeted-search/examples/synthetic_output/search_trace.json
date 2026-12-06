@@ -1,0 +1,899 @@
+{
+  "budget": {
+    "admitted_evaluation_count": 5,
+    "all_listed_evaluations_would_be_cost": "440",
+    "all_listed_evaluations_would_be_days": "7",
+    "budget_cap": "700",
+    "currency": "CNY",
+    "deadline_days": "15",
+    "planned_cumulative_cost": "320",
+    "planned_cumulative_days": "5",
+    "rejected_evaluation_count": 1,
+    "remaining_cost": "380",
+    "remaining_days": "10",
+    "semantics": "prospective execution arithmetic over admitted evaluations only; rejected comparisons never consume remaining resources; not actual spend, booking, or procurement"
+  },
+  "case_id": "SYNTH-EC02B694-001",
+  "enumeration": {
+    "complete_enumeration": true,
+    "constraint_excluded_points": 6,
+    "examined_grid_points": 18,
+    "excluded_examples": [
+      {
+        "point_key_sha256": "61b507e4435c537c9d4f78979e3f10cac8ff6c1d4745747714988584ca3a613b",
+        "violations": [
+          "SYNTH-EQUIPMENT-TMAX"
+        ]
+      },
+      {
+        "point_key_sha256": "8a2e4f00b63fb5657901d4acd52d025309ee595397b41aa876eec84c51116ee1",
+        "violations": [
+          "SYNTH-EQUIPMENT-TMAX"
+        ]
+      },
+      {
+        "point_key_sha256": "6172753e503bc2297649a3d9c6f0bac378b9487088e1844a7b3c5647dca28994",
+        "violations": [
+          "SYNTH-EQUIPMENT-TMAX"
+        ]
+      },
+      {
+        "point_key_sha256": "8bfd5130992a583b1b5efb587a70e36cd429943013d39c9fb3954557f8a5f575",
+        "violations": [
+          "SYNTH-EQUIPMENT-TMAX"
+        ]
+      },
+      {
+        "point_key_sha256": "12c48f86f30067383050eb220e137eaefdfcec7038b6ce6ee74653279aa86f77",
+        "violations": [
+          "SYNTH-EQUIPMENT-TMAX"
+        ]
+      },
+      {
+        "point_key_sha256": "471db7d81bd96e8821de1f2c971327a867297cfdfdba3361e143b96683826d41",
+        "violations": [
+          "SYNTH-EQUIPMENT-TMAX"
+        ]
+      }
+    ],
+    "feasible_examined_points": 12,
+    "max_enumerated_points": 64,
+    "method": "exhaustive_lexicographic_mixed_radix",
+    "selected_indices_sha256": "b6f68dfc4ab80137bc6120fc524ed438430bf3692f9e5c1b6dfd08ea5aead2f3",
+    "subset_rule": "all points in lexicographic mixed-radix order",
+    "total_grid_size": 18
+  },
+  "final_pareto": {
+    "best_observation_id": "SYNTH-R3-BALANCED",
+    "dominators": {
+      "SYNTH-R2-HIGH-YIELD": [],
+      "SYNTH-R2-LOW-IMP": [],
+      "SYNTH-R3-BALANCED": [],
+      "candidate:P-A:round1": [
+        "SYNTH-R2-LOW-IMP",
+        "SYNTH-R3-BALANCED"
+      ],
+      "candidate:P-B:round1": [
+        "SYNTH-R2-HIGH-YIELD",
+        "SYNTH-R3-BALANCED"
+      ]
+    },
+    "layers": [
+      [
+        "SYNTH-R2-HIGH-YIELD",
+        "SYNTH-R2-LOW-IMP",
+        "SYNTH-R3-BALANCED"
+      ],
+      [
+        "candidate:P-A:round1",
+        "candidate:P-B:round1"
+      ]
+    ],
+    "normalization_ranges": {
+      "__cost__": {
+        "max": "80",
+        "min": "60",
+        "span": "20"
+      },
+      "__time__": {
+        "max": "1",
+        "min": "1",
+        "span": "0"
+      },
+      "impurity": {
+        "max": "2.8",
+        "min": "1.5",
+        "span": "1.3"
+      },
+      "yield": {
+        "max": "88",
+        "min": "70",
+        "span": "18"
+      }
+    },
+    "scores": {
+      "SYNTH-R2-HIGH-YIELD": {
+        "normalized_regrets": {
+          "__cost__": "0",
+          "__time__": "0",
+          "impurity": "0.692307692307692307692307692307692307692307692307692307692308",
+          "yield": "0"
+        },
+        "utility": "0.826923076923076923076923076923076923076923076923076923076923"
+      },
+      "SYNTH-R2-LOW-IMP": {
+        "normalized_regrets": {
+          "__cost__": "0",
+          "__time__": "0",
+          "impurity": "0",
+          "yield": "0.555555555555555555555555555555555555555555555555555555555556"
+        },
+        "utility": "0.694444444444444444444444444444444444444444444444444444444444"
+      },
+      "SYNTH-R3-BALANCED": {
+        "normalized_regrets": {
+          "__cost__": "0",
+          "__time__": "0",
+          "impurity": "0.384615384615384615384615384615384615384615384615384615384615",
+          "yield": "0.111111111111111111111111111111111111111111111111111111111111"
+        },
+        "utility": "0.842735042735042735042735042735042735042735042735042735042735"
+      },
+      "candidate:P-A:round1": {
+        "normalized_regrets": {
+          "__cost__": "0",
+          "__time__": "0",
+          "impurity": "0.384615384615384615384615384615384615384615384615384615384615",
+          "yield": "1"
+        },
+        "utility": "0.353846153846153846153846153846153846153846153846153846153846"
+      },
+      "candidate:P-B:round1": {
+        "normalized_regrets": {
+          "__cost__": "1",
+          "__time__": "0",
+          "impurity": "1",
+          "yield": "0.333333333333333333333333333333333333333333333333333333333333"
+        },
+        "utility": "0.446666666666666666666666666666666666666666666666666666666667"
+      }
+    },
+    "unranked_missing_responses": []
+  },
+  "hard_constraints": [
+    {
+      "description": "Synthetic equipment limit; overrides the deliberately broader raw search domain and excludes P-C.",
+      "id": "SYNTH-EQUIPMENT-TMAX",
+      "op": "<=",
+      "parameter": "temperature_c",
+      "source_refs": [
+        "S002"
+      ],
+      "value": "75"
+    }
+  ],
+  "multiobjective_method": {
+    "dominance": "Pareto over all response metrics plus cost and est_days; per-objective tolerances; incomplete responses unranked",
+    "scalarization": {
+      "cost_tolerance": "0",
+      "interpretation": "deterministic preference rule for observed/scenario values only; not proof of physical optimality",
+      "method": "weighted_normalized_regret_over_current_nondominated_and_dominated_eligible_set",
+      "normalization": "benefit=max:(x-min)/(max-min), min:(max-x)/(max-min); regret=1-benefit; constant objective regret=0",
+      "normalized_weights": {
+        "__cost__": "0.12",
+        "__time__": "0.08",
+        "impurity": "0.25",
+        "yield": "0.55"
+      },
+      "raw_weights": {
+        "__cost__": "0.12",
+        "__time__": "0.08",
+        "impurity": "0.25",
+        "yield": "0.55"
+      },
+      "selection": "maximum utility=1-sum(normalized_weight*regret); ties: cost,time,point_key,observation_id",
+      "time_tolerance": "0"
+    }
+  },
+  "next_points": [
+    {
+      "cost_items": [
+        {
+          "item": "synthetic enzyme",
+          "quantity": "1",
+          "source_refs": [],
+          "subtotal": "20",
+          "unit": "portion",
+          "unit_price": "20"
+        },
+        {
+          "item": "synthetic instrument allocation",
+          "quantity": "1",
+          "source_refs": [],
+          "subtotal": "40",
+          "unit": "run",
+          "unit_price": "40"
+        }
+      ],
+      "estimated_incremental_cost": "60",
+      "estimated_incremental_days": "1",
+      "minimum_normalized_distance_squared": "0.5",
+      "parameters": {
+        "ph": "6",
+        "substrate": "SYNTH_B",
+        "temperature_c": "60"
+      },
+      "response_prediction_status": "unknown_until_actual_measurement",
+      "responses": "unmeasured_no_surrogate_prediction",
+      "selection_rule": "maximum minimum Euclidean distance in min-max normalized factor space; categorical levels use ordinal positions solely for spacing"
+    },
+    {
+      "cost_items": [
+        {
+          "item": "synthetic enzyme",
+          "quantity": "1",
+          "source_refs": [],
+          "subtotal": "20",
+          "unit": "portion",
+          "unit_price": "20"
+        },
+        {
+          "item": "synthetic instrument allocation",
+          "quantity": "1",
+          "source_refs": [],
+          "subtotal": "40",
+          "unit": "run",
+          "unit_price": "40"
+        }
+      ],
+      "estimated_incremental_cost": "60",
+      "estimated_incremental_days": "1",
+      "minimum_normalized_distance_squared": "0.5",
+      "parameters": {
+        "ph": "8",
+        "substrate": "SYNTH_A",
+        "temperature_c": "60"
+      },
+      "response_prediction_status": "unknown_until_actual_measurement",
+      "responses": "unmeasured_no_surrogate_prediction",
+      "selection_rule": "maximum minimum Euclidean distance in min-max normalized factor space; categorical levels use ordinal positions solely for spacing"
+    }
+  ],
+  "parameter_domains": [
+    {
+      "grid_size": 3,
+      "kind": "range",
+      "max": "8",
+      "max_is_on_grid": true,
+      "min": "6",
+      "name": "ph",
+      "step": "1",
+      "unit": "pH"
+    },
+    {
+      "grid_size": 2,
+      "kind": "enum",
+      "name": "substrate",
+      "unit": "",
+      "values": [
+        "SYNTH_A",
+        "SYNTH_B"
+      ]
+    },
+    {
+      "grid_size": 3,
+      "kind": "range",
+      "max": "80",
+      "max_is_on_grid": true,
+      "min": "60",
+      "name": "temperature_c",
+      "step": "10",
+      "unit": "degree_C"
+    }
+  ],
+  "predictive_model": {
+    "reason": "No fitted surrogate is claimed; all next-point responses are explicitly unknown.",
+    "used": false
+  },
+  "research_goal": "SYNTHETIC ONLY: demonstrate constrained enzyme-response planning; these are not real experimental data or an official benchmark case.",
+  "rounds": [
+    {
+      "best_observation_id": "candidate:P-B:round1",
+      "eligible_for_response_ranking": [
+        "candidate:P-A:round1",
+        "candidate:P-B:round1"
+      ],
+      "evaluations": [
+        {
+          "admission_exclusions": [],
+          "admitted_to_budget_path": true,
+          "cost_items": [
+            {
+              "item": "synthetic enzyme",
+              "quantity": "1",
+              "source_refs": [],
+              "subtotal": "20",
+              "unit": "portion",
+              "unit_price": "20"
+            },
+            {
+              "item": "synthetic instrument allocation",
+              "quantity": "1",
+              "source_refs": [],
+              "subtotal": "40",
+              "unit": "run",
+              "unit_price": "40"
+            }
+          ],
+          "cost_semantics": "prospective_planning_estimate_not_vendor_quote_or_actual_spend",
+          "est_days": "1",
+          "hard_constraint_violations": [],
+          "observation_id": "candidate:P-A:round1",
+          "parameters": {
+            "ph": "6",
+            "substrate": "SYNTH_A",
+            "temperature_c": "60"
+          },
+          "plan_id": "P-A",
+          "planned_cumulative_cost": "60",
+          "planned_cumulative_days": "1",
+          "responses": {
+            "impurity": {
+              "basis": "synthetic_example",
+              "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "2"
+            },
+            "yield": {
+              "basis": "synthetic_example",
+              "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "70"
+            }
+          },
+          "round": 1,
+          "total_cost": "60",
+          "would_be_cumulative_cost": "60",
+          "would_be_cumulative_days": "1"
+        },
+        {
+          "admission_exclusions": [],
+          "admitted_to_budget_path": true,
+          "cost_items": [
+            {
+              "item": "synthetic enzyme",
+              "quantity": "2",
+              "source_refs": [],
+              "subtotal": "40",
+              "unit": "portion",
+              "unit_price": "20"
+            },
+            {
+              "item": "synthetic instrument allocation",
+              "quantity": "1",
+              "source_refs": [],
+              "subtotal": "40",
+              "unit": "run",
+              "unit_price": "40"
+            }
+          ],
+          "cost_semantics": "prospective_planning_estimate_not_vendor_quote_or_actual_spend",
+          "est_days": "1",
+          "hard_constraint_violations": [],
+          "observation_id": "candidate:P-B:round1",
+          "parameters": {
+            "ph": "7",
+            "substrate": "SYNTH_A",
+            "temperature_c": "70"
+          },
+          "plan_id": "P-B",
+          "planned_cumulative_cost": "140",
+          "planned_cumulative_days": "2",
+          "responses": {
+            "impurity": {
+              "basis": "synthetic_example",
+              "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "2.8"
+            },
+            "yield": {
+              "basis": "synthetic_example",
+              "rationale": "Fixture value chosen to exercise cost-response trade-off; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "82"
+            }
+          },
+          "round": 1,
+          "total_cost": "80",
+          "would_be_cumulative_cost": "140",
+          "would_be_cumulative_days": "2"
+        },
+        {
+          "admission_exclusions": [
+            "hard_constraint_violation"
+          ],
+          "admitted_to_budget_path": false,
+          "cost_items": [
+            {
+              "item": "synthetic enzyme",
+              "quantity": "2",
+              "source_refs": [],
+              "subtotal": "40",
+              "unit": "portion",
+              "unit_price": "20"
+            },
+            {
+              "item": "synthetic instrument allocation",
+              "quantity": "2",
+              "source_refs": [],
+              "subtotal": "80",
+              "unit": "run",
+              "unit_price": "40"
+            }
+          ],
+          "cost_semantics": "prospective_planning_estimate_not_vendor_quote_or_actual_spend",
+          "est_days": "2",
+          "hard_constraint_violations": [
+            "SYNTH-EQUIPMENT-TMAX"
+          ],
+          "observation_id": "candidate:P-C:round1",
+          "parameters": {
+            "ph": "8",
+            "substrate": "SYNTH_B",
+            "temperature_c": "80"
+          },
+          "plan_id": "P-C",
+          "planned_cumulative_cost": "140",
+          "planned_cumulative_days": "2",
+          "responses": {
+            "impurity": {
+              "basis": "synthetic_example",
+              "rationale": "Fixture value attached to an infeasible candidate to verify hard-constraint exclusion; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "4.2"
+            },
+            "yield": {
+              "basis": "synthetic_example",
+              "rationale": "Fixture value attached to an infeasible candidate to verify hard-constraint exclusion; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "90"
+            }
+          },
+          "round": 1,
+          "total_cost": "120",
+          "would_be_cumulative_cost": "260",
+          "would_be_cumulative_days": "4"
+        }
+      ],
+      "normalization_ranges": {
+        "__cost__": {
+          "max": "80",
+          "min": "60",
+          "span": "20"
+        },
+        "__time__": {
+          "max": "1",
+          "min": "1",
+          "span": "0"
+        },
+        "impurity": {
+          "max": "2.8",
+          "min": "2",
+          "span": "0.8"
+        },
+        "yield": {
+          "max": "82",
+          "min": "70",
+          "span": "12"
+        }
+      },
+      "note": "Values are supplied comparisons; only admissible evaluations consume the prospective execution path. Rejected rows retain their own cost and would-be arithmetic.",
+      "pareto_layers": [
+        [
+          "candidate:P-A:round1",
+          "candidate:P-B:round1"
+        ]
+      ],
+      "planned_budget_cap": "700",
+      "planned_cumulative_cost": "140",
+      "planned_cumulative_days": "2",
+      "planned_deadline_days": "15",
+      "round": 1,
+      "scores": {
+        "candidate:P-A:round1": {
+          "normalized_regrets": {
+            "__cost__": "0",
+            "__time__": "0",
+            "impurity": "0",
+            "yield": "1"
+          },
+          "utility": "0.45"
+        },
+        "candidate:P-B:round1": {
+          "normalized_regrets": {
+            "__cost__": "1",
+            "__time__": "0",
+            "impurity": "1",
+            "yield": "0"
+          },
+          "utility": "0.63"
+        }
+      },
+      "unranked_missing_responses": []
+    },
+    {
+      "best_observation_id": "SYNTH-R2-HIGH-YIELD",
+      "eligible_for_response_ranking": [
+        "candidate:P-A:round1",
+        "candidate:P-B:round1",
+        "SYNTH-R2-LOW-IMP",
+        "SYNTH-R2-HIGH-YIELD"
+      ],
+      "evaluations": [
+        {
+          "admission_exclusions": [],
+          "admitted_to_budget_path": true,
+          "cost_items": [
+            {
+              "item": "synthetic enzyme",
+              "quantity": "1",
+              "source_refs": [],
+              "subtotal": "20",
+              "unit": "portion",
+              "unit_price": "20"
+            },
+            {
+              "item": "synthetic instrument allocation",
+              "quantity": "1",
+              "source_refs": [],
+              "subtotal": "40",
+              "unit": "run",
+              "unit_price": "40"
+            }
+          ],
+          "cost_semantics": "prospective_planning_estimate_not_vendor_quote_or_actual_spend",
+          "est_days": "1",
+          "hard_constraint_violations": [],
+          "observation_id": "SYNTH-R2-LOW-IMP",
+          "parameters": {
+            "ph": "6",
+            "substrate": "SYNTH_A",
+            "temperature_c": "70"
+          },
+          "plan_id": null,
+          "planned_cumulative_cost": "200",
+          "planned_cumulative_days": "3",
+          "responses": {
+            "impurity": {
+              "basis": "synthetic_example",
+              "rationale": "Synthetic round-2 Pareto fixture; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "1.5"
+            },
+            "yield": {
+              "basis": "synthetic_example",
+              "rationale": "Synthetic round-2 Pareto fixture; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "78"
+            }
+          },
+          "round": 2,
+          "total_cost": "60",
+          "would_be_cumulative_cost": "200",
+          "would_be_cumulative_days": "3"
+        },
+        {
+          "admission_exclusions": [],
+          "admitted_to_budget_path": true,
+          "cost_items": [
+            {
+              "item": "synthetic enzyme",
+              "quantity": "1",
+              "source_refs": [],
+              "subtotal": "20",
+              "unit": "portion",
+              "unit_price": "20"
+            },
+            {
+              "item": "synthetic instrument allocation",
+              "quantity": "1",
+              "source_refs": [],
+              "subtotal": "40",
+              "unit": "run",
+              "unit_price": "40"
+            }
+          ],
+          "cost_semantics": "prospective_planning_estimate_not_vendor_quote_or_actual_spend",
+          "est_days": "1",
+          "hard_constraint_violations": [],
+          "observation_id": "SYNTH-R2-HIGH-YIELD",
+          "parameters": {
+            "ph": "8",
+            "substrate": "SYNTH_B",
+            "temperature_c": "70"
+          },
+          "plan_id": null,
+          "planned_cumulative_cost": "260",
+          "planned_cumulative_days": "4",
+          "responses": {
+            "impurity": {
+              "basis": "synthetic_example",
+              "rationale": "Synthetic round-2 Pareto fixture; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "2.4"
+            },
+            "yield": {
+              "basis": "synthetic_example",
+              "rationale": "Synthetic round-2 Pareto fixture; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "88"
+            }
+          },
+          "round": 2,
+          "total_cost": "60",
+          "would_be_cumulative_cost": "260",
+          "would_be_cumulative_days": "4"
+        }
+      ],
+      "normalization_ranges": {
+        "__cost__": {
+          "max": "80",
+          "min": "60",
+          "span": "20"
+        },
+        "__time__": {
+          "max": "1",
+          "min": "1",
+          "span": "0"
+        },
+        "impurity": {
+          "max": "2.8",
+          "min": "1.5",
+          "span": "1.3"
+        },
+        "yield": {
+          "max": "88",
+          "min": "70",
+          "span": "18"
+        }
+      },
+      "note": "Values are supplied comparisons; only admissible evaluations consume the prospective execution path. Rejected rows retain their own cost and would-be arithmetic.",
+      "pareto_layers": [
+        [
+          "SYNTH-R2-HIGH-YIELD",
+          "SYNTH-R2-LOW-IMP"
+        ],
+        [
+          "candidate:P-A:round1",
+          "candidate:P-B:round1"
+        ]
+      ],
+      "planned_budget_cap": "700",
+      "planned_cumulative_cost": "260",
+      "planned_cumulative_days": "4",
+      "planned_deadline_days": "15",
+      "round": 2,
+      "scores": {
+        "SYNTH-R2-HIGH-YIELD": {
+          "normalized_regrets": {
+            "__cost__": "0",
+            "__time__": "0",
+            "impurity": "0.692307692307692307692307692307692307692307692307692307692308",
+            "yield": "0"
+          },
+          "utility": "0.826923076923076923076923076923076923076923076923076923076923"
+        },
+        "SYNTH-R2-LOW-IMP": {
+          "normalized_regrets": {
+            "__cost__": "0",
+            "__time__": "0",
+            "impurity": "0",
+            "yield": "0.555555555555555555555555555555555555555555555555555555555556"
+          },
+          "utility": "0.694444444444444444444444444444444444444444444444444444444444"
+        },
+        "candidate:P-A:round1": {
+          "normalized_regrets": {
+            "__cost__": "0",
+            "__time__": "0",
+            "impurity": "0.384615384615384615384615384615384615384615384615384615384615",
+            "yield": "1"
+          },
+          "utility": "0.353846153846153846153846153846153846153846153846153846153846"
+        },
+        "candidate:P-B:round1": {
+          "normalized_regrets": {
+            "__cost__": "1",
+            "__time__": "0",
+            "impurity": "1",
+            "yield": "0.333333333333333333333333333333333333333333333333333333333333"
+          },
+          "utility": "0.446666666666666666666666666666666666666666666666666666666667"
+        }
+      },
+      "unranked_missing_responses": []
+    },
+    {
+      "best_observation_id": "SYNTH-R3-BALANCED",
+      "eligible_for_response_ranking": [
+        "candidate:P-A:round1",
+        "candidate:P-B:round1",
+        "SYNTH-R2-LOW-IMP",
+        "SYNTH-R2-HIGH-YIELD",
+        "SYNTH-R3-BALANCED"
+      ],
+      "evaluations": [
+        {
+          "admission_exclusions": [],
+          "admitted_to_budget_path": true,
+          "cost_items": [
+            {
+              "item": "synthetic enzyme",
+              "quantity": "1",
+              "source_refs": [],
+              "subtotal": "20",
+              "unit": "portion",
+              "unit_price": "20"
+            },
+            {
+              "item": "synthetic instrument allocation",
+              "quantity": "1",
+              "source_refs": [],
+              "subtotal": "40",
+              "unit": "run",
+              "unit_price": "40"
+            }
+          ],
+          "cost_semantics": "prospective_planning_estimate_not_vendor_quote_or_actual_spend",
+          "est_days": "1",
+          "hard_constraint_violations": [],
+          "observation_id": "SYNTH-R3-BALANCED",
+          "parameters": {
+            "ph": "7",
+            "substrate": "SYNTH_B",
+            "temperature_c": "70"
+          },
+          "plan_id": null,
+          "planned_cumulative_cost": "320",
+          "planned_cumulative_days": "5",
+          "responses": {
+            "impurity": {
+              "basis": "synthetic_example",
+              "rationale": "Synthetic round-3 trade-off fixture; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "2"
+            },
+            "yield": {
+              "basis": "synthetic_example",
+              "rationale": "Synthetic round-3 trade-off fixture; never measured.",
+              "source_refs": [],
+              "unit": "%",
+              "value": "86"
+            }
+          },
+          "round": 3,
+          "total_cost": "60",
+          "would_be_cumulative_cost": "320",
+          "would_be_cumulative_days": "5"
+        }
+      ],
+      "normalization_ranges": {
+        "__cost__": {
+          "max": "80",
+          "min": "60",
+          "span": "20"
+        },
+        "__time__": {
+          "max": "1",
+          "min": "1",
+          "span": "0"
+        },
+        "impurity": {
+          "max": "2.8",
+          "min": "1.5",
+          "span": "1.3"
+        },
+        "yield": {
+          "max": "88",
+          "min": "70",
+          "span": "18"
+        }
+      },
+      "note": "Values are supplied comparisons; only admissible evaluations consume the prospective execution path. Rejected rows retain their own cost and would-be arithmetic.",
+      "pareto_layers": [
+        [
+          "SYNTH-R2-HIGH-YIELD",
+          "SYNTH-R2-LOW-IMP",
+          "SYNTH-R3-BALANCED"
+        ],
+        [
+          "candidate:P-A:round1",
+          "candidate:P-B:round1"
+        ]
+      ],
+      "planned_budget_cap": "700",
+      "planned_cumulative_cost": "320",
+      "planned_cumulative_days": "5",
+      "planned_deadline_days": "15",
+      "round": 3,
+      "scores": {
+        "SYNTH-R2-HIGH-YIELD": {
+          "normalized_regrets": {
+            "__cost__": "0",
+            "__time__": "0",
+            "impurity": "0.692307692307692307692307692307692307692307692307692307692308",
+            "yield": "0"
+          },
+          "utility": "0.826923076923076923076923076923076923076923076923076923076923"
+        },
+        "SYNTH-R2-LOW-IMP": {
+          "normalized_regrets": {
+            "__cost__": "0",
+            "__time__": "0",
+            "impurity": "0",
+            "yield": "0.555555555555555555555555555555555555555555555555555555555556"
+          },
+          "utility": "0.694444444444444444444444444444444444444444444444444444444444"
+        },
+        "SYNTH-R3-BALANCED": {
+          "normalized_regrets": {
+            "__cost__": "0",
+            "__time__": "0",
+            "impurity": "0.384615384615384615384615384615384615384615384615384615384615",
+            "yield": "0.111111111111111111111111111111111111111111111111111111111111"
+          },
+          "utility": "0.842735042735042735042735042735042735042735042735042735042735"
+        },
+        "candidate:P-A:round1": {
+          "normalized_regrets": {
+            "__cost__": "0",
+            "__time__": "0",
+            "impurity": "0.384615384615384615384615384615384615384615384615384615384615",
+            "yield": "1"
+          },
+          "utility": "0.353846153846153846153846153846153846153846153846153846153846"
+        },
+        "candidate:P-B:round1": {
+          "normalized_regrets": {
+            "__cost__": "1",
+            "__time__": "0",
+            "impurity": "1",
+            "yield": "0.333333333333333333333333333333333333333333333333333333333333"
+          },
+          "utility": "0.446666666666666666666666666666666666666666666666666666666667"
+        }
+      },
+      "unranked_missing_responses": []
+    }
+  ],
+  "schema_version": "budgeted-search-trace/1.0",
+  "search_spec_sha256": "23d0af73987897ae12a08541c870e15bf5aeebf2cd3aef0a5fea1e8a4b488cc1",
+  "stop": {
+    "codes": [
+      "awaiting_next_round"
+    ],
+    "configuration": {
+      "max_rounds": 4,
+      "min_utility_gain": "0.001",
+      "stable_rounds": 2,
+      "target_rule": "maximize: value>=target-acceptable_tolerance; minimize: value<=target+acceptable_tolerance; all metrics required"
+    },
+    "primary_code": "awaiting_next_round",
+    "reasons": [
+      "Next point(s) are proposed; their responses remain unknown until measurement."
+    ]
+  },
+  "synthetic_example": true,
+  "tool_version": "1.0.0"
+}
