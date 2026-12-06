@@ -1,0 +1,204 @@
+{
+  "synthetic": true,
+  "warning": "纯 SYNTHETIC 运行记录，不是正式案例答案、实测或测评分数。",
+  "runs": [
+    {
+      "label": "positive-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/positive-work/evidence_spec.template.json\", \"result\": \"<SKILL_DIR>/examples/output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "positive-complete",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"verify\", \"status\": \"complete\", \"feasible_candidates\": 1, \"verified_claims\": 3, \"response_status\": \"ranked_with_infeasible_exclusions\", \"next_stop\": \"next_point_selected\", \"result\": \"<SKILL_DIR>/examples/output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "deterministic-rerun-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/deterministic-rerun-work/evidence_spec.template.json\", \"result\": \"<TEMP>/deterministic-rerun-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "deterministic-rerun-verify",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"verify\", \"status\": \"complete\", \"feasible_candidates\": 1, \"verified_claims\": 3, \"response_status\": \"ranked_with_infeasible_exclusions\", \"next_stop\": \"next_point_selected\", \"result\": \"<TEMP>/deterministic-rerun-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "no-response-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/no-response-work/evidence_spec.template.json\", \"result\": \"<SKILL_DIR>/examples/output/no-response/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "no-response-verify",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"verify\", \"status\": \"complete\", \"feasible_candidates\": 1, \"verified_claims\": 2, \"response_status\": \"not_requested\", \"next_stop\": \"missing_per_point_cost_model\", \"result\": \"<SKILL_DIR>/examples/output/no-response/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "version-alias-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/version-alias-work/evidence_spec.template.json\", \"result\": \"<TEMP>/version-only-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "version-alias-verify",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"verify\", \"status\": \"complete\", \"feasible_candidates\": 1, \"verified_claims\": 3, \"response_status\": \"ranked_with_infeasible_exclusions\", \"next_stop\": \"next_point_selected\", \"result\": \"<TEMP>/version-only-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "duplicate-identity-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/duplicate-identity-work/evidence_spec.template.json\", \"result\": \"<TEMP>/duplicate-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "duplicate-identity-verify",
+      "exit_code": 4,
+      "expected_exit": 4,
+      "stdout": "",
+      "stderr": "{\"event\": \"verify\", \"status\": \"partial\", \"failure_category\": \"audit_rejected_or_incomplete\", \"blocker_count\": 4}"
+    },
+    {
+      "label": "negative-response-arithmetic-quote-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/negative-response-arithmetic-quote-work/evidence_spec.template.json\", \"result\": \"<SKILL_DIR>/examples/output/negative/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "negative-response-arithmetic-quote-verify",
+      "exit_code": 4,
+      "expected_exit": 4,
+      "stdout": "",
+      "stderr": "{\"event\": \"verify\", \"status\": \"partial\", \"failure_category\": \"audit_rejected_or_incomplete\", \"blocker_count\": 6}"
+    },
+    {
+      "label": "incomplete-response-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/incomplete-response-work/evidence_spec.template.json\", \"result\": \"<TEMP>/incomplete-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "incomplete-response-verify",
+      "exit_code": 4,
+      "expected_exit": 4,
+      "stdout": "",
+      "stderr": "{\"event\": \"verify\", \"status\": \"partial\", \"failure_category\": \"audit_rejected_or_incomplete\", \"blocker_count\": 1}"
+    },
+    {
+      "label": "infeasible-next-budget-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/infeasible-next-budget-work/evidence_spec.template.json\", \"result\": \"<TEMP>/infeasible-budget-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "infeasible-next-budget-verify",
+      "exit_code": 4,
+      "expected_exit": 4,
+      "stdout": "",
+      "stderr": "{\"event\": \"verify\", \"status\": \"partial\", \"failure_category\": \"audit_rejected_or_incomplete\", \"blocker_count\": 1}"
+    },
+    {
+      "label": "legacy-unit-inheritance-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/legacy-unit-inheritance-work/evidence_spec.template.json\", \"result\": \"<TEMP>/legacy-inheritance-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "legacy-unit-inheritance-verify",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"verify\", \"status\": \"complete\", \"feasible_candidates\": 1, \"verified_claims\": 3, \"response_status\": \"ranked_with_infeasible_exclusions\", \"next_stop\": \"next_point_selected\", \"result\": \"<TEMP>/legacy-inheritance-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "hourly-run-unit-mismatch-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/hourly-run-unit-mismatch-work/evidence_spec.template.json\", \"result\": \"<TEMP>/hourly-mismatch-output/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "hourly-run-unit-mismatch-verify",
+      "exit_code": 4,
+      "expected_exit": 4,
+      "stdout": "",
+      "stderr": "{\"event\": \"verify\", \"status\": \"partial\", \"failure_category\": \"audit_rejected_or_incomplete\", \"blocker_count\": 3}"
+    },
+    {
+      "label": "early-bootstrap",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "{\"event\": \"bootstrap\", \"sources\": 3, \"template\": \"<TEMP>/early-work/evidence_spec.template.json\", \"result\": \"<SKILL_DIR>/examples/output/early-partial/result.json\"}",
+      "stderr": ""
+    },
+    {
+      "label": "missing-spec-remains-partial",
+      "exit_code": 2,
+      "expected_exit": 2,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "assertions": {
+    "positive_complete": true,
+    "three_verified_source_claims": true,
+    "pareto_and_exact_min_max_regret_utility": true,
+    "best_supplied_revision_not_overwritten": true,
+    "bounded_search_cap_and_subset_hash": true,
+    "exact_cumulative_next_cost": true,
+    "no_response_prediction_for_next_points_any_run": true,
+    "no_response_complete_but_unranked_and_missing_cost_stop": true,
+    "invalid_response_unit_and_basis_claim_rejected": true,
+    "incomplete_response_unranked_partial": true,
+    "infeasible_next_point_budget_rejected": true,
+    "legacy_unique_resource_unit_inheritance_with_confirmation": true,
+    "hourly_equipment_explicit_run_unit_mismatch_rejected": true,
+    "main_revised_plan_complete_and_raw_revision_retained": true,
+    "negative_arithmetic_and_provenance_rejected": true,
+    "missing_spec_early_partial": true,
+    "version_candidate_and_revision_response_aliases": true,
+    "duplicate_identity_rejected": true,
+    "dynamic_required_fields_preserved": true,
+    "deterministic_full_artifact_rerun": true,
+    "booking_confirmation_retained": true,
+    "exact_revised_total": "170",
+    "exact_positive_utility": {
+      "S-A": "3/5",
+      "S-R": "4/5"
+    }
+  },
+  "artifact_set": [
+    "result.json",
+    "revised_plan.json",
+    "plan.md",
+    "validation.json",
+    "evidence_ledger.json",
+    "sources.json",
+    "response_tradeoff.json",
+    "search_trace.json",
+    "feasibility.svg"
+  ],
+  "test_counts": {
+    "bootstrap_invocations": 11,
+    "verify_invocations": 11,
+    "focused_negative_or_edge_verify_cases": 8
+  }
+}

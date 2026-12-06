@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Constraint Ledger Plus evidence_spec authoring aid",
+  "type": "object",
+  "required": [
+    "case_id", "planning_only", "scientific_claims", "hypotheses", "variables", "controls",
+    "parameter_choices", "response_metrics", "steps", "resources", "time_breakdown", "risks",
+    "exceptions", "expert_confirmations", "uncertainties", "candidate_revisions", "revised_plan",
+    "search_strategy", "stop_criteria", "output_fields", "change_log"
+  ],
+  "$defs": {
+    "decimal": {"type": ["string", "number"], "description": "Finite decimal accepted by the runtime; no NaN/Infinity"},
+    "nullableDecimal": {"type": ["string", "number", "null"]},
+    "costItem": {
+      "type": "object",
+      "required": ["item", "unit_price", "quantity", "subtotal"],
+      "properties": {
+        "item": {"type": "string"},
+        "name": {"type": "string"},
+        "resource_id": {"type": "string"},
+        "equipment_id": {"type": "string"},
+        "unit_price": {"$ref": "#/$defs/decimal"},
+        "quantity": {"$ref": "#/$defs/decimal"},
+        "subtotal": {"$ref": "#/$defs/decimal"},
+        "currency": {"type": "string"},
+        "quantity_unit": {"type": "string", "description": "Optional for legacy unit-less items only after a unique direct resource match: hourly quantity inherits hour basis from the exact hourly price field; standard quantity inherits resource billing_unit/quantity_unit/unit. Inheritance is marked in validation and requires confirmation. Any supplied run/reagent/hour or resource mismatch is rejected; ambiguous/multiple matches never inherit."},
+        "unit_price_unit": {"type": "string", "description": "For example CNY/hour or CNY/mL. If omitted after a unique direct match, inherit a declared resource price_unit/unit_price_unit; an hourly field without that string supplies only hourly basis, not an invented currency unit. Supplied contradictory units are rejected and inheritance requires confirmation."},
+        "price_basis": {"enum": ["per_unit", "per_hour"]}
+      }
+    },
+    "timeItem": {
+      "type": "object",
+      "required": ["activity", "days"],
+      "properties": {"activity": {"type": "string"}, "days": {"$ref": "#/$defs/decimal"}}
+    },
+    "costTimeObject": {
+      "type": "object",
+      "required": ["cost_items", "total_cost", "est_days"],
+      "properties": {
+        "cost_items": {"type": "array", "items": {"$ref": "#/$defs/costItem"}},
+        "total_cost": {"$ref": "#/$defs/decimal"},
+        "est_days": {"$ref": "#/$defs/decimal"},
+        "time_breakdown": {"type": "array", "items": {"$ref": "#/$defs/timeItem"}}
+      }
+    },
+    "responseValue": {
+      "type": "object",
+      "required": ["value", "unit", "basis", "rationale", "basis_claim_ids"],
+      "properties": {
+        "value": {"$ref": "#/$defs/nullableDecimal"},
+        "unit": {"type": "string", "minLength": 1},
+        "basis": {"enum": ["source_reported", "prospective_assumption", "unmeasured", "synthetic_example"]},
+        "rationale": {"type": "string"},
+        "basis_claim_ids": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"basis": {"const": "unmeasured"}}},
+          "then": {"properties": {"value": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"basis": {"const": "source_reported"}}},
+          "then": {"properties": {"basis_claim_ids": {"minItems": 1}}}
+        },
+        {
+          "if": {"properties": {"basis": {"enum": ["source_reported", "prospective_assumption", "synthetic_example"]}}},
+          "then": {"properties": {"value": {"$ref": "#/$defs/decimal"}}}
+        },
+        {
+          "if": {"properties": {"basis": {"const": "prospective_assumption"}}},
+          "then": {"properties": {"rationale": {"minLength": 1}}}
+        }
+      ],
+      "description": "Runtime additionally verifies exact metric unit, supported claim locators, and overt synthetic case/spec for synthetic_example"
+    },
+    "candidateResponse": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/responseValue"},
+      "description": "Keys are response metric_id/name IDs; outer candidate_responses keys are resolved candidate IDs or unique version aliases"
+    },
+    "observation": {
+      "allOf": [
+        {"$ref": "#/$defs/costTimeObject"},
+        {
+          "type": "object",
+          "required": ["observation_id", "round_type", "record_status", "parameters", "cost_items", "total_cost", "est_days"],
+          "properties": {
+            "observation_id": {"type": "string", "minLength": 1},
+            "round_type": {"const": "planned_round_observation"},
+            "record_status": {"const": "agent_supplied"},
+            "parameters": {"type": "object", "minProperties": 1}
+          }
+        }
+      ],
+      "description": "Agent-supplied planned round only; never evidence of hardware execution by this Skill"
+    }
+  },
+  "properties": {
+    "case_id": {},
+    "planning_only": {"const": true},
+    "synthetic": {"type": "boolean"},
+    "scientific_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "claim", "status", "evidence"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "claim": {"type": "string", "minLength": 1},
+          "status": {"enum": ["supported", "hypothesis", "unknown"]},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_path", "quote"],
+              "properties": {
+                "source_path": {"type": "string", "minLength": 1},
+                "page": {"type": "integer", "minimum": 1},
+                "section": {"type": "string"},
+                "line": {"type": ["integer", "null"], "minimum": 1},
+                "quote": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    },
+    "hypotheses": {"type": "array", "minItems": 1},
+    "variables": {"type": "array", "minItems": 1},
+    "controls": {"type": "array", "minItems": 1},
+    "parameter_choices": {"type": "array", "minItems": 1},
+    "response_metrics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "unit", "method", "acceptance"],
+        "properties": {
+          "metric_id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "unit": {"type": "string", "minLength": 1},
+          "method": {"type": "string", "minLength": 1},
+          "acceptance": {"type": "string", "minLength": 1},
+          "direction": {"enum": ["maximize", "minimize", null]},
+          "target": {"$ref": "#/$defs/nullableDecimal"},
+          "acceptable_tolerance": {"$ref": "#/$defs/nullableDecimal"},
+          "dominance_tolerance": {"$ref": "#/$defs/nullableDecimal"}
+        },
+        "description": "Direction/target/acceptable_tolerance/dominance_tolerance are all runtime-required when ranking is requested; never inferred"
+      }
+    },
+    "candidate_responses": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/candidateResponse"},
+      "description": "Optional: omit when no responses are supplied. Explicit unmeasured/null remains unranked and is never imputed"
+    },
+    "response_ranking": {
+      "type": "object",
+      "properties": {
+        "requested": {"type": "boolean", "default": false},
+        "cost_dominance_tolerance": {"$ref": "#/$defs/decimal", "default": "0"},
+        "time_dominance_tolerance": {"$ref": "#/$defs/decimal", "default": "0"},
+        "weights": {
+          "type": "object",
+          "properties": {
+            "cost_weight": {"$ref": "#/$defs/decimal"},
+            "time_weight": {"$ref": "#/$defs/decimal"}
+          },
+          "additionalProperties": {"$ref": "#/$defs/decimal"},
+          "description": "If supplied, runtime requires every response metric ID plus cost_weight and time_weight; nonnegative with positive sum"
+        }
+      }
+    },
+    "steps": {"type": "array", "minItems": 1},
+    "resources": {"type": "array", "minItems": 1},
+    "time_breakdown": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/timeItem"}},
+    "risks": {"type": "array", "minItems": 1},
+    "exceptions": {"type": "array", "minItems": 1},
+    "expert_confirmations": {"type": "array", "minItems": 1},
+    "uncertainties": {"type": "array", "minItems": 1},
+    "candidate_revisions": {"type": "array", "minItems": 1},
+    "cross_constraints": {"type": "array"},
+    "search_strategy": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "method": {"type": "string"},
+        "selection": {"type": "string"},
+        "response_prediction": {"type": "string", "description": "Keep not_performed/unknown; next points never contain predictions"},
+        "max_enumeration": {"type": "integer", "minimum": 1, "maximum": 512, "default": 512},
+        "proposal_count": {"type": "integer", "minimum": 1, "maximum": 16, "default": 1},
+        "per_point_cost_model": {
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/costTimeObject"}],
+          "description": "Optional exact static per-point model; runtime also validates resource IDs/units and revised+observations+batch cumulative budget/deadline"
+        },
+        "observations": {"type": "array", "items": {"$ref": "#/$defs/observation"}, "default": []}
+      }
+    },
+    "stop_criteria": {"type": "array", "minItems": 1},
+    "output_fields": {"type": "object"},
+    "change_log": {"type": "array"},
+    "revised_plan": {
+      "allOf": [
+        {"$ref": "#/$defs/costTimeObject"},
+        {
+          "type": "object",
+          "required": ["base_candidate_id", "version", "parameters", "cost_items", "total_cost", "est_days", "rationale", "basis_claim_ids"],
+          "properties": {
+            "synthetic": {"type": "boolean"},
+            "candidate_id": {"type": "string"},
+            "base_candidate_id": {"type": "string"},
+            "version": {"type": "string"},
+            "parameters": {"type": "object", "minProperties": 1},
+            "rationale": {"type": "string", "minLength": 1},
+            "basis_claim_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+          },
+          "description": "Raw agent-authored input document. verify preserves it in revised_plan.json and result.json.revised_plan.agent_authored_revision. The outer result.json.revised_plan additionally embeds scientific_protocol/planning, scoped best_supplied_evaluation, response_tradeoff_summary, next_experiments, search_stop and comparison_accounting; none overwrites raw identity/parameters/version/cost."
+        }
+      ]
+    }
+  }
+}
