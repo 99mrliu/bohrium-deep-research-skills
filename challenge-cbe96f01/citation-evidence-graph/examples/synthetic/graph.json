@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-cbe96f01",
+  "synthetic": true,
+  "semantic_method": "Agent-authored after reading the actual synthetic manuscript and all three source texts; no automated entailment is claimed.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "In adults with generalized anxiety, four weeks of guided slow breathing reduces anxiety compared with waitlist.",
+      "claim_type": "human_causal_effect",
+      "rationale_for_inclusion": "This is a single human causal claim whose citation is an animal experiment.",
+      "manuscript_locator": {
+        "material_id": "MANUSCRIPT",
+        "line_start": 7
+      },
+      "citation_markers": [
+        "S1"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "text": "In hospitalized adults, hourly rounding caused a 20% reduction in falls compared with usual care over six months.",
+      "claim_type": "human_causal_and_statistical_effect",
+      "rationale_for_inclusion": "This combines a numerical effect with causal wording and uses a source whose version remains unresolved.",
+      "manuscript_locator": {
+        "material_id": "MANUSCRIPT",
+        "line_start": 9
+      },
+      "citation_markers": [
+        "S2"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "text": "In 120 adults with generalized anxiety, four weeks of guided slow breathing reduced anxiety compared with waitlist.",
+      "claim_type": "randomized_comparative_effect",
+      "rationale_for_inclusion": "This controlled example matches the cited synthetic randomized trial on all six dimensions.",
+      "manuscript_locator": {
+        "material_id": "MANUSCRIPT",
+        "line_start": 11
+      },
+      "citation_markers": [
+        "S3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "SYNTHETIC mouse slow-breathing experiment — not a real publication",
+      "url": "https://example.invalid/synthetic/S1",
+      "retrieval_date": "2026-12-06",
+      "existence_status": "verified",
+      "identity_version_status": "verified",
+      "version_or_retraction_status": "current",
+      "full_text_status": "available",
+      "snapshot": {
+        "path": "snapshots/S1.txt",
+        "sha256": "cb849c079b66d7de2b67af86a846764c64d6df8e0a7fc8486884257443e77be7"
+      },
+      "extracted_text_path": "extracted/S1.txt",
+      "version_details": "The supplied synthetic full text explicitly identifies Version 1.0; no real-world identity is asserted.",
+      "retraction_check": {
+        "status": "not_retracted_synthetic_assertion",
+        "checked_at": "2026-12-06",
+        "details": "Checked the explicit synthetic version statement in the supplied full text; no external real-publication check is applicable."
+      }
+    },
+    {
+      "source_id": "S2",
+      "title": "SYNTHETIC hourly-rounding ward report — not a real publication",
+      "url": "https://example.invalid/synthetic/S2",
+      "retrieval_date": "2026-12-06",
+      "existence_status": "verified",
+      "identity_version_status": "pending_review",
+      "version_or_retraction_status": "pending_review",
+      "full_text_status": "available",
+      "snapshot": {
+        "path": "snapshots/S2.txt",
+        "sha256": "8f6c4dc673ce3262af4c4adf07a382ebb5510f05269ea5fa528fcf9181938a1e"
+      },
+      "extracted_text_path": "extracted/S2.txt",
+      "version_details": "The full text says the version is not identifiable; title and numerical agreement do not resolve identity or version.",
+      "retraction_check": {
+        "status": "pending_review",
+        "checked_at": "2026-12-06",
+        "details": "No identifiable version exists to support a retraction/current-version determination."
+      }
+    },
+    {
+      "source_id": "S3",
+      "title": "SYNTHETIC adult slow-breathing randomized trial — not a real publication",
+      "url": "https://example.invalid/synthetic/S3",
+      "retrieval_date": "2026-12-06",
+      "existence_status": "verified",
+      "identity_version_status": "verified",
+      "version_or_retraction_status": "current",
+      "full_text_status": "available",
+      "snapshot": {
+        "path": "snapshots/S3.txt",
+        "sha256": "c5391698ec602e1d39387ec9a35b2f773c51289656e3f54932cbf56b97c57cc6"
+      },
+      "extracted_text_path": "extracted/S3.txt",
+      "version_details": "The supplied synthetic full text explicitly identifies Version 2.0; no real-world identity is asserted.",
+      "retraction_check": {
+        "status": "not_retracted_synthetic_assertion",
+        "checked_at": "2026-12-06",
+        "details": "Checked the explicit synthetic version statement in the supplied full text; no external real-publication check is applicable."
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "source_id": "S1",
+      "extracted_text_path": "extracted/S1.txt",
+      "quote": "In 24 male mice, randomized four-week guided slow-breathing exposure reduced anxiety-like behavior relative to an unhandled control group; no humans were enrolled.",
+      "locator": {
+        "line_start": 4
+      },
+      "evidence_role": "primary_result",
+      "relevance": "The sentence supports an intervention effect only in male mice and an animal behavioral outcome, not the manuscript's human clinical causal claim."
+    },
+    {
+      "evidence_id": "E2",
+      "source_id": "S2",
+      "extracted_text_path": "extracted/S2.txt",
+      "quote": "In a synthetic hospital-ward observational report of hospitalized adults, hourly rounding was associated with 20% fewer falls than usual care over six months; the report did not establish causation.",
+      "locator": {
+        "line_start": 4
+      },
+      "evidence_role": "primary_result",
+      "relevance": "The numerical association is present, but the passage expressly denies a causal determination and cannot cure the unresolved source version."
+    },
+    {
+      "evidence_id": "E3",
+      "source_id": "S3",
+      "extracted_text_path": "extracted/S3.txt",
+      "quote": "In a synthetic randomized trial of 120 adults with generalized anxiety, four weeks of guided slow breathing reduced anxiety compared with waitlist.",
+      "locator": {
+        "line_start": 4
+      },
+      "evidence_role": "primary_result",
+      "relevance": "The exact population, intervention, duration, comparator, outcome, and randomized comparative modality match C3."
+    }
+  ],
+  "assessments": [
+    {
+      "assessment_id": "A1",
+      "claim_id": "C1",
+      "source_id": "S1",
+      "evidence_ids": [
+        "E1"
+      ],
+      "support_relation": "mixed",
+      "verdict": "partially_supported",
+      "semantic_rationale": "The intervention label and four-week duration align, but the source supports a randomized effect in male mice on anxiety-like behavior, not clinical causation in adults. The comparator is also not a waitlist.",
+      "dimensions": {
+        "population": {
+          "claim": "Adults with generalized anxiety.",
+          "source": "24 male mice; no humans enrolled.",
+          "match": "mismatch",
+          "rationale": "Species and clinical population differ."
+        },
+        "intervention_or_exposure": {
+          "claim": "Guided slow breathing for four weeks.",
+          "source": "Guided slow-breathing exposure for four weeks.",
+          "match": "aligned",
+          "rationale": "The named intervention and duration are directly comparable despite hyphenation."
+        },
+        "comparator": {
+          "claim": "Waitlist.",
+          "source": "Unhandled control group.",
+          "match": "partial",
+          "rationale": "Both are controls but they do not establish equivalent expectancy or contact conditions."
+        },
+        "outcome": {
+          "claim": "Clinical anxiety in adults.",
+          "source": "Anxiety-like behavior in mice.",
+          "match": "partial",
+          "rationale": "The animal behavioral proxy is related in construct but is not the human clinical outcome."
+        },
+        "time_or_condition": {
+          "claim": "Four weeks.",
+          "source": "Four weeks.",
+          "match": "aligned",
+          "rationale": "The exposure windows match."
+        },
+        "modality_certainty": {
+          "claim": "States a reduction in adult humans.",
+          "source": "Randomized animal effect with an explicit no-humans limitation.",
+          "match": "partial",
+          "rationale": "Causal inference within the animal experiment does not establish human causal efficacy."
+        }
+      }
+    },
+    {
+      "assessment_id": "A2",
+      "claim_id": "C2",
+      "source_id": "S2",
+      "evidence_ids": [
+        "E2"
+      ],
+      "support_relation": "mixed",
+      "verdict": "indeterminate",
+      "indeterminate_reason": "Source identity/version and retraction status are pending review. Independently, the available observational wording conflicts with the manuscript's causal wording.",
+      "semantic_rationale": "The quote contains the numerical association and matching broad conditions, but causation is not established and the unresolved source version prevents a substantive support verdict.",
+      "dimensions": {
+        "population": {
+          "claim": "Hospitalized adults.",
+          "source": "Hospitalized adults in a synthetic ward report.",
+          "match": "aligned",
+          "rationale": "The stated population matches."
+        },
+        "intervention_or_exposure": {
+          "claim": "Hourly rounding.",
+          "source": "Hourly rounding.",
+          "match": "aligned",
+          "rationale": "The named exposure matches."
+        },
+        "comparator": {
+          "claim": "Usual care.",
+          "source": "Usual care.",
+          "match": "aligned",
+          "rationale": "The stated comparator matches."
+        },
+        "outcome": {
+          "claim": "A 20% reduction in falls.",
+          "source": "20% fewer falls.",
+          "match": "aligned",
+          "rationale": "The relative numerical direction and outcome match, although absolute counts are absent."
+        },
+        "time_or_condition": {
+          "claim": "Six months in hospitalized adults.",
+          "source": "Six months in a hospital-ward observational report.",
+          "match": "aligned",
+          "rationale": "The broad time window and setting match."
+        },
+        "modality_certainty": {
+          "claim": "Uses caused.",
+          "source": "Observational association that did not establish causation.",
+          "match": "mismatch",
+          "rationale": "The manuscript upgrades association to causation."
+        }
+      }
+    },
+    {
+      "assessment_id": "A3",
+      "claim_id": "C3",
+      "source_id": "S3",
+      "evidence_ids": [
+        "E3"
+      ],
+      "support_relation": "supports",
+      "verdict": "supported",
+      "semantic_rationale": "The source snapshot and Version 2.0 identity are available, and the exact result sentence matches every component of the bounded randomized-trial claim.",
+      "dimensions": {
+        "population": {
+          "claim": "120 adults with generalized anxiety.",
+          "source": "120 adults with generalized anxiety.",
+          "match": "aligned",
+          "rationale": "Sample size and clinical population match."
+        },
+        "intervention_or_exposure": {
+          "claim": "Four weeks of guided slow breathing.",
+          "source": "Four weeks of guided slow breathing.",
+          "match": "aligned",
+          "rationale": "Intervention and duration match."
+        },
+        "comparator": {
+          "claim": "Waitlist.",
+          "source": "Waitlist.",
+          "match": "aligned",
+          "rationale": "Comparator matches."
+        },
+        "outcome": {
+          "claim": "Reduced anxiety.",
+          "source": "Reduced anxiety.",
+          "match": "aligned",
+          "rationale": "Outcome and direction match."
+        },
+        "time_or_condition": {
+          "claim": "Four-week randomized comparison.",
+          "source": "Four-week synthetic randomized trial.",
+          "match": "aligned",
+          "rationale": "Duration and trial condition match."
+        },
+        "modality_certainty": {
+          "claim": "Past-tense comparative reduction in the studied sample.",
+          "source": "Randomized comparative reduction in the same studied sample.",
+          "match": "aligned",
+          "rationale": "Neither text extends the effect to long-term or universal clinical benefit."
+        }
+      }
+    }
+  ],
+  "facet_reviews": [
+    {
+      "facet": "fact_checking",
+      "status": "issue_found",
+      "summary": "The 20% relative figure is present in S2, but the manuscript changes associated with to caused; S1 does not verify a human effect.",
+      "claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "recommendations": [
+        "Retain species and association wording and identify absolute denominators before factual acceptance."
+      ]
+    },
+    {
+      "facet": "citation_support",
+      "status": "issue_found",
+      "summary": "A1 is partially supported because of animal-to-human and outcome/comparator limits; A2 is indeterminate because source version is unresolved and causality mismatches; A3 is supported only within its bounded trial claim.",
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "recommendations": [
+        "Replace or qualify A1 and resolve S2 identity/version before reassessing A2."
+      ]
+    },
+    {
+      "facet": "methods_design",
+      "status": "issue_found",
+      "summary": "S2 is observational, S1 is an animal study, and the manuscript omits allocation-concealment details needed to appraise the comparative claims.",
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "recommendations": [
+        "Report design-specific limitations and allocation procedures instead of pooling causal language across designs."
+      ]
+    },
+    {
+      "facet": "statistical_reporting",
+      "status": "issue_found",
+      "summary": "The 20% figure lacks absolute fall counts, a confidence interval, and enough information to judge precision or clinical importance.",
+      "claim_ids": [
+        "C2"
+      ],
+      "recommendations": [
+        "Provide denominators, absolute effect, uncertainty interval, and analysis population."
+      ]
+    },
+    {
+      "facet": "argument_chain",
+      "status": "issue_found",
+      "summary": "The manuscript moves from individual study findings to clinical relevance without premises for external validity, causality, or alternative explanations.",
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "recommendations": [
+        "Separate within-study findings from generalized recommendations and state the extra premises required."
+      ]
+    },
+    {
+      "facet": "academic_integrity",
+      "status": "issue_found",
+      "summary": "All materials are explicitly synthetic; S2 must remain marked pending review and no synthetic source may be presented as a real publication.",
+      "claim_ids": [
+        "C2"
+      ],
+      "recommendations": [
+        "Preserve SYNTHETIC labels and open version/retraction uncertainty in downstream outputs."
+      ]
+    }
+  ],
+  "argument_links": []
+}

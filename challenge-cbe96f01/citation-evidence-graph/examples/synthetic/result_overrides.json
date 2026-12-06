@@ -1,0 +1,108 @@
+{
+  "overall_conclusion": "SYNTHETIC demonstration only: C3 is supported within its bounded trial wording; C1 is partially supported because an animal result is extended to human clinical causation; C2 is indeterminate because source identity/version is pending review and the text does not establish causation.",
+  "custom_audit_note": "Dynamic output-contract field preserved: the graph was agent-authored for this synthetic example, while scripts performed only preparation, exact-quote checks, structural checks, and verdict-gate validation.",
+  "recommendations": [
+    "Do not use any synthetic source as clinical evidence.",
+    "Qualify C1 to the studied animal population or replace S1 with directly applicable human evidence.",
+    "Resolve S2 identity/version and retraction status, remove causal wording, and supply absolute counts and uncertainty intervals before reassessment.",
+    "Preserve the bounded scope of C3 and do not infer long-term or universal benefit."
+  ],
+  "uncertainties": [
+    {
+      "uncertainty_id": "U-S2-VERSION",
+      "description": "S2 has no identifiable source version and its retraction/current-version status is pending review; A2 therefore remains indeterminate even though an exact numerical statement is present.",
+      "affected_ids": [
+        "S2",
+        "A2",
+        "C2"
+      ],
+      "severity": "critical",
+      "status": "open"
+    }
+  ],
+  "change_records": [
+    {
+      "timestamp": "2026-12-06T12:00:00+00:00",
+      "actor": "synthetic-review-agent",
+      "change": "Read the synthetic manuscript and full source texts; authored three atomic claims, three exact evidence items, six-dimensional assessments, and six facet reviews."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F1",
+      "facet": "citation_support",
+      "issue_type": "insufficient_evidence",
+      "severity": "major",
+      "affected_ids": [
+        "C1",
+        "A1",
+        "S1"
+      ],
+      "finding": "Animal anxiety-like behavior is used to support a human clinical causal claim; A1 is partially_supported, not supported.",
+      "recommendation": "Restrict the statement to mice or supply directly applicable human comparative evidence."
+    },
+    {
+      "finding_id": "F2",
+      "facet": "fact_checking",
+      "issue_type": "factual_error",
+      "severity": "critical",
+      "affected_ids": [
+        "C2",
+        "A2",
+        "S2"
+      ],
+      "finding": "The observational source explicitly does not establish causation, while the manuscript says hourly rounding caused the reduction.",
+      "recommendation": "Use association wording and resolve source identity/version before drawing a substantive conclusion."
+    },
+    {
+      "finding_id": "F3",
+      "facet": "methods_design",
+      "issue_type": "insufficient_evidence",
+      "severity": "major",
+      "affected_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "finding": "The manuscript does not distinguish animal, observational, and randomized designs when assigning causal language and omits allocation-concealment details.",
+      "recommendation": "Report and interpret each design separately, including relevant bias and external-validity limits."
+    },
+    {
+      "finding_id": "F4",
+      "facet": "statistical_reporting",
+      "issue_type": "insufficient_evidence",
+      "severity": "major",
+      "affected_ids": [
+        "C2",
+        "E2"
+      ],
+      "finding": "A relative 20% fall reduction is reported without absolute counts or an uncertainty interval.",
+      "recommendation": "Provide absolute event counts/denominators and a confidence interval before assessing magnitude and precision."
+    },
+    {
+      "finding_id": "F5",
+      "facet": "argument_chain",
+      "issue_type": "insufficient_evidence",
+      "severity": "major",
+      "affected_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "finding": "The move from individual study findings to clinical relevance omits external-validity and alternative-explanation premises.",
+      "recommendation": "Keep within-study findings separate from generalized recommendations and make additional inference steps explicit."
+    },
+    {
+      "finding_id": "F6",
+      "facet": "academic_integrity",
+      "issue_type": "normative_issue",
+      "severity": "critical",
+      "affected_ids": [
+        "S2",
+        "A2"
+      ],
+      "finding": "S2's identity/version/retraction state is unresolved; all materials are synthetic and must not be represented as real literature.",
+      "recommendation": "Preserve SYNTHETIC labels and the open uncertainty in every downstream use."
+    }
+  ]
+}
