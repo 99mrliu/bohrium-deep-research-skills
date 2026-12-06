@@ -1,0 +1,86 @@
+{
+  "status": "success",
+  "conclusions": [
+    {
+      "id": "curve-d-middle-shift",
+      "text": "curve_D 在 x=4、5、6 各比 curve_A 的对应值高 5 个 response_unit；留一包络在 x=4 的最大绝对偏离为 5，超过 3×MAD=3。这只是合成曲线偏移描述，不推断原因。",
+      "evidence": [
+        {
+          "source": "observations.csv",
+          "columns": ["series_id", "x", "y", "group_id", "unit"],
+          "series_id": "curve_D",
+          "x": 4,
+          "threshold": {
+            "rule": "absolute deviation > 3 * leave-one-out MAD",
+            "mad_multiplier": 3.0,
+            "leave_one_out_mad": 1.0,
+            "absolute_deviation": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "paired-resolution",
+      "text": "estimator_a 减 estimator_b 的五个 split 均值差为 0.05；双侧精确符号翻转 p=0.0625。n=5 时最小非零双侧 p 就是 0.0625，因此不能报告 p<0.05。",
+      "evidence": [
+        {
+          "source": "paired.csv",
+          "columns": ["split", "estimator", "metric"],
+          "split": ["split_1", "split_2", "split_3", "split_4", "split_5"],
+          "threshold": {
+            "test": "two-sided exact paired sign-flip",
+            "alpha": 0.05,
+            "p_value": 0.0625,
+            "minimum_nonzero_two_sided_p": 0.0625
+          }
+        }
+      ]
+    }
+  ],
+  "contract_fields": {
+    "summary": "合成示例，非正式案例结果：curve_D 的人为中段偏移被共同网格留一包络定位；五个 split 的配对检验受离散分辨率限制。",
+    "paired_interpretation": "均值差为 0.05，双侧精确 p=0.0625；不能声称 p<0.05，也不把该合成差异解释为真实 estimator 的普遍优劣。",
+    "trends": [
+      {"statement": "curve_A/B/C 的 OLS 斜率均为 2 response_unit/x，R²=1；curve_D 的 R²=0.8897，提示中段偏移破坏全段线性，但不据此归因。", "evidence": ["observations.csv::series_id/x/y; OLS per series"]},
+      {"statement": "estimator_a 减 estimator_b 的五对均值为 0.05，精确双侧 p=0.0625；仅报告该五次划分的描述与分辨率。", "evidence": ["paired.csv::split/estimator/metric; 32 sign flips"]}
+    ],
+    "anomalies": {
+      "status": "detected_in_synthetic_screen",
+      "items": [{"series_id": "curve_D", "x": [4, 5, 6], "absolute_deviation_at_x4": 5.0, "threshold": "3 × leave-one-out MAD = 3"}],
+      "evidence": ["observations.csv::curve_D; common-grid LOO median/MAD"]
+    },
+    "cause_candidates": [
+      {"statement": "合成构造的人为中段偏移；这只是示例生成机制，不是真实设备或材料原因。", "support": ["task.md 明确声明人为偏移", "observations.csv::curve_D x=4/5/6"], "opposition": [], "causal_risk": "不得迁移到正式案例。"}
+    ],
+    "recheck_steps": [
+      {"action": "用同一 observations.csv 重跑 analyze，核对 curve_D 在 x=4 的留一 median=18、MAD=1、绝对偏离=5。", "decision_criterion": "复算值不一致则检查输入版本与网格；一致仍只确认描述性偏离。", "evidence": ["observations.csv::curve_D x=4"]}
+    ],
+    "next_experiments": [
+      {"change": "若要把合成计算演示扩展为估计器稳定性研究，应预先增加独立 split 并保持配对；本示例不执行该实验。", "distinguishes": "提高符号翻转检验分辨率与划分覆盖，而非证明普遍因果优劣。", "evidence": ["paired.csv::5 splits; minimum nonzero two-sided p=0.0625"]}
+    ],
+    "experimental_plan": {
+      "hypothesis": "合成曲线 D 的中段观测偏离其他三条曲线；估计器比较仅限五个配对 split。",
+      "variables": ["series_id", "x", "y", "split", "estimator", "metric"],
+      "controls": ["共同 x 网格", "留一参考曲线", "同一 split 配对"],
+      "steps": ["复核输入版本", "重算 LOO 包络", "枚举 32 个符号翻转"],
+      "resources": "Python 3 标准库；合成示例无湿实验资源。"
+    },
+    "evidence_and_risks": {
+      "thresholds": {"mad_multiplier": 3.0, "paired_test": "two-sided exact sign-flip"},
+      "risks": ["LOO 越界不等于设备故障", "n=5 不能得到 p<0.05", "零 MAD 时不得报告无穷 z"],
+      "qc": ["saturation_not_assessed", "replication_not_assessable"]
+    },
+    "confirmations": {"items": [], "note": "合成示例无真实专家确认或安全审批；脚本不生成许可。"}
+  },
+  "sources": [],
+  "uncertainty": [
+    "人为偏移的原因就是合成数据构造；该示例不提供任何真实设备、实验机制或因果信息。"
+  ],
+  "limitations": [
+    "合成示例，非正式案例结果。只有四条曲线和五个 split，不用于领域阈值或普遍性能判断。"
+  ],
+  "change_records": [
+    "核对了合成 observations.csv 的 curve_D 在 x=4、5、6 的人为 +5 偏移及 analysis.json 的留一结果。",
+    "核对了 paired.csv 的五对差值和 32 个符号翻转的精确计数。"
+  ]
+}

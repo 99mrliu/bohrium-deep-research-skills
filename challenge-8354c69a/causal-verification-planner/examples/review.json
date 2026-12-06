@@ -1,0 +1,152 @@
+{
+  "research_goal": "合成示例，非正式案例结果：在虚拟运行记录中，响应偏移应优先解释为仪器参考漂移，还是批次相关的响应变化？需要设计能区分两者的复核，并保留成本、时间和风险约束。",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "仪器参考通道随时间漂移，同时抬高参考差值与响应偏移。",
+      "variables": ["run_order", "reference_delta_mm", "response_shift_mm"],
+      "direction": "随运行顺序增加，reference_delta_mm 与 response_shift_mm 同向增大。"
+    },
+    {
+      "id": "H2",
+      "statement": "在本次合成比较中，批次 B2 的材料或处理状态主导响应偏移，且参考通道在协议重复性带宽内稳定。",
+      "variables": ["batch", "response_shift_mm"],
+      "direction": "在相同运行顺序附近，B2 的 response_shift_mm 高于 B1。"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O1",
+      "observation_type": "trend",
+      "statement": "虚拟运行记录中，reference_delta_mm 从 R1 的 0.02 增至 R4 的 0.12，随运行顺序单调上升。",
+      "source": {
+        "file": "case.json",
+        "locator": "$.materials.run_log[0:4].reference_delta_mm"
+      },
+      "value": 0.12,
+      "unit": "mm",
+      "quality": "单通道、单次运行记录；数值直接来自嵌入的合成材料，没有独立校准日志或重复测量。"
+    },
+    {
+      "id": "O2",
+      "observation_type": "anomaly",
+      "statement": "B2 的 R2 与 R4 响应偏移分别为 0.19 mm 和 0.22 mm，高于同记录中 B1 的 0.05 mm 与 0.08 mm。",
+      "source": {
+        "file": "case.json",
+        "locator": "$.materials.run_log[0:4].response_shift_mm"
+      },
+      "value": 0.22,
+      "unit": "mm",
+      "quality": "每个条件仅一次虚拟运行；批次与运行顺序未随机化，不能把组间差异直接当作因果效应。"
+    },
+    {
+      "id": "O3",
+      "observation_type": "context",
+      "statement": "批次清单显示 B1 对应 R1/R3，B2 对应 R2/R4；批次身份与运行顺序完全交错，R3 回到 B1 时响应偏移降至 0.08 mm，而参考差值仍为 0.09 mm。",
+      "source": {
+        "file": "case.json",
+        "locator": "$.materials.batch_manifest[0:2]"
+      },
+      "quality": "清单只记录批次归属，没有随机化、盲法、设备维护或环境记录；它同时支持批次解释并削弱纯单调漂移解释。"
+    },
+    {
+      "id": "O4",
+      "observation_type": "context",
+      "statement": "虚拟参考协议规定重复性带宽为 0.03 mm，并要求在同一批次内对保留参考件做前后测量。",
+      "source": {
+        "file": "case.json",
+        "locator": "$.materials.reference_protocol.repeatability_band_mm"
+      },
+      "value": 0.03,
+      "unit": "mm",
+      "quality": "这是计划中的判据，不是已经执行的测量；带宽为合成示例设定值。"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "H1",
+      "statement": "在本次合成比较中，仪器参考漂移主导响应偏移，且批次身份不产生独立附加效应。",
+      "support_ids": ["O1", "O2"],
+      "oppose_ids": ["O3"],
+      "untested_assumptions": [
+        "参考通道漂移与响应偏移在观察范围内近似线性。",
+        "运行之间没有未被记录的温度、夹具或维护变化。"
+      ]
+    },
+    {
+      "id": "H2",
+      "statement": "在本次合成比较中，批次 B2 的材料或处理状态主导响应偏移，且参考通道在 0.03 mm 重复性带宽内稳定。",
+      "support_ids": ["O2", "O3"],
+      "oppose_ids": ["O1"],
+      "untested_assumptions": [
+        "批次清单完整，B1 与 B2 的差异不只是收货时间不同。",
+        "同一批次内保留参考件的响应可代表该批次材料状态。"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "K1",
+      "kind": "confounder",
+      "statement": "批次身份与运行顺序相关联且未独立随机化：B2 只出现在 R2/R4，因此批次效应和仪器漂移共享时间安排。",
+      "candidate_ids": ["H1", "H2"],
+      "source": {
+        "file": "case.json",
+        "locator": "$.materials.batch_manifest[0:2]"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "Q-HIGH",
+      "stage": "recheck",
+      "action": "在同一批次内按虚拟参考协议测量保留参考件的前后参考差值，材料、夹具和通道保持不变。",
+      "target_source": {
+        "file": "case.json",
+        "locator": "$.materials.reference_protocol.steps[0:4]"
+      },
+      "observable_criterion": "前后参考差值是否超出协议规定的 0.03 mm 重复性带宽；判据在看结果前固定。",
+      "predictions": {
+        "H1": "在批次固定且材料不变时，前后 reference_delta 超出 0.03 mm 重复性带宽，并与运行顺序趋势同向。",
+        "H2": "在批次固定且材料不变时，前后 reference_delta 保持在 0.03 mm 重复性带宽内。"
+      },
+      "cost": 1.5,
+      "time": 2,
+      "risk": "low",
+      "required_confirmation": false
+    },
+    {
+      "id": "Q-LOW",
+      "stage": "next_experiment",
+      "action": "不改变参考条件或批次，在当前安排下重复一次响应偏移测量。",
+      "target_source": {
+        "file": "case.json",
+        "locator": "$.materials.run_log[3]"
+      },
+      "observable_criterion": "比较重复测量与最近一次运行的 response_shift；该判据对两个候选给出相同方向。",
+      "predictions": {
+        "H1": "在条件不变时，response_shift 低于最近一次运行。",
+        "H2": "在条件不变时，response_shift 低于最近一次运行。"
+      },
+      "cost": 0.75,
+      "time": 1,
+      "risk": "low",
+      "required_confirmation": false
+    }
+  ],
+  "resources": {
+    "max_cost": 5,
+    "max_time": 8,
+    "equipment": ["虚拟参考件", "同一虚拟仪器通道"],
+    "constraints": ["仅合成演练", "不涉及湿实验", "不产生安全许可"]
+  },
+  "expert_confirmations": [],
+  "uncertainty": [
+    "参考协议中的重复性带宽是合成设定值，未由真实测量建立。",
+    "批次与运行顺序相关联且未独立随机化，单个检查只能部分拆开混杂。"
+  ],
+  "limitations": [
+    "合成示例，非正式案例结果，不对应任何官方答案。",
+    "示例没有真实仪器日志、重复测量、随机化记录或专家确认。"
+  ]
+}
