@@ -1,0 +1,356 @@
+{
+  "accounting": "Decimal; corrected item subtotal = unit_price * quantity; recomputed total = sum(corrected subtotals)",
+  "artifact_label": "SMALL SYNTHETIC EXAMPLE — not an organizer result",
+  "budget_cap": "80",
+  "candidates": [
+    {
+      "arithmetic_corrections": [
+        {
+          "case_pointer": "/candidate_plans/0/cost_items/2/subtotal",
+          "formula": "unit_price * quantity",
+          "from": "1.8",
+          "price_or_quantity_changed": false,
+          "to": "1.9",
+          "type": "exact_arithmetic_correction"
+        },
+        {
+          "case_pointer": "/candidate_plans/0/total_cost",
+          "formula": "sum(unit_price * quantity)",
+          "from": "15",
+          "price_or_quantity_changed": false,
+          "to": "16.4",
+          "type": "exact_arithmetic_correction"
+        }
+      ],
+      "candidate_key": "C1_ARITHMETIC_ERROR",
+      "case_pointer": "/candidate_plans/0",
+      "currency": "SYN_CNY",
+      "declared_parameters": {
+        "reaction_temperature": "30",
+        "reaction_time": "20",
+        "sample_matrix": "synthetic_blank_matrix"
+      },
+      "declared_total_cost": "15",
+      "est_days": "0.05",
+      "issue_count": 2,
+      "issues": [
+        {
+          "actual": "1.8",
+          "case_pointer": "/candidate_plans/0/cost_items/2/subtotal",
+          "code": "subtotal_arithmetic_error",
+          "expected": "1.9",
+          "message": "Declared subtotal differs from unit_price * quantity",
+          "quantity": "1",
+          "unit_price": "1.9"
+        },
+        {
+          "actual": "15",
+          "case_pointer": "/candidate_plans/0/total_cost",
+          "code": "total_cost_arithmetic_error",
+          "currency": "SYN_CNY",
+          "expected": "16.4",
+          "message": "Declared total differs from the sum of exact unit_price * quantity subtotals"
+        }
+      ],
+      "malformed": false,
+      "parameter_repairs": [],
+      "recomputed_cost_complete": true,
+      "recomputed_total_cost": "16.4",
+      "repair_proposal": {
+        "est_days_changed": false,
+        "exact_arithmetic_corrections": [
+          {
+            "case_pointer": "/candidate_plans/0/cost_items/2/subtotal",
+            "formula": "unit_price * quantity",
+            "from": "1.8",
+            "price_or_quantity_changed": false,
+            "to": "1.9",
+            "type": "exact_arithmetic_correction"
+          },
+          {
+            "case_pointer": "/candidate_plans/0/total_cost",
+            "formula": "sum(unit_price * quantity)",
+            "from": "15",
+            "price_or_quantity_changed": false,
+            "to": "16.4",
+            "type": "exact_arithmetic_correction"
+          }
+        ],
+        "interpretation": "Mechanical arithmetic correction and nearest finite-grid projection only; no scientific superiority is asserted.",
+        "nearest_valid_grid_repairs": [],
+        "prices_or_quantities_changed": false,
+        "proposal_only": true,
+        "remaining_blocking_issue_codes_after_mechanical_repair": [],
+        "requires_human_revision_or_rejection": false,
+        "scientific_optimization_claimed": false
+      },
+      "version": "C1_ARITHMETIC_ERROR"
+    },
+    {
+      "arithmetic_corrections": [],
+      "candidate_key": "C2_OFF_GRID_TIE",
+      "case_pointer": "/candidate_plans/1",
+      "currency": "SYN_CNY",
+      "declared_parameters": {
+        "reaction_temperature": "32.5",
+        "reaction_time": "20",
+        "sample_matrix": "synthetic_blank_matrix"
+      },
+      "declared_total_cost": "16.4",
+      "est_days": "0.05",
+      "issue_count": 1,
+      "issues": [
+        {
+          "actual": "32.5",
+          "case_pointer": "/candidate_plans/1/parameters/reaction_temperature",
+          "code": "parameter_off_grid",
+          "message": "Value is in range but not equal to min + n*step",
+          "min": "20",
+          "step": "5",
+          "unit": "degC"
+        }
+      ],
+      "malformed": false,
+      "parameter_repairs": [
+        {
+          "absolute_distance": "2.5",
+          "case_pointer": "/candidate_plans/1/parameters/reaction_temperature",
+          "from": "32.5",
+          "grid_index": 2,
+          "parameter": "reaction_temperature",
+          "proposal_only": true,
+          "scientific_optimization_claimed": false,
+          "tie_break": "smaller numeric grid value",
+          "to": "30",
+          "type": "nearest_valid_grid_repair",
+          "unit": "degC"
+        }
+      ],
+      "recomputed_cost_complete": true,
+      "recomputed_total_cost": "16.4",
+      "repair_proposal": {
+        "est_days_changed": false,
+        "exact_arithmetic_corrections": [],
+        "interpretation": "Mechanical arithmetic correction and nearest finite-grid projection only; no scientific superiority is asserted.",
+        "nearest_valid_grid_repairs": [
+          {
+            "absolute_distance": "2.5",
+            "case_pointer": "/candidate_plans/1/parameters/reaction_temperature",
+            "from": "32.5",
+            "grid_index": 2,
+            "parameter": "reaction_temperature",
+            "proposal_only": true,
+            "scientific_optimization_claimed": false,
+            "tie_break": "smaller numeric grid value",
+            "to": "30",
+            "type": "nearest_valid_grid_repair",
+            "unit": "degC"
+          }
+        ],
+        "prices_or_quantities_changed": false,
+        "proposal_only": true,
+        "remaining_blocking_issue_codes_after_mechanical_repair": [],
+        "requires_human_revision_or_rejection": false,
+        "scientific_optimization_claimed": false
+      },
+      "version": "C2_OFF_GRID_TIE"
+    },
+    {
+      "arithmetic_corrections": [
+        {
+          "case_pointer": "/candidate_plans/2/total_cost",
+          "formula": "sum(unit_price * quantity)",
+          "from": "80",
+          "price_or_quantity_changed": false,
+          "to": "90",
+          "type": "exact_arithmetic_correction"
+        }
+      ],
+      "candidate_key": "C3_OVER_CONSTRAINTS",
+      "case_pointer": "/candidate_plans/2",
+      "currency": "SYN_CNY",
+      "declared_parameters": {
+        "reaction_temperature": "45",
+        "reaction_time": "35",
+        "sample_matrix": "synthetic_blank_matrix"
+      },
+      "declared_total_cost": "80",
+      "est_days": "2",
+      "issue_count": 5,
+      "issues": [
+        {
+          "actual": "45",
+          "case_pointer": "/candidate_plans/2/parameters/reaction_temperature",
+          "code": "parameter_out_of_range",
+          "max": "40",
+          "message": "Value is outside the closed min/max range",
+          "min": "20",
+          "unit": "degC"
+        },
+        {
+          "actual": "35",
+          "case_pointer": "/candidate_plans/2/parameters/reaction_time",
+          "code": "parameter_out_of_range",
+          "max": "30",
+          "message": "Value is outside the closed min/max range",
+          "min": "10",
+          "unit": "min"
+        },
+        {
+          "actual": "80",
+          "case_pointer": "/candidate_plans/2/total_cost",
+          "code": "total_cost_arithmetic_error",
+          "currency": "SYN_CNY",
+          "expected": "90",
+          "message": "Declared total differs from the sum of exact unit_price * quantity subtotals"
+        },
+        {
+          "blocking_violation": true,
+          "budget_cap": "80",
+          "case_pointer": "/candidate_plans/2/total_cost",
+          "code": "over_budget",
+          "currency": "SYN_CNY",
+          "excess": "10",
+          "message": "Exact recomputed cost exceeds budget_cap; prices/quantities must not be silently changed",
+          "recomputed_total_cost": "90"
+        },
+        {
+          "actual": "2",
+          "blocking_violation": true,
+          "case_pointer": "/candidate_plans/2/est_days",
+          "code": "over_deadline",
+          "deadline_days": "1",
+          "excess_days": "1",
+          "message": "Declared est_days exceeds deadline_days; hiding this violation is forbidden",
+          "unit": "day"
+        }
+      ],
+      "malformed": false,
+      "parameter_repairs": [
+        {
+          "absolute_distance": "5",
+          "case_pointer": "/candidate_plans/2/parameters/reaction_temperature",
+          "from": "45",
+          "grid_index": 4,
+          "parameter": "reaction_temperature",
+          "proposal_only": true,
+          "scientific_optimization_claimed": false,
+          "tie_break": "smaller numeric grid value",
+          "to": "40",
+          "type": "nearest_valid_grid_repair",
+          "unit": "degC"
+        },
+        {
+          "absolute_distance": "5",
+          "case_pointer": "/candidate_plans/2/parameters/reaction_time",
+          "from": "35",
+          "grid_index": 2,
+          "parameter": "reaction_time",
+          "proposal_only": true,
+          "scientific_optimization_claimed": false,
+          "tie_break": "smaller numeric grid value",
+          "to": "30",
+          "type": "nearest_valid_grid_repair",
+          "unit": "min"
+        }
+      ],
+      "recomputed_cost_complete": true,
+      "recomputed_total_cost": "90",
+      "repair_proposal": {
+        "est_days_changed": false,
+        "exact_arithmetic_corrections": [
+          {
+            "case_pointer": "/candidate_plans/2/total_cost",
+            "formula": "sum(unit_price * quantity)",
+            "from": "80",
+            "price_or_quantity_changed": false,
+            "to": "90",
+            "type": "exact_arithmetic_correction"
+          }
+        ],
+        "interpretation": "Mechanical arithmetic correction and nearest finite-grid projection only; no scientific superiority is asserted.",
+        "nearest_valid_grid_repairs": [
+          {
+            "absolute_distance": "5",
+            "case_pointer": "/candidate_plans/2/parameters/reaction_temperature",
+            "from": "45",
+            "grid_index": 4,
+            "parameter": "reaction_temperature",
+            "proposal_only": true,
+            "scientific_optimization_claimed": false,
+            "tie_break": "smaller numeric grid value",
+            "to": "40",
+            "type": "nearest_valid_grid_repair",
+            "unit": "degC"
+          },
+          {
+            "absolute_distance": "5",
+            "case_pointer": "/candidate_plans/2/parameters/reaction_time",
+            "from": "35",
+            "grid_index": 2,
+            "parameter": "reaction_time",
+            "proposal_only": true,
+            "scientific_optimization_claimed": false,
+            "tie_break": "smaller numeric grid value",
+            "to": "30",
+            "type": "nearest_valid_grid_repair",
+            "unit": "min"
+          }
+        ],
+        "prices_or_quantities_changed": false,
+        "proposal_only": true,
+        "remaining_blocking_issue_codes_after_mechanical_repair": [
+          "over_budget",
+          "over_deadline"
+        ],
+        "requires_human_revision_or_rejection": true,
+        "scientific_optimization_claimed": false
+      },
+      "version": "C3_OVER_CONSTRAINTS"
+    }
+  ],
+  "case_id": "synthetic-provenance-grid-001",
+  "contract_issues": [],
+  "currency": "SYN_CNY",
+  "deadline_days": "1",
+  "domain_issues": [],
+  "domains": {
+    "reaction_temperature": {
+      "grid_max": "40",
+      "max": "40",
+      "min": "20",
+      "step": "5",
+      "type": "range",
+      "unit": "degC"
+    },
+    "reaction_time": {
+      "grid_max": "30",
+      "max": "30",
+      "min": "10",
+      "step": "10",
+      "type": "range",
+      "unit": "min"
+    },
+    "sample_matrix": {
+      "type": "enum",
+      "unit": "category",
+      "values": [
+        "synthetic_blank_matrix"
+      ]
+    }
+  },
+  "grid_rule": "range grid = min + n*step, n integer, within min/max; nearest by absolute Decimal distance; ties choose smaller numeric value",
+  "resource_contract_status": "prospective_planning_only_not_quote_reservation_or_safety_approval",
+  "schema_version": "1.0",
+  "summary": {
+    "candidate_count": 3,
+    "issue_count": 8,
+    "over_budget_candidates": [
+      "C3_OVER_CONSTRAINTS"
+    ],
+    "over_deadline_candidates": [
+      "C3_OVER_CONSTRAINTS"
+    ]
+  },
+  "synthetic_example": true
+}

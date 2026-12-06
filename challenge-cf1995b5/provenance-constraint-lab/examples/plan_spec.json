@@ -1,0 +1,526 @@
+{
+  "schema_version": "1.0",
+  "synthetic_example": true,
+  "plan_id": "SYNTHETIC-PROVENANCE-PLAN-01",
+  "title": "SMALL SYNTHETIC EXAMPLE: evidence-bound finite-grid colorimetric planning",
+  "research_goal": {
+    "statement": "合成示例目标：在 30 degC、20 min 和 synthetic_blank_matrix 的规划设置下，检验样品与试剂空白的仪器定义响应差是否非零；这里没有任何实测响应。",
+    "evidence": ["C_GOAL", "Q_TEMP", "Q_TIME", "Q_MATRIX", "A_HYPOTHESIS"]
+  },
+  "selected_parameters": {
+    "reaction_temperature": "30",
+    "reaction_time": "20",
+    "sample_matrix": "synthetic_blank_matrix"
+  },
+  "scientific_plan": {
+    "hypotheses": [
+      {
+        "id": "H1",
+        "statement": "合成可证伪假设：若未来经确认的执行严格采用 30 degC、20 min 和 synthetic_blank_matrix，则 background_corrected_response = sample_response - blank_response 不等于 0 instrument_defined。该假设不是实测结论。",
+        "falsification": "若一次满足全部预先登记记录要求的未来执行得到 background_corrected_response = 0 instrument_defined，则 H1 被该执行证伪；不得修改记录来保留假设。",
+        "evidence": ["Q_TEMP", "Q_TIME", "Q_RESPONSE", "Q_BLANK", "Q_MATRIX", "A_HYPOTHESIS"]
+      }
+    ],
+    "variables": {
+      "independent": [
+        {
+          "name": "reaction_temperature",
+          "operational_definition": "反应步骤的恒温器设定值；候选审计只允许 case 的 20 + 5n degC 有限网格。",
+          "measurement": "执行前记录 synthetic-thermostat-T1 设定值与运行日志中的实际设定复核；本例没有执行日志。",
+          "unit": "degC",
+          "evidence": ["Q_TEMP", "C_TEMP_DOMAIN", "C_EQ_THERMOSTAT", "A_PROCEDURE"]
+        },
+        {
+          "name": "reaction_time",
+          "operational_definition": "从反应步骤开始记录到响应读取准备开始的规划持续时间；只允许 case 的 10 + 10n min 网格。",
+          "measurement": "用同一个待确认计时记录表登记开始和结束时间；本例只登记 20 min 规划值。",
+          "unit": "min",
+          "evidence": ["Q_TIME", "C_TIME_DOMAIN", "A_PROCEDURE"]
+        }
+      ],
+      "dependent": [
+        {
+          "name": "background_corrected_response",
+          "operational_definition": "同一执行记录中的 sample_response 减去 reagent-only blank_response。",
+          "measurement": "synthetic-reader-R1 分别读取样品和空白并保留原始 instrument-defined 读数，再执行减法；本例不提供读数。",
+          "unit": "instrument_defined",
+          "evidence": ["Q_RESPONSE", "Q_BLANK", "C_EQ_READER", "A_RESPONSE_DIFFERENCE"]
+        }
+      ],
+      "controlled": [
+        {
+          "name": "sample_matrix",
+          "operational_definition": "所有规划反应均使用枚举标签 synthetic_blank_matrix，不引入其他基质。",
+          "measurement": "在容器标识和记录表中复核基质标签；标签一致性不是实际身份认证。",
+          "unit": "category",
+          "evidence": ["Q_MATRIX", "C_MATRIX_DOMAIN", "A_PROCEDURE"]
+        },
+        {
+          "name": "reagent_lot",
+          "operational_definition": "同一比较内固定一个合成规划试剂批次，跨批次不得直接合并响应。",
+          "measurement": "记录实际批号、有效期和准备记录；这些信息当前未知。",
+          "unit": "lot_identifier",
+          "evidence": ["C_REAGENT", "A_LOT"]
+        }
+      ]
+    },
+    "controls": [
+      {
+        "id": "CTRL_REAGENT_BLANK",
+        "type": "reagent_only_negative_control",
+        "purpose": "分离试剂和基质产生的背景响应，避免把背景直接解释为样品响应。",
+        "confounders_excluded": ["reagent_background", "matrix_background"],
+        "procedure": "与样品读取使用相同合成读数设置，先记录 reagent-only blank_response，再计算背景校正响应。",
+        "evidence": ["Q_BLANK", "Q_RESPONSE", "A_PROCEDURE"]
+      },
+      {
+        "id": "CTRL_FIXED_SETTINGS",
+        "type": "fixed_setting_control",
+        "purpose": "固定 30 degC、20 min 和基质标签，防止执行漂移与候选网格差异混淆。",
+        "confounders_excluded": ["unrecorded_temperature_drift", "unrecorded_duration_drift", "matrix_substitution"],
+        "procedure": "在反应前逐项核对设定和标签，任何偏离都停止判读并创建修订记录。",
+        "evidence": ["Q_TEMP", "Q_TIME", "Q_MATRIX", "A_PROCEDURE"]
+      }
+    ],
+    "confounders": [
+      {
+        "name": "reagent_and_matrix_background",
+        "effect": "背景可能同时进入样品与空白读数，未扣除时会造成错误解释。",
+        "excluded_by": "CTRL_REAGENT_BLANK",
+        "evidence": ["Q_BLANK", "A_CONFOUNDER"]
+      },
+      {
+        "name": "unconfirmed_equipment_calibration",
+        "effect": "设定值和响应读数可能因未确认校准而不可比。",
+        "excluded_by": "CTRL_FIXED_SETTINGS",
+        "evidence": ["C_EQ_THERMOSTAT", "C_EQ_READER", "A_CALIBRATION"]
+      },
+      {
+        "name": "reagent_lot_variation",
+        "effect": "批次替换可能改变响应，因此本计划不允许无记录地混合批次。",
+        "excluded_by": "CTRL_FIXED_SETTINGS",
+        "evidence": ["C_REAGENT", "A_LOT"]
+      }
+    ],
+    "steps": [
+      {
+        "id": "S1_PREPARE_AND_BLANK",
+        "action": "标记 synthetic_blank_matrix，准备合成试剂与 reagent-only blank，记录批次并读取空白背景；无实测值时只建立空白记录模板。",
+        "resources": ["MAT_SYN_REAGENT", "MAT_SYN_BLANK", "EQ_SYN_READER"],
+        "parameters": {"sample_matrix": "synthetic_blank_matrix"},
+        "duration_days": "0.02",
+        "cost_items": [
+          {"item": "synthetic_preparation", "unit_price": "10", "quantity": "1", "subtotal": "10", "unit": "SYN_CNY"}
+        ],
+        "records": ["synthetic_run_log.reagent_lot", "synthetic_run_log.blank_response", "synthetic_run_log.matrix_label"],
+        "evidence": ["Q_BLANK", "Q_MATRIX", "C_C1_ITEMS", "A_STEP_ALLOCATION"]
+      },
+      {
+        "id": "S2_CONTROLLED_REACTION",
+        "action": "将恒温器规划设为 30 degC，反应规划持续 20 min；开始前核对两个设定，偏离则不进入响应判读。",
+        "resources": ["EQ_SYN_THERMOSTAT", "MAT_SYN_REAGENT", "MAT_SYN_BLANK"],
+        "parameters": {"reaction_temperature": "30", "reaction_time": "20", "sample_matrix": "synthetic_blank_matrix"},
+        "duration_days": "0.01",
+        "cost_items": [
+          {"item": "synthetic_calibration", "unit_price": "4.5", "quantity": "1", "subtotal": "4.5", "unit": "SYN_CNY"}
+        ],
+        "records": ["synthetic_run_log.reaction_temperature_setpoint", "synthetic_run_log.reaction_time"],
+        "evidence": ["Q_TEMP", "Q_TIME", "C_TEMP_DOMAIN", "C_TIME_DOMAIN", "C_C1_ITEMS", "A_STEP_ALLOCATION"]
+      },
+      {
+        "id": "S3_READ_AND_EVALUATE",
+        "action": "记录样品响应和对应空白响应，计算 background_corrected_response，并只按预先登记的验收判据判读；本示例不生成响应数值。",
+        "resources": ["EQ_SYN_READER", "MAT_SYN_BLANK"],
+        "parameters": {"reaction_temperature": "30", "reaction_time": "20"},
+        "duration_days": "0.02",
+        "cost_items": [
+          {"item": "synthetic_measurement", "unit_price": "1.9", "quantity": "1", "subtotal": "1.9", "unit": "SYN_CNY"}
+        ],
+        "records": ["synthetic_run_log.sample_response", "synthetic_run_log.background_corrected_response", "synthetic_run_log.acceptance_review"],
+        "evidence": ["Q_RESPONSE", "Q_BLANK", "C_C1_ITEMS", "A_STEP_ALLOCATION"]
+      }
+    ],
+    "equipment_materials": [
+      {
+        "id": "EQ_SYN_THERMOSTAT",
+        "kind": "equipment",
+        "name": "合成恒温器",
+        "specification": "model synthetic-thermostat-T1；case 仅声明 20–40 degC 合成设定域，实际量程和校准未确认。",
+        "contract_resource_id": "EQ_SYN_THERMOSTAT",
+        "replaceability": {
+          "replaceable": false,
+          "constraints": "在确认实际设定准确度、校准和等效有限域前不可替代；当前没有批准替代型号。",
+          "alternatives": []
+        },
+        "evidence": ["C_EQ_THERMOSTAT", "C_TEMP_DOMAIN", "A_CALIBRATION"]
+      },
+      {
+        "id": "EQ_SYN_READER",
+        "kind": "equipment",
+        "name": "合成响应读数器",
+        "specification": "model synthetic-reader-R1；仅提供 instrument-defined 响应，未提供校准证书或真实量程。",
+        "contract_resource_id": "EQ_SYN_READER",
+        "replaceability": {
+          "replaceable": false,
+          "constraints": "替代设备必须重新定义单位、空白比较和验收尺度并经方法负责人确认。",
+          "alternatives": []
+        },
+        "evidence": ["C_EQ_READER", "Q_RESPONSE", "A_CALIBRATION"]
+      },
+      {
+        "id": "MAT_SYN_REAGENT",
+        "kind": "material",
+        "name": "合成显色试剂",
+        "specification": "synthetic planning lot；没有真实组成、危害、库存或有效期声明。",
+        "contract_resource_id": "MAT_SYN_REAGENT",
+        "replaceability": {
+          "replaceable": false,
+          "constraints": "批次或试剂替换需重做空白比较并记录变更；真实安全性必须另审。",
+          "alternatives": []
+        },
+        "evidence": ["C_REAGENT", "A_LOT"]
+      },
+      {
+        "id": "MAT_SYN_BLANK",
+        "kind": "material",
+        "name": "合成空白基质",
+        "specification": "synthetic reagent-only blank matrix，枚举标签 synthetic_blank_matrix；没有实测空白值。",
+        "contract_resource_id": "MAT_SYN_BLANK",
+        "replaceability": {
+          "replaceable": false,
+          "constraints": "替代基质会改变受控变量，必须作为新计划版本重新验证。",
+          "alternatives": []
+        },
+        "evidence": ["C_BLANK", "Q_MATRIX", "Q_BLANK", "A_PROCEDURE"]
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "AC_RESPONSE_DIFFERENCE",
+        "metric": "background_corrected_response",
+        "operator": "!=",
+        "threshold": "0",
+        "unit": "instrument_defined",
+        "measurement": "由同次 sample_response - blank_response 得到；等于 0 时 H1 不通过。本阈值是显式合成假设，不是文献性能限值。",
+        "evidence": ["Q_RESPONSE", "Q_BLANK", "A_HYPOTHESIS"]
+      },
+      {
+        "id": "AC_PARAMETER_CONFORMANCE",
+        "metric": "all_recorded_settings_match_selected_parameters",
+        "operator": "==",
+        "threshold": "true",
+        "unit": "boolean",
+        "measurement": "复核温度、时间和基质记录；任一偏离即为 false，并停止科学判读。",
+        "evidence": ["C_TEMP_DOMAIN", "C_TIME_DOMAIN", "C_MATRIX_DOMAIN", "A_PROCEDURE"]
+      },
+      {
+        "id": "AC_RECORD_COMPLETENESS",
+        "metric": "required_run_log_fields_present",
+        "operator": "==",
+        "threshold": "true",
+        "unit": "boolean",
+        "measurement": "检查三步 records 中列出的所有字段存在；缺字段不能声称假设得到检验。",
+        "evidence": ["Q_RESPONSE", "Q_BLANK", "A_PROCEDURE"]
+      }
+    ],
+    "risks": [
+      {
+        "id": "R_BACKGROUND",
+        "risk": "空白背景记录异常或缺失，导致背景校正不可解释。",
+        "observable_trigger": "blank_response 缺失、非数值，或样品与空白没有同次对应记录。",
+        "stop_condition": "立即停止 background_corrected_response 判读，不生成替代测量值。",
+        "revision": "在方法负责人确认后重新执行空白与配对读取，并保留原失败记录。",
+        "evidence": ["Q_BLANK", "Q_RESPONSE", "A_RISK"]
+      },
+      {
+        "id": "R_SETTING_DEVIATION",
+        "risk": "实际温度、时间或基质标签偏离有限域和选定值。",
+        "observable_trigger": "运行记录不等于 30 degC、20 min、synthetic_blank_matrix，或任一记录缺失。",
+        "stop_condition": "停止假设判读；不得把读数归入选定参数组。",
+        "revision": "记录偏差，确认设备后建立新计划版本；最近网格投影只用于候选修正建议，不证明科学等效。",
+        "evidence": ["C_TEMP_DOMAIN", "C_TIME_DOMAIN", "C_MATRIX_DOMAIN", "A_RISK"]
+      },
+      {
+        "id": "R_RESOURCE_OR_SAFETY",
+        "risk": "真实资源、价格、日程、校准或安全条件与合成规划合同不一致。",
+        "observable_trigger": "资源负责人或安全负责人未确认，或实际成本超过 80 SYN_CNY、串行时间超过 1 day。",
+        "stop_condition": "不得执行、采购、预约或声称获批；保持计划未批准状态。",
+        "revision": "由负责人提供真实约束后显式改订资源与步骤；不得修改单价或隐藏天数来消除超界。",
+        "evidence": ["C_CONTRACT_DISCLAIMER", "C_BUDGET", "C_DEADLINE", "A_RESOURCE_CONFIRMATION"]
+      }
+    ]
+  },
+  "total_cost": "16.4",
+  "est_days": "0.05",
+  "sources": [
+    {
+      "source_id": "SRC_10CED20F4C84",
+      "role": "external_material",
+      "evidence_ids": ["Q_TEMP", "Q_TIME", "Q_RESPONSE", "Q_BLANK", "Q_MATRIX"],
+      "note": "SMALL SYNTHETIC EXAMPLE methods note; actual sha256 and quote locators are verified against bootstrap source_catalog.json."
+    },
+    {
+      "source_id": "case.json",
+      "role": "case_contract_only",
+      "evidence_ids": ["C_GOAL", "C_TEMP_DOMAIN", "C_TIME_DOMAIN", "C_MATRIX_DOMAIN", "C_BUDGET", "C_DEADLINE", "C_CONTRACT_DISCLAIMER", "C_EQ_THERMOSTAT", "C_EQ_READER", "C_REAGENT", "C_BLANK", "C_C1_ITEMS", "C_C1_TOTAL", "C_C2_TEMP", "C_C3_PARAMETERS", "C_C3_ITEMS", "C_C3_TOTAL", "C_C3_DAYS"],
+      "note": "Synthetic organizer-schema fixture for goals, finite domains, resources and original candidates; not external scientific evidence, a quote, a reservation or approval."
+    },
+    {
+      "source_id": "assumption_registry",
+      "role": "explicit_assumption",
+      "evidence_ids": ["A_HYPOTHESIS", "A_RESPONSE_DIFFERENCE", "A_PROCEDURE", "A_STEP_ALLOCATION", "A_CONFOUNDER", "A_CALIBRATION", "A_LOT", "A_RISK", "A_RESOURCE_CONFIRMATION"],
+      "note": "Explicitly unconfirmed synthetic planning assumptions; each maps to CI_METHOD, CI_RESOURCE or CI_SAFETY."
+    }
+  ],
+  "evidence": {
+    "material_quotes": [
+      {
+        "id": "Q_TEMP",
+        "source_id": "SRC_10CED20F4C84",
+        "claim": "合成方法说明明确给出 30 degC 的反应温度规划设置。",
+        "quote": "Synthetic planning sentence S1: For this synthetic exercise only, the reaction temperature setting is 30 degC."
+      },
+      {
+        "id": "Q_TIME",
+        "source_id": "SRC_10CED20F4C84",
+        "claim": "合成方法说明明确给出 20 min 的反应持续时间规划设置。",
+        "quote": "Synthetic planning sentence S2: For this synthetic exercise only, the reaction duration is 20 min."
+      },
+      {
+        "id": "Q_RESPONSE",
+        "source_id": "SRC_10CED20F4C84",
+        "claim": "响应单位为 instrument-defined，且材料明确未提供实测响应。",
+        "quote": "Synthetic planning sentence S3: The synthetic response is recorded in instrument-defined units; no measured response is supplied."
+      },
+      {
+        "id": "Q_BLANK",
+        "source_id": "SRC_10CED20F4C84",
+        "claim": "合成设计包括 reagent-only blank 以检查背景信号。",
+        "quote": "Synthetic planning sentence S4: A reagent-only blank is included to check background signal in this synthetic design."
+      },
+      {
+        "id": "Q_MATRIX",
+        "source_id": "SRC_10CED20F4C84",
+        "claim": "合成样品基质标签为 synthetic_blank_matrix。",
+        "quote": "Synthetic planning sentence S5: The synthetic sample matrix label is synthetic_blank_matrix."
+      }
+    ],
+    "case_pointers": [
+      {
+        "id": "C_GOAL",
+        "pointer": "/research_goal",
+        "expected": "合成比色响应规划：在有限温度和时间域内比较三个候选，并保留可核验依据；不产生真实测量值。",
+        "claim": "研究目标来自合成 case；这是任务合同定位而不是外部科学证明。"
+      },
+      {
+        "id": "C_TEMP_DOMAIN",
+        "pointer": "/parameter_domains/reaction_temperature",
+        "expected": {"type": "range", "min": "20", "max": "40", "step": "5", "unit": "degC", "description": "SYNTHETIC finite grid only; not a real-world recommended range"},
+        "claim": "温度的规范有限域为 20–40 degC、步长 5。"
+      },
+      {
+        "id": "C_TIME_DOMAIN",
+        "pointer": "/parameter_domains/reaction_time",
+        "expected": {"type": "range", "min": "10", "max": "30", "step": "10", "unit": "min", "description": "SYNTHETIC finite grid only; not a real-world recommended range"},
+        "claim": "时间的规范有限域为 10–30 min、步长 10。"
+      },
+      {
+        "id": "C_MATRIX_DOMAIN",
+        "pointer": "/parameter_domains/sample_matrix",
+        "expected": {"type": "enum", "values": ["synthetic_blank_matrix"], "unit": "category"},
+        "claim": "基质枚举仅含 synthetic_blank_matrix。"
+      },
+      {
+        "id": "C_BUDGET",
+        "pointer": "/resource_contract/budget_cap",
+        "expected": "80",
+        "claim": "合成规划预算上限为 80 SYN_CNY。"
+      },
+      {
+        "id": "C_DEADLINE",
+        "pointer": "/resource_contract/deadline_days",
+        "expected": "1",
+        "claim": "合成规划期限为 1 day。"
+      },
+      {
+        "id": "C_CONTRACT_DISCLAIMER",
+        "pointer": "/resource_contract/disclaimer",
+        "expected": "SYNTHETIC prospective planning information only; not a real vendor quote, reservation, stock confirmation, or safety approval.",
+        "claim": "资源合同只是前瞻性规划信息，不是真实报价、预约、库存确认或安全批准。"
+      },
+      {
+        "id": "C_EQ_THERMOSTAT",
+        "pointer": "/resource_contract/equipment/0",
+        "expected": {"id": "EQ_SYN_THERMOSTAT", "name": "合成恒温器", "model": "synthetic-thermostat-T1", "spec": "Synthetic setpoint domain 20–40 degC; actual calibration unconfirmed"},
+        "claim": "恒温器的合成型号和校准未知状态来自资源合同。"
+      },
+      {
+        "id": "C_EQ_READER",
+        "pointer": "/resource_contract/equipment/1",
+        "expected": {"id": "EQ_SYN_READER", "name": "合成响应读数器", "model": "synthetic-reader-R1", "spec": "Synthetic instrument-defined response; no calibration certificate supplied"},
+        "claim": "读数器的合成型号和校准材料缺口来自资源合同。"
+      },
+      {
+        "id": "C_REAGENT",
+        "pointer": "/resource_contract/reagents/0",
+        "expected": {"id": "MAT_SYN_REAGENT", "name": "合成显色试剂", "spec": "Synthetic planning lot; no real composition, hazard claim, or availability"},
+        "claim": "试剂是合成规划批次，真实组成、危害和可用性未给出。"
+      },
+      {
+        "id": "C_BLANK",
+        "pointer": "/resource_contract/reagents/1",
+        "expected": {"id": "MAT_SYN_BLANK", "name": "合成空白基质", "spec": "Synthetic reagent-only blank matrix; no real measurement supplied"},
+        "claim": "空白基质的合成规格和未测量状态来自资源合同。"
+      },
+      {
+        "id": "C_C1_ITEMS",
+        "pointer": "/candidate_plans/0/cost_items",
+        "expected": [
+          {"item": "synthetic_preparation", "unit_price": "10", "quantity": "1", "subtotal": "10", "unit": "SYN_CNY"},
+          {"item": "synthetic_calibration", "unit_price": "4.5", "quantity": "1", "subtotal": "4.5", "unit": "SYN_CNY"},
+          {"item": "synthetic_measurement", "unit_price": "1.9", "quantity": "1", "subtotal": "1.8", "unit": "SYN_CNY"}
+        ],
+        "claim": "C1 的原始成本条目包含 1.9×1 被申报为 1.8 的算术错误，修订计划采用精确乘积而不改单价或数量。"
+      },
+      {
+        "id": "C_C1_TOTAL",
+        "pointer": "/candidate_plans/0/total_cost",
+        "expected": "15",
+        "claim": "C1 原始申报总成本为 15 SYN_CNY，精确重算应保留审计差异。"
+      },
+      {
+        "id": "C_C2_TEMP",
+        "pointer": "/candidate_plans/1/parameters/reaction_temperature",
+        "expected": "32.5",
+        "claim": "C2 原始温度为 32.5 degC，在 30 与 35 之间等距。"
+      },
+      {
+        "id": "C_C3_PARAMETERS",
+        "pointer": "/candidate_plans/2/parameters",
+        "expected": {"reaction_temperature": "45", "reaction_time": "35", "sample_matrix": "synthetic_blank_matrix"},
+        "claim": "C3 原始温度 45 degC 与时间 35 min 均超出规范范围。"
+      },
+      {
+        "id": "C_C3_ITEMS",
+        "pointer": "/candidate_plans/2/cost_items",
+        "expected": [
+          {"item": "synthetic_reagent", "unit_price": "70", "quantity": "1", "subtotal": "70", "unit": "SYN_CNY"},
+          {"item": "synthetic_instrument", "unit_price": "20", "quantity": "1", "subtotal": "20", "unit": "SYN_CNY"}
+        ],
+        "claim": "C3 原始成本条目的精确乘积之和为 90 SYN_CNY。"
+      },
+      {
+        "id": "C_C3_TOTAL",
+        "pointer": "/candidate_plans/2/total_cost",
+        "expected": "80",
+        "claim": "C3 原始总成本申报为 80 SYN_CNY，但不得以此掩盖 90 的精确重算超预算。"
+      },
+      {
+        "id": "C_C3_DAYS",
+        "pointer": "/candidate_plans/2/est_days",
+        "expected": "2",
+        "claim": "C3 原始 est_days 为 2 day，超过 1 day 合同期限。"
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A_HYPOTHESIS",
+        "statement": "非零背景校正响应被设定为合成示例的可证伪假设与判据；没有材料证明其现实科学有效性或效应方向。",
+        "rationale": "材料只提供响应单位和空白设计，没有提供真实效应、阈值或测量值，因此必须显式标记假设。",
+        "confirmation_item": "CI_METHOD"
+      },
+      {
+        "id": "A_RESPONSE_DIFFERENCE",
+        "statement": "样品响应减去空白响应是此合成计划的背景校正操作定义，不是经验证的通用分析方法。",
+        "rationale": "材料未规定计算公式；该定义需方法负责人确认。",
+        "confirmation_item": "CI_METHOD"
+      },
+      {
+        "id": "A_PROCEDURE",
+        "statement": "设定核对、记录字段、控制执行顺序和偏离停止规则是为合成执行计划新增的程序性假设。",
+        "rationale": "原始材料没有完整 SOP，必须用显式假设而不是伪装为文献步骤。",
+        "confirmation_item": "CI_METHOD"
+      },
+      {
+        "id": "A_STEP_ALLOCATION",
+        "statement": "0.02、0.01、0.02 day 的步骤时长及 10、4.5、1.9 SYN_CNY 成本分配仅为合成规划口径，串行求和不是排期或报价。",
+        "rationale": "候选只给总 est_days 和成本条目，没有逐步真实工时或资源账单。",
+        "confirmation_item": "CI_RESOURCE"
+      },
+      {
+        "id": "A_CONFOUNDER",
+        "statement": "背景被视为需要空白控制的潜在混杂，而不是已测得的影响大小。",
+        "rationale": "材料没有背景强度或变异测量。",
+        "confirmation_item": "CI_METHOD"
+      },
+      {
+        "id": "A_CALIBRATION",
+        "statement": "设备实际校准、量程、响应可比性和替代性均未知，执行前必须确认。",
+        "rationale": "资源合同明确没有校准确认，不能推定设备可用。",
+        "confirmation_item": "CI_RESOURCE"
+      },
+      {
+        "id": "A_LOT",
+        "statement": "固定试剂批次和更换后重做空白的规则是合成控制假设，现实批间效应未知。",
+        "rationale": "没有真实批号、有效期或批间变异数据。",
+        "confirmation_item": "CI_RESOURCE"
+      },
+      {
+        "id": "A_RISK",
+        "statement": "异常触发、停止与修订路径是保守的规划假设，并未通过故障数据验证。",
+        "rationale": "材料没有故障率、实测异常或安全审查。",
+        "confirmation_item": "CI_SAFETY"
+      },
+      {
+        "id": "A_RESOURCE_CONFIRMATION",
+        "statement": "真实库存、价格、预约、日历时间、安全与伦理批准均未获得。",
+        "rationale": "合成资源合同明确只是前瞻性规划信息。",
+        "confirmation_item": "CI_RESOURCE"
+      }
+    ]
+  },
+  "candidate_revision_decisions": [
+    {
+      "candidate_version": "C1_ARITHMETIC_ERROR",
+      "action": "exact_arithmetic_correction",
+      "rationale": "保留域内参数与原单价/数量，仅把 measurement subtotal 从 1.8 改为精确 1.9，并把 total_cost 从 15 改为 16.4 SYN_CNY；这不是科学优化。",
+      "changes": [
+        {"case_pointer": "/candidate_plans/0/cost_items/2/subtotal", "from": "1.8", "to": "1.9", "kind": "exact_arithmetic_correction"},
+        {"case_pointer": "/candidate_plans/0/total_cost", "from": "15", "to": "16.4", "kind": "exact_arithmetic_correction"}
+      ],
+      "evidence": ["C_C1_ITEMS", "C_C1_TOTAL", "C_BUDGET", "C_DEADLINE"]
+    },
+    {
+      "candidate_version": "C2_OFF_GRID_TIE",
+      "action": "nearest_valid_grid_repair",
+      "rationale": "32.5 degC 离 30 和 35 均为 2.5 degC，按确定性较小值平局规则建议 30 degC；算术保持 16.4，且不声称 30 在科学上优于 35。",
+      "changes": [
+        {"case_pointer": "/candidate_plans/1/parameters/reaction_temperature", "from": "32.5", "to": "30", "kind": "nearest_valid_grid_repair", "tie_break": "smaller_numeric_value"}
+      ],
+      "evidence": ["C_C2_TEMP", "C_TEMP_DOMAIN"]
+    },
+    {
+      "candidate_version": "C3_OVER_CONSTRAINTS",
+      "action": "reject",
+      "rationale": "精确成本 90 SYN_CNY 超预算 10，est_days=2 超期限 1 day，且 45 degC/35 min 越域。虽然机械建议可投影为 40 degC/30 min 并把申报总价改为 90，但超预算和超期限仍保留，因此拒绝候选，绝不改价或隐藏违规。",
+      "changes": [],
+      "evidence": ["C_C3_PARAMETERS", "C_C3_ITEMS", "C_C3_TOTAL", "C_C3_DAYS", "C_BUDGET", "C_DEADLINE"]
+    }
+  ],
+  "uncertainty": [
+    {"topic": "synthetic_fixture", "statement": "所有方法、单位、资源、成本和时长均为 SMALL SYNTHETIC EXAMPLE；没有真实测量、效应、性能分数或基准比较。"},
+    {"topic": "scientific_validity", "statement": "非零响应假设、背景校正公式与验收判据需要方法负责人确认；编译通过不证明科学有效性。"},
+    {"topic": "time_and_cost", "statement": "16.4 SYN_CNY 与 0.05 day 是精确规划算术，不是真实报价、预约或含排队的日历承诺。"},
+    {"topic": "repair_scope", "statement": "最近网格只是距离最小的有限域投影，平局选较小值；不表示科学优越性，也不解决预算或期限冲突。"}
+  ],
+  "change_log": [
+    {"action": "author_grounded_plan", "detail": "建立五个可定位材料引文、18 个 case 指针及九项显式假设；未把 case/task 当作外部科学证据。"},
+    {"action": "revise_candidates", "detail": "C1 仅精确算术修正；C2 采用等距平局较小网格值；C3 保留越域/90 成本/2 day 违规并拒绝。"},
+    {"action": "bind_revised_plan", "detail": "选择 30 degC、20 min、synthetic_blank_matrix，三步串行精确合计 16.4 SYN_CNY 与 0.05 day。"}
+  ],
+  "confirmation_items": [
+    {"id": "CI_METHOD", "owner": "synthetic_method_owner", "item": "确认假设、背景校正公式、变量操作定义、控制、SOP 和验收判据。", "reason": "材料未提供真实方法性能或完整 SOP。"},
+    {"id": "CI_RESOURCE", "owner": "synthetic_resource_owner", "item": "确认真实设备、校准、批次、库存、价格、日程、逐步成本与时长。", "reason": "合成合同不是报价、预约或资源批准。"},
+    {"id": "CI_SAFETY", "owner": "synthetic_safety_owner", "item": "确认任何现实执行前的危害、防护、废物、伦理和异常停止边界。", "reason": "本 Skill 不替代安全或伦理审查。"}
+  ]
+}

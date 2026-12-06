@@ -1,0 +1,674 @@
+{
+  "case_id": "SYNTH-OPS-001",
+  "time_unit": "relative_planning_minute",
+  "baseline": {
+    "scenario_id": "baseline",
+    "description": "Baseline resource-constrained plan",
+    "disruption": null,
+    "status": "complete",
+    "scheduling_method": "Deterministic lexical-topological serial schedule generation; each task is placed at its earliest feasible continuous interval after higher-priority tasks.",
+    "optimality_claim": "None. Resource-constrained makespan is not claimed globally optimal.",
+    "tasks": [
+      {
+        "task_id": "PREP-CONTROL",
+        "name": "Prepare synthetic control",
+        "start_minute": "0",
+        "end_minute": "60",
+        "duration_minutes": "60",
+        "time_mode": "working",
+        "equipment_id": "EQ-PREP",
+        "operator_id": "OP-A",
+        "resource_ids": [
+          "EQ-PREP",
+          "OP-A"
+        ],
+        "incremental_cost": "20.00",
+        "incremental_cost_exact": "20",
+        "dependencies": [],
+        "handoff_minutes": "0",
+        "handoff": {
+          "artifact": "control_preparation_record",
+          "recipient": "CONDITION-CONTROL and QC-PREP",
+          "acceptance": "synthetic record id present"
+        },
+        "topological_index": 0
+      },
+      {
+        "task_id": "CONDITION-CONTROL",
+        "name": "Unattended synthetic control conditioning",
+        "start_minute": "60",
+        "end_minute": "90",
+        "duration_minutes": "30",
+        "time_mode": "elapsed",
+        "equipment_id": null,
+        "operator_id": null,
+        "resource_ids": [],
+        "incremental_cost": "3.00",
+        "incremental_cost_exact": "3",
+        "dependencies": [
+          "PREP-CONTROL"
+        ],
+        "handoff_minutes": "0",
+        "handoff": {
+          "artifact": "conditioned_control_record",
+          "recipient": "READ-CONTROL",
+          "acceptance": "synthetic elapsed log closed"
+        },
+        "topological_index": 1
+      },
+      {
+        "task_id": "PREP-TREATED",
+        "name": "Prepare synthetic treated condition",
+        "start_minute": "60",
+        "end_minute": "120",
+        "duration_minutes": "60",
+        "time_mode": "working",
+        "equipment_id": "EQ-PREP",
+        "operator_id": "OP-A",
+        "resource_ids": [
+          "EQ-PREP",
+          "OP-A"
+        ],
+        "incremental_cost": "25.00",
+        "incremental_cost_exact": "25",
+        "dependencies": [],
+        "handoff_minutes": "0",
+        "handoff": {
+          "artifact": "treated_preparation_record",
+          "recipient": "CONDITION-TREATED",
+          "acceptance": "synthetic record id present"
+        },
+        "topological_index": 2
+      },
+      {
+        "task_id": "CONDITION-TREATED",
+        "name": "Unattended synthetic treated conditioning",
+        "start_minute": "120",
+        "end_minute": "150",
+        "duration_minutes": "30",
+        "time_mode": "elapsed",
+        "equipment_id": null,
+        "operator_id": null,
+        "resource_ids": [],
+        "incremental_cost": "3.00",
+        "incremental_cost_exact": "3",
+        "dependencies": [
+          "PREP-TREATED"
+        ],
+        "handoff_minutes": "0",
+        "handoff": {
+          "artifact": "conditioned_treated_record",
+          "recipient": "READ-TREATED",
+          "acceptance": "synthetic elapsed log closed"
+        },
+        "topological_index": 3
+      },
+      {
+        "task_id": "QC-PREP",
+        "name": "Synthetic preparation QC branch",
+        "start_minute": "120",
+        "end_minute": "180",
+        "duration_minutes": "60",
+        "time_mode": "working",
+        "equipment_id": "EQ-PREP",
+        "operator_id": "OP-A",
+        "resource_ids": [
+          "EQ-PREP",
+          "OP-A"
+        ],
+        "incremental_cost": "12.00",
+        "incremental_cost_exact": "12",
+        "dependencies": [
+          "PREP-CONTROL"
+        ],
+        "handoff_minutes": "0",
+        "handoff": {
+          "artifact": "prep_qc_decision_record",
+          "recipient": "ANALYZE",
+          "acceptance": "synthetic flag is PASS or REVIEW"
+        },
+        "topological_index": 4
+      },
+      {
+        "task_id": "READ-CONTROL",
+        "name": "Read synthetic control",
+        "start_minute": "120",
+        "end_minute": "210",
+        "duration_minutes": "90",
+        "time_mode": "working",
+        "equipment_id": "EQ-READ",
+        "operator_id": "OP-B",
+        "resource_ids": [
+          "EQ-READ",
+          "OP-B"
+        ],
+        "incremental_cost": "45.00",
+        "incremental_cost_exact": "45",
+        "dependencies": [
+          "CONDITION-CONTROL"
+        ],
+        "handoff_minutes": "0",
+        "handoff": {
+          "artifact": "control_signal_table",
+          "recipient": "ANALYZE",
+          "acceptance": "synthetic QC field present"
+        },
+        "topological_index": 5
+      },
+      {
+        "task_id": "READ-TREATED",
+        "name": "Read synthetic treated condition",
+        "start_minute": "300",
+        "end_minute": "390",
+        "duration_minutes": "90",
+        "time_mode": "working",
+        "equipment_id": "EQ-READ",
+        "operator_id": "OP-B",
+        "resource_ids": [
+          "EQ-READ",
+          "OP-B"
+        ],
+        "incremental_cost": "45.00",
+        "incremental_cost_exact": "45",
+        "dependencies": [
+          "CONDITION-TREATED"
+        ],
+        "handoff_minutes": "0",
+        "handoff": {
+          "artifact": "treated_signal_table",
+          "recipient": "ANALYZE",
+          "acceptance": "synthetic QC field present"
+        },
+        "topological_index": 6
+      },
+      {
+        "task_id": "ANALYZE",
+        "name": "Join synthetic outputs",
+        "start_minute": "390",
+        "end_minute": "435",
+        "duration_minutes": "45",
+        "time_mode": "working",
+        "equipment_id": null,
+        "operator_id": "OP-A",
+        "resource_ids": [
+          "OP-A"
+        ],
+        "incremental_cost": "18.00",
+        "incremental_cost_exact": "18",
+        "dependencies": [
+          "READ-CONTROL",
+          "READ-TREATED",
+          "QC-PREP"
+        ],
+        "handoff_minutes": "15",
+        "handoff": {
+          "artifact": "reviewed_synthetic_analysis_table",
+          "recipient": "REPORT",
+          "acceptance": "synthetic QC flag reviewed before report release"
+        },
+        "topological_index": 7
+      },
+      {
+        "task_id": "REPORT",
+        "name": "Write synthetic run summary",
+        "start_minute": "450",
+        "end_minute": "480",
+        "duration_minutes": "30",
+        "time_mode": "working",
+        "equipment_id": null,
+        "operator_id": "OP-B",
+        "resource_ids": [
+          "OP-B"
+        ],
+        "incremental_cost": "5.00",
+        "incremental_cost_exact": "5",
+        "dependencies": [
+          "ANALYZE"
+        ],
+        "handoff_minutes": "0",
+        "handoff": {
+          "artifact": "synthetic_summary",
+          "recipient": "researcher",
+          "acceptance": "all synthetic task record ids present"
+        },
+        "topological_index": 8
+      }
+    ],
+    "unscheduled_tasks": [],
+    "makespan_minutes": "480",
+    "deadline_minutes": "1440",
+    "contract_deadline_days": "1",
+    "contract_budget_cap": "200",
+    "deadline_exceeded": false,
+    "total_incremental_cost": "176.00",
+    "total_incremental_cost_exact": "176",
+    "budget_cap": "200.00",
+    "budget_cap_exact": "200",
+    "dependency_critical_path": {
+      "task_ids": [
+        "PREP-CONTROL",
+        "CONDITION-CONTROL",
+        "READ-CONTROL",
+        "ANALYZE",
+        "REPORT"
+      ],
+      "duration_minutes": "270",
+      "method": "dependency_only_longest_path_including_predecessor_handoff_minutes",
+      "limitation": "This is the DAG critical path, not a proof of resource-constrained criticality or optimality."
+    },
+    "schedule_chain": {
+      "task_ids": [
+        "PREP-CONTROL",
+        "CONDITION-CONTROL",
+        "READ-CONTROL",
+        "READ-TREATED",
+        "ANALYZE",
+        "REPORT"
+      ],
+      "label": "schedule_chain_approximation_not_true_resource_critical_path",
+      "method": "Backtrack from makespan through the latest-ending dependency or shared-resource predecessor; deterministic tie-breaks."
+    },
+    "errors": [],
+    "warnings": [],
+    "calendar_semantics": {
+      "working": "Occupancy must fit global working windows (when supplied) plus every assigned resource's availability and booking windows.",
+      "elapsed": "Once started, duration is continuous and may cross global working windows; assigned resource availability/booking and exclusivity still apply throughout occupancy.",
+      "handoff": "A successor starts no earlier than predecessor end + predecessor handoff_minutes; handoffs do not occupy resources or add incremental cost."
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "reader_downtime",
+      "description": "SYNTHETIC WHAT-IF: EQ-READ unavailable during [180, 240) relative minutes; not measured performance.",
+      "disruption": {
+        "id": "reader_downtime",
+        "description": "SYNTHETIC WHAT-IF: EQ-READ unavailable during [180, 240) relative minutes; not measured performance.",
+        "resource_unavailable": [
+          {
+            "resource_id": "EQ-READ",
+            "start_minute": 180,
+            "end_minute": 240
+          }
+        ],
+        "task_delays": []
+      },
+      "status": "complete",
+      "scheduling_method": "Deterministic lexical-topological serial schedule generation; each task is placed at its earliest feasible continuous interval after higher-priority tasks.",
+      "optimality_claim": "None. Resource-constrained makespan is not claimed globally optimal.",
+      "tasks": [
+        {
+          "task_id": "PREP-CONTROL",
+          "name": "Prepare synthetic control",
+          "start_minute": "0",
+          "end_minute": "60",
+          "duration_minutes": "60",
+          "time_mode": "working",
+          "equipment_id": "EQ-PREP",
+          "operator_id": "OP-A",
+          "resource_ids": [
+            "EQ-PREP",
+            "OP-A"
+          ],
+          "incremental_cost": "20.00",
+          "incremental_cost_exact": "20",
+          "dependencies": [],
+          "handoff_minutes": "0",
+          "handoff": {
+            "artifact": "control_preparation_record",
+            "recipient": "CONDITION-CONTROL and QC-PREP",
+            "acceptance": "synthetic record id present"
+          },
+          "topological_index": 0
+        },
+        {
+          "task_id": "CONDITION-CONTROL",
+          "name": "Unattended synthetic control conditioning",
+          "start_minute": "60",
+          "end_minute": "90",
+          "duration_minutes": "30",
+          "time_mode": "elapsed",
+          "equipment_id": null,
+          "operator_id": null,
+          "resource_ids": [],
+          "incremental_cost": "3.00",
+          "incremental_cost_exact": "3",
+          "dependencies": [
+            "PREP-CONTROL"
+          ],
+          "handoff_minutes": "0",
+          "handoff": {
+            "artifact": "conditioned_control_record",
+            "recipient": "READ-CONTROL",
+            "acceptance": "synthetic elapsed log closed"
+          },
+          "topological_index": 1
+        },
+        {
+          "task_id": "PREP-TREATED",
+          "name": "Prepare synthetic treated condition",
+          "start_minute": "60",
+          "end_minute": "120",
+          "duration_minutes": "60",
+          "time_mode": "working",
+          "equipment_id": "EQ-PREP",
+          "operator_id": "OP-A",
+          "resource_ids": [
+            "EQ-PREP",
+            "OP-A"
+          ],
+          "incremental_cost": "25.00",
+          "incremental_cost_exact": "25",
+          "dependencies": [],
+          "handoff_minutes": "0",
+          "handoff": {
+            "artifact": "treated_preparation_record",
+            "recipient": "CONDITION-TREATED",
+            "acceptance": "synthetic record id present"
+          },
+          "topological_index": 2
+        },
+        {
+          "task_id": "CONDITION-TREATED",
+          "name": "Unattended synthetic treated conditioning",
+          "start_minute": "120",
+          "end_minute": "150",
+          "duration_minutes": "30",
+          "time_mode": "elapsed",
+          "equipment_id": null,
+          "operator_id": null,
+          "resource_ids": [],
+          "incremental_cost": "3.00",
+          "incremental_cost_exact": "3",
+          "dependencies": [
+            "PREP-TREATED"
+          ],
+          "handoff_minutes": "0",
+          "handoff": {
+            "artifact": "conditioned_treated_record",
+            "recipient": "READ-TREATED",
+            "acceptance": "synthetic elapsed log closed"
+          },
+          "topological_index": 3
+        },
+        {
+          "task_id": "QC-PREP",
+          "name": "Synthetic preparation QC branch",
+          "start_minute": "120",
+          "end_minute": "180",
+          "duration_minutes": "60",
+          "time_mode": "working",
+          "equipment_id": "EQ-PREP",
+          "operator_id": "OP-A",
+          "resource_ids": [
+            "EQ-PREP",
+            "OP-A"
+          ],
+          "incremental_cost": "12.00",
+          "incremental_cost_exact": "12",
+          "dependencies": [
+            "PREP-CONTROL"
+          ],
+          "handoff_minutes": "0",
+          "handoff": {
+            "artifact": "prep_qc_decision_record",
+            "recipient": "ANALYZE",
+            "acceptance": "synthetic flag is PASS or REVIEW"
+          },
+          "topological_index": 4
+        },
+        {
+          "task_id": "READ-CONTROL",
+          "name": "Read synthetic control",
+          "start_minute": "300",
+          "end_minute": "390",
+          "duration_minutes": "90",
+          "time_mode": "working",
+          "equipment_id": "EQ-READ",
+          "operator_id": "OP-B",
+          "resource_ids": [
+            "EQ-READ",
+            "OP-B"
+          ],
+          "incremental_cost": "45.00",
+          "incremental_cost_exact": "45",
+          "dependencies": [
+            "CONDITION-CONTROL"
+          ],
+          "handoff_minutes": "0",
+          "handoff": {
+            "artifact": "control_signal_table",
+            "recipient": "ANALYZE",
+            "acceptance": "synthetic QC field present"
+          },
+          "topological_index": 5
+        },
+        {
+          "task_id": "READ-TREATED",
+          "name": "Read synthetic treated condition",
+          "start_minute": "390",
+          "end_minute": "480",
+          "duration_minutes": "90",
+          "time_mode": "working",
+          "equipment_id": "EQ-READ",
+          "operator_id": "OP-B",
+          "resource_ids": [
+            "EQ-READ",
+            "OP-B"
+          ],
+          "incremental_cost": "45.00",
+          "incremental_cost_exact": "45",
+          "dependencies": [
+            "CONDITION-TREATED"
+          ],
+          "handoff_minutes": "0",
+          "handoff": {
+            "artifact": "treated_signal_table",
+            "recipient": "ANALYZE",
+            "acceptance": "synthetic QC field present"
+          },
+          "topological_index": 6
+        },
+        {
+          "task_id": "ANALYZE",
+          "name": "Join synthetic outputs",
+          "start_minute": "480",
+          "end_minute": "525",
+          "duration_minutes": "45",
+          "time_mode": "working",
+          "equipment_id": null,
+          "operator_id": "OP-A",
+          "resource_ids": [
+            "OP-A"
+          ],
+          "incremental_cost": "18.00",
+          "incremental_cost_exact": "18",
+          "dependencies": [
+            "READ-CONTROL",
+            "READ-TREATED",
+            "QC-PREP"
+          ],
+          "handoff_minutes": "15",
+          "handoff": {
+            "artifact": "reviewed_synthetic_analysis_table",
+            "recipient": "REPORT",
+            "acceptance": "synthetic QC flag reviewed before report release"
+          },
+          "topological_index": 7
+        },
+        {
+          "task_id": "REPORT",
+          "name": "Write synthetic run summary",
+          "start_minute": "540",
+          "end_minute": "570",
+          "duration_minutes": "30",
+          "time_mode": "working",
+          "equipment_id": null,
+          "operator_id": "OP-B",
+          "resource_ids": [
+            "OP-B"
+          ],
+          "incremental_cost": "5.00",
+          "incremental_cost_exact": "5",
+          "dependencies": [
+            "ANALYZE"
+          ],
+          "handoff_minutes": "0",
+          "handoff": {
+            "artifact": "synthetic_summary",
+            "recipient": "researcher",
+            "acceptance": "all synthetic task record ids present"
+          },
+          "topological_index": 8
+        }
+      ],
+      "unscheduled_tasks": [],
+      "makespan_minutes": "570",
+      "deadline_minutes": "1440",
+      "contract_deadline_days": "1",
+      "contract_budget_cap": "200",
+      "deadline_exceeded": false,
+      "total_incremental_cost": "176.00",
+      "total_incremental_cost_exact": "176",
+      "budget_cap": "200.00",
+      "budget_cap_exact": "200",
+      "dependency_critical_path": {
+        "task_ids": [
+          "PREP-CONTROL",
+          "CONDITION-CONTROL",
+          "READ-CONTROL",
+          "ANALYZE",
+          "REPORT"
+        ],
+        "duration_minutes": "270",
+        "method": "dependency_only_longest_path_including_predecessor_handoff_minutes",
+        "limitation": "This is the DAG critical path, not a proof of resource-constrained criticality or optimality."
+      },
+      "schedule_chain": {
+        "task_ids": [
+          "PREP-CONTROL",
+          "CONDITION-CONTROL",
+          "READ-CONTROL",
+          "READ-TREATED",
+          "ANALYZE",
+          "REPORT"
+        ],
+        "label": "schedule_chain_approximation_not_true_resource_critical_path",
+        "method": "Backtrack from makespan through the latest-ending dependency or shared-resource predecessor; deterministic tie-breaks."
+      },
+      "errors": [],
+      "warnings": [],
+      "calendar_semantics": {
+        "working": "Occupancy must fit global working windows (when supplied) plus every assigned resource's availability and booking windows.",
+        "elapsed": "Once started, duration is continuous and may cross global working windows; assigned resource availability/booking and exclusivity still apply throughout occupancy.",
+        "handoff": "A successor starts no earlier than predecessor end + predecessor handoff_minutes; handoffs do not occupy resources or add incremental cost."
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "scenario_id": "reader_downtime",
+      "makespan_delta_minutes": "90",
+      "baseline_makespan_minutes": "480",
+      "scenario_makespan_minutes": "570",
+      "baseline_cost": "176.00",
+      "scenario_cost": "176.00",
+      "cost_delta": "0.00",
+      "cost_delta_exact": "0",
+      "task_changes": [
+        {
+          "task_id": "ANALYZE",
+          "baseline_start_minute": "390",
+          "scenario_start_minute": "480",
+          "baseline_end_minute": "435",
+          "scenario_end_minute": "525",
+          "start_delta_minutes": "90",
+          "baseline_status": "scheduled",
+          "scenario_status": "scheduled"
+        },
+        {
+          "task_id": "CONDITION-CONTROL",
+          "baseline_start_minute": "60",
+          "scenario_start_minute": "60",
+          "baseline_end_minute": "90",
+          "scenario_end_minute": "90",
+          "start_delta_minutes": "0",
+          "baseline_status": "scheduled",
+          "scenario_status": "scheduled"
+        },
+        {
+          "task_id": "CONDITION-TREATED",
+          "baseline_start_minute": "120",
+          "scenario_start_minute": "120",
+          "baseline_end_minute": "150",
+          "scenario_end_minute": "150",
+          "start_delta_minutes": "0",
+          "baseline_status": "scheduled",
+          "scenario_status": "scheduled"
+        },
+        {
+          "task_id": "PREP-CONTROL",
+          "baseline_start_minute": "0",
+          "scenario_start_minute": "0",
+          "baseline_end_minute": "60",
+          "scenario_end_minute": "60",
+          "start_delta_minutes": "0",
+          "baseline_status": "scheduled",
+          "scenario_status": "scheduled"
+        },
+        {
+          "task_id": "PREP-TREATED",
+          "baseline_start_minute": "60",
+          "scenario_start_minute": "60",
+          "baseline_end_minute": "120",
+          "scenario_end_minute": "120",
+          "start_delta_minutes": "0",
+          "baseline_status": "scheduled",
+          "scenario_status": "scheduled"
+        },
+        {
+          "task_id": "QC-PREP",
+          "baseline_start_minute": "120",
+          "scenario_start_minute": "120",
+          "baseline_end_minute": "180",
+          "scenario_end_minute": "180",
+          "start_delta_minutes": "0",
+          "baseline_status": "scheduled",
+          "scenario_status": "scheduled"
+        },
+        {
+          "task_id": "READ-CONTROL",
+          "baseline_start_minute": "120",
+          "scenario_start_minute": "300",
+          "baseline_end_minute": "210",
+          "scenario_end_minute": "390",
+          "start_delta_minutes": "180",
+          "baseline_status": "scheduled",
+          "scenario_status": "scheduled"
+        },
+        {
+          "task_id": "READ-TREATED",
+          "baseline_start_minute": "300",
+          "scenario_start_minute": "390",
+          "baseline_end_minute": "390",
+          "scenario_end_minute": "480",
+          "start_delta_minutes": "90",
+          "baseline_status": "scheduled",
+          "scenario_status": "scheduled"
+        },
+        {
+          "task_id": "REPORT",
+          "baseline_start_minute": "450",
+          "scenario_start_minute": "540",
+          "baseline_end_minute": "480",
+          "scenario_end_minute": "570",
+          "start_delta_minutes": "90",
+          "baseline_status": "scheduled",
+          "scenario_status": "scheduled"
+        }
+      ],
+      "interpretation": "Prospective deterministic what-if rescheduling only; not measured laboratory performance or a real booking change."
+    }
+  ],
+  "est_days_policy": "Candidate est_days is audited only against deadline_days and is never converted into DAG task minutes.",
+  "reservation_status": "not_reserved_planning_only"
+}

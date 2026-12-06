@@ -1,0 +1,121 @@
+{
+  "case_id": "synthetic-provenance-grid-001",
+  "synthetic": true,
+  "case_kind": "SMALL SYNTHETIC EXAMPLE — not an organizer case, real experiment, quote, booking, or measured result",
+  "research_goal": "合成比色响应规划：在有限温度和时间域内比较三个候选，并保留可核验依据；不产生真实测量值。",
+  "resource_contract": {
+    "disclaimer": "SYNTHETIC prospective planning information only; not a real vendor quote, reservation, stock confirmation, or safety approval.",
+    "currency": "SYN_CNY",
+    "budget_cap": "80",
+    "deadline_days": "1",
+    "equipment": [
+      {
+        "id": "EQ_SYN_THERMOSTAT",
+        "name": "合成恒温器",
+        "model": "synthetic-thermostat-T1",
+        "spec": "Synthetic setpoint domain 20–40 degC; actual calibration unconfirmed"
+      },
+      {
+        "id": "EQ_SYN_READER",
+        "name": "合成响应读数器",
+        "model": "synthetic-reader-R1",
+        "spec": "Synthetic instrument-defined response; no calibration certificate supplied"
+      }
+    ],
+    "reagents": [
+      {
+        "id": "MAT_SYN_REAGENT",
+        "name": "合成显色试剂",
+        "spec": "Synthetic planning lot; no real composition, hazard claim, or availability"
+      },
+      {
+        "id": "MAT_SYN_BLANK",
+        "name": "合成空白基质",
+        "spec": "Synthetic reagent-only blank matrix; no real measurement supplied"
+      }
+    ]
+  },
+  "parameter_domains": {
+    "reaction_temperature": {
+      "type": "range",
+      "min": "20",
+      "max": "40",
+      "step": "5",
+      "unit": "degC",
+      "description": "SYNTHETIC finite grid only; not a real-world recommended range"
+    },
+    "reaction_time": {
+      "type": "range",
+      "min": "10",
+      "max": "30",
+      "step": "10",
+      "unit": "min",
+      "description": "SYNTHETIC finite grid only; not a real-world recommended range"
+    },
+    "sample_matrix": {
+      "type": "enum",
+      "values": ["synthetic_blank_matrix"],
+      "unit": "category"
+    }
+  },
+  "candidate_plans": [
+    {
+      "version": "C1_ARITHMETIC_ERROR",
+      "summary": "SYNTHETIC: parameters are on grid, but one subtotal and total_cost are wrong.",
+      "parameters": {
+        "reaction_temperature": "30",
+        "reaction_time": "20",
+        "sample_matrix": "synthetic_blank_matrix"
+      },
+      "cost_items": [
+        {"item": "synthetic_preparation", "unit_price": "10", "quantity": "1", "subtotal": "10", "unit": "SYN_CNY"},
+        {"item": "synthetic_calibration", "unit_price": "4.5", "quantity": "1", "subtotal": "4.5", "unit": "SYN_CNY"},
+        {"item": "synthetic_measurement", "unit_price": "1.9", "quantity": "1", "subtotal": "1.8", "unit": "SYN_CNY"}
+      ],
+      "total_cost": "15",
+      "est_days": "0.05"
+    },
+    {
+      "version": "C2_OFF_GRID_TIE",
+      "summary": "SYNTHETIC: 32.5 degC is off grid and exactly equidistant from 30 and 35; arithmetic is consistent.",
+      "parameters": {
+        "reaction_temperature": "32.5",
+        "reaction_time": "20",
+        "sample_matrix": "synthetic_blank_matrix"
+      },
+      "cost_items": [
+        {"item": "synthetic_all_steps", "unit_price": "16.4", "quantity": "1", "subtotal": "16.4", "unit": "SYN_CNY"}
+      ],
+      "total_cost": "16.4",
+      "est_days": "0.05"
+    },
+    {
+      "version": "C3_OVER_CONSTRAINTS",
+      "summary": "SYNTHETIC: off-range parameters, arithmetic error, over-budget exact cost, and over-deadline duration.",
+      "parameters": {
+        "reaction_temperature": "45",
+        "reaction_time": "35",
+        "sample_matrix": "synthetic_blank_matrix"
+      },
+      "cost_items": [
+        {"item": "synthetic_reagent", "unit_price": "70", "quantity": "1", "subtotal": "70", "unit": "SYN_CNY"},
+        {"item": "synthetic_instrument", "unit_price": "20", "quantity": "1", "subtotal": "20", "unit": "SYN_CNY"}
+      ],
+      "total_cost": "80",
+      "est_days": "2"
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "revised_plan",
+      "candidate_assessment",
+      "validation",
+      "status",
+      "uncertainty",
+      "sources",
+      "change_log",
+      "confirmation_items"
+    ]
+  }
+}
