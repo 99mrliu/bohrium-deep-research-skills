@@ -20,15 +20,18 @@ bash examples/run_example.sh /tmp/demo_run
 - 第 2 轮（底图 v1）：把 TANK 黄改橙。模拟候选：**从 v0 生成**（丢失第 1 轮
   紫色 A）。
 
-## 预期审计结果（实测值，本机运行）
+## 预期审计结果（实测值，本机运行，v1.1）
 
 | 轮 | raw protection | raw effect | raw inheritance | 处置 | 登记 |
 |---:|---|---|---|---|---|
-| 1 | FAIL（区外 48179 px 变动：噪声+B 变暗） | PASS（区内 12451 px） | PASS（无前轮） | 回贴修复 | v1 |
-| 2 | FAIL（区内紫色 A 被还原） | PASS（区内 9114 px） | FAIL（round1 区域漂移 12451 px） | 以 v1 为底回贴修复 | v2 |
+| 1 | FAIL（区外 48179 px 变动：噪声+B 变暗） | PASS（区内 12451 px） | PASS（无前轮） | 羽化回贴修复（feather=3） | v1 |
+| 2 | FAIL（区内紫色 A 被还原） | PASS（区内 9114 px） | FAIL（round1 区域漂移 12451 px） | 以 v1 为底羽化回贴修复 | v2 |
 
-diff 热图：红=保护区改动（候选的违规处），绿=目标区改动。修复稿目标区外
-逐位等于底图（审计度量 0）。
+其他实测检查：从 case.json 文本重新形式化的掩码与参考掩码逐字节一致；
+`--overlay` 叠加图目检区域正确；两轮修复稿 `outside.changed=0`（max_delta=0，
+即区外逐位等于底图）；底图版本由账本 `--base-version` 解析，另做负例测试——
+把 v1 版本号与不匹配的底图文件组合，脚本以 exit 2 拒绝执行。
+diff 热图：红=保护区改动（候选的违规处），绿=目标区改动。
 
 ## 产物清单（RUN 目录）
 
@@ -36,8 +39,9 @@ diff 热图：红=保护区改动（候选的违规处），绿=目标区改动�
 input/           case.json + base_figure.png（合成）
 work/            ledger.json、mask_r*.png、cand_r*.png、audit_r*.json、
                  diff_r*.png、edited_r*.png、comparison_r*.png
-output/          edited_image.png、comparison_r1/2.png、audit_r1/2.json、
-                 change_log.md、result.json（status=complete，缺键为 null）
+output/          edited_image.png、comparison_r1/2.png、overlay_r1/2.png、
+                 audit_r1/2.json、change_log.md、
+                 result.json（status=complete，缺键为 null）
 ```
 
 ## 与真实案例的差异

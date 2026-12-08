@@ -166,9 +166,10 @@ def main(argv=None):
         cand2 = img0.copy()  # wrong base: round-1 purple edit is absent
         recolor(cand2, mask2, COL_R2[:3])
         png_lite.write_png(os.path.join(work, "cand_r2.png"), cand2)
-        # masks for audit use
-        make_masks.write_mask_png(os.path.join(work, "mask_r1.png"), mask1, W, H)
-        make_masks.write_mask_png(os.path.join(work, "mask_r2.png"), mask2, W, H)
+        # reference masks (audit masks are regenerated from case text by
+        # make_masks.py; the runner cross-checks them against these)
+        make_masks.write_mask_png(os.path.join(work, "mask_r1.ref.png"), mask1, W, H)
+        make_masks.write_mask_png(os.path.join(work, "mask_r2.ref.png"), mask2, W, H)
         print('{"ok": true, "candidates": ["cand_r1.png", "cand_r2.png"], '
               '"stand_in_for": "image-generation model, synthetic"}')
     return 0

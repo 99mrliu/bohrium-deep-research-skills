@@ -68,6 +68,10 @@ python3 /skills/weekly-skill/scripts/make_masks.py \
 目标区内的保护孤岛。目标区紧贴对象边缘（余量 ≤5%），掩码越大，候选图里被保留
 的"模型自由发挥"就越多。
 
+每次生成掩码时附 `--overlay /app/work/overlay_r<N>.png`：输出"目标区淡红着色 +
+红色轮廓"叠加图。**生成前先目检叠加图**确认区域罩住的是正确对象、保护孤岛已
+扣除，再调用生图模型；叠加图随最终产物一并交付，供评审核对区域声明。
+
 ### 步骤 2：调用生图模型做局部编辑（每轮 ≤2 次）
 
 以**当前账本指定版本的文件**为底图，把底图与（如工具支持）掩码一并交给图像
@@ -84,13 +88,17 @@ python3 /skills/weekly-skill/scripts/make_masks.py \
 
 ```bash
 python3 /skills/weekly-skill/scripts/audit_round.py \
-  --base <底图版本文件> --candidate /app/work/cand_r1.png \
-  --mask /app/work/mask_r1.png \
+  --candidate /app/work/cand_r1.png --mask /app/work/mask_r1.png \
+  --ledger /app/work/ledger.json --base-version v0 \
   --report /app/work/audit_r1.json --heatmap /app/work/diff_r1.png \
-  --repair /app/work/edited_r1.png \
+  --repair /app/work/edited_r1.png --feather 3 \
   --inherit round1=/app/work/mask_r1.png \
-  --ledger /app/work/ledger.json --base-version v0 --new-version v1 --round 1
+  --new-version v1 --round 1
 ```
+
+底图由账本按 `--base-version` 自动解析，**不需要手工找文件**；若同时传 `--base`，
+脚本会比对文件 sha256 与账本记录，不一致直接拒绝（exit 2）——用错底图在工具层
+就被拦住。
 
 审计判据与阈值含义见 `references/audit-criteria.md`：
 
@@ -99,8 +107,10 @@ python3 /skills/weekly-skill/scripts/audit_round.py \
 - **继承**：第 2 轮起用 `--inherit` 挂前轮掩码，漂移像素逐轮归因。
 
 `--repair` 输出"目标区取候选、其余逐位回贴底图"的修复稿：保护区与继承**构造性
-通过**。修复后目标区内容明显不符合要求时，才回到步骤 2 重试一次；仍不行就如实
-记 `partial`，不要硬交付。审计通过才登记新版本；未过审计的候选永远不进账本。
+通过**。`--feather N`（建议 2–4 px）把融合渐变带放在**目标区内侧**：边缘向底图
+渐变、深处取候选，消除硬切边，区外像素依然逐位不变。修复后目标区内容明显不符合
+要求时，才回到步骤 2 重试一次；仍不行就如实记 `partial`，不要硬交付。审计通过才
+登记新版本；未过审计的候选永远不进账本。
 
 ### 步骤 4：对照图与交付
 
@@ -113,7 +123,8 @@ python3 /skills/weekly-skill/scripts/make_comparison.py \
   --labels "BASE V0" "ROUND 1" "RAW DIFF R1" --out /app/work/comparison_r1.png
 ```
 
-把最终确认稿（及案例要求的各轮稿）、对照图、审计报告复制到 `/app/output/`。
+把最终确认稿（及案例要求的各轮稿）、对照图、区域叠加图、审计报告复制到
+`/app/output/`。
 
 ### 步骤 5：写 result.json 与修改记录
 
@@ -134,6 +145,7 @@ python3 /skills/weekly-skill/scripts/finalize_result.py \
 |-|-|
 | 底图无法解码（格式/隔行/位深） | 先转换；不行则只做视觉对照并在 result.json 记 `partial`，说明审计未执行 |
 | 候选画布尺寸变了 | 审计直接 fail；用缩放工具对齐到底图尺寸后重审，或重新生成 |
+| 底图 sha256 与账本记录不符 | 脚本拒绝执行（exit 2）：核对 base_version，禁止绕过校验 |
 | 原始候选保护区有污染 | 常规现象：`--repair` 回贴后复审，污染面积记入审计报告 |
 | 第 N 轮候选丢失前轮修改 | `--inherit` 检出；以正确底图版本修复/重做，禁止交付该候选 |
 | 目标区改动为 0 | 编辑未生效：改提示词重试一次；仍 0 则记 `partial` |
@@ -143,8 +155,8 @@ python3 /skills/weekly-skill/scripts/finalize_result.py \
 ## 资源清单
 
 - `scripts/case_intake.py`：输入盘点、sha256 登记、v0 入账、契约字段提取。
-- `scripts/make_masks.py`：区域说明 → 目标掩码（含颜色取样、exclude 孤岛）。
-- `scripts/audit_round.py`：像素审计 + 回贴修复 + 版本登记（验收核心）。
+- `scripts/make_masks.py`：区域说明 → 目标掩码 + 目检叠加图（含颜色取样、exclude 孤岛）。
+- `scripts/audit_round.py`：像素审计 + 羽化回贴修复 + 底图版本哈希校验 + 版本登记（验收核心）。
 - `scripts/make_comparison.py`：底图/确认稿/diff 热图三面板对照图。
 - `scripts/finalize_result.py`：result.json（契约逐键、诚实 partial）+ change_log.md。
 - `scripts/png_lite.py`：纯标准库 PNG 解码/编码/小字体绘制（被上述脚本复用）。
@@ -157,4 +169,4 @@ python3 /skills/weekly-skill/scripts/finalize_result.py \
 
 本 Skill 管"改得对不对、保护住没有、版本连上没有"，不管科学内容本身是否正确；
 审计只保证目标区外逐像素不变，目标区内的视觉质量仍需一次人工/模型目检确认。
-版本：v1.0（2026-12）。
+版本：v1.1（2026-12）——新增目检叠加图、羽化回贴修复与底图版本哈希校验。

@@ -90,14 +90,76 @@ def repair_image(base, cand, mask):
     return out
 
 
+def inside_distance(mask, w, h):
+    """Approximate chamfer distance (in pixels) from each inside pixel to the
+    nearest outside pixel. Outside pixels have distance 0."""
+    big = w + h + 1
+    dist = [0 if not mask[i] else big for i in range(w * h)]
+    for y in range(h):  # forward pass
+        for x in range(w):
+            i = y * w + x
+            if not mask[i]:
+                continue
+            d = dist[i]
+            if x and dist[i - 1] + 1 < d:
+                d = dist[i - 1] + 1
+            if y and dist[i - w] + 1 < d:
+                d = dist[i - w] + 1
+            if x and y and dist[i - w - 1] + 1 < d:
+                d = dist[i - w - 1] + 1
+            if x + 1 < w and y and dist[i - w + 1] + 1 < d:
+                d = dist[i - w + 1] + 1
+            dist[i] = d
+    for y in range(h - 1, -1, -1):  # backward pass
+        for x in range(w - 1, -1, -1):
+            i = y * w + x
+            if not mask[i]:
+                continue
+            d = dist[i]
+            if x + 1 < w and dist[i + 1] + 1 < d:
+                d = dist[i + 1] + 1
+            if y + 1 < h and dist[i + w] + 1 < d:
+                d = dist[i + w] + 1
+            if x + 1 < w and y + 1 < h and dist[i + w + 1] + 1 < d:
+                d = dist[i + w + 1] + 1
+            if x and y + 1 < h and dist[i + w - 1] + 1 < d:
+                d = dist[i + w - 1] + 1
+            dist[i] = d
+    return dist
+
+
+def repair_image_feathered(base, cand, mask, feather):
+    """Paste-back repair with an INWARD feather: the blend ramp lives entirely
+    inside the target mask (alpha 0 at the boundary -> base, 1 deep inside ->
+    candidate), so every outside pixel stays bit-identical to the base while
+    the visible hard cut at the mask edge is removed."""
+    if feather <= 0:
+        return repair_image(base, cand, mask)
+    dist = inside_distance(mask, base.w, base.h)
+    out = base.copy()
+    for i in range(base.w * base.h):
+        if not mask[i]:
+            continue
+        o = i * 4
+        alpha = min(1.0, dist[i] / float(feather))
+        for k in range(4):
+            out.px[o + k] = int(base.px[o + k] * (1 - alpha)
+                                + cand.px[o + k] * alpha + 0.5)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--base", required=True)
+    ap.add_argument("--base", default=None,
+                    help="base version image; omit to resolve --base-version via --ledger")
     ap.add_argument("--candidate", required=True)
     ap.add_argument("--mask", required=True)
     ap.add_argument("--report", required=True)
     ap.add_argument("--heatmap", default=None)
     ap.add_argument("--repair", default=None, help="write repaired image here")
+    ap.add_argument("--feather", type=int, default=0,
+                    help="inward feather width (px) for the repair blend; "
+                         "outside-target pixels stay bit-exact (default 0)")
     ap.add_argument("--tolerance", type=int, default=2,
                     help="per-channel delta counted as a change (default 2)")
     ap.add_argument("--max-outside-pixels", type=int, default=0,
@@ -113,7 +175,33 @@ def main(argv=None):
     ap.add_argument("--note", default="")
     args = ap.parse_args(argv)
 
-    base = png_lite.read_png(args.base)
+    base_path = args.base
+    ledger_data = None
+    if args.ledger:
+        with open(args.ledger, "r", encoding="utf-8") as fh:
+            ledger_data = json.load(fh)
+    if args.base_version and ledger_data is not None:
+        entry = next((v for v in ledger_data.get("versions", [])
+                      if v["id"] == args.base_version), None)
+        if entry is None:
+            print(json.dumps({"ok": False, "error": "unknown base version",
+                              "base_version": args.base_version,
+                              "known": [v["id"] for v in ledger_data.get("versions", [])]}))
+            return 2
+        if base_path is None:
+            base_path = entry["file"]
+        elif sha256_file(base_path) != entry["sha256"]:
+            print(json.dumps({"ok": False, "error": "base file does not match "
+                              "the ledger hash of " + args.base_version,
+                              "expected_sha256": entry["sha256"],
+                              "file": os.path.abspath(base_path)}))
+            return 2
+    if base_path is None:
+        print(json.dumps({"ok": False, "error": "need --base, or --ledger with "
+                          "--base-version to resolve it"}))
+        return 2
+
+    base = png_lite.read_png(base_path)
     cand = png_lite.read_png(args.candidate)
     if (base.w, base.h) != (cand.w, cand.h):
         print(json.dumps({"ok": False, "error": "canvas mismatch",
@@ -144,7 +232,7 @@ def main(argv=None):
 
     report = {
         "schema": "edit-chain/audit/v1",
-        "base": os.path.abspath(args.base),
+        "base": os.path.abspath(base_path),
         "candidate": os.path.abspath(args.candidate),
         "mask": os.path.abspath(args.mask),
         "tolerance": args.tolerance,
@@ -161,13 +249,14 @@ def main(argv=None):
     final_pass = raw_protection and raw_effect and raw_inherit
 
     if args.repair:
-        fixed = repair_image(base, cand, mask)
+        fixed = repair_image_feathered(base, cand, mask, args.feather)
         png_lite.write_png(args.repair, fixed)
         stats2, _h2, _c2 = diff_metrics(base, fixed, mask, args.tolerance)
         protection2 = stats2["outside"]["changed"] <= args.max_outside_pixels
         effect2 = stats2["inside"]["changed"] >= args.min_inside_pixels
         report["repaired"] = {
             "file": os.path.abspath(args.repair),
+            "feather_px": args.feather,
             "metrics": stats2,
             "protection_pass": protection2,
             "edit_applied": effect2,
@@ -180,8 +269,7 @@ def main(argv=None):
     report["final"] = {"file": os.path.abspath(final_path), "pass": final_pass}
 
     if final_pass and args.ledger and args.new_version:
-        with open(args.ledger, "r", encoding="utf-8") as fh:
-            ledger = json.load(fh)
+        ledger = ledger_data
         ledger["versions"].append({
             "id": args.new_version,
             "file": os.path.abspath(final_path),

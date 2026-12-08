@@ -146,6 +146,28 @@ def read_mask_png(path, w, h):
                      for i in range(w * h))
 
 
+def write_overlay_png(path, base, mask):
+    """Tint the target area (25% red) and draw its contour in solid red on top
+    of the base image, so the declared region can be eyeballed before any
+    generation call."""
+    img = base.copy()
+    w, h = base.w, base.h
+    for i, v in enumerate(mask):
+        if not v:
+            continue
+        o = i * 4
+        x, y = i % w, i // w
+        contour = (x == 0 or not mask[i - 1]) or (x == w - 1 or not mask[i + 1]) \
+            or (y == 0 or not mask[i - w]) or (y == h - 1 or not mask[i + w])
+        if contour:
+            img.px[o:o + 4] = bytes((225, 20, 20, 255))
+        else:
+            img.px[o] = int(img.px[o] * 0.75 + 255 * 0.25)
+            img.px[o + 1] = int(img.px[o + 1] * 0.75)
+            img.px[o + 2] = int(img.px[o + 2] * 0.75)
+    png_lite.write_png(path, img)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--base", required=True, help="base image (defines canvas)")
@@ -153,6 +175,8 @@ def main(argv=None):
     ap.add_argument("--out", required=True, help="mask PNG to write")
     ap.add_argument("--invert", action="store_true",
                     help="also write <out>.inverted.png (protected area as white)")
+    ap.add_argument("--overlay", default=None,
+                    help="also write a tinted/contoured overlay of the region on --base")
     args = ap.parse_args(argv)
     base = png_lite.read_png(args.base)
     with open(args.spec, "r", encoding="utf-8") as fh:
@@ -162,6 +186,8 @@ def main(argv=None):
     if args.invert:
         inv = bytearray(255 - v for v in mask)
         write_mask_png(args.out + ".inverted.png", inv, base.w, base.h)
+    if args.overlay:
+        write_overlay_png(args.overlay, base, mask)
     stats = mask_stats(mask, base.w, base.h)
     stats.update({"ok": True, "mask": args.out, "canvas": [base.w, base.h]})
     print(json.dumps(stats))
