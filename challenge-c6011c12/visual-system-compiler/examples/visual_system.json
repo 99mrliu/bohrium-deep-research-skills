@@ -1,0 +1,53 @@
+{
+  "case_id": "synthetic-visual-compiler-001",
+  "synthetic_example": true,
+  "version": "1.0.0",
+  "canvas": {"width": 1200, "height": 675},
+  "tokens": {
+    "font_family": "sans-serif",
+    "font_sizes": {"title": 28, "label": 18, "small": 14},
+    "colors": {
+      "ink": "#17324D",
+      "background": "#F7FAFC",
+      "primary": "#168C96",
+      "secondary": "#D9822B",
+      "accent": "#67A05B"
+    },
+    "stroke_width": 2.5,
+    "corner_radius": 14
+  },
+  "components": {
+    "cell-main": {"kind": "cell", "color": "accent", "inner_color": "secondary", "outline": "ink"},
+    "molecule-main": {"kind": "molecule", "color": "primary", "inner_color": "secondary", "outline": "ink"},
+    "reactor-main": {"kind": "reactor", "color": "primary", "outline": "ink"},
+    "sensor-main": {"kind": "sensor", "color": "secondary", "outline": "ink"}
+  },
+  "figures": [
+    {
+      "id": "overview",
+      "title": "Synthetic system overview",
+      "nodes": [
+        {"id": "input", "component": "molecule-main", "x": 190, "y": 315, "scale": 1.15, "label": "Sample"},
+        {"id": "process", "component": "reactor-main", "x": 600, "y": 315, "scale": 1.15, "label": "Reactor"},
+        {"id": "measurement", "component": "sensor-main", "x": 1010, "y": 315, "scale": 1.15, "label": "Sensor"}
+      ],
+      "edges": [
+        {"id": "feed", "from": "input", "to": "process", "kind": "arrow", "label": "input"},
+        {"id": "readout", "from": "process", "to": "measurement", "kind": "arrow", "label": "readout"}
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "Synthetic system detail",
+      "nodes": [
+        {"id": "input", "component": "molecule-main", "x": 190, "y": 315, "scale": 1.15, "label": "Sample"},
+        {"id": "process", "component": "reactor-main", "x": 600, "y": 315, "scale": 1.15, "label": "Reactor"},
+        {"id": "target", "component": "cell-main", "x": 1010, "y": 315, "scale": 1.15, "label": "Cell"}
+      ],
+      "edges": [
+        {"id": "feed", "from": "input", "to": "process", "kind": "arrow", "label": "input"},
+        {"id": "delivery", "from": "process", "to": "target", "kind": "arrow", "label": "delivery"}
+      ]
+    }
+  ]
+}
