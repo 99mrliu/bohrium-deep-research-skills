@@ -1,0 +1,48 @@
+{
+  "case_id": "synthetic-asset-ledger-001",
+  "synthetic_example": true,
+  "svg_required": true,
+  "assets": [
+    {"asset_id": "reactor", "source": "assets/reactor.svg", "role": "synthetic canonical reactor"},
+    {"asset_id": "sensor", "source": "assets/sensor.svg", "role": "synthetic canonical sensor"},
+    {"asset_id": "cell", "source": "assets/cell.svg", "role": "synthetic canonical cell"}
+  ],
+  "figures": [
+    {
+      "figure_id": "overview",
+      "source_figure": "source/overview.svg",
+      "output_png": "figures/overview.png",
+      "output_svg": "figures/overview.svg",
+      "orientation": {"expected": "landscape", "observed": "landscape"},
+      "node_count": {"expected": 3, "observed": 3},
+      "required_assets": {"reactor": 1, "sensor": 1, "cell": 1},
+      "observed_asset_counts": {"reactor": 1, "sensor": 1, "cell": 1},
+      "text_checks": [
+        {"text": "Synthetic overview", "preserved": true},
+        {"text": "Reactor", "preserved": true},
+        {"text": "Sensor", "preserved": true},
+        {"text": "Cell", "preserved": true}
+      ],
+      "layout_preserved": true,
+      "visual_inspection": {"inspected": true, "passed": true, "notes": "Fixture declaration: three shared icons, left-to-right topology and source labels retained; inspect regenerated PNG before relying on this record."}
+    },
+    {
+      "figure_id": "detail",
+      "source_figure": "source/detail.svg",
+      "output_png": "figures/detail.png",
+      "output_svg": "figures/detail.svg",
+      "orientation": {"expected": "landscape", "observed": "landscape"},
+      "node_count": {"expected": 3, "observed": 3},
+      "required_assets": {"reactor": 1, "sensor": 1, "cell": 1},
+      "observed_asset_counts": {"reactor": 1, "sensor": 1, "cell": 1},
+      "text_checks": [
+        {"text": "Synthetic detail", "preserved": true},
+        {"text": "Reactor", "preserved": true},
+        {"text": "Sensor", "preserved": true},
+        {"text": "Cell", "preserved": true}
+      ],
+      "layout_preserved": true,
+      "visual_inspection": {"inspected": true, "passed": true, "notes": "Fixture declaration: three shared icons, left-to-right topology and source labels retained; inspect regenerated PNG before relying on this record."}
+    }
+  ]
+}
