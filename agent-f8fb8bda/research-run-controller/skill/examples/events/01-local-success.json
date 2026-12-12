@@ -1,0 +1,16 @@
+{
+  "event_id": "evt-001-local",
+  "action_id": "a-local",
+  "occurred_at": "RUNTIME",
+  "tool": "synthetic_local_catalog",
+  "status": "success",
+  "parameters": {"query": "local cache retrieval", "source": "synthetic_catalog", "query_family": "local_catalog", "limit": 10},
+  "attempt": 1,
+  "sq_ids": ["sq-baseline", "sq-comparison"],
+  "result": {"artifact_path": "artifacts/a-local.json", "sha256": "RUNTIME", "record_count": 1},
+  "eligible_records": [
+    {"record_id": "R1", "source": "synthetic_catalog", "title": "Synthetic baseline: repeated live lookup", "locator": "catalog.json#records/0", "mappings": [{"sq_id": "sq-baseline", "roles": ["problem_context"]}, {"sq_id": "sq-comparison", "roles": ["method_baseline"]}]}
+  ],
+  "error": null,
+  "synthetic": true
+}

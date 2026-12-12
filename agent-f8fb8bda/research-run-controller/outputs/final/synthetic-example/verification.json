@@ -1,0 +1,42 @@
+{
+  "case_id": "synthetic-rrc-001",
+  "contract_fields_preserved": [
+    "change_records",
+    "research_output",
+    "review_scope",
+    "sources",
+    "uncertainty"
+  ],
+  "flow": [
+    "init",
+    "validate",
+    "record:success",
+    "record:success",
+    "record:rate_limited",
+    "status:backoff",
+    "record:retry_success",
+    "record:cache_hit",
+    "record:success",
+    "status:ledger_replay",
+    "finalize"
+  ],
+  "metrics": {
+    "cache_hits": 1,
+    "calls": 5,
+    "failures": 1,
+    "new_eligible": 2,
+    "unique_queries": 4
+  },
+  "negative_test": {
+    "codes": [
+      "DAG_CYCLE",
+      "MISSING_DEPENDENCY"
+    ],
+    "exit_code": 2,
+    "temporary_directory_cleaned": true
+  },
+  "network_used": false,
+  "note": "仅本合成例实测，无平台基线或效率提升声明。",
+  "status": "success",
+  "synthetic": true
+}

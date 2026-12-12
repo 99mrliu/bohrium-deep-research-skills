@@ -1,0 +1,32 @@
+{
+  "case_id": "synthetic-rrc-001",
+  "status": "success",
+  "review_scope": "仅两条 2024—2025 synthetic 记录；比较 live calls，能耗保持未测。",
+  "research_output": {
+    "summary": "在各自 synthetic 记录的 10 次相同请求中，R1 报告 10 次实时调用，R2 报告规范化缓存后的 4 次实时调用。两者没有能耗测量，因此只能提出前瞻能耗协议，不能声称节能或完成实验。",
+    "evidence_matrix": [
+      {"sq_id": "sq-baseline", "record_id": "R1", "source": "synthetic_catalog", "locator": "catalog.json#records/0", "fields": {"requests": 10, "live_calls": 10, "energy": "not measured"}, "inclusion_reason": "无缓存基线，负载明确", "supports": ["C1"]},
+      {"sq_id": "sq-comparison", "record_id": "R2", "source": "synthetic_index", "locator": "catalog.json#records/1", "fields": {"requests": 10, "live_calls": 4, "energy": "not measured"}, "inclusion_reason": "规范缓存对照，负载与能耗边界明确", "supports": ["C1", "C2"]}
+    ],
+    "synthesis": [
+      {"claim_id": "C1", "statement": "两条 synthetic 记录分别观察 10 与 4 次实时调用；这是材料事实，不是平台效率对照。", "record_ids": ["R1", "R2"], "fact_or_inference": "material_fact"},
+      {"claim_id": "C2", "statement": "缓存是否降低能耗无法由当前记录确定。", "record_ids": ["R1", "R2"], "fact_or_inference": "inference"}
+    ],
+    "conflicts": [],
+    "research_gaps": ["两条记录均无能耗测量", "样本仅为 synthetic，不能推断真实系统或全局趋势"],
+    "protocol_or_recommendations": [
+      {"type": "prospective_protocol", "statement": "拟在相同请求轨迹、硬件和并发下随机交叉测试无缓存与规范缓存；预注册 live calls、能耗、p95 延迟和准确率，拟重复测量并报告置信区间。该协议尚未执行。"},
+      {"type": "constrained_recommendation", "statement": "若后续实验受能耗上限约束，可优先验证缓存，但立项以实测能耗和不降低答案质量为前提；当前不声称全局新颖性。"}
+    ]
+  },
+  "sources": [
+    {"record_id": "R1", "title": "Synthetic baseline: repeated live lookup", "locator": "catalog.json#records/0", "access": "synthetic local artifact"},
+    {"record_id": "R2", "title": "Synthetic comparator: normalized query cache", "locator": "catalog.json#records/1", "access": "synthetic local artifact"}
+  ],
+  "uncertainty": [
+    {"type": "cannot_determine", "statement": "能耗、统计波动、真实工作负载泛化均无法确定。", "limits": ["只有两条虚构记录", "没有实验执行或平台基线"]}
+  ],
+  "change_records": [
+    {"timestamp": "RUNTIME", "change": "a-trend 限流后按指数退避重试成功；a-reuse 规范化命中缓存", "reason": "保留失败与复用事实，不增加虚假新证据"}
+  ]
+}

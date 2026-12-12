@@ -1,0 +1,20 @@
+{
+  "case_id": "SYNTHETIC-SPAN-001",
+  "mode": "review",
+  "research_question": "在两篇合成纪要中，干预甲与干预乙对成人评分的影响有何可直接报告的结果与可比性边界？",
+  "scope": {"supplied_corpus": true, "time_range": "未提供发表时间", "other_sources": "本示例不联网"},
+  "prospective": true,
+  "subquestions": [
+    {"subquestion_id": "Q1", "question": "各来源直接报告何种评分结果？", "depends_on": []},
+    {"subquestion_id": "Q2", "question": "结果差异在六个可比维度上如何解释？", "depends_on": ["Q1"]}
+  ],
+  "search_protocol": {
+    "sources": ["supplied:S001", "supplied:S002"],
+    "queries": [],
+    "inclusion": ["成人受试者；干预甲与干预乙比较；报告评分结局"],
+    "exclusion": ["缺少实际可读文本或不含目标比较"],
+    "stopping_rules": ["两篇所供材料均完成纳排与证据回查后停止"],
+    "actual_log": [{"action": "enumerate_supplied_files", "parameters": {"expected_materials": 2}, "returned": 2}],
+    "deviations": []
+  }
+}

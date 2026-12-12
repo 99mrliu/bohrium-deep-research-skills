@@ -1,0 +1,161 @@
+{
+  "all_subquestions_saturated": true,
+  "blocked_actions": [],
+  "budget": {
+    "max_calls": 12,
+    "research_call_limit": 10,
+    "research_calls_remaining": 5,
+    "research_exhausted": false,
+    "reserve_final_output_calls": 1,
+    "reserve_synthesis_calls": 1,
+    "total_calls_remaining": 7
+  },
+  "case_id": "synthetic-rrc-001",
+  "coverage": {
+    "sq-baseline": {
+      "attempted_query_families": [
+        "constraint_scan",
+        "cross_source",
+        "local_catalog",
+        "trend_scan"
+      ],
+      "blocking_reasons": [],
+      "critical_roles_covered": true,
+      "missing_query_families": [],
+      "recent_queries": [
+        {
+          "cache_key": "c7ba4f5533cf4f796bbe8daa12571cc90a0b9c21c5bebeea3ddcb7e5338aecc1",
+          "event_id": "evt-004-trend-retry",
+          "new_eligible": 0,
+          "query_family": "trend_scan"
+        },
+        {
+          "cache_key": "39ef359807d25325b70e9da06c5a5344f448ba8d85ac8285c9d0dff3bc3d9cbe",
+          "event_id": "evt-006-constraint",
+          "new_eligible": 0,
+          "query_family": "constraint_scan"
+        }
+      ],
+      "roles": {
+        "problem_context": {
+          "covered": true,
+          "distinct_sources": [
+            "synthetic_catalog"
+          ],
+          "evidence": [
+            {
+              "event_id": "evt-001-local",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            },
+            {
+              "event_id": "evt-005-cache-hit",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            },
+            {
+              "event_id": "evt-006-constraint",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            }
+          ],
+          "required_sources": 1
+        }
+      },
+      "saturated": true,
+      "zero_gain_window_met": true
+    },
+    "sq-comparison": {
+      "attempted_query_families": [
+        "constraint_scan",
+        "cross_source",
+        "local_catalog",
+        "trend_scan"
+      ],
+      "blocking_reasons": [],
+      "critical_roles_covered": true,
+      "missing_query_families": [],
+      "recent_queries": [
+        {
+          "cache_key": "c7ba4f5533cf4f796bbe8daa12571cc90a0b9c21c5bebeea3ddcb7e5338aecc1",
+          "event_id": "evt-004-trend-retry",
+          "new_eligible": 0,
+          "query_family": "trend_scan"
+        },
+        {
+          "cache_key": "39ef359807d25325b70e9da06c5a5344f448ba8d85ac8285c9d0dff3bc3d9cbe",
+          "event_id": "evt-006-constraint",
+          "new_eligible": 0,
+          "query_family": "constraint_scan"
+        }
+      ],
+      "roles": {
+        "comparator_outcome": {
+          "covered": true,
+          "distinct_sources": [
+            "synthetic_index"
+          ],
+          "evidence": [
+            {
+              "event_id": "evt-002-cross",
+              "locator": "catalog.json#records/1",
+              "record_id": "R2",
+              "source": "synthetic_index"
+            },
+            {
+              "event_id": "evt-004-trend-retry",
+              "locator": "catalog.json#records/1",
+              "record_id": "R2",
+              "source": "synthetic_index"
+            }
+          ],
+          "required_sources": 1
+        },
+        "method_baseline": {
+          "covered": true,
+          "distinct_sources": [
+            "synthetic_catalog"
+          ],
+          "evidence": [
+            {
+              "event_id": "evt-001-local",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            },
+            {
+              "event_id": "evt-005-cache-hit",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            },
+            {
+              "event_id": "evt-006-constraint",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            }
+          ],
+          "required_sources": 1
+        }
+      },
+      "saturated": true,
+      "zero_gain_window_met": true
+    }
+  },
+  "generated_at": "2026-12-12T09:05:58.287349Z",
+  "metrics": {
+    "cache_hits": 1,
+    "calls": 5,
+    "failures": 1,
+    "new_eligible": 2,
+    "unique_queries": 4
+  },
+  "next_actions": [],
+  "run_state": "ready_to_finalize",
+  "schema_version": "1.0",
+  "unresolved_failures": []
+}

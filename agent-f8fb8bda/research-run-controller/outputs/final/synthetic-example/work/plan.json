@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-rrc-001",
+  "created_by": "agent",
+  "agent_completed": true,
+  "task_type": "mixed",
+  "research_question": "在两条 synthetic 记录内比较重复实时检索与规范查询缓存的调用表现，并制定能耗约束的前瞻验证协议。",
+  "subquestions": [
+    {
+      "id": "sq-baseline",
+      "question": "无缓存重复实时检索基线的对象、请求负载与调用观察是什么？",
+      "objects": ["synthetic 研究助手", "10 次相同请求"],
+      "comparisons": [],
+      "metrics": ["live calls"],
+      "time_scope": "仅 2024 年 synthetic R1；不外推",
+      "depends_on": [],
+      "evidence_roles": [
+        {"role": "problem_context", "rationale": "比较前必须确认无缓存基线及负载", "min_sources": 1}
+      ],
+      "saturation": {"required_query_families": ["local_catalog", "cross_source", "constraint_scan"], "consecutive_zero_gain_queries": 2}
+    },
+    {
+      "id": "sq-comparison",
+      "question": "规范查询缓存相对重复实时检索的调用差异及未测能耗边界是什么？",
+      "objects": ["规范化查询缓存", "重复实时检索"],
+      "comparisons": ["R2 对 R1"],
+      "metrics": ["live calls", "energy measurement availability"],
+      "time_scope": "2024—2025 两条 synthetic 记录",
+      "depends_on": ["sq-baseline"],
+      "evidence_roles": [
+        {"role": "method_baseline", "rationale": "缓存比较需要同一负载下的基线", "min_sources": 1},
+        {"role": "comparator_outcome", "rationale": "需要缓存组实际调用观察与未测字段", "min_sources": 1}
+      ],
+      "saturation": {"required_query_families": ["local_catalog", "cross_source", "trend_scan", "constraint_scan"], "consecutive_zero_gain_queries": 2}
+    }
+  ],
+  "actions": [
+    {
+      "id": "a-local", "kind": "search", "tool": "synthetic_local_catalog", "depends_on": [],
+      "sources": ["synthetic_catalog"],
+      "params": {"query": "local cache retrieval", "source": "synthetic_catalog", "query_family": "local_catalog", "limit": 10},
+      "acceptance": {"eligible": "重复实时检索基线且含请求数、调用数和 locator", "record_fields": ["record_id", "locator", "observation"]},
+      "evidence_roles": ["problem_context", "method_baseline"], "priority": 10,
+      "sq_ids": ["sq-baseline", "sq-comparison"],
+      "retry_policy": {"max_attempts": 2, "backoff_base_seconds": 0.01, "backoff_max_seconds": 0.04}
+    },
+    {
+      "id": "a-cross", "kind": "search", "tool": "synthetic_local_catalog", "depends_on": ["a-local"],
+      "sources": ["synthetic_index"],
+      "params": {"query": "cache energy comparison", "source": "synthetic_index", "query_family": "cross_source", "limit": 10},
+      "acceptance": {"eligible": "缓存对照与基线负载可比且明确能耗是否测量", "record_fields": ["record_id", "locator", "observation"]},
+      "evidence_roles": ["comparator_outcome"], "priority": 20, "sq_ids": ["sq-baseline", "sq-comparison"],
+      "retry_policy": {"max_attempts": 2, "backoff_base_seconds": 0.01, "backoff_max_seconds": 0.04}
+    },
+    {
+      "id": "a-reuse", "kind": "search", "tool": "synthetic_local_catalog", "depends_on": ["a-cross"],
+      "sources": ["synthetic_catalog"],
+      "params": {"query": "LOCAL   CACHE RETRIEVAL", "source": "synthetic_catalog", "query_family": "local_catalog", "limit": 10},
+      "acceptance": {"eligible": "规范 key 命中后复用原 artifact，不发起外部调用", "record_fields": ["record_id", "locator"]},
+      "evidence_roles": ["problem_context", "method_baseline"], "priority": 30,
+      "sq_ids": ["sq-baseline", "sq-comparison"], "cache_reuse_allowed": true,
+      "retry_policy": {"max_attempts": 1, "backoff_base_seconds": 0.01, "backoff_max_seconds": 0.01}
+    },
+    {
+      "id": "a-trend", "kind": "search", "tool": "synthetic_local_catalog", "depends_on": ["a-cross"],
+      "sources": ["synthetic_index"],
+      "params": {"query": "cache retrieval trend 2024 2025", "source": "synthetic_index", "query_family": "trend_scan", "limit": 10},
+      "acceptance": {"eligible": "时间窗内已有合格记录才映射；重复记录不新增", "record_fields": ["record_id", "locator", "year"]},
+      "evidence_roles": ["comparator_outcome"], "priority": 40, "sq_ids": ["sq-baseline", "sq-comparison"],
+      "retry_policy": {"max_attempts": 3, "backoff_base_seconds": 0.01, "backoff_max_seconds": 0.04}
+    },
+    {
+      "id": "a-adjacent", "kind": "search", "tool": "synthetic_local_catalog", "depends_on": ["a-trend"],
+      "sources": ["synthetic_catalog"],
+      "params": {"query": "retrieval cache constraints energy", "source": "synthetic_catalog", "query_family": "constraint_scan", "limit": 10},
+      "acceptance": {"eligible": "只复用已有基线并确认能耗未测，不把缺失当实验结果", "record_fields": ["record_id", "locator", "observation"]},
+      "evidence_roles": ["problem_context", "method_baseline"], "priority": 50,
+      "sq_ids": ["sq-baseline", "sq-comparison"],
+      "retry_policy": {"max_attempts": 2, "backoff_base_seconds": 0.01, "backoff_max_seconds": 0.04}
+    }
+  ],
+  "budget": {"max_calls": 12, "reserve_synthesis_calls": 1, "reserve_final_output_calls": 1}
+}
