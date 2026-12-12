@@ -1,0 +1,51 @@
+{
+  "synthetic_notice": "合成示例 / synthetic, illustrative；正负例均为合成流程测试，不代表真实研究结论。",
+  "positive": {
+    "status": "passed",
+    "result_status": "complete",
+    "final_decision_rows": 9,
+    "disagreements": [["R02", "TA"], ["R03", "FT"]],
+    "ta_kappa": 0.5714285714285715,
+    "ft_kappa": 0.39999999999999997,
+    "prisma_counts": {
+      "identification_records": 6,
+      "records_screened_ta": 6,
+      "records_excluded_ta": 2,
+      "reports_sought_for_retrieval": 4,
+      "reports_not_retrieved": 1,
+      "reports_assessed_for_eligibility_ft": 3,
+      "reports_excluded_ft": 1,
+      "studies_included": 2
+    },
+    "custom_contract_coverage": "passed"
+  },
+  "negative_missing_ft_arbitration": {
+    "expected": "nonzero",
+    "actual_exit_code": 2,
+    "status": "passed",
+    "stderr_log": "negative-missing-arbitration/stderr.log"
+  },
+  "negative_silent_protocol_modification": {
+    "expected": "nonzero",
+    "actual_exit_code": 2,
+    "status": "passed",
+    "stderr_log": "negative-silent-protocol/stderr.log"
+  },
+  "negative_exclusion_reason_conflict": {
+    "expected": "nonzero",
+    "actual_exit_code": 2,
+    "status": "passed",
+    "stderr_log": "negative-reason-conflict/stderr.log"
+  },
+  "kappa_zero_marginal_variance": {
+    "status": "passed",
+    "observed_agreement": 1.0,
+    "expected_agreement": 1.0,
+    "kappa": null
+  },
+  "dynamic_nested_contract_and_partial": {
+    "status": "passed",
+    "fields": ["review.note"]
+  },
+  "overall_status": "passed"
+}

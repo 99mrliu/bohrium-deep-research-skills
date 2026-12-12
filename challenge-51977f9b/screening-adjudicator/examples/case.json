@@ -1,0 +1,36 @@
+{
+  "case_id": "synthetic-screening-001",
+  "synthetic_notice": "合成示例 / synthetic, illustrative；全部记录、判定和结论均为虚构，仅用于演示，不代表真实研究结论。",
+  "research_question": "在合成人群 P 中，合成干预 I 相比合成对照 C 是否改善合成结局 O？",
+  "screening_roles": {
+    "reviewers": ["reviewer_a", "reviewer_b"],
+    "arbitrators": ["arbitrator_x"]
+  },
+  "materials": {
+    "records": "records.jsonl",
+    "protocol": "protocol.frozen.json",
+    "note": "全部为 synthetic, illustrative；不对应真实论文。"
+  },
+  "output_contract": {
+    "properties": {
+      "review": {"type": "object", "description": "合成综述正文与限制"},
+      "search_strategy": {"type": "object"},
+      "screening": {"type": "object"},
+      "evidence_matrix": {"type": "array"},
+      "quality_assessments": {"type": "array"},
+      "claims": {"type": "array"},
+      "conflicts": {"type": "array"},
+      "research_gaps": {"type": "array"},
+      "uncertainty": {"type": "array"},
+      "custom_delivery": {
+        "type": "object",
+        "properties": {
+          "note": {"type": "string"},
+          "audit_scope": {"type": "string"}
+        },
+        "required": ["note", "audit_scope"]
+      }
+    },
+    "required": ["review", "search_strategy", "screening", "evidence_matrix", "quality_assessments", "claims", "conflicts", "research_gaps", "uncertainty", "custom_delivery.note", "custom_delivery.audit_scope"]
+  }
+}

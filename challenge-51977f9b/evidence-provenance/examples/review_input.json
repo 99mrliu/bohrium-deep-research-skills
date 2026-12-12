@@ -1,0 +1,83 @@
+{
+  "notice": "合成示例 / synthetic, illustrative；本文件不是正式案例答案。",
+  "synthetic": true,
+  "review_title": "合成证据回链综述（完全虚构）",
+  "question_decomposition": [
+    {"element": "对象", "value": "虚构训练 A/B 的合成研究报告"},
+    {"element": "结局", "value": "虚构材料明确写出的样本、时长与合成指标表述"},
+    {"element": "研究类型", "value": "合成全文或合成摘要；不包括真实文献"},
+    {"element": "证据边界", "value": "全文只支持其明示方法；摘要仅支持 qualified 表述"}
+  ],
+  "search_protocol": {
+    "searches": [
+      {
+        "database": "合成数据库甲 / synthetic database A",
+        "fields": "题名、摘要、受控词（均为虚构）",
+        "query": "(\"synthetic training A\" OR \"synthetic training B\") AND \"synthetic outcome\"",
+        "search_date": "2026-01-15（虚构日期）",
+        "limits": "2024—2025；合成语言；不推断数据库外覆盖",
+        "intent": "同时覆盖两种虚构训练及结局词，避免无字段关键词串"
+      }
+    ],
+    "empty_result_plan": "依次扩展同义词、取消非必要限制并保留每次检索式；仍为空则报告证据空白，不编造命中。"
+  },
+  "title_screening": [
+    {"record_id": "R1", "decision": "include", "criterion": "I1/I2", "reason": "虚构题名同时对应训练 A 与合成指标。", "reviewer": "合成筛选员"},
+    {"record_id": "R2", "decision": "include", "criterion": "I1/I2", "reason": "与 R1 同 DOI 的另一题录，先保留待身份审计。", "reviewer": "合成筛选员"},
+    {"record_id": "R3", "decision": "exclude", "criterion": "E1", "reason": "虚构题名明确与问题无关。", "reviewer": "合成筛选员"},
+    {"record_id": "R4", "decision": "include", "criterion": "I1/I2", "reason": "虚构题名对应训练 B，进入可得性评估。", "reviewer": "合成筛选员"}
+  ],
+  "full_text_screening": [
+    {"record_id": "R1", "decision": "include", "criterion": "I3", "reason": "合成全文可得，可验证方法原文。", "reviewer": "合成筛选员"},
+    {"record_id": "R2", "decision": "exclude_duplicate", "criterion": "D1", "reason": "同 DOI 且已提供元数据一致，链接 S1，不重复计入研究数。", "reviewer": "合成筛选员"},
+    {"record_id": "R3", "decision": "not_applicable", "criterion": "E1", "reason": "第一轮已排除，未进入第二轮。", "reviewer": "合成筛选员"},
+    {"record_id": "R4", "decision": "include_abstract_only", "criterion": "I4", "reason": "仅合成摘要可得；保留但限制论断强度并登记不确定性。", "reviewer": "合成筛选员"}
+  ],
+  "quality_assessment": [
+    {
+      "source_id": "S1",
+      "tool": "合成方法报告核查表（仅演示）",
+      "overall": "合成材料内可核查；不代表真实研究质量",
+      "dimensions": [
+        {"dimension": "样本报告", "judgement": "明示", "basis_locator": "S1，第 2 页，E1"},
+        {"dimension": "干预时长", "judgement": "明示", "basis_locator": "S1，第 2 页，E1"}
+      ],
+      "effect_on_synthesis": "C1 仅陈述虚构原文明确记录的内容，不外推真实效果。"
+    },
+    {
+      "source_id": "S2",
+      "tool": "合成摘要可得性核查（仅演示）",
+      "overall": "全文方法不可评价",
+      "dimensions": [
+        {"dimension": "方法与偏倚", "judgement": "无法判断", "basis_locator": "S2，第 1 页，E2"},
+        {"dimension": "结果表述", "judgement": "摘要明示", "basis_locator": "S2，第 1 页，E2"}
+      ],
+      "effect_on_synthesis": "C2 保持 qualified，不推断样本、偏倚或全文结果。"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim_strength": "strong",
+      "text": "仅在这份合成全文范围内，研究 A 的方法段明确记录了 12 的样本量与 4 周干预时长；这不是现实科研事实。",
+      "evidence_ids": ["E1"]
+    },
+    {
+      "claim_id": "C2",
+      "claim_strength": "qualified",
+      "text": "合成摘要 B 声称 4 周后合成指标改善，但由于全文不可得，只能限定为摘要所述，无法判断全文方法或偏倚。",
+      "evidence_ids": ["E2"]
+    }
+  ],
+  "uncertainty": [
+    "合成示例 / synthetic, illustrative：所有 DOI、文本和数值均虚构，不可用于现实决策。",
+    "本例只有两条虚构证据，不主张检索完备性、真实效应或领域普遍性。"
+  ],
+  "research_gaps": [
+    "虚构材料未提供训练 B 的全文方法与偏倚信息；这是示例内的证据空白。"
+  ],
+  "change_records": [
+    "合成筛选员：按预设条款完成两轮筛选；R2 仅因同 DOI 一致而去重。",
+    "合成分析者：将摘要证据 C2 设为 qualified，并加入 E2 可得性限制。"
+  ]
+}
