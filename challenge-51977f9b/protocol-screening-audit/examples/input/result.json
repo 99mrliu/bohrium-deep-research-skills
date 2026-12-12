@@ -1,0 +1,18 @@
+{
+  "case_id": "synthetic-protocol-001",
+  "status": "complete",
+  "status_reason": "Synthetic paired-screening interface example passed all structural checks; not a formal case result.",
+  "review": {
+    "summary": "Of five synthetic post-deduplication records, three were excluded at title/abstract stage and one at full-text stage; R1 alone was included. Its synthetic result requires a selection-bias limitation.",
+    "conflicts": ["R3 had design and intervention disagreements; adjudication retained it for full text and then excluded telephone-only alerts."],
+    "research_gaps": ["No claim is made beyond this synthetic five-record fixture."]
+  },
+  "screening_log": {"consensus": "consensus.jsonl", "disagreements": "disagreements.csv", "counts": "flow_counts.json"},
+  "agreement": {"TA": {"observed_agreement": 0.6, "cohens_kappa": 0.166667}, "FT": {"observed_agreement": 0.5, "cohens_kappa": 0.0}},
+  "quality_appraisal": [{"record_id": "R1", "overall": "some_concerns", "effect_on_synthesis": "Limit the conclusion for selection bias."}],
+  "evidence_matrix": [{"record_id": "R1", "source_id": "Synthetic R1", "page": 3, "outcome": "Medication adherence", "note": "Synthetic extraction fixture only"}],
+  "sources": [{"record_id": "R1"}, {"record_id": "R2"}, {"record_id": "R3"}, {"record_id": "R4"}, {"record_id": "R5"}],
+  "uncertainty": ["All records and appraisals are synthetic.", "Agreement describes two synthetic Agent passes, not human inter-rater reliability.", "One included record cannot establish a general effect."],
+  "change_records": [{"from_version": "v1.0", "to_version": "v1.1", "scope": "Population clarification; R2 and R5 re-screened in the change fixture."}],
+  "audit_summary": {"records_screened": 5, "title_disagreements": 2, "fulltext_disagreements": 1, "included": 1, "appraisals": 1, "errors": 0}
+}

@@ -1,0 +1,31 @@
+{
+  "protocol_id": "SYNTHETIC-WEARABLE-REVIEW",
+  "version": "v1.0",
+  "screening_state_at_lock": "not_started",
+  "reviewer_mode": "two_agent_passes_synthetic",
+  "question": {
+    "text": "Among synthetic community-dwelling adults, do wearable reminders improve medication adherence compared with usual care?",
+    "concepts": ["community-dwelling adults", "wearable reminders", "medication adherence"]
+  },
+  "searches": [
+    {
+      "query_id": "Q1", "database": "SyntheticDB (interface fixture)",
+      "expression": "(wearable* OR \"activity tracker*\") AND (reminder* OR alert*) AND (\"medication adherence\" OR compliance)",
+      "fields": "Title/Abstract", "controlled_terms": [], "intent": "Intersect device, reminder, and adherence concepts; no NOT filter.",
+      "execution_status": "executed", "date": "2026-01-15", "hits": 5,
+      "language": ["English"], "time_limits": "No date restriction in this synthetic fixture"
+    }
+  ],
+  "eligibility": {
+    "priority": ["E_POP", "E_DESIGN", "E_OUTCOME", "E_INTERVENTION"],
+    "criteria": [
+      {"code": "E_POP", "stage": "TA", "definition": "Exclude if participants are not community-dwelling adults or the title/abstract cannot establish the population after clarification."},
+      {"code": "E_DESIGN", "stage": "TA", "definition": "Exclude if there is no eligible comparative or eligible qualitative design."},
+      {"code": "E_OUTCOME", "stage": "TA", "definition": "Exclude if medication adherence or a prespecified implementation theme is absent."},
+      {"code": "E_INTERVENTION", "stage": "FT", "definition": "Exclude if the full text shows no wearable-delivered reminder component."}
+    ]
+  },
+  "reviewers": ["primary_pass", "verification_pass"],
+  "adjudicator": "reconciliation_pass",
+  "quality_dimensions": ["selection", "outcome_measurement"]
+}
