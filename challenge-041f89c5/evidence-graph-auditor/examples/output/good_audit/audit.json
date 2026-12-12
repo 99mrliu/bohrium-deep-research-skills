@@ -1,0 +1,95 @@
+{
+  "status": "success",
+  "example_kind": "synthetic — not an official case or real literature",
+  "case_id": "synthetic-evidence-001",
+  "scope_note": "Exact-text and graph audit only; semantic support and global novelty require Agent review.",
+  "counts": {
+    "source_records": 2,
+    "unique_identities": 2,
+    "passages": 3,
+    "claims": 3,
+    "conflicting_claims": 1
+  },
+  "source_ledger": [
+    {
+      "source_id": "S-A",
+      "identity_key": "doi:10.0000/synthetic.a",
+      "title": "Split-dependent evaluation of Method M",
+      "year": 2026,
+      "text_sha256": "dc63b616f1455a9e4e8ae1cd723a9e098794b2f7ac3fb1db2d8584500c91fc57",
+      "artifact_sha256": "dc63b616f1455a9e4e8ae1cd723a9e098794b2f7ac3fb1db2d8584500c91fc57"
+    },
+    {
+      "source_id": "S-B",
+      "identity_key": "doi:10.0000/synthetic.b",
+      "title": "Independent synthetic check of Method M",
+      "year": 2026,
+      "text_sha256": "700f8d265eecbb05eced3cfe3f339145bdf3992eac56e46ca428d5801e0c93e4"
+    }
+  ],
+  "duplicate_identity_groups": [],
+  "passage_checks": [
+    {
+      "passage_id": "P-A1",
+      "source_id": "S-A",
+      "locator": {
+        "page": 1,
+        "section": "Results"
+      },
+      "exact_quote_match": true
+    },
+    {
+      "passage_id": "P-A2",
+      "source_id": "S-A",
+      "locator": {
+        "page": 1,
+        "section": "Results"
+      },
+      "exact_quote_match": true
+    },
+    {
+      "passage_id": "P-B1",
+      "source_id": "S-B",
+      "locator": {
+        "page": 3,
+        "section": "Results"
+      },
+      "exact_quote_match": true
+    }
+  ],
+  "claim_coverage": [
+    {
+      "claim_id": "C1",
+      "kind": "inference",
+      "roles": {
+        "supports": 1,
+        "contradicts": 1
+      },
+      "verified_support": true
+    },
+    {
+      "claim_id": "C2",
+      "kind": "inference",
+      "roles": {
+        "supports": 2
+      },
+      "verified_support": true
+    },
+    {
+      "claim_id": "C3",
+      "kind": "unknown",
+      "roles": {
+        "context": 1
+      },
+      "verified_support": false
+    }
+  ],
+  "conflicts": [
+    {
+      "claim_id": "C1",
+      "resolved": true
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,79 @@
+{
+  "case_id": "synthetic-gate-001-no-go",
+  "example_kind": "synthetic violated-constraint fixture",
+  "status": "success",
+  "scope_note": "Judgments are bounded by the supplied nearest works and constraints; global novelty and experimental success are not established.",
+  "question": {
+    "model": {
+      "object": "Synthetic material X",
+      "intervention": "Method M",
+      "comparator": "Unmodified Method M",
+      "outcome": "Locked-split error",
+      "falsification_test": "No locked-split error reduction"
+    },
+    "missing_fields": []
+  },
+  "search_scope": {
+    "sources_searched": [
+      "synthetic W-A"
+    ],
+    "queries": [
+      "synthetic W-A exact title"
+    ],
+    "limits": "One fictitious record only."
+  },
+  "novelty_assessments": [
+    {
+      "claim_id": "N1",
+      "text": "Unchanged Method M claimed as method innovation.",
+      "claimed_type": "method",
+      "discriminating_test": "Inspect mechanism.",
+      "falsification_condition": "All five dimensions match.",
+      "nearest_work_comparisons": [
+        {
+          "work_id": "W-A",
+          "evidence_refs": [
+            "synthetic W-A complete miniature record"
+          ],
+          "dimensions": {
+            "method": "same",
+            "data": "same",
+            "context": "same",
+            "evaluation": "same",
+            "conclusion": "same"
+          },
+          "different_dimensions": [],
+          "unknown_dimensions": [],
+          "pairwise_judgment": "covered_in_scope",
+          "scope": "relative to this named work only"
+        }
+      ],
+      "overall_judgment": "covered_or_misclassified_in_scope",
+      "global_priority": "not assessed"
+    }
+  ],
+  "feasibility_constraints": [
+    {
+      "constraint_id": "F-ACCESS",
+      "category": "data",
+      "requirement": "Authorized data access",
+      "critical": true,
+      "availability": "violated",
+      "evidence_refs": [
+        "synthetic access decision: denied"
+      ],
+      "validation_test": null,
+      "stop_condition": null,
+      "fallback": "Change to an authorized dataset before continuing."
+    }
+  ],
+  "conflicts": [],
+  "decision_gate": "no_go_as_designed",
+  "priority_validation_tests": [],
+  "errors": [],
+  "cautions": [
+    "N1: claim is covered or misclassified and must be revised",
+    "F-ACCESS: violated constraint"
+  ],
+  "uncertainties": []
+}

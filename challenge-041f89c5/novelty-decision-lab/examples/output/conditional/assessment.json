@@ -1,0 +1,139 @@
+{
+  "case_id": "synthetic-gate-001",
+  "example_kind": "synthetic — fictitious works and resources",
+  "status": "partial",
+  "scope_note": "Judgments are bounded by the supplied nearest works and constraints; global novelty and experimental success are not established.",
+  "question": {
+    "model": {
+      "object": "Synthetic material X",
+      "intervention": "Method M with Dataset D-new",
+      "comparator": "The same Method M trained on Dataset D-old",
+      "outcome": "Predefined error on a locked split",
+      "falsification_test": "No error reduction on the locked split under the stated comparison"
+    },
+    "missing_fields": []
+  },
+  "search_scope": {
+    "sources_searched": [
+      "two supplied synthetic work records W-A and W-B"
+    ],
+    "queries": [
+      "exact synthetic titles W-A and W-B"
+    ],
+    "limits": "No external search; conclusions concern only these two fictitious records."
+  },
+  "novelty_assessments": [
+    {
+      "claim_id": "N-METHOD",
+      "text": "Transfer Method M to a new context as a claimed method innovation.",
+      "claimed_type": "method",
+      "discriminating_test": "Identify any mechanistic change beyond context transfer.",
+      "falsification_condition": "The mechanism is identical and only the application context differs.",
+      "nearest_work_comparisons": [
+        {
+          "work_id": "W-A",
+          "evidence_refs": [
+            "synthetic W-A, section 2 and section 5"
+          ],
+          "dimensions": {
+            "method": "same",
+            "data": "same",
+            "context": "different",
+            "evaluation": "same",
+            "conclusion": "same"
+          },
+          "different_dimensions": [
+            "context"
+          ],
+          "unknown_dimensions": [],
+          "pairwise_judgment": "context_transfer_not_method",
+          "scope": "relative to this named work only"
+        }
+      ],
+      "overall_judgment": "covered_or_misclassified_in_scope",
+      "global_priority": "not assessed"
+    },
+    {
+      "claim_id": "N-DATA",
+      "text": "Dataset D-new is a candidate data contribution with a locked evaluation split.",
+      "claimed_type": "data",
+      "discriminating_test": "Compare data provenance and split construction with W-B.",
+      "falsification_condition": "D-new is only a renamed copy of W-B data.",
+      "nearest_work_comparisons": [
+        {
+          "work_id": "W-B",
+          "evidence_refs": [
+            "synthetic W-B, data statement D1"
+          ],
+          "dimensions": {
+            "method": "same",
+            "data": "different",
+            "context": "same",
+            "evaluation": "same",
+            "conclusion": "same"
+          },
+          "different_dimensions": [
+            "data"
+          ],
+          "unknown_dimensions": [],
+          "pairwise_judgment": "residual_difference_in_scope",
+          "scope": "relative to this named work only"
+        }
+      ],
+      "overall_judgment": "residual_difference_in_scope",
+      "global_priority": "not assessed"
+    }
+  ],
+  "feasibility_constraints": [
+    {
+      "constraint_id": "F-DATA",
+      "category": "data",
+      "requirement": "Permission to use D-new and freeze its locked split",
+      "critical": true,
+      "availability": "assumed",
+      "evidence_refs": [],
+      "validation_test": "Obtain permission and verify split hashes before model selection.",
+      "stop_condition": "Permission or hash verification fails.",
+      "fallback": "Use an authorized dataset and restate the contribution."
+    },
+    {
+      "constraint_id": "F-COMPUTE",
+      "category": "compute",
+      "requirement": "One listed synthetic device for the planned pilot",
+      "critical": true,
+      "availability": "supported",
+      "evidence_refs": [
+        "synthetic equipment inventory item C1"
+      ],
+      "validation_test": null,
+      "stop_condition": null,
+      "fallback": null
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "X-RESULT",
+      "evidence_refs": [
+        "synthetic W-A result R1",
+        "synthetic W-B result R2"
+      ],
+      "resolution": "Do not pool outcomes because the supplied synthetic splits differ."
+    }
+  ],
+  "decision_gate": "conditional_go",
+  "priority_validation_tests": [
+    {
+      "constraint_id": "F-DATA",
+      "validation_test": "Obtain permission and verify split hashes before model selection.",
+      "stop_condition": "Permission or hash verification fails."
+    }
+  ],
+  "errors": [],
+  "cautions": [
+    "N-METHOD: claim is covered or misclassified and must be revised",
+    "F-DATA: assumed constraint"
+  ],
+  "uncertainties": [
+    "F-DATA: assumed constraint"
+  ]
+}

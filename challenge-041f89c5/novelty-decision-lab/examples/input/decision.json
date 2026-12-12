@@ -1,0 +1,89 @@
+{
+  "case_id": "synthetic-gate-001",
+  "example_kind": "synthetic — fictitious works and resources",
+  "question": {
+    "object": "Synthetic material X",
+    "intervention": "Method M with Dataset D-new",
+    "comparator": "The same Method M trained on Dataset D-old",
+    "outcome": "Predefined error on a locked split",
+    "falsification_test": "No error reduction on the locked split under the stated comparison"
+  },
+  "search_scope": {
+    "sources_searched": ["two supplied synthetic work records W-A and W-B"],
+    "queries": ["exact synthetic titles W-A and W-B"],
+    "limits": "No external search; conclusions concern only these two fictitious records."
+  },
+  "novelty_claims": [
+    {
+      "claim_id": "N-METHOD",
+      "claimed_type": "method",
+      "text": "Transfer Method M to a new context as a claimed method innovation.",
+      "discriminating_test": "Identify any mechanistic change beyond context transfer.",
+      "falsification_condition": "The mechanism is identical and only the application context differs.",
+      "nearest_works": [
+        {
+          "work_id": "W-A",
+          "evidence_refs": ["synthetic W-A, section 2 and section 5"],
+          "dimensions": {
+            "method": "same",
+            "data": "same",
+            "context": "different",
+            "evaluation": "same",
+            "conclusion": "same"
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "N-DATA",
+      "claimed_type": "data",
+      "text": "Dataset D-new is a candidate data contribution with a locked evaluation split.",
+      "discriminating_test": "Compare data provenance and split construction with W-B.",
+      "falsification_condition": "D-new is only a renamed copy of W-B data.",
+      "nearest_works": [
+        {
+          "work_id": "W-B",
+          "evidence_refs": ["synthetic W-B, data statement D1"],
+          "dimensions": {
+            "method": "same",
+            "data": "different",
+            "context": "same",
+            "evaluation": "same",
+            "conclusion": "same"
+          }
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "F-DATA",
+      "category": "data",
+      "requirement": "Permission to use D-new and freeze its locked split",
+      "critical": true,
+      "availability": "assumed",
+      "evidence_refs": [],
+      "validation_test": "Obtain permission and verify split hashes before model selection.",
+      "stop_condition": "Permission or hash verification fails.",
+      "fallback": "Use an authorized dataset and restate the contribution."
+    },
+    {
+      "constraint_id": "F-COMPUTE",
+      "category": "compute",
+      "requirement": "One listed synthetic device for the planned pilot",
+      "critical": true,
+      "availability": "supported",
+      "evidence_refs": ["synthetic equipment inventory item C1"],
+      "validation_test": null,
+      "stop_condition": null,
+      "fallback": null
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "X-RESULT",
+      "evidence_refs": ["synthetic W-A result R1", "synthetic W-B result R2"],
+      "resolution": "Do not pool outcomes because the supplied synthetic splits differ."
+    }
+  ]
+}

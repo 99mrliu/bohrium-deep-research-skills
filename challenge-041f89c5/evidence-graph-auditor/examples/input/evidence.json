@@ -1,0 +1,73 @@
+{
+  "case_id": "synthetic-evidence-001",
+  "example_kind": "synthetic — not an official case or real literature",
+  "sources": [
+    {
+      "source_id": "S-A",
+      "title": "Split-dependent evaluation of Method M",
+      "year": 2026,
+      "doi": "10.0000/synthetic.a",
+      "text_file": "materials/study_a.txt",
+      "artifact_file": "materials/study_a.txt"
+    },
+    {
+      "source_id": "S-B",
+      "title": "Independent synthetic check of Method M",
+      "year": 2026,
+      "doi": "https://doi.org/10.0000/synthetic.b",
+      "text_file": "materials/study_b.txt"
+    }
+  ],
+  "passages": [
+    {
+      "passage_id": "P-A1",
+      "source_id": "S-A",
+      "quote": "Method M reduced error from 12.0 to 10.5 units on Dataset D under split S",
+      "locator": {"page": 1, "section": "Results"}
+    },
+    {
+      "passage_id": "P-A2",
+      "source_id": "S-A",
+      "quote": "The study did not test Dataset E",
+      "locator": {"page": 1, "section": "Results"}
+    },
+    {
+      "passage_id": "P-B1",
+      "source_id": "S-B",
+      "quote": "Under a different split T, Method M did not reduce error relative to the baseline",
+      "locator": {"page": 3, "section": "Results"}
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "inference",
+      "text": "Method M improves performance regardless of split.",
+      "reasoning": "Study A's positive result could be overgeneralized beyond split S.",
+      "evidence": [
+        {"passage_id": "P-A1", "role": "supports"},
+        {"passage_id": "P-B1", "role": "contradicts"}
+      ],
+      "adjudication": "Study B contradicts the split-independent inference; reject that broad inference, retain both split-specific observations, and do not pool effect sizes."
+    },
+    {
+      "claim_id": "C2",
+      "kind": "inference",
+      "text": "Split robustness remains a necessary validation condition.",
+      "reasoning": "The contrasting outcomes under S and T imply that split choice can change the conclusion.",
+      "evidence": [
+        {"passage_id": "P-A1", "role": "supports"},
+        {"passage_id": "P-B1", "role": "supports"}
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "kind": "unknown",
+      "text": "Performance on Dataset E is unknown.",
+      "reason": "Dataset E was not tested by Study A.",
+      "evidence": [
+        {"passage_id": "P-A2", "role": "context"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "case_id": "synthetic-gate-001-no-go",
+  "example_kind": "synthetic violated-constraint fixture",
+  "question": {
+    "object": "Synthetic material X",
+    "intervention": "Method M",
+    "comparator": "Unmodified Method M",
+    "outcome": "Locked-split error",
+    "falsification_test": "No locked-split error reduction"
+  },
+  "search_scope": {
+    "sources_searched": ["synthetic W-A"],
+    "queries": ["synthetic W-A exact title"],
+    "limits": "One fictitious record only."
+  },
+  "novelty_claims": [
+    {
+      "claim_id": "N1",
+      "claimed_type": "method",
+      "text": "Unchanged Method M claimed as method innovation.",
+      "discriminating_test": "Inspect mechanism.",
+      "falsification_condition": "All five dimensions match.",
+      "nearest_works": [
+        {
+          "work_id": "W-A",
+          "evidence_refs": ["synthetic W-A complete miniature record"],
+          "dimensions": {"method": "same", "data": "same", "context": "same", "evaluation": "same", "conclusion": "same"}
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "F-ACCESS",
+      "category": "data",
+      "requirement": "Authorized data access",
+      "critical": true,
+      "availability": "violated",
+      "evidence_refs": ["synthetic access decision: denied"],
+      "validation_test": null,
+      "stop_condition": null,
+      "fallback": "Change to an authorized dataset before continuing."
+    }
+  ],
+  "conflicts": []
+}

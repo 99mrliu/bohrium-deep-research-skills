@@ -1,0 +1,47 @@
+{
+  "status": "failed",
+  "example_kind": "synthetic invalid fixture",
+  "case_id": "synthetic-evidence-001",
+  "scope_note": "Exact-text and graph audit only; semantic support and global novelty require Agent review.",
+  "counts": {
+    "source_records": 1,
+    "unique_identities": 1,
+    "passages": 1,
+    "claims": 1,
+    "conflicting_claims": 0
+  },
+  "source_ledger": [
+    {
+      "source_id": "S-A",
+      "identity_key": "doi:10.0000/synthetic.a",
+      "title": "Split-dependent evaluation of Method M",
+      "year": 2026,
+      "text_sha256": "dc63b616f1455a9e4e8ae1cd723a9e098794b2f7ac3fb1db2d8584500c91fc57"
+    }
+  ],
+  "duplicate_identity_groups": [],
+  "passage_checks": [
+    {
+      "passage_id": "P-WRONG",
+      "source_id": "S-A",
+      "locator": "synthetic invalid quote",
+      "exact_quote_match": false
+    }
+  ],
+  "claim_coverage": [
+    {
+      "claim_id": "C-WRONG",
+      "kind": "fact",
+      "roles": {
+        "supports": 1
+      },
+      "verified_support": false
+    }
+  ],
+  "conflicts": [],
+  "errors": [
+    "P-WRONG: quote is not an exact whitespace-normalized substring",
+    "C-WRONG: fact lacks a verified supports passage"
+  ],
+  "warnings": []
+}
