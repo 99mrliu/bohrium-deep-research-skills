@@ -5,7 +5,7 @@ All titles, DOIs, studies, values, and conclusions in this directory are synthet
 ## Input
 
 - `input/materials/`: two short UTF-8 source texts containing contrasting outcomes under different synthetic data splits.
-- `input/evidence.json`: two source identities, three exact passages, and fact/inference/unknown claims; one conflict is adjudicated by retaining the split distinction.
+- `input/evidence.json`: two source identities, three exact passages, two inference claims, and one unknown claim; one split-independent inference is contradicted and then bounded by retaining the split distinction.
 - `input/evidence_bad.json`: deliberately contains a quote absent from the source and an unsupported factual claim.
 - `input/case.json`: a synthetic dynamic output contract.
 - `input/result_draft.json`: a complete synthetic result for contract validation.
