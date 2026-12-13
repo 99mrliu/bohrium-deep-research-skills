@@ -1,0 +1,38 @@
+{
+  "case_id": "synthetic-provenance-001",
+  "synthetic": true,
+  "label": "合成示例；非真实数据，非官方答案",
+  "sources": [
+    {
+      "path": "measurements.csv",
+      "dataset": "measurements"
+    },
+    {
+      "path": "measurements.sqlite",
+      "dataset": "measurements",
+      "tables": [
+        "measurements"
+      ]
+    }
+  ],
+  "constraints": {
+    "remove_exact_duplicates": false
+  },
+  "units": {
+    "value": "mm"
+  },
+  "output_contract": {
+    "required_fields": [
+      "cleaning",
+      "descriptive",
+      "hypothesis_test",
+      "effect_size",
+      "confidence_interval",
+      "interpretation",
+      "limitations",
+      "sources",
+      "uncertainty",
+      "exceptions"
+    ]
+  }
+}

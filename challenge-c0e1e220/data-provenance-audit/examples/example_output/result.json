@@ -1,0 +1,1208 @@
+{
+  "case_id": "synthetic-provenance-001",
+  "status": "complete",
+  "sources": [
+    {
+      "path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.csv",
+      "kind": "csv",
+      "dataset": "measurements",
+      "sha256": "5faf19f143df08170f4eaee954b6b187808375ab15ff27c605c7bddb0ca88e5c",
+      "status": "read",
+      "relation": "measurements.csv",
+      "raw_row_count": 6,
+      "schema": [
+        {
+          "name": "id",
+          "declared_type": null
+        },
+        {
+          "name": "group",
+          "declared_type": null
+        },
+        {
+          "name": "value",
+          "declared_type": null
+        },
+        {
+          "name": "height",
+          "declared_type": null
+        }
+      ],
+      "encoding": "utf-8",
+      "delimiter": ","
+    },
+    {
+      "path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.sqlite",
+      "kind": "sqlite",
+      "dataset": "measurements",
+      "sha256": "87e0db2fc496b83355ea11b1edfa4cd02488008e4ba9728293b2184941ca3580",
+      "status": "read",
+      "relation": "database",
+      "raw_row_count": 6,
+      "schema": [
+        {
+          "name": "measurements",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "declared_type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 0
+            },
+            {
+              "name": "group",
+              "declared_type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 0
+            },
+            {
+              "name": "value",
+              "declared_type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 0
+            },
+            {
+              "name": "height",
+              "declared_type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 0
+            }
+          ]
+        }
+      ],
+      "tables_read": [
+        {
+          "name": "measurements",
+          "raw_row_count": 6
+        }
+      ]
+    }
+  ],
+  "input_documents": [
+    {
+      "path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/case.json",
+      "sha256": "adfbff4948136e18c3f6f8810371b3368945e58e5a7f3a02962fe90aa10b0efc"
+    },
+    {
+      "path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/task.md",
+      "sha256": "0d5e9d51f2806a823879259ce972f595556ee5afe7c12036add59906f6ac9885"
+    }
+  ],
+  "uncertainty": [
+    "SQLite 数值 TEXT 仅在比较与统计时解析；原始存储类型仍保留在模式台账中。"
+  ],
+  "exceptions": [],
+  "limitations": [
+    "字段 `id` 的单位未在 case 文档中记录，unit 保持 null。",
+    "字段 `group` 的单位未在 case 文档中记录，unit 保持 null。",
+    "字段 `height` 的单位未在 case 文档中记录，unit 保持 null。"
+  ],
+  "change_records": [
+    {
+      "path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.csv",
+      "relation": "measurements.csv",
+      "action": "exact_duplicate_policy",
+      "details": "发现 1 个额外精确重复行；未配置删除，全部保留并在 QA 列标记。",
+      "removed_rows": 0
+    },
+    {
+      "path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.csv",
+      "relation": "measurements.csv",
+      "action": "missing_and_outliers",
+      "details": "缺失在 cleaned CSV 中写空且绝不填零；1.5×IQR 异常只标记不删除。",
+      "outlier_flags": 2,
+      "cleaned_csv": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/cleaned.csv"
+    },
+    {
+      "path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.sqlite",
+      "relation": "measurements",
+      "action": "exact_duplicate_policy",
+      "details": "发现 1 个额外精确重复行；未配置删除，全部保留并在 QA 列标记。",
+      "removed_rows": 0
+    },
+    {
+      "path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.sqlite",
+      "relation": "measurements",
+      "action": "missing_and_outliers",
+      "details": "缺失在 cleaned CSV 中写空且绝不填零；1.5×IQR 异常只标记不删除。",
+      "outlier_flags": 2,
+      "cleaned_csv": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/cleaned_002_measurements.csv"
+    }
+  ],
+  "cleaning": {
+    "primary_dataset": "measurements",
+    "exact_duplicates": {
+      "group_count": 1,
+      "involved_row_count": 2,
+      "extra_rows": 1,
+      "policy": "retained",
+      "removed_row_count": 0,
+      "raw_row_count": 6,
+      "analyzed_row_count": 6
+    },
+    "missing_policy": "blank_in_cleaned_csv_and_excluded_from_numeric_stats_never_zero",
+    "outlier_policy": "flag_only_1.5_iqr_never_deleted",
+    "datasets": [
+      {
+        "name": "measurements",
+        "relation": "measurements.csv",
+        "kind": "csv",
+        "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.csv",
+        "schema": [
+          {
+            "name": "id",
+            "declared_type": null
+          },
+          {
+            "name": "group",
+            "declared_type": null
+          },
+          {
+            "name": "value",
+            "declared_type": null
+          },
+          {
+            "name": "height",
+            "declared_type": null
+          }
+        ],
+        "raw_row_count": 6,
+        "analyzed_row_count": 6,
+        "is_primary": true,
+        "cleaned_csv": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/cleaned.csv",
+        "fields": [
+          {
+            "field": "id",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "numeric",
+            "numeric_count": 6,
+            "n": 6,
+            "mean": 3.1666666666666665,
+            "median": 3.5,
+            "minimum": 1.0,
+            "maximum": 5.0,
+            "sample_sd": 1.4719601443879744,
+            "q1": 2.25,
+            "q3": 4.0,
+            "iqr": 1.75,
+            "outlier_lower_fence": -0.375,
+            "outlier_upper_fence": 6.625,
+            "outlier_count": 0
+          },
+          {
+            "field": "group",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "text",
+            "numeric_count": 0,
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "maximum": null,
+            "sample_sd": null,
+            "q1": null,
+            "q3": null,
+            "iqr": null,
+            "outlier_lower_fence": null,
+            "outlier_upper_fence": null,
+            "outlier_count": 0,
+            "unique_non_missing_count": 2
+          },
+          {
+            "field": "value",
+            "unit": "mm",
+            "unit_status": "documented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 1,
+            "missing_count_before_duplicate_policy": 1,
+            "non_missing_count": 5,
+            "missing_fraction": 0.16666666666666666,
+            "inferred_type": "numeric",
+            "numeric_count": 5,
+            "n": 5,
+            "mean": 29.6,
+            "median": 13.5,
+            "minimum": 10.0,
+            "maximum": 100.0,
+            "sample_sd": 39.38495905799573,
+            "q1": 11.0,
+            "q3": 13.5,
+            "iqr": 2.5,
+            "outlier_lower_fence": 7.25,
+            "outlier_upper_fence": 17.25,
+            "outlier_count": 1
+          },
+          {
+            "field": "height",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "numeric",
+            "numeric_count": 6,
+            "n": 6,
+            "mean": 111.83333333333333,
+            "median": 103.5,
+            "minimum": 99.0,
+            "maximum": 160.0,
+            "sample_sd": 23.726918608758844,
+            "q1": 100.5,
+            "q3": 105.0,
+            "iqr": 4.5,
+            "outlier_lower_fence": 93.75,
+            "outlier_upper_fence": 111.75,
+            "outlier_count": 1
+          }
+        ],
+        "cleaning": {
+          "dataset": "measurements",
+          "relation": "measurements.csv",
+          "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.csv",
+          "exact_duplicates": {
+            "group_count": 1,
+            "involved_row_count": 2,
+            "extra_rows": 1,
+            "policy": "retained",
+            "removed_row_count": 0,
+            "raw_row_count": 6,
+            "analyzed_row_count": 6
+          },
+          "missing_policy": "blank_in_cleaned_csv_and_excluded_from_numeric_stats_never_zero",
+          "outlier_policy": "flag_only_1.5_iqr_never_deleted",
+          "outlier_flag_count": 2
+        },
+        "encoding": "utf-8",
+        "delimiter": ","
+      },
+      {
+        "name": "measurements",
+        "relation": "measurements",
+        "kind": "sqlite",
+        "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.sqlite",
+        "schema": [
+          {
+            "name": "id",
+            "declared_type": "TEXT"
+          },
+          {
+            "name": "group",
+            "declared_type": "TEXT"
+          },
+          {
+            "name": "value",
+            "declared_type": "TEXT"
+          },
+          {
+            "name": "height",
+            "declared_type": "TEXT"
+          }
+        ],
+        "raw_row_count": 6,
+        "analyzed_row_count": 6,
+        "is_primary": false,
+        "cleaned_csv": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/cleaned_002_measurements.csv",
+        "fields": [
+          {
+            "field": "id",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "numeric",
+            "numeric_count": 6,
+            "n": 6,
+            "mean": 3.1666666666666665,
+            "median": 3.5,
+            "minimum": 1.0,
+            "maximum": 5.0,
+            "sample_sd": 1.4719601443879744,
+            "q1": 2.25,
+            "q3": 4.0,
+            "iqr": 1.75,
+            "outlier_lower_fence": -0.375,
+            "outlier_upper_fence": 6.625,
+            "outlier_count": 0
+          },
+          {
+            "field": "group",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "text",
+            "numeric_count": 0,
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "maximum": null,
+            "sample_sd": null,
+            "q1": null,
+            "q3": null,
+            "iqr": null,
+            "outlier_lower_fence": null,
+            "outlier_upper_fence": null,
+            "outlier_count": 0,
+            "unique_non_missing_count": 2
+          },
+          {
+            "field": "value",
+            "unit": "mm",
+            "unit_status": "documented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 1,
+            "missing_count_before_duplicate_policy": 1,
+            "non_missing_count": 5,
+            "missing_fraction": 0.16666666666666666,
+            "inferred_type": "numeric",
+            "numeric_count": 5,
+            "n": 5,
+            "mean": 29.6,
+            "median": 13.5,
+            "minimum": 10.0,
+            "maximum": 100.0,
+            "sample_sd": 39.38495905799573,
+            "q1": 11.0,
+            "q3": 13.5,
+            "iqr": 2.5,
+            "outlier_lower_fence": 7.25,
+            "outlier_upper_fence": 17.25,
+            "outlier_count": 1
+          },
+          {
+            "field": "height",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "numeric",
+            "numeric_count": 6,
+            "n": 6,
+            "mean": 111.83333333333333,
+            "median": 103.5,
+            "minimum": 99.0,
+            "maximum": 160.0,
+            "sample_sd": 23.726918608758844,
+            "q1": 100.5,
+            "q3": 105.0,
+            "iqr": 4.5,
+            "outlier_lower_fence": 93.75,
+            "outlier_upper_fence": 111.75,
+            "outlier_count": 1
+          }
+        ],
+        "cleaning": {
+          "dataset": "measurements",
+          "relation": "measurements",
+          "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.sqlite",
+          "exact_duplicates": {
+            "group_count": 1,
+            "involved_row_count": 2,
+            "extra_rows": 1,
+            "policy": "retained",
+            "removed_row_count": 0,
+            "raw_row_count": 6,
+            "analyzed_row_count": 6
+          },
+          "missing_policy": "blank_in_cleaned_csv_and_excluded_from_numeric_stats_never_zero",
+          "outlier_policy": "flag_only_1.5_iqr_never_deleted",
+          "outlier_flag_count": 2
+        },
+        "encoding": null,
+        "delimiter": null
+      }
+    ]
+  },
+  "descriptive": {
+    "primary_dataset": "measurements",
+    "fields": [
+      {
+        "field": "id",
+        "unit": null,
+        "unit_status": "undocumented",
+        "raw_row_count": 6,
+        "analyzed_row_count": 6,
+        "missing_count": 0,
+        "missing_count_before_duplicate_policy": 0,
+        "non_missing_count": 6,
+        "missing_fraction": 0.0,
+        "inferred_type": "numeric",
+        "numeric_count": 6,
+        "n": 6,
+        "mean": 3.1666666666666665,
+        "median": 3.5,
+        "minimum": 1.0,
+        "maximum": 5.0,
+        "sample_sd": 1.4719601443879744,
+        "q1": 2.25,
+        "q3": 4.0,
+        "iqr": 1.75,
+        "outlier_lower_fence": -0.375,
+        "outlier_upper_fence": 6.625,
+        "outlier_count": 0
+      },
+      {
+        "field": "group",
+        "unit": null,
+        "unit_status": "undocumented",
+        "raw_row_count": 6,
+        "analyzed_row_count": 6,
+        "missing_count": 0,
+        "missing_count_before_duplicate_policy": 0,
+        "non_missing_count": 6,
+        "missing_fraction": 0.0,
+        "inferred_type": "text",
+        "numeric_count": 0,
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "sample_sd": null,
+        "q1": null,
+        "q3": null,
+        "iqr": null,
+        "outlier_lower_fence": null,
+        "outlier_upper_fence": null,
+        "outlier_count": 0,
+        "unique_non_missing_count": 2
+      },
+      {
+        "field": "value",
+        "unit": "mm",
+        "unit_status": "documented",
+        "raw_row_count": 6,
+        "analyzed_row_count": 6,
+        "missing_count": 1,
+        "missing_count_before_duplicate_policy": 1,
+        "non_missing_count": 5,
+        "missing_fraction": 0.16666666666666666,
+        "inferred_type": "numeric",
+        "numeric_count": 5,
+        "n": 5,
+        "mean": 29.6,
+        "median": 13.5,
+        "minimum": 10.0,
+        "maximum": 100.0,
+        "sample_sd": 39.38495905799573,
+        "q1": 11.0,
+        "q3": 13.5,
+        "iqr": 2.5,
+        "outlier_lower_fence": 7.25,
+        "outlier_upper_fence": 17.25,
+        "outlier_count": 1
+      },
+      {
+        "field": "height",
+        "unit": null,
+        "unit_status": "undocumented",
+        "raw_row_count": 6,
+        "analyzed_row_count": 6,
+        "missing_count": 0,
+        "missing_count_before_duplicate_policy": 0,
+        "non_missing_count": 6,
+        "missing_fraction": 0.0,
+        "inferred_type": "numeric",
+        "numeric_count": 6,
+        "n": 6,
+        "mean": 111.83333333333333,
+        "median": 103.5,
+        "minimum": 99.0,
+        "maximum": 160.0,
+        "sample_sd": 23.726918608758844,
+        "q1": 100.5,
+        "q3": 105.0,
+        "iqr": 4.5,
+        "outlier_lower_fence": 93.75,
+        "outlier_upper_fence": 111.75,
+        "outlier_count": 1
+      }
+    ],
+    "datasets": [
+      {
+        "name": "measurements",
+        "relation": "measurements.csv",
+        "kind": "csv",
+        "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.csv",
+        "schema": [
+          {
+            "name": "id",
+            "declared_type": null
+          },
+          {
+            "name": "group",
+            "declared_type": null
+          },
+          {
+            "name": "value",
+            "declared_type": null
+          },
+          {
+            "name": "height",
+            "declared_type": null
+          }
+        ],
+        "raw_row_count": 6,
+        "analyzed_row_count": 6,
+        "is_primary": true,
+        "cleaned_csv": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/cleaned.csv",
+        "fields": [
+          {
+            "field": "id",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "numeric",
+            "numeric_count": 6,
+            "n": 6,
+            "mean": 3.1666666666666665,
+            "median": 3.5,
+            "minimum": 1.0,
+            "maximum": 5.0,
+            "sample_sd": 1.4719601443879744,
+            "q1": 2.25,
+            "q3": 4.0,
+            "iqr": 1.75,
+            "outlier_lower_fence": -0.375,
+            "outlier_upper_fence": 6.625,
+            "outlier_count": 0
+          },
+          {
+            "field": "group",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "text",
+            "numeric_count": 0,
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "maximum": null,
+            "sample_sd": null,
+            "q1": null,
+            "q3": null,
+            "iqr": null,
+            "outlier_lower_fence": null,
+            "outlier_upper_fence": null,
+            "outlier_count": 0,
+            "unique_non_missing_count": 2
+          },
+          {
+            "field": "value",
+            "unit": "mm",
+            "unit_status": "documented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 1,
+            "missing_count_before_duplicate_policy": 1,
+            "non_missing_count": 5,
+            "missing_fraction": 0.16666666666666666,
+            "inferred_type": "numeric",
+            "numeric_count": 5,
+            "n": 5,
+            "mean": 29.6,
+            "median": 13.5,
+            "minimum": 10.0,
+            "maximum": 100.0,
+            "sample_sd": 39.38495905799573,
+            "q1": 11.0,
+            "q3": 13.5,
+            "iqr": 2.5,
+            "outlier_lower_fence": 7.25,
+            "outlier_upper_fence": 17.25,
+            "outlier_count": 1
+          },
+          {
+            "field": "height",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "numeric",
+            "numeric_count": 6,
+            "n": 6,
+            "mean": 111.83333333333333,
+            "median": 103.5,
+            "minimum": 99.0,
+            "maximum": 160.0,
+            "sample_sd": 23.726918608758844,
+            "q1": 100.5,
+            "q3": 105.0,
+            "iqr": 4.5,
+            "outlier_lower_fence": 93.75,
+            "outlier_upper_fence": 111.75,
+            "outlier_count": 1
+          }
+        ],
+        "cleaning": {
+          "dataset": "measurements",
+          "relation": "measurements.csv",
+          "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.csv",
+          "exact_duplicates": {
+            "group_count": 1,
+            "involved_row_count": 2,
+            "extra_rows": 1,
+            "policy": "retained",
+            "removed_row_count": 0,
+            "raw_row_count": 6,
+            "analyzed_row_count": 6
+          },
+          "missing_policy": "blank_in_cleaned_csv_and_excluded_from_numeric_stats_never_zero",
+          "outlier_policy": "flag_only_1.5_iqr_never_deleted",
+          "outlier_flag_count": 2
+        },
+        "encoding": "utf-8",
+        "delimiter": ","
+      },
+      {
+        "name": "measurements",
+        "relation": "measurements",
+        "kind": "sqlite",
+        "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.sqlite",
+        "schema": [
+          {
+            "name": "id",
+            "declared_type": "TEXT"
+          },
+          {
+            "name": "group",
+            "declared_type": "TEXT"
+          },
+          {
+            "name": "value",
+            "declared_type": "TEXT"
+          },
+          {
+            "name": "height",
+            "declared_type": "TEXT"
+          }
+        ],
+        "raw_row_count": 6,
+        "analyzed_row_count": 6,
+        "is_primary": false,
+        "cleaned_csv": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/cleaned_002_measurements.csv",
+        "fields": [
+          {
+            "field": "id",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "numeric",
+            "numeric_count": 6,
+            "n": 6,
+            "mean": 3.1666666666666665,
+            "median": 3.5,
+            "minimum": 1.0,
+            "maximum": 5.0,
+            "sample_sd": 1.4719601443879744,
+            "q1": 2.25,
+            "q3": 4.0,
+            "iqr": 1.75,
+            "outlier_lower_fence": -0.375,
+            "outlier_upper_fence": 6.625,
+            "outlier_count": 0
+          },
+          {
+            "field": "group",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "text",
+            "numeric_count": 0,
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "minimum": null,
+            "maximum": null,
+            "sample_sd": null,
+            "q1": null,
+            "q3": null,
+            "iqr": null,
+            "outlier_lower_fence": null,
+            "outlier_upper_fence": null,
+            "outlier_count": 0,
+            "unique_non_missing_count": 2
+          },
+          {
+            "field": "value",
+            "unit": "mm",
+            "unit_status": "documented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 1,
+            "missing_count_before_duplicate_policy": 1,
+            "non_missing_count": 5,
+            "missing_fraction": 0.16666666666666666,
+            "inferred_type": "numeric",
+            "numeric_count": 5,
+            "n": 5,
+            "mean": 29.6,
+            "median": 13.5,
+            "minimum": 10.0,
+            "maximum": 100.0,
+            "sample_sd": 39.38495905799573,
+            "q1": 11.0,
+            "q3": 13.5,
+            "iqr": 2.5,
+            "outlier_lower_fence": 7.25,
+            "outlier_upper_fence": 17.25,
+            "outlier_count": 1
+          },
+          {
+            "field": "height",
+            "unit": null,
+            "unit_status": "undocumented",
+            "raw_row_count": 6,
+            "analyzed_row_count": 6,
+            "missing_count": 0,
+            "missing_count_before_duplicate_policy": 0,
+            "non_missing_count": 6,
+            "missing_fraction": 0.0,
+            "inferred_type": "numeric",
+            "numeric_count": 6,
+            "n": 6,
+            "mean": 111.83333333333333,
+            "median": 103.5,
+            "minimum": 99.0,
+            "maximum": 160.0,
+            "sample_sd": 23.726918608758844,
+            "q1": 100.5,
+            "q3": 105.0,
+            "iqr": 4.5,
+            "outlier_lower_fence": 93.75,
+            "outlier_upper_fence": 111.75,
+            "outlier_count": 1
+          }
+        ],
+        "cleaning": {
+          "dataset": "measurements",
+          "relation": "measurements",
+          "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.sqlite",
+          "exact_duplicates": {
+            "group_count": 1,
+            "involved_row_count": 2,
+            "extra_rows": 1,
+            "policy": "retained",
+            "removed_row_count": 0,
+            "raw_row_count": 6,
+            "analyzed_row_count": 6
+          },
+          "missing_policy": "blank_in_cleaned_csv_and_excluded_from_numeric_stats_never_zero",
+          "outlier_policy": "flag_only_1.5_iqr_never_deleted",
+          "outlier_flag_count": 2
+        },
+        "encoding": null,
+        "delimiter": null
+      }
+    ]
+  },
+  "hypothesis_test": {
+    "status": "not_applicable",
+    "reason": "本技能仅执行上游数据溯源、质量与清洗审计，不选择或执行统计推断。"
+  },
+  "effect_size": {
+    "status": "not_applicable",
+    "reason": "本技能仅执行上游数据溯源、质量与清洗审计，不选择或执行统计推断。"
+  },
+  "confidence_interval": {
+    "status": "not_applicable",
+    "reason": "本技能仅执行上游数据溯源、质量与清洗审计，不选择或执行统计推断。"
+  },
+  "interpretation": "来源哈希、结构与描述性质量审计完成；重复和异常依合同处理，未进行统计推断。",
+  "datasets": [
+    {
+      "name": "measurements",
+      "relation": "measurements.csv",
+      "kind": "csv",
+      "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.csv",
+      "schema": [
+        {
+          "name": "id",
+          "declared_type": null
+        },
+        {
+          "name": "group",
+          "declared_type": null
+        },
+        {
+          "name": "value",
+          "declared_type": null
+        },
+        {
+          "name": "height",
+          "declared_type": null
+        }
+      ],
+      "raw_row_count": 6,
+      "analyzed_row_count": 6,
+      "is_primary": true,
+      "cleaned_csv": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/cleaned.csv",
+      "fields": [
+        {
+          "field": "id",
+          "unit": null,
+          "unit_status": "undocumented",
+          "raw_row_count": 6,
+          "analyzed_row_count": 6,
+          "missing_count": 0,
+          "missing_count_before_duplicate_policy": 0,
+          "non_missing_count": 6,
+          "missing_fraction": 0.0,
+          "inferred_type": "numeric",
+          "numeric_count": 6,
+          "n": 6,
+          "mean": 3.1666666666666665,
+          "median": 3.5,
+          "minimum": 1.0,
+          "maximum": 5.0,
+          "sample_sd": 1.4719601443879744,
+          "q1": 2.25,
+          "q3": 4.0,
+          "iqr": 1.75,
+          "outlier_lower_fence": -0.375,
+          "outlier_upper_fence": 6.625,
+          "outlier_count": 0
+        },
+        {
+          "field": "group",
+          "unit": null,
+          "unit_status": "undocumented",
+          "raw_row_count": 6,
+          "analyzed_row_count": 6,
+          "missing_count": 0,
+          "missing_count_before_duplicate_policy": 0,
+          "non_missing_count": 6,
+          "missing_fraction": 0.0,
+          "inferred_type": "text",
+          "numeric_count": 0,
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "minimum": null,
+          "maximum": null,
+          "sample_sd": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "outlier_lower_fence": null,
+          "outlier_upper_fence": null,
+          "outlier_count": 0,
+          "unique_non_missing_count": 2
+        },
+        {
+          "field": "value",
+          "unit": "mm",
+          "unit_status": "documented",
+          "raw_row_count": 6,
+          "analyzed_row_count": 6,
+          "missing_count": 1,
+          "missing_count_before_duplicate_policy": 1,
+          "non_missing_count": 5,
+          "missing_fraction": 0.16666666666666666,
+          "inferred_type": "numeric",
+          "numeric_count": 5,
+          "n": 5,
+          "mean": 29.6,
+          "median": 13.5,
+          "minimum": 10.0,
+          "maximum": 100.0,
+          "sample_sd": 39.38495905799573,
+          "q1": 11.0,
+          "q3": 13.5,
+          "iqr": 2.5,
+          "outlier_lower_fence": 7.25,
+          "outlier_upper_fence": 17.25,
+          "outlier_count": 1
+        },
+        {
+          "field": "height",
+          "unit": null,
+          "unit_status": "undocumented",
+          "raw_row_count": 6,
+          "analyzed_row_count": 6,
+          "missing_count": 0,
+          "missing_count_before_duplicate_policy": 0,
+          "non_missing_count": 6,
+          "missing_fraction": 0.0,
+          "inferred_type": "numeric",
+          "numeric_count": 6,
+          "n": 6,
+          "mean": 111.83333333333333,
+          "median": 103.5,
+          "minimum": 99.0,
+          "maximum": 160.0,
+          "sample_sd": 23.726918608758844,
+          "q1": 100.5,
+          "q3": 105.0,
+          "iqr": 4.5,
+          "outlier_lower_fence": 93.75,
+          "outlier_upper_fence": 111.75,
+          "outlier_count": 1
+        }
+      ],
+      "cleaning": {
+        "dataset": "measurements",
+        "relation": "measurements.csv",
+        "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.csv",
+        "exact_duplicates": {
+          "group_count": 1,
+          "involved_row_count": 2,
+          "extra_rows": 1,
+          "policy": "retained",
+          "removed_row_count": 0,
+          "raw_row_count": 6,
+          "analyzed_row_count": 6
+        },
+        "missing_policy": "blank_in_cleaned_csv_and_excluded_from_numeric_stats_never_zero",
+        "outlier_policy": "flag_only_1.5_iqr_never_deleted",
+        "outlier_flag_count": 2
+      },
+      "encoding": "utf-8",
+      "delimiter": ","
+    },
+    {
+      "name": "measurements",
+      "relation": "measurements",
+      "kind": "sqlite",
+      "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.sqlite",
+      "schema": [
+        {
+          "name": "id",
+          "declared_type": "TEXT"
+        },
+        {
+          "name": "group",
+          "declared_type": "TEXT"
+        },
+        {
+          "name": "value",
+          "declared_type": "TEXT"
+        },
+        {
+          "name": "height",
+          "declared_type": "TEXT"
+        }
+      ],
+      "raw_row_count": 6,
+      "analyzed_row_count": 6,
+      "is_primary": false,
+      "cleaned_csv": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/cleaned_002_measurements.csv",
+      "fields": [
+        {
+          "field": "id",
+          "unit": null,
+          "unit_status": "undocumented",
+          "raw_row_count": 6,
+          "analyzed_row_count": 6,
+          "missing_count": 0,
+          "missing_count_before_duplicate_policy": 0,
+          "non_missing_count": 6,
+          "missing_fraction": 0.0,
+          "inferred_type": "numeric",
+          "numeric_count": 6,
+          "n": 6,
+          "mean": 3.1666666666666665,
+          "median": 3.5,
+          "minimum": 1.0,
+          "maximum": 5.0,
+          "sample_sd": 1.4719601443879744,
+          "q1": 2.25,
+          "q3": 4.0,
+          "iqr": 1.75,
+          "outlier_lower_fence": -0.375,
+          "outlier_upper_fence": 6.625,
+          "outlier_count": 0
+        },
+        {
+          "field": "group",
+          "unit": null,
+          "unit_status": "undocumented",
+          "raw_row_count": 6,
+          "analyzed_row_count": 6,
+          "missing_count": 0,
+          "missing_count_before_duplicate_policy": 0,
+          "non_missing_count": 6,
+          "missing_fraction": 0.0,
+          "inferred_type": "text",
+          "numeric_count": 0,
+          "n": 0,
+          "mean": null,
+          "median": null,
+          "minimum": null,
+          "maximum": null,
+          "sample_sd": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "outlier_lower_fence": null,
+          "outlier_upper_fence": null,
+          "outlier_count": 0,
+          "unique_non_missing_count": 2
+        },
+        {
+          "field": "value",
+          "unit": "mm",
+          "unit_status": "documented",
+          "raw_row_count": 6,
+          "analyzed_row_count": 6,
+          "missing_count": 1,
+          "missing_count_before_duplicate_policy": 1,
+          "non_missing_count": 5,
+          "missing_fraction": 0.16666666666666666,
+          "inferred_type": "numeric",
+          "numeric_count": 5,
+          "n": 5,
+          "mean": 29.6,
+          "median": 13.5,
+          "minimum": 10.0,
+          "maximum": 100.0,
+          "sample_sd": 39.38495905799573,
+          "q1": 11.0,
+          "q3": 13.5,
+          "iqr": 2.5,
+          "outlier_lower_fence": 7.25,
+          "outlier_upper_fence": 17.25,
+          "outlier_count": 1
+        },
+        {
+          "field": "height",
+          "unit": null,
+          "unit_status": "undocumented",
+          "raw_row_count": 6,
+          "analyzed_row_count": 6,
+          "missing_count": 0,
+          "missing_count_before_duplicate_policy": 0,
+          "non_missing_count": 6,
+          "missing_fraction": 0.0,
+          "inferred_type": "numeric",
+          "numeric_count": 6,
+          "n": 6,
+          "mean": 111.83333333333333,
+          "median": 103.5,
+          "minimum": 99.0,
+          "maximum": 160.0,
+          "sample_sd": 23.726918608758844,
+          "q1": 100.5,
+          "q3": 105.0,
+          "iqr": 4.5,
+          "outlier_lower_fence": 93.75,
+          "outlier_upper_fence": 111.75,
+          "outlier_count": 1
+        }
+      ],
+      "cleaning": {
+        "dataset": "measurements",
+        "relation": "measurements",
+        "source_path": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.sqlite",
+        "exact_duplicates": {
+          "group_count": 1,
+          "involved_row_count": 2,
+          "extra_rows": 1,
+          "policy": "retained",
+          "removed_row_count": 0,
+          "raw_row_count": 6,
+          "analyzed_row_count": 6
+        },
+        "missing_policy": "blank_in_cleaned_csv_and_excluded_from_numeric_stats_never_zero",
+        "outlier_policy": "flag_only_1.5_iqr_never_deleted",
+        "outlier_flag_count": 2
+      },
+      "encoding": null,
+      "delimiter": null
+    }
+  ],
+  "reconciliations": [
+    {
+      "csv": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.csv",
+      "sqlite": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/input/measurements.sqlite",
+      "sqlite_table": "measurements",
+      "dataset_basis": "identical_column_name_set",
+      "candidate_same_dataset": true,
+      "status": "match",
+      "csv_raw_rows": 6,
+      "sqlite_raw_rows": 6,
+      "shared_row_multiplicity": 6,
+      "csv_only_rows": 0,
+      "sqlite_only_rows": 0,
+      "normalization": "缺失标记统一；数值及数值 TEXT 以十进制规范值比较；行按多重集合比较，列按 CSV 列序对齐。",
+      "explanation": "规范化后行多重集合一致。"
+    }
+  ],
+  "artifacts": {
+    "primary_cleaned_csv": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/cleaned.csv",
+    "sources": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/sources.jsonl",
+    "quality": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/quality.jsonl",
+    "changes": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/changes.jsonl",
+    "report": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/report.md",
+    "visualization": "/private/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/brain/data-provenance-audit-weu12svm/success_case/success_output/quality.svg"
+  },
+  "task_context": {
+    "characters": 99,
+    "used_for_official_answers": false
+  },
+  "reproducibility": {
+    "python_version": "3.12.14",
+    "pipeline_sha256": "3e90bf51a3d4d991ac768b1d8cbe826d7b6c709892e666dba7a3321c7f3a7eae",
+    "random_seed": null,
+    "deterministic": true,
+    "invocation": "python3 /skills/weekly-skill/scripts/provenance_pipeline.py --input-dir /input --work-dir /app/work --output-dir /app/output"
+  }
+}
