@@ -1,0 +1,184 @@
+{
+  "case_id": "synthetic-evidence-001",
+  "catalog_path": "catalog.jsonl",
+  "change_records": [
+    {
+      "action": "verify_existing_library_object",
+      "library_path": "library/objects/fb/fbc91a4e9320440fb2ea4760d95ffc45cbe688b139c53476ab6e7cdb75381565.md",
+      "path": "admin/version_notes.md",
+      "sha256": "fbc91a4e9320440fb2ea4760d95ffc45cbe688b139c53476ab6e7cdb75381565",
+      "status": "verified",
+      "time": "2026-12-13T14:52:42.354377+00:00"
+    },
+    {
+      "action": "verify_existing_library_object",
+      "library_path": "library/objects/a9/a92200409bc84f16f9a12c091889037d401696439a8017e02e57402416c8ac6a.txt",
+      "path": "data/alias-renamed.txt",
+      "sha256": "a92200409bc84f16f9a12c091889037d401696439a8017e02e57402416c8ac6a",
+      "status": "verified",
+      "time": "2026-12-13T14:52:42.354514+00:00"
+    },
+    {
+      "action": "register_exact_alias",
+      "alias_of": "data/alias-renamed.txt",
+      "path": "data/sample_A.txt",
+      "status": "recorded",
+      "time": "2026-12-13T14:52:42.354517+00:00"
+    },
+    {
+      "action": "verify_existing_library_object",
+      "library_path": "library/objects/5c/5c502af5f4f4b7c89cb7467ae6984437ff57defb250d66d4b946db344d4f5b16.csv",
+      "path": "metadata/conflicts.csv",
+      "sha256": "5c502af5f4f4b7c89cb7467ae6984437ff57defb250d66d4b946db344d4f5b16",
+      "status": "verified",
+      "time": "2026-12-13T14:52:42.355058+00:00"
+    },
+    {
+      "action": "verify_existing_library_object",
+      "library_path": "library/objects/41/41820316237d19d4377bda1e3612439608ac834c00ccb6d06dcd9057520ce535.csv",
+      "path": "metadata/metadata.csv",
+      "sha256": "41820316237d19d4377bda1e3612439608ac834c00ccb6d06dcd9057520ce535",
+      "status": "verified",
+      "time": "2026-12-13T14:52:42.355121+00:00"
+    },
+    {
+      "action": "verify_existing_library_object",
+      "library_path": "library/objects/d6/d6b26310dc2457f1474d0a617102dc562d7dec9fd413c3febcbf2f38b1930c73.txt",
+      "path": "reports/study_v1.txt",
+      "sha256": "d6b26310dc2457f1474d0a617102dc562d7dec9fd413c3febcbf2f38b1930c73",
+      "status": "verified",
+      "time": "2026-12-13T14:52:42.355183+00:00"
+    },
+    {
+      "action": "verify_existing_library_object",
+      "library_path": "library/objects/e9/e9dfbeece743e53bc7aeafd26653d4447a374ab63a30b6b240653d8ce976a4e2.txt",
+      "path": "reports/study_v2.txt",
+      "sha256": "e9dfbeece743e53bc7aeafd26653d4447a374ab63a30b6b240653d8ce976a4e2",
+      "status": "verified",
+      "time": "2026-12-13T14:52:42.355241+00:00"
+    },
+    {
+      "action": "synthetic_qa_added",
+      "basis": "agent_updates.json",
+      "note": "答案仅转录并保留三个证据定位。"
+    }
+  ],
+  "contract_fields": {
+    "catalog_path": {
+      "artifact_path": "catalog.jsonl",
+      "contract_path": "catalog_path",
+      "value_origin": "derived_artifact_path"
+    },
+    "curator_note": {
+      "artifact_path": null,
+      "contract_path": "curator_note",
+      "value_origin": "agent_updates.contract_values"
+    },
+    "metadata_ledger_path": {
+      "artifact_path": "metadata_ledger.jsonl",
+      "contract_path": "metadata_ledger_path",
+      "value_origin": "derived_artifact_path"
+    },
+    "project_code": {
+      "artifact_path": null,
+      "contract_path": "project_code",
+      "value_origin": null
+    },
+    "relations_path": {
+      "artifact_path": "relations.json",
+      "contract_path": "relations_path",
+      "value_origin": "derived_artifact_path"
+    },
+    "search_answer": {
+      "artifact_path": null,
+      "contract_path": "search_answer",
+      "value_origin": "agent_updates.contract_values"
+    }
+  },
+  "curator_note": "合成示例：冲突字段未投票，project_code 保持未知。",
+  "failures_and_recovery": [
+    {
+      "issue_id": "ISS-0001",
+      "kind": "unresolved_metadata_conflict",
+      "locator": null,
+      "message": "Field 'project' on 'data/sample_A.txt' has 2 competing values; no voting or guessing was applied.",
+      "recovery": "A human must cite an authoritative source and update agent_updates.contract_values or the source metadata; all values remain in the ledger.",
+      "source_path": "data/sample_A.txt"
+    }
+  ],
+  "metadata_ledger_path": "metadata_ledger.jsonl",
+  "project_code": {
+    "reason": "no evidence-backed value was derived; supply agent_updates.contract_values or clarify this contract field",
+    "value": null
+  },
+  "relations_path": "relations.json",
+  "search_answer": {
+    "evidence_locators": [
+      "data/sample_A.txt#line=1",
+      "data/alias-renamed.txt#line=1",
+      "reports/study_v2.txt#line=2"
+    ],
+    "value": "Alpha signal 出现在 sample_A.txt、alias-renamed.txt 和 study_v2.txt。"
+  },
+  "sources": [
+    {
+      "role": "task_control",
+      "source_path": "case.json"
+    },
+    {
+      "role": "task_control",
+      "source_path": "task.md"
+    },
+    {
+      "content_id": "fbc91a4e9320440fb2ea4760d95ffc45cbe688b139c53476ab6e7cdb75381565",
+      "library_path": "library/objects/fb/fbc91a4e9320440fb2ea4760d95ffc45cbe688b139c53476ab6e7cdb75381565.md",
+      "role": "material",
+      "source_path": "admin/version_notes.md"
+    },
+    {
+      "content_id": "a92200409bc84f16f9a12c091889037d401696439a8017e02e57402416c8ac6a",
+      "library_path": "library/objects/a9/a92200409bc84f16f9a12c091889037d401696439a8017e02e57402416c8ac6a.txt",
+      "role": "material",
+      "source_path": "data/alias-renamed.txt"
+    },
+    {
+      "content_id": "a92200409bc84f16f9a12c091889037d401696439a8017e02e57402416c8ac6a",
+      "library_path": "library/objects/a9/a92200409bc84f16f9a12c091889037d401696439a8017e02e57402416c8ac6a.txt",
+      "role": "material",
+      "source_path": "data/sample_A.txt"
+    },
+    {
+      "content_id": "5c502af5f4f4b7c89cb7467ae6984437ff57defb250d66d4b946db344d4f5b16",
+      "library_path": "library/objects/5c/5c502af5f4f4b7c89cb7467ae6984437ff57defb250d66d4b946db344d4f5b16.csv",
+      "role": "material",
+      "source_path": "metadata/conflicts.csv"
+    },
+    {
+      "content_id": "41820316237d19d4377bda1e3612439608ac834c00ccb6d06dcd9057520ce535",
+      "library_path": "library/objects/41/41820316237d19d4377bda1e3612439608ac834c00ccb6d06dcd9057520ce535.csv",
+      "role": "material",
+      "source_path": "metadata/metadata.csv"
+    },
+    {
+      "content_id": "d6b26310dc2457f1474d0a617102dc562d7dec9fd413c3febcbf2f38b1930c73",
+      "library_path": "library/objects/d6/d6b26310dc2457f1474d0a617102dc562d7dec9fd413c3febcbf2f38b1930c73.txt",
+      "role": "material",
+      "source_path": "reports/study_v1.txt"
+    },
+    {
+      "content_id": "e9dfbeece743e53bc7aeafd26653d4447a374ab63a30b6b240653d8ce976a4e2",
+      "library_path": "library/objects/e9/e9dfbeece743e53bc7aeafd26653d4447a374ab63a30b6b240653d8ce976a4e2.txt",
+      "role": "material",
+      "source_path": "reports/study_v2.txt"
+    }
+  ],
+  "status": "partial",
+  "uncertainties": [
+    {
+      "field": "project_code",
+      "needed_action": "Human evidence-backed metadata or contract clarification required.",
+      "reason": "no evidence-backed value was derived; supply agent_updates.contract_values or clarify this contract field"
+    },
+    "project 字段存在 P-042 与 P-043 两个竞争值，需人工依据权威记录确认。"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "qa": [
+    {
+      "question": "找出 Alpha signal 出现在哪里？",
+      "answer": "Alpha signal 出现在 data/sample_A.txt、其同内容异名文件 data/alias-renamed.txt，以及 reports/study_v2.txt。",
+      "evidence_locators": [
+        "data/sample_A.txt#line=1",
+        "data/alias-renamed.txt#line=1",
+        "reports/study_v2.txt#line=2"
+      ]
+    }
+  ],
+  "contract_values": {
+    "search_answer": {
+      "value": "Alpha signal 出现在 sample_A.txt、alias-renamed.txt 和 study_v2.txt。",
+      "evidence_locators": [
+        "data/sample_A.txt#line=1",
+        "data/alias-renamed.txt#line=1",
+        "reports/study_v2.txt#line=2"
+      ]
+    },
+    "curator_note": "合成示例：冲突字段未投票，project_code 保持未知。"
+  },
+  "uncertainties": [
+    "project 字段存在 P-042 与 P-043 两个竞争值，需人工依据权威记录确认。"
+  ],
+  "change_records": [
+    {
+      "action": "synthetic_qa_added",
+      "basis": "agent_updates.json",
+      "note": "答案仅转录并保留三个证据定位。"
+    }
+  ]
+}
