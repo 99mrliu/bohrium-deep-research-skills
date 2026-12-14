@@ -1,0 +1,5 @@
+position,id,type,action,rows_in,rows_out,affected,dropped,cells_changed,details_json
+1,normalize_group,normalize,mutate,12,12,1,0,1,"{""non_string_counts"":{""group"":0}}"
+2,deduplicate_measurement,duplicates,drop,12,10,2,2,0,"{""duplicate_groups"":2,""keys"":[""sample_id"",""replicate""]}"
+3,drop_missing_value,missing,drop,10,8,2,2,0,"{""columns"":[""value""],""fit"":{},""missing_tokens"":[""NA"",""?""],""trim_for_matching"":false}"
+4,clip_declared_range,outliers,clip,8,8,2,0,2,"{""method"":""bounds"",""parameters"":{""value"":{""fit_rows"":8,""lower"":0.0,""upper"":100.0}}}"

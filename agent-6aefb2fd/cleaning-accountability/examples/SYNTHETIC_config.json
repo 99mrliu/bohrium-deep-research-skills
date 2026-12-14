@@ -1,0 +1,63 @@
+{
+  "input": {
+    "path": "SYNTHETIC_data.csv",
+    "format": "delimited",
+    "delimiter": ",",
+    "encoding": "utf-8-sig"
+  },
+  "missing_tokens": [
+    "NA",
+    "?"
+  ],
+  "trim_for_matching": false,
+  "rules": [
+    {
+      "id": "normalize_group",
+      "type": "normalize",
+      "columns": [
+        "group"
+      ],
+      "operations": [
+        "trim"
+      ],
+      "source": "SYNTHETIC_task.md data dictionary: group whitespace is entry noise",
+      "justification": "Remove only declared leading and trailing entry whitespace before duplicate comparison."
+    },
+    {
+      "id": "deduplicate_measurement",
+      "type": "duplicates",
+      "keys": [
+        "sample_id",
+        "replicate"
+      ],
+      "keep": "first",
+      "action": "drop",
+      "source": "SYNTHETIC_task.md rule 2 and declared composite measurement key",
+      "justification": "The toy dictionary declares later records with the same measurement key redundant."
+    },
+    {
+      "id": "drop_missing_value",
+      "type": "missing",
+      "columns": [
+        "value"
+      ],
+      "action": "drop",
+      "source": "SYNTHETIC_task.md rule 3 and declared NA/? missing tokens",
+      "justification": "The synthetic task explicitly excludes rows without a measurement value."
+    },
+    {
+      "id": "clip_declared_range",
+      "type": "outliers",
+      "method": "bounds",
+      "columns": [
+        "value"
+      ],
+      "min": 0,
+      "max": 100,
+      "action": "clip",
+      "on_non_numeric": "flag",
+      "source": "SYNTHETIC_task.md rule 4 and toy dictionary range 0-100 mg",
+      "justification": "Clip only for this reversible synthetic demonstration; this is not a default scientific treatment."
+    }
+  ]
+}

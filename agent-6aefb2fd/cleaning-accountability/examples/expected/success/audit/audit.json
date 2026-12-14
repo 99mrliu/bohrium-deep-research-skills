@@ -1,0 +1,149 @@
+{
+  "case_id": "SYNTHETIC-CLEANING-001",
+  "cell_changes": 3,
+  "dropped_rows": 4,
+  "input": {
+    "columns": [
+      "sample_id",
+      "group",
+      "replicate",
+      "value",
+      "unit",
+      "note"
+    ],
+    "details": {
+      "delimiter": ",",
+      "encoding": "utf-8-sig"
+    },
+    "format": "delimited",
+    "path": "SYNTHETIC_data.csv",
+    "rows": 12,
+    "sha256": "fab418e0ea6246bafbc3b01d51c36947bac8c3d157fa20b9c43178bcd51b319a",
+    "work_snapshot_name": "source_snapshot.csv"
+  },
+  "input_rows": 12,
+  "kept_rows": 8,
+  "output_hashes": {
+    "audit/cell_changes.csv": "6291784058a0feae72f17e9c5001e8e2852cbe8f028c63d41c7aaf9d756481b1",
+    "audit/row_fate.csv": "baad253eb2ae0dce53aae23ef6ab9c348d89abf0278f8b4e6a4bca3e19a0fb48",
+    "audit/row_states.jsonl": "9afe3f6b22a361107db5e793d4722139f98e123f1e2fa7b07fbbd61d7b314a00",
+    "audit/rule_summary.csv": "d3d7e8c58d6bfa61a1d06da762bb29af0c4e648c58b962e382a326d06fe25e5f",
+    "cleaned.csv": "01f33b3dbedee5370492568029d2e10f4c336c88ef74d4a8c4e9cfe3b76a1013",
+    "cleaning_impact.svg": "096d48b7341cf875ec763a80bd4cd77fe38790f0414496f7902444966297a328",
+    "statistics.json": "bca9091013b72a6f35de037712ddd02c57047433c3450d48dcfcea08eb294804"
+  },
+  "python_version": "3.12.14",
+  "resolved_config_sha256": "3f08372c78c858976ab82208e06feef9f9d83bbe714a336a071bd784154e4ef5",
+  "reversibility": {
+    "method": "typed final/drop-time states plus reverse-ordered old/new cell changes",
+    "restored_rows": 12,
+    "verified": true
+  },
+  "row_accounting": {
+    "all_rule_identities_hold": true,
+    "identity": "input_rows = kept_rows + dropped_rows",
+    "input_equals_kept_plus_dropped": true,
+    "per_rule_identity": "rows_out = rows_in - dropped; affected counts matched rows, not cells",
+    "rule_chain_holds": true
+  },
+  "rules": [
+    {
+      "action": "mutate",
+      "affected": 1,
+      "cells_changed": 1,
+      "details": {
+        "non_string_counts": {
+          "group": 0
+        }
+      },
+      "dropped": 0,
+      "id": "normalize_group",
+      "rows_in": 12,
+      "rows_out": 12,
+      "type": "normalize"
+    },
+    {
+      "action": "drop",
+      "affected": 2,
+      "cells_changed": 0,
+      "details": {
+        "duplicate_groups": 2,
+        "keys": [
+          "sample_id",
+          "replicate"
+        ]
+      },
+      "dropped": 2,
+      "id": "deduplicate_measurement",
+      "rows_in": 12,
+      "rows_out": 10,
+      "type": "duplicates"
+    },
+    {
+      "action": "drop",
+      "affected": 2,
+      "cells_changed": 0,
+      "details": {
+        "columns": [
+          "value"
+        ],
+        "fit": {},
+        "missing_tokens": [
+          "NA",
+          "?"
+        ],
+        "trim_for_matching": false
+      },
+      "dropped": 2,
+      "id": "drop_missing_value",
+      "rows_in": 10,
+      "rows_out": 8,
+      "type": "missing"
+    },
+    {
+      "action": "clip",
+      "affected": 2,
+      "cells_changed": 2,
+      "details": {
+        "method": "bounds",
+        "parameters": {
+          "value": {
+            "fit_rows": 8,
+            "lower": 0.0,
+            "upper": 100.0
+          }
+        }
+      },
+      "dropped": 0,
+      "id": "clip_declared_range",
+      "rows_in": 8,
+      "rows_out": 8,
+      "type": "outliers"
+    }
+  ],
+  "skill": "cleaning-accountability",
+  "sources": [
+    {
+      "path": "examples/SYNTHETIC_case.json",
+      "role": "case",
+      "sha256": "49cac2f5ef4e8711d7c0db6cb5fe4dfc3fd45b624d52f99bd005256b6cde8ac9"
+    },
+    {
+      "path": "examples/SYNTHETIC_task.md",
+      "role": "task",
+      "sha256": "29f29af4cb50b46b5436d4ad1604dc26334278a5be0537f190303908ca85de69"
+    },
+    {
+      "path": "examples/SYNTHETIC_data.csv",
+      "role": "input",
+      "sha256": "fab418e0ea6246bafbc3b01d51c36947bac8c3d157fa20b9c43178bcd51b319a"
+    },
+    {
+      "path": "examples/SYNTHETIC_config.json",
+      "role": "config",
+      "sha256": "d3371a06788c6e2b6ecb8a69d3270b88830f4f7a78a10c7a5d2dcfc747f912a6"
+    }
+  ],
+  "uncertainty": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,43 @@
+{
+  "case_id": "SYNTHETIC-BATTERY-001",
+  "synthetic": true,
+  "analysis": {
+    "data": "synthetic_battery.csv",
+    "group_column": "charge_protocol",
+    "value_column": "runtime_min",
+    "design": {
+      "structure": "between_subjects",
+      "independence": "unverified"
+    },
+    "test": "auto",
+    "alpha": 0.05,
+    "group_order": [
+      "pulse",
+      "standard",
+      "trickle"
+    ]
+  },
+  "figure": {
+    "title": "Toy sensor runtime by charging protocol (points, mean ±1 SD)",
+    "x_label": "Charging protocol (synthetic)",
+    "y_label": "Runtime (minutes, synthetic)"
+  },
+  "output_contract": {
+    "cleaned_data": "analysis_data.csv",
+    "exclusions": "excluded_rows.csv",
+    "statistics": "statistics.json",
+    "plot": "group_summary.png",
+    "plot_manifest": "figure_manifest.json",
+    "report": "report.md",
+    "quality": "quality.json",
+    "log": "run_log.json",
+    "result": "result.json",
+    "seal": "seal.json",
+    "required_checks": [
+      "statistical_assumptions_and_effects",
+      "figure_lineage",
+      "machine_backfilled_report",
+      "seal_and_verify"
+    ]
+  }
+}

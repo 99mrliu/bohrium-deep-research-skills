@@ -1,0 +1,112 @@
+{
+  "audit": "audit/audit.json",
+  "case_id": "SYNTHETIC-CLEANING-001",
+  "cell_changes": "audit/cell_changes.csv",
+  "change_records": [
+    {
+      "change": "Persisted an honest partial result before reading data.",
+      "stage": "initialization"
+    },
+    {
+      "change": "Recorded available ordered row fates and typed cell old/new values; see audit outputs.",
+      "stage": "cleaning"
+    },
+    {
+      "change": "Set status from actual artifact and output_contract coverage.",
+      "stage": "finalization"
+    }
+  ],
+  "cleaned_table": "cleaned.csv",
+  "cleaning_skill_version": "1.0.0",
+  "error": null,
+  "files": [
+    {
+      "path": "cleaned.csv",
+      "sha256": "01f33b3dbedee5370492568029d2e10f4c336c88ef74d4a8c4e9cfe3b76a1013"
+    },
+    {
+      "path": "statistics.json",
+      "sha256": "bca9091013b72a6f35de037712ddd02c57047433c3450d48dcfcea08eb294804"
+    },
+    {
+      "path": "cleaning_impact.svg",
+      "sha256": "096d48b7341cf875ec763a80bd4cd77fe38790f0414496f7902444966297a328"
+    },
+    {
+      "path": "audit/row_fate.csv",
+      "sha256": "baad253eb2ae0dce53aae23ef6ab9c348d89abf0278f8b4e6a4bca3e19a0fb48"
+    },
+    {
+      "path": "audit/cell_changes.csv",
+      "sha256": "6291784058a0feae72f17e9c5001e8e2852cbe8f028c63d41c7aaf9d756481b1"
+    },
+    {
+      "path": "audit/rule_summary.csv",
+      "sha256": "d3d7e8c58d6bfa61a1d06da762bb29af0c4e648c58b962e382a326d06fe25e5f"
+    },
+    {
+      "path": "audit/row_states.jsonl",
+      "sha256": "9afe3f6b22a361107db5e793d4722139f98e123f1e2fa7b07fbbd61d7b314a00"
+    },
+    {
+      "path": "audit/audit.json",
+      "sha256": "d29b4cba2c21273b90730743add82280be3b3bb6ac8f2b0a414c3e490243e835"
+    },
+    {
+      "path": "report.md",
+      "sha256": "90ad8bc62eb38f3ec0d09ebd565e2e3e33bbe546ca600e4d43ed30b6e09d1431"
+    }
+  ],
+  "output_contract": {
+    "audit": "audit JSON",
+    "cell_changes": "typed reversible cell changes",
+    "cleaned_table": "surviving rows",
+    "plot": "row accounting plot",
+    "report": "Markdown report",
+    "row_fate": "one record per input row",
+    "sources": "input evidence and hashes",
+    "statistics": "row and column statistics",
+    "status": "honest run status",
+    "uncertainty": "limitations"
+  },
+  "outputs": {
+    "audit/audit.json": "audit/audit.json",
+    "audit/cell_changes.csv": "audit/cell_changes.csv",
+    "audit/row_fate.csv": "audit/row_fate.csv",
+    "audit/row_states.jsonl": "audit/row_states.jsonl",
+    "audit/rule_summary.csv": "audit/rule_summary.csv",
+    "cleaned.csv": "cleaned.csv",
+    "cleaning_impact.svg": "cleaning_impact.svg",
+    "report.md": "report.md",
+    "statistics.json": "statistics.json"
+  },
+  "plot": "cleaning_impact.svg",
+  "report": "report.md",
+  "row_fate": "audit/row_fate.csv",
+  "sources": [
+    {
+      "path": "examples/SYNTHETIC_case.json",
+      "role": "case",
+      "sha256": "49cac2f5ef4e8711d7c0db6cb5fe4dfc3fd45b624d52f99bd005256b6cde8ac9"
+    },
+    {
+      "path": "examples/SYNTHETIC_task.md",
+      "role": "task",
+      "sha256": "29f29af4cb50b46b5436d4ad1604dc26334278a5be0537f190303908ca85de69"
+    },
+    {
+      "path": "examples/SYNTHETIC_data.csv",
+      "role": "input",
+      "sha256": "fab418e0ea6246bafbc3b01d51c36947bac8c3d157fa20b9c43178bcd51b319a"
+    },
+    {
+      "path": "examples/SYNTHETIC_config.json",
+      "role": "config",
+      "sha256": "d3371a06788c6e2b6ecb8a69d3270b88830f4f7a78a10c7a5d2dcfc747f912a6"
+    }
+  ],
+  "statistics": "statistics.json",
+  "status": "success",
+  "uncertainty": [],
+  "unpopulated_contract_fields": []
+}
