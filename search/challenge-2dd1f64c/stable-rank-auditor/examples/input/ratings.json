@@ -1,0 +1,71 @@
+{
+  "case_id": "synthetic-rank-demo-01",
+  "notice": "SYNTHETIC EXAMPLE ONLY: these are fabricated illustrative ratings, not human ground truth or official answers.",
+  "k": 1,
+  "k_source": "case.requested_top_k, copied exactly from this synthetic input",
+  "weights": {"question": 0.35, "population": 0.20, "method": 0.20, "outcome": 0.15, "reporting": 0.10},
+  "families": [
+    {
+      "family_id": "work-smartwatch-ppg",
+      "record_ids": ["R1", "R2"],
+      "canonical_record_id": "R1",
+      "relation": "same title, authors-inferred study and abstract in synthetic input; R1 is the journal version and R2 is explicitly marked preprint"
+    }
+  ],
+  "ratings": [
+    {
+      "record_id": "R1",
+      "relevance": "direct",
+      "evidence_role": "core_evidence",
+      "exclusion_reason": null,
+      "dimensions": {"question": 3, "population": 3, "method": 2, "outcome": 3, "reporting": 2},
+      "evidence": {"field": "abstract", "quote": "We prospectively evaluated a smartwatch photoplethysmography algorithm in adults aged 65 years or older."},
+      "rationale": "Direct prospective evaluation in the requested sensor, condition and age group; method dimension is conservative because this synthetic abstract does not describe recruitment in detail."
+    },
+    {
+      "record_id": "R2",
+      "relevance": "direct",
+      "evidence_role": "core_evidence",
+      "exclusion_reason": null,
+      "dimensions": {"question": 3, "population": 3, "method": 2, "outcome": 3, "reporting": 2},
+      "evidence": {"field": "abstract", "quote": "We prospectively evaluated a smartwatch photoplethysmography algorithm in adults aged 65 years or older."},
+      "rationale": "Same synthetic work as R1; remains visible but is not a second piece of independent evidence or a separate top-k slot."
+    },
+    {
+      "record_id": "R3",
+      "relevance": "indirect",
+      "evidence_role": "method_reference",
+      "exclusion_reason": null,
+      "dimensions": {"question": 3, "population": 1, "method": 3, "outcome": 1, "reporting": 3},
+      "evidence": {"field": "abstract", "quote": "We develop a motion-artefact filter for wrist photoplethysmography"},
+      "rationale": "Useful sensor-processing method, but explicitly not direct evidence for atrial fibrillation detection."
+    },
+    {
+      "record_id": "R4",
+      "relevance": "unclear",
+      "evidence_role": "unassigned",
+      "exclusion_reason": null,
+      "dimensions": {"question": 2, "population": 2, "method": 0, "outcome": 1, "reporting": 1},
+      "evidence": {"field": "abstract", "quote": "This short report does not specify the sensor modality, reference standard, or prospective analysis."},
+      "rationale": "Cannot infer PPG, atrial fibrillation ascertainment or prospective design from a generic wearable-sensor title."
+    },
+    {
+      "record_id": "R5",
+      "relevance": "none",
+      "evidence_role": "background",
+      "exclusion_reason": "Wrong sensing modality and clinical context for this question.",
+      "dimensions": {"question": 1, "population": 1, "method": 0, "outcome": 1, "reporting": 2},
+      "evidence": {"field": "abstract", "quote": "No photoplethysmography sensor was used."},
+      "rationale": "Rhythm-monitoring keyword overlap does not make an implantable ECG study a wearable PPG evaluation."
+    },
+    {
+      "record_id": "R6",
+      "relevance": "direct",
+      "evidence_role": "core_evidence",
+      "exclusion_reason": null,
+      "dimensions": {"question": 2, "population": 3, "method": 3, "outcome": 3, "reporting": 3},
+      "evidence": {"field": "abstract", "quote": "In a prospective diagnostic study, adults aged 65 years and older wore a PPG patch at home."},
+      "rationale": "Direct eligible evidence with a detailed diagnostic design; question score is lower only because the abstract uses the abbreviation PPG rather than the full sensor phrase in its opening sentence."
+    }
+  ]
+}

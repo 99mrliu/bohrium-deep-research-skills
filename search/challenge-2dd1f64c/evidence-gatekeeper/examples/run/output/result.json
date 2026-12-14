@@ -1,0 +1,1324 @@
+{
+  "case_id": "synthetic-gate-demo-01",
+  "criterion_set": {
+    "research_question_interpretation": "Original randomized evidence in adults with type 2 diabetes, with an SGLT2 inhibitor as the studied intervention and a cardiovascular outcome.",
+    "required_facets": [
+      "population",
+      "intervention",
+      "method",
+      "outcome"
+    ],
+    "facet_definitions": {
+      "population": "Adults with type 2 diabetes.",
+      "intervention": "An SGLT2 inhibitor.",
+      "method": "Original randomized allocation; mechanistic work is not direct trial evidence.",
+      "outcome": "A clinical cardiovascular outcome, not only a biomarker.",
+      "timeframe": "Not restricted by the question."
+    },
+    "exclusion_rules": [
+      "Exclude a required-population mismatch, a non-SGLT2 intervention, or evidence explicitly outside the requested original-trial scope."
+    ],
+    "scope_note": "No unstated year, language or publication-status restriction is added."
+  },
+  "screened_records": [
+    {
+      "record_id": "G1",
+      "label": "keep",
+      "relevance": "direct",
+      "confidence": 0.98,
+      "rationale": "All four required facets are explicitly satisfied.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Required adult type 2 diabetes population."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "empagliflozin or placebo",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "SGLT2 inhibitor and comparator."
+        },
+        "method": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "We randomly assigned",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Original randomized trial."
+        },
+        "outcome": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "cardiovascular death, myocardial infarction, or stroke",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Clinical cardiovascular composite."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      },
+      "decision_basis": "all_required_facets_match",
+      "required_facets_matched": 4,
+      "required_facets_total": 4,
+      "rank": 1,
+      "title": "Empagliflozin and cardiovascular events in adults with type 2 diabetes",
+      "metadata": {
+        "record_id": "G1",
+        "title": "Empagliflozin and cardiovascular events in adults with type 2 diabetes",
+        "abstract": "We randomly assigned adults with type 2 diabetes to empagliflozin or placebo. The prespecified primary outcome was a composite of cardiovascular death, myocardial infarction, or stroke.",
+        "authors": [
+          "Synthetic Author A"
+        ],
+        "year": 2022,
+        "doi": "10.0000/synthetic-g1"
+      },
+      "source": {
+        "candidate_path": "$.candidates",
+        "input_index": 0,
+        "source_record_id": "G1",
+        "record_id": "G1"
+      }
+    },
+    {
+      "record_id": "G3",
+      "label": "keep",
+      "relevance": "indirect",
+      "confidence": 0.92,
+      "rationale": "Indirect mechanistic background only; this label does not treat it as an eligible randomized outcome trial.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Biological samples come from the target population."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "exposure to an SGLT2 inhibitor",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Relevant exposure, but not a clinical trial intervention."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Mechanistic method is retained only as indirect background, not treated as randomized evidence."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No clinical cardiovascular outcome is used to claim direct relevance."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      },
+      "decision_basis": "scoped_indirect_relevance",
+      "required_facets_matched": 2,
+      "required_facets_total": 4,
+      "rank": 2,
+      "title": "Renal sodium glucose transport in type 2 diabetes",
+      "metadata": {
+        "record_id": "G3",
+        "title": "Renal sodium glucose transport in type 2 diabetes",
+        "abstract": "Using renal cells obtained from adults with type 2 diabetes, we measured sodium glucose transport after exposure to an SGLT2 inhibitor. No clinical outcomes were measured.",
+        "authors": [
+          "Synthetic Author C"
+        ],
+        "year": 2020,
+        "doi": "10.0000/synthetic-g3"
+      },
+      "source": {
+        "candidate_path": "$.candidates",
+        "input_index": 2,
+        "source_record_id": "G3",
+        "record_id": "G3"
+      }
+    },
+    {
+      "record_id": "G4",
+      "label": "pending",
+      "relevance": "unclear",
+      "confidence": 0.45,
+      "rationale": "Potentially eligible, but randomization and cardiovascular outcomes cannot be inferred from the drug and population.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "Adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Population matches."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "received dapagliflozin",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "SGLT2 inhibitor matches."
+        },
+        "method": {
+          "status": "unknown",
+          "evidence": null,
+          "note": "The abstract does not state randomization."
+        },
+        "outcome": {
+          "status": "unknown",
+          "evidence": null,
+          "note": "The abstract does not report the measured outcomes."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      },
+      "decision_basis": "insufficient_bibliographic_evidence",
+      "required_facets_matched": 2,
+      "required_facets_total": 4,
+      "rank": 3,
+      "title": "Dapagliflozin in type 2 diabetes: a conference abstract",
+      "metadata": {
+        "record_id": "G4",
+        "title": "Dapagliflozin in type 2 diabetes: a conference abstract",
+        "abstract": "Adults with type 2 diabetes received dapagliflozin in this ongoing study. Recruitment is continuing and the analysis plan is not reported in this abstract.",
+        "authors": [
+          "Synthetic Author D"
+        ],
+        "year": 2024,
+        "doi": "10.0000/synthetic-g4"
+      },
+      "source": {
+        "candidate_path": "$.candidates",
+        "input_index": 3,
+        "source_record_id": "G4",
+        "record_id": "G4"
+      }
+    },
+    {
+      "record_id": "G5",
+      "label": "exclude",
+      "relevance": "none",
+      "confidence": 0.99,
+      "rationale": "Keyword overlap in population and outcomes does not overcome the intervention mismatch.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "Adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Population matches."
+        },
+        "intervention": {
+          "status": "mismatch",
+          "evidence": {
+            "field": "abstract",
+            "quote": "a supervised exercise programme or usual care",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "No SGLT2 inhibitor is the studied intervention."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Intervention mismatch determines exclusion."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Intervention mismatch determines exclusion."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "triggered",
+        "rule": "non-SGLT2 intervention",
+        "evidence": {
+          "field": "abstract",
+          "quote": "a supervised exercise programme or usual care",
+          "locator": "exact substring of this record's abstract"
+        }
+      },
+      "decision_basis": "required_mismatch",
+      "required_facets_matched": 1,
+      "required_facets_total": 4,
+      "rank": 4,
+      "title": "Exercise and cardiovascular outcomes in type 2 diabetes",
+      "metadata": {
+        "record_id": "G5",
+        "title": "Exercise and cardiovascular outcomes in type 2 diabetes",
+        "abstract": "Adults with type 2 diabetes were randomly assigned to a supervised exercise programme or usual care, and cardiovascular hospitalization was recorded.",
+        "authors": [
+          "Synthetic Author E"
+        ],
+        "year": 2021,
+        "doi": "10.0000/synthetic-g5"
+      },
+      "source": {
+        "candidate_path": "$.candidates",
+        "input_index": 4,
+        "source_record_id": "G5",
+        "record_id": "G5"
+      }
+    },
+    {
+      "record_id": "G2",
+      "label": "exclude",
+      "relevance": "none",
+      "confidence": 0.99,
+      "rationale": "The study population is explicitly outside both required population conditions.",
+      "facets": {
+        "population": {
+          "status": "mismatch",
+          "evidence": {
+            "field": "abstract",
+            "quote": "children with type 1 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Both age and diabetes type differ."
+        },
+        "intervention": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Population mismatch already determines exclusion."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Not needed after population mismatch."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Not needed after population mismatch."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "triggered",
+        "rule": "required population mismatch",
+        "evidence": {
+          "field": "abstract",
+          "quote": "children with type 1 diabetes",
+          "locator": "exact substring of this record's abstract"
+        }
+      },
+      "decision_basis": "required_mismatch",
+      "required_facets_matched": 0,
+      "required_facets_total": 4,
+      "rank": 5,
+      "title": "SGLT2 inhibition in children with type 1 diabetes",
+      "metadata": {
+        "record_id": "G2",
+        "title": "SGLT2 inhibition in children with type 1 diabetes",
+        "abstract": "This pilot study enrolled children with type 1 diabetes and evaluated continuous glucose monitoring during SGLT2 inhibitor treatment.",
+        "authors": [
+          "Synthetic Author B"
+        ],
+        "year": 2023,
+        "doi": "10.0000/synthetic-g2"
+      },
+      "source": {
+        "candidate_path": "$.candidates",
+        "input_index": 1,
+        "source_record_id": "G2",
+        "record_id": "G2"
+      }
+    }
+  ],
+  "decision_ledger": [
+    {
+      "record_id": "G1",
+      "label": "keep",
+      "rationale": "All four required facets are explicitly satisfied.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Required adult type 2 diabetes population."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "empagliflozin or placebo",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "SGLT2 inhibitor and comparator."
+        },
+        "method": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "We randomly assigned",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Original randomized trial."
+        },
+        "outcome": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "cardiovascular death, myocardial infarction, or stroke",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Clinical cardiovascular composite."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      }
+    },
+    {
+      "record_id": "G3",
+      "label": "keep",
+      "rationale": "Indirect mechanistic background only; this label does not treat it as an eligible randomized outcome trial.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Biological samples come from the target population."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "exposure to an SGLT2 inhibitor",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Relevant exposure, but not a clinical trial intervention."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Mechanistic method is retained only as indirect background, not treated as randomized evidence."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No clinical cardiovascular outcome is used to claim direct relevance."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      }
+    },
+    {
+      "record_id": "G4",
+      "label": "pending",
+      "rationale": "Potentially eligible, but randomization and cardiovascular outcomes cannot be inferred from the drug and population.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "Adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Population matches."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "received dapagliflozin",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "SGLT2 inhibitor matches."
+        },
+        "method": {
+          "status": "unknown",
+          "evidence": null,
+          "note": "The abstract does not state randomization."
+        },
+        "outcome": {
+          "status": "unknown",
+          "evidence": null,
+          "note": "The abstract does not report the measured outcomes."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      }
+    },
+    {
+      "record_id": "G5",
+      "label": "exclude",
+      "rationale": "Keyword overlap in population and outcomes does not overcome the intervention mismatch.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "Adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Population matches."
+        },
+        "intervention": {
+          "status": "mismatch",
+          "evidence": {
+            "field": "abstract",
+            "quote": "a supervised exercise programme or usual care",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "No SGLT2 inhibitor is the studied intervention."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Intervention mismatch determines exclusion."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Intervention mismatch determines exclusion."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "triggered",
+        "rule": "non-SGLT2 intervention",
+        "evidence": {
+          "field": "abstract",
+          "quote": "a supervised exercise programme or usual care",
+          "locator": "exact substring of this record's abstract"
+        }
+      }
+    },
+    {
+      "record_id": "G2",
+      "label": "exclude",
+      "rationale": "The study population is explicitly outside both required population conditions.",
+      "facets": {
+        "population": {
+          "status": "mismatch",
+          "evidence": {
+            "field": "abstract",
+            "quote": "children with type 1 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Both age and diabetes type differ."
+        },
+        "intervention": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Population mismatch already determines exclusion."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Not needed after population mismatch."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Not needed after population mismatch."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "triggered",
+        "rule": "required population mismatch",
+        "evidence": {
+          "field": "abstract",
+          "quote": "children with type 1 diabetes",
+          "locator": "exact substring of this record's abstract"
+        }
+      }
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "record_id": "G1",
+      "label": "keep",
+      "relevance": "direct",
+      "decision_basis": "all_required_facets_match"
+    },
+    {
+      "rank": 2,
+      "record_id": "G3",
+      "label": "keep",
+      "relevance": "indirect",
+      "decision_basis": "scoped_indirect_relevance"
+    },
+    {
+      "rank": 3,
+      "record_id": "G4",
+      "label": "pending",
+      "relevance": "unclear",
+      "decision_basis": "insufficient_bibliographic_evidence"
+    },
+    {
+      "rank": 4,
+      "record_id": "G5",
+      "label": "exclude",
+      "relevance": "none",
+      "decision_basis": "required_mismatch"
+    },
+    {
+      "rank": 5,
+      "record_id": "G2",
+      "label": "exclude",
+      "relevance": "none",
+      "decision_basis": "required_mismatch"
+    }
+  ],
+  "review_queue": [
+    {
+      "record_id": "G4",
+      "reason": "insufficient_bibliographic_evidence",
+      "unknown_facets": [
+        "method",
+        "outcome"
+      ],
+      "exclusion_status": "clear"
+    }
+  ],
+  "source_register": [
+    {
+      "candidate_path": "$.candidates",
+      "input_index": 0,
+      "source_record_id": "G1",
+      "record_id": "G1"
+    },
+    {
+      "candidate_path": "$.candidates",
+      "input_index": 2,
+      "source_record_id": "G3",
+      "record_id": "G3"
+    },
+    {
+      "candidate_path": "$.candidates",
+      "input_index": 3,
+      "source_record_id": "G4",
+      "record_id": "G4"
+    },
+    {
+      "candidate_path": "$.candidates",
+      "input_index": 4,
+      "source_record_id": "G5",
+      "record_id": "G5"
+    },
+    {
+      "candidate_path": "$.candidates",
+      "input_index": 1,
+      "source_record_id": "G2",
+      "record_id": "G2"
+    }
+  ],
+  "query_record": [
+    {
+      "input_path": "$.queries",
+      "value": [
+        "type 2 diabetes SGLT2 randomized cardiovascular outcomes"
+      ]
+    }
+  ],
+  "summary": {
+    "total_records": 5,
+    "keep": 2,
+    "pending": 1,
+    "exclude": 2,
+    "text": "Computed 5 criterion-gated decisions: 2 keep, 1 pending, 2 exclude."
+  },
+  "status": {
+    "state": "complete",
+    "completed": [
+      "candidate coverage",
+      "criterion gates",
+      "deterministic ordering"
+    ],
+    "incomplete": [],
+    "limits": [
+      "Title/abstract screening cannot establish facts reported only in full text.",
+      "The candidate list is a finite supplied snapshot; no outside recall is claimed."
+    ]
+  },
+  "uncertainty": [
+    "Title/abstract screening cannot establish facts reported only in full text.",
+    "The candidate list is a finite supplied snapshot; no outside recall is claimed."
+  ],
+  "change_records": [],
+  "omission_notes": "Only the supplied finite snapshot was screened. Pending preserves records whose bibliographic evidence is insufficient; it does not mean irrelevant. No live search, global recall, full-text review, or human adjudication is claimed.",
+  "rejected_assessments": [],
+  "screening_results": [
+    {
+      "record_id": "G1",
+      "label": "keep",
+      "relevance": "direct",
+      "confidence": 0.98,
+      "rationale": "All four required facets are explicitly satisfied.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Required adult type 2 diabetes population."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "empagliflozin or placebo",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "SGLT2 inhibitor and comparator."
+        },
+        "method": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "We randomly assigned",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Original randomized trial."
+        },
+        "outcome": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "cardiovascular death, myocardial infarction, or stroke",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Clinical cardiovascular composite."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      },
+      "decision_basis": "all_required_facets_match",
+      "required_facets_matched": 4,
+      "required_facets_total": 4,
+      "rank": 1,
+      "title": "Empagliflozin and cardiovascular events in adults with type 2 diabetes",
+      "metadata": {
+        "record_id": "G1",
+        "title": "Empagliflozin and cardiovascular events in adults with type 2 diabetes",
+        "abstract": "We randomly assigned adults with type 2 diabetes to empagliflozin or placebo. The prespecified primary outcome was a composite of cardiovascular death, myocardial infarction, or stroke.",
+        "authors": [
+          "Synthetic Author A"
+        ],
+        "year": 2022,
+        "doi": "10.0000/synthetic-g1"
+      },
+      "source": {
+        "candidate_path": "$.candidates",
+        "input_index": 0,
+        "source_record_id": "G1",
+        "record_id": "G1"
+      }
+    },
+    {
+      "record_id": "G3",
+      "label": "keep",
+      "relevance": "indirect",
+      "confidence": 0.92,
+      "rationale": "Indirect mechanistic background only; this label does not treat it as an eligible randomized outcome trial.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Biological samples come from the target population."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "exposure to an SGLT2 inhibitor",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Relevant exposure, but not a clinical trial intervention."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Mechanistic method is retained only as indirect background, not treated as randomized evidence."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No clinical cardiovascular outcome is used to claim direct relevance."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      },
+      "decision_basis": "scoped_indirect_relevance",
+      "required_facets_matched": 2,
+      "required_facets_total": 4,
+      "rank": 2,
+      "title": "Renal sodium glucose transport in type 2 diabetes",
+      "metadata": {
+        "record_id": "G3",
+        "title": "Renal sodium glucose transport in type 2 diabetes",
+        "abstract": "Using renal cells obtained from adults with type 2 diabetes, we measured sodium glucose transport after exposure to an SGLT2 inhibitor. No clinical outcomes were measured.",
+        "authors": [
+          "Synthetic Author C"
+        ],
+        "year": 2020,
+        "doi": "10.0000/synthetic-g3"
+      },
+      "source": {
+        "candidate_path": "$.candidates",
+        "input_index": 2,
+        "source_record_id": "G3",
+        "record_id": "G3"
+      }
+    },
+    {
+      "record_id": "G4",
+      "label": "pending",
+      "relevance": "unclear",
+      "confidence": 0.45,
+      "rationale": "Potentially eligible, but randomization and cardiovascular outcomes cannot be inferred from the drug and population.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "Adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Population matches."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "received dapagliflozin",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "SGLT2 inhibitor matches."
+        },
+        "method": {
+          "status": "unknown",
+          "evidence": null,
+          "note": "The abstract does not state randomization."
+        },
+        "outcome": {
+          "status": "unknown",
+          "evidence": null,
+          "note": "The abstract does not report the measured outcomes."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      },
+      "decision_basis": "insufficient_bibliographic_evidence",
+      "required_facets_matched": 2,
+      "required_facets_total": 4,
+      "rank": 3,
+      "title": "Dapagliflozin in type 2 diabetes: a conference abstract",
+      "metadata": {
+        "record_id": "G4",
+        "title": "Dapagliflozin in type 2 diabetes: a conference abstract",
+        "abstract": "Adults with type 2 diabetes received dapagliflozin in this ongoing study. Recruitment is continuing and the analysis plan is not reported in this abstract.",
+        "authors": [
+          "Synthetic Author D"
+        ],
+        "year": 2024,
+        "doi": "10.0000/synthetic-g4"
+      },
+      "source": {
+        "candidate_path": "$.candidates",
+        "input_index": 3,
+        "source_record_id": "G4",
+        "record_id": "G4"
+      }
+    },
+    {
+      "record_id": "G5",
+      "label": "exclude",
+      "relevance": "none",
+      "confidence": 0.99,
+      "rationale": "Keyword overlap in population and outcomes does not overcome the intervention mismatch.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "Adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Population matches."
+        },
+        "intervention": {
+          "status": "mismatch",
+          "evidence": {
+            "field": "abstract",
+            "quote": "a supervised exercise programme or usual care",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "No SGLT2 inhibitor is the studied intervention."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Intervention mismatch determines exclusion."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Intervention mismatch determines exclusion."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "triggered",
+        "rule": "non-SGLT2 intervention",
+        "evidence": {
+          "field": "abstract",
+          "quote": "a supervised exercise programme or usual care",
+          "locator": "exact substring of this record's abstract"
+        }
+      },
+      "decision_basis": "required_mismatch",
+      "required_facets_matched": 1,
+      "required_facets_total": 4,
+      "rank": 4,
+      "title": "Exercise and cardiovascular outcomes in type 2 diabetes",
+      "metadata": {
+        "record_id": "G5",
+        "title": "Exercise and cardiovascular outcomes in type 2 diabetes",
+        "abstract": "Adults with type 2 diabetes were randomly assigned to a supervised exercise programme or usual care, and cardiovascular hospitalization was recorded.",
+        "authors": [
+          "Synthetic Author E"
+        ],
+        "year": 2021,
+        "doi": "10.0000/synthetic-g5"
+      },
+      "source": {
+        "candidate_path": "$.candidates",
+        "input_index": 4,
+        "source_record_id": "G5",
+        "record_id": "G5"
+      }
+    },
+    {
+      "record_id": "G2",
+      "label": "exclude",
+      "relevance": "none",
+      "confidence": 0.99,
+      "rationale": "The study population is explicitly outside both required population conditions.",
+      "facets": {
+        "population": {
+          "status": "mismatch",
+          "evidence": {
+            "field": "abstract",
+            "quote": "children with type 1 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Both age and diabetes type differ."
+        },
+        "intervention": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Population mismatch already determines exclusion."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Not needed after population mismatch."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Not needed after population mismatch."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "triggered",
+        "rule": "required population mismatch",
+        "evidence": {
+          "field": "abstract",
+          "quote": "children with type 1 diabetes",
+          "locator": "exact substring of this record's abstract"
+        }
+      },
+      "decision_basis": "required_mismatch",
+      "required_facets_matched": 0,
+      "required_facets_total": 4,
+      "rank": 5,
+      "title": "SGLT2 inhibition in children with type 1 diabetes",
+      "metadata": {
+        "record_id": "G2",
+        "title": "SGLT2 inhibition in children with type 1 diabetes",
+        "abstract": "This pilot study enrolled children with type 1 diabetes and evaluated continuous glucose monitoring during SGLT2 inhibitor treatment.",
+        "authors": [
+          "Synthetic Author B"
+        ],
+        "year": 2023,
+        "doi": "10.0000/synthetic-g2"
+      },
+      "source": {
+        "candidate_path": "$.candidates",
+        "input_index": 1,
+        "source_record_id": "G2",
+        "record_id": "G2"
+      }
+    }
+  ],
+  "evidence_records": [
+    {
+      "record_id": "G1",
+      "label": "keep",
+      "rationale": "All four required facets are explicitly satisfied.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Required adult type 2 diabetes population."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "empagliflozin or placebo",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "SGLT2 inhibitor and comparator."
+        },
+        "method": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "We randomly assigned",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Original randomized trial."
+        },
+        "outcome": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "cardiovascular death, myocardial infarction, or stroke",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Clinical cardiovascular composite."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      }
+    },
+    {
+      "record_id": "G3",
+      "label": "keep",
+      "rationale": "Indirect mechanistic background only; this label does not treat it as an eligible randomized outcome trial.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Biological samples come from the target population."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "exposure to an SGLT2 inhibitor",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Relevant exposure, but not a clinical trial intervention."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Mechanistic method is retained only as indirect background, not treated as randomized evidence."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No clinical cardiovascular outcome is used to claim direct relevance."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      }
+    },
+    {
+      "record_id": "G4",
+      "label": "pending",
+      "rationale": "Potentially eligible, but randomization and cardiovascular outcomes cannot be inferred from the drug and population.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "Adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Population matches."
+        },
+        "intervention": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "received dapagliflozin",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "SGLT2 inhibitor matches."
+        },
+        "method": {
+          "status": "unknown",
+          "evidence": null,
+          "note": "The abstract does not state randomization."
+        },
+        "outcome": {
+          "status": "unknown",
+          "evidence": null,
+          "note": "The abstract does not report the measured outcomes."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "clear",
+        "rule": null,
+        "evidence": null
+      }
+    },
+    {
+      "record_id": "G5",
+      "label": "exclude",
+      "rationale": "Keyword overlap in population and outcomes does not overcome the intervention mismatch.",
+      "facets": {
+        "population": {
+          "status": "match",
+          "evidence": {
+            "field": "abstract",
+            "quote": "Adults with type 2 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Population matches."
+        },
+        "intervention": {
+          "status": "mismatch",
+          "evidence": {
+            "field": "abstract",
+            "quote": "a supervised exercise programme or usual care",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "No SGLT2 inhibitor is the studied intervention."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Intervention mismatch determines exclusion."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Intervention mismatch determines exclusion."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "triggered",
+        "rule": "non-SGLT2 intervention",
+        "evidence": {
+          "field": "abstract",
+          "quote": "a supervised exercise programme or usual care",
+          "locator": "exact substring of this record's abstract"
+        }
+      }
+    },
+    {
+      "record_id": "G2",
+      "label": "exclude",
+      "rationale": "The study population is explicitly outside both required population conditions.",
+      "facets": {
+        "population": {
+          "status": "mismatch",
+          "evidence": {
+            "field": "abstract",
+            "quote": "children with type 1 diabetes",
+            "locator": "exact substring of this record's abstract"
+          },
+          "note": "Both age and diabetes type differ."
+        },
+        "intervention": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Population mismatch already determines exclusion."
+        },
+        "method": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Not needed after population mismatch."
+        },
+        "outcome": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "Not needed after population mismatch."
+        },
+        "timeframe": {
+          "status": "not_applicable",
+          "evidence": null,
+          "note": "No question restriction."
+        }
+      },
+      "exclusion": {
+        "status": "triggered",
+        "rule": "required population mismatch",
+        "evidence": {
+          "field": "abstract",
+          "quote": "children with type 1 diabetes",
+          "locator": "exact substring of this record's abstract"
+        }
+      }
+    }
+  ]
+}
