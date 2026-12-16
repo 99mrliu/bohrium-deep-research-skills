@@ -1,0 +1,44 @@
+{
+  "case_id": "synthetic-formula-source-forensics",
+  "synthetic": true,
+  "artifacts": [
+    {
+      "path": "artifacts/publisher-source.xml",
+      "media_type": "application/xml",
+      "note": "SYNTHETIC publisher XML fixture"
+    },
+    {
+      "path": "artifacts/source-formulas.xml",
+      "media_type": "application/xml",
+      "note": "SYNTHETIC derived subset with one deliberate omission"
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "answer",
+      "formula_catalog",
+      "variable_definitions",
+      "formula_explanations",
+      "sources",
+      "uncertainties",
+      "change_records"
+    ],
+    "status_enum": [
+      "success",
+      "partial",
+      "insufficient_evidence",
+      "failed"
+    ],
+    "properties": {
+      "answer": {"type": "string"},
+      "formula_catalog": {"type": "string"},
+      "variable_definitions": {"type": "array"},
+      "formula_explanations": {"type": "array"},
+      "sources": {"type": "array"},
+      "uncertainties": {"type": "array"},
+      "change_records": {"type": "array"}
+    }
+  }
+}

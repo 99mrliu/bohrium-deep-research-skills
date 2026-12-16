@@ -1,0 +1,124 @@
+{
+  "case_id": "synthetic-formula-source-forensics",
+  "synthetic": true,
+  "status": "success",
+  "variable_definitions": [
+    {
+      "symbol": "E",
+      "definition": "Synthetic total energy for state k",
+      "unit": "J",
+      "range": "not_reported",
+      "origin": "source_explicit",
+      "evidence_text": "E_k is the synthetic total energy for state k in J",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "document_xpath": "/article[1]/body[1]/sec[1]/p[1]", "page": "1", "paragraph": "1"}
+    },
+    {
+      "symbol": "k",
+      "definition": "Synthetic positive integer state index",
+      "unit": "1",
+      "range": "positive integer; upper bound not_reported",
+      "origin": "source_explicit",
+      "evidence_text": "k is a positive integer state index",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "document_xpath": "/article[1]/body[1]/sec[1]/p[1]", "page": "1", "paragraph": "1"}
+    },
+    {
+      "symbol": "m",
+      "definition": "Synthetic rest mass for state k",
+      "unit": "kg",
+      "range": "m_k > 0",
+      "origin": "source_explicit",
+      "evidence_text": "m_k is the synthetic rest mass for state k in kg with m_k > 0",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "document_xpath": "/article[1]/body[1]/sec[1]/p[1]", "page": "1", "paragraph": "1"}
+    },
+    {
+      "symbol": "c",
+      "definition": "Synthetic speed parameter; no physical identification beyond the fixture is claimed",
+      "unit": "m s^-1",
+      "range": "c > 0",
+      "origin": "source_explicit",
+      "evidence_text": "c is a synthetic speed parameter in m s^-1 with c > 0",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "document_xpath": "/article[1]/body[1]/sec[1]/p[1]", "page": "1", "paragraph": "1"}
+    },
+    {
+      "symbol": "β",
+      "definition": "Synthetic dimensionless ratio for state k",
+      "unit": "1",
+      "range": "0 <= beta_k < 1",
+      "origin": "source_explicit",
+      "evidence_text": "beta_k is a synthetic dimensionless ratio with 0 <= beta_k < 1",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "document_xpath": "/article[1]/body[1]/sec[1]/p[1]", "page": "1", "paragraph": "1"}
+    },
+    {
+      "symbol": "Q",
+      "definition": "Synthetic auxiliary root quantity",
+      "unit": "not_reported",
+      "range": "not_reported",
+      "origin": "source_explicit",
+      "evidence_text": "Q_i is a synthetic auxiliary root quantity",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "document_xpath": "/article[1]/body[1]/sec[1]/p[2]", "page": "1", "paragraph": "2"}
+    },
+    {
+      "symbol": "i",
+      "definition": "Synthetic positive integer state index",
+      "unit": "1",
+      "range": "positive integer; upper bound not_reported",
+      "origin": "source_explicit",
+      "evidence_text": "i is a positive integer state index",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "document_xpath": "/article[1]/body[1]/sec[1]/p[2]", "page": "1", "paragraph": "2"}
+    },
+    {
+      "symbol": "x",
+      "definition": "Synthetic real input for state i",
+      "unit": "not_reported",
+      "range": "real; x_i^2 + lambda >= 0",
+      "origin": "source_explicit",
+      "evidence_text": "x_i is a synthetic real input; lambda is a synthetic non-negative shift with lambda >= 0; the real-root condition is x_i^2 + lambda >= 0.",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "document_xpath": "/article[1]/body[1]/sec[1]/p[2]", "page": "1", "paragraph": "2"}
+    },
+    {
+      "symbol": "λ",
+      "definition": "Synthetic non-negative shift",
+      "unit": "not_reported",
+      "range": "lambda >= 0",
+      "origin": "source_explicit",
+      "evidence_text": "lambda is a synthetic non-negative shift with lambda >= 0",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "document_xpath": "/article[1]/body[1]/sec[1]/p[2]", "page": "1", "paragraph": "2"}
+    },
+    {
+      "symbol": "δ",
+      "definition": "not_reported",
+      "unit": "not_reported",
+      "range": "not_reported",
+      "origin": "not_reported",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "source_id": "eq-residual", "xpath": "/article[1]/body[1]/disp-formula[2]/math[1]", "locator_type": "formula_occurrence_not_a_definition"}
+    }
+  ],
+  "formula_explanations": [
+    {
+      "source_id": "eq-energy",
+      "explanation": "SYNTHETIC equation (1) equates E_k squared to a fraction: m_k squared invisibly multiplied by c to the fourth, divided by the square root of 1 minus beta_k squared. The stated beta range makes the radicand positive; no further physical interpretation is added.",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "source_id": "eq-energy", "xpath": "/article[1]/body[1]/disp-formula[1]/math[1]", "page": "1"}
+    },
+    {
+      "source_id": "eq-residual",
+      "explanation": "SYNTHETIC equation (2) defines Q_i as the square root of x_i squared plus lambda, followed by addition of delta. Delta has no supplied definition, unit, or range; the real-root condition applies only to the radicand.",
+      "source_locator": {"artifact_path": "artifacts/publisher-source.xml", "source_id": "eq-residual", "xpath": "/article[1]/body[1]/disp-formula[2]/math[1]", "page": "1"}
+    }
+  ],
+  "derivations": [],
+  "recomputation": {
+    "status": "not_applicable",
+    "reason": "The synthetic task requests structure and provenance, not numerical recomputation; no numeric variable values are supplied. Unknowns were not replaced by zero."
+  },
+  "uncertainties": [
+    "SYNTHETIC delta is intentionally not_reported; its occurrence in equation (2) is not a definition.",
+    "The omitted eq-energy entry is an observed derived-subset completeness defect, not a missing publisher formula.",
+    "No visual rendering, OCR confirmation, SI numerical audit, or derivation reconstruction was performed."
+  ],
+  "contract_payload": {
+    "answer": "SYNTHETIC: two publisher formulas were structurally cataloged. source-formulas.xml deliberately omits source ID eq-energy; eq-residual matches by source ID and structure hash. No orphan, duplicate group, or same-ID structure mismatch was found. Delta is not_reported."
+  },
+  "change_records": [
+    {"stage": "agent_analysis", "change": "authored_synthetic_definitions_and_formula_explanations", "detail": "Definitions cite paragraph 1 or 2; delta remains not_reported with only a formula-occurrence locator."}
+  ]
+}

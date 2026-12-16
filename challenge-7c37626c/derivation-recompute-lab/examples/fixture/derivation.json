@@ -1,0 +1,129 @@
+{
+  "case_id": "SYNTHETIC-7c37626c-MM",
+  "synthetic": true,
+  "variables": [
+    {
+      "name": "V",
+      "definition": "fictional limiting rate",
+      "unit": "synthetic-rate",
+      "range": "V > 0",
+      "origin": "explicit",
+      "source": {"formula_id": "F1", "page": "1", "section": "SYNTHETIC model"}
+    },
+    {
+      "name": "K",
+      "definition": "fictional positive constant",
+      "unit": "synthetic-concentration",
+      "range": "K > 0",
+      "origin": "explicit",
+      "source": {"formula_id": "F1", "page": "1", "section": "SYNTHETIC model"}
+    },
+    {
+      "name": "S",
+      "definition": "fictional substrate variable",
+      "unit": "synthetic-concentration",
+      "range": "S >= 0",
+      "origin": "explicit",
+      "source": {"formula_id": "F1", "page": "1", "section": "SYNTHETIC model"}
+    },
+    {
+      "name": "v",
+      "definition": "fictional corresponding rate",
+      "unit": "synthetic-rate",
+      "range": "v > 0",
+      "origin": "explicit",
+      "source": {"formula_id": "F1", "page": "1", "section": "SYNTHETIC model"}
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "statement": "K+S != 0",
+      "kind": "explicit",
+      "source": {"formula_id": "F1", "page": "1", "section": "SYNTHETIC model"}
+    },
+    {
+      "id": "A2",
+      "statement": "S >> K",
+      "kind": "inferred",
+      "source": {"formula_id": "F1", "page": "1", "section": "Agent-selected approximation regime"}
+    }
+  ],
+  "samples": [
+    {
+      "name": "synthetic-base",
+      "values": {"V": "2", "K": "3", "S": "1", "v": "1/2"}
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "operation": "given",
+      "expression": "v - V*S/(K+S)",
+      "depends_on": [],
+      "guards": ["A1"],
+      "source": {"formula_id": "F1", "page": "1", "section": "SYNTHETIC model"}
+    },
+    {
+      "id": "s2",
+      "operation": "multiply_nonzero",
+      "expression": "v*(K+S) - V*S",
+      "factor": "K+S",
+      "depends_on": ["s1"],
+      "guards": ["A1"],
+      "source": {"formula_id": "F1", "page": "1", "section": "multiply both sides of the zero-form"}
+    },
+    {
+      "id": "s3",
+      "operation": "expand",
+      "expression": "v*K + v*S - V*S",
+      "depends_on": ["s2"],
+      "guards": [],
+      "source": {"formula_id": "F1", "page": "1", "section": "exact expansion"}
+    },
+    {
+      "id": "s4",
+      "operation": "substitute",
+      "expression": "1/2*3 + 1/2*1 - 2*1",
+      "substitutions": {"V": "2", "K": "3", "S": "1", "v": "1/2"},
+      "depends_on": ["s3"],
+      "guards": [],
+      "source": {"formula_id": "F1", "page": "1", "section": "synthetic numeric substitution"}
+    },
+    {
+      "id": "approx_high_S",
+      "operation": "approximation",
+      "expression": "v - V",
+      "depends_on": ["s1"],
+      "guards": ["A2"],
+      "tolerance": "0.01",
+      "samples": [
+        {
+          "name": "synthetic-high-S",
+          "values": {"V": "2", "K": "3", "S": "1000", "v": "2000/1003"}
+        }
+      ],
+      "source": {"formula_id": "F1", "page": "1", "section": "NUMERIC WITNESS ONLY: high-S approximation"}
+    },
+    {
+      "id": "limit_S_0",
+      "operation": "limit",
+      "expression": "v",
+      "variable": "S",
+      "to": "0",
+      "direction": "right",
+      "tolerance": "0.000001",
+      "depends_on": ["s1"],
+      "guards": [],
+      "source": {"formula_id": "F1", "page": "1", "section": "NUMERIC WITNESS ONLY: finite right limit"}
+    },
+    {
+      "id": "bad_rewrite",
+      "operation": "expand",
+      "expression": "v*K + v*S + V*S",
+      "depends_on": ["s3"],
+      "guards": [],
+      "source": {"formula_id": "F1", "page": "1", "section": "DELIBERATE SYNTHETIC ERROR"}
+    }
+  ]
+}
