@@ -33,4 +33,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B tests/test_negative.py
 - 另用临时生成的两页真实 PDF 调用本机 Poppler `pdftotext 25.01.0` 做 smoke test：精确保留含斜杠/冒号的 source_document_id，识别 2 页、生成 4 个页内块锚点，重复运行锚点完全一致；临时 PDF 未留在提交包。
 - 已目检生成的比较矩阵、来源审计、evidence ledger 和 result；case_id、来源 SHA256、段落锚点、不确定性和六维结果可见。
 
-未进行官方模型效果比较，未访问或提交 GitHub/平台，未声称 URL 已公开可访问。真实扫描 PDF 的 OCR 与复杂图表语义仍依赖运行时平台工具和 Agent；无法恢复时必须保留 partial。
+未进行官方模型效果比较，平台分数不在本说明中预填。真实扫描 PDF 的 OCR 与复杂图表语义仍依赖运行时平台工具和 Agent；无法恢复时必须保留 partial。
