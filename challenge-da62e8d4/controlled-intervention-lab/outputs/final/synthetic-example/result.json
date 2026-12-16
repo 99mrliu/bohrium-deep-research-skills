@@ -1,0 +1,340 @@
+{
+  "baseline_comparison": [
+    {
+      "all_within_pairwise_tolerance": true,
+      "candidates": {
+        "bisection": 0.7390851332151607,
+        "newton": 0.7390851332151607
+      },
+      "metric": "root",
+      "range": 0.0,
+      "range_bound_using_extreme_pair": 1e-10
+    },
+    {
+      "all_within_pairwise_tolerance": true,
+      "candidates": {
+        "bisection": 0.0,
+        "newton": 0.0
+      },
+      "metric": "residual",
+      "range": 0.0,
+      "range_bound_using_extreme_pair": 1e-12
+    }
+  ],
+  "case_id": "synthetic-intervention-root-001",
+  "change_records": [
+    {
+      "action": "baseline_and_preregistered_intervention_attempts_completed",
+      "value": true
+    },
+    {
+      "action": "controller_modified_candidate_or_input_sources",
+      "value": false
+    },
+    {
+      "action": "generated",
+      "paths": [
+        "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/outputs/final/synthetic-example/intervention_report.json",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/outputs/final/synthetic-example/intervention_report.md",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/outputs/final/synthetic-example/result.json"
+      ]
+    }
+  ],
+  "difference_attribution": {
+    "interpretation_limit": "Any detected method-specific iteration effect supports sensitivity only within this fixture. Cross-method implementation differences remain uncontrolled, and any OMP result applies only to these stdlib candidates.",
+    "note": "Single-factor associations are reported per run; uncontrolled implementation differences and stochastic uncertainty may remain.",
+    "observed_design": "The iteration intervention changes one CLI value; the thread intervention changes one environment variable. Every contrast uses the same candidate's baseline.",
+    "status": "case_review_required",
+    "unresolved": "No original raw data, author repository, original runtime, random variability estimate, or author logs are available."
+  },
+  "experiment_plan_sha256": "5028d91d4007c706e372667b0bb65aed78ec303a64990419395ca3bfa30b9e0b",
+  "experiment_scope": "candidate-specific baseline contrasts under explicit one-factor argv/environment/input interventions; no universal causal or mathematical correctness claim",
+  "intervention_effects": [
+    {
+      "candidate_id": "bisection",
+      "effects": [
+        {
+          "absolute_delta": 0.0011492417848393277,
+          "baseline_value": 0.7390851332151607,
+          "delta": 0.0011492417848393277,
+          "effect_bound": 1e-10,
+          "factor_type": "argv_overrides",
+          "interpretation": "Observed contrast under one argv_overrides change in this run; neither detection nor nondetection is a general causal identification.",
+          "intervention_value": 0.740234375,
+          "metric": "root",
+          "status": "effect_detected"
+        },
+        {
+          "absolute_delta": 0.001923872780897673,
+          "baseline_value": 0.0,
+          "delta": -0.001923872780897673,
+          "effect_bound": 1e-12,
+          "factor_type": "argv_overrides",
+          "interpretation": "Observed contrast under one argv_overrides change in this run; neither detection nor nondetection is a general causal identification.",
+          "intervention_value": -0.001923872780897673,
+          "metric": "residual",
+          "status": "effect_detected"
+        }
+      ],
+      "intervention_id": "iteration_budget_8"
+    },
+    {
+      "candidate_id": "bisection",
+      "effects": [
+        {
+          "absolute_delta": 0.0,
+          "baseline_value": 0.7390851332151607,
+          "delta": 0.0,
+          "effect_bound": 1e-10,
+          "factor_type": "environment",
+          "interpretation": "Observed contrast under one environment change in this run; neither detection nor nondetection is a general causal identification.",
+          "intervention_value": 0.7390851332151607,
+          "metric": "root",
+          "status": "no_effect_detected"
+        },
+        {
+          "absolute_delta": 0.0,
+          "baseline_value": 0.0,
+          "delta": 0.0,
+          "effect_bound": 1e-12,
+          "factor_type": "environment",
+          "interpretation": "Observed contrast under one environment change in this run; neither detection nor nondetection is a general causal identification.",
+          "intervention_value": 0.0,
+          "metric": "residual",
+          "status": "no_effect_detected"
+        }
+      ],
+      "intervention_id": "omp_threads_2"
+    },
+    {
+      "candidate_id": "newton",
+      "effects": [
+        {
+          "absolute_delta": 0.0,
+          "baseline_value": 0.7390851332151607,
+          "delta": 0.0,
+          "effect_bound": 1e-10,
+          "factor_type": "argv_overrides",
+          "interpretation": "Observed contrast under one argv_overrides change in this run; neither detection nor nondetection is a general causal identification.",
+          "intervention_value": 0.7390851332151607,
+          "metric": "root",
+          "status": "no_effect_detected"
+        },
+        {
+          "absolute_delta": 0.0,
+          "baseline_value": 0.0,
+          "delta": 0.0,
+          "effect_bound": 1e-12,
+          "factor_type": "argv_overrides",
+          "interpretation": "Observed contrast under one argv_overrides change in this run; neither detection nor nondetection is a general causal identification.",
+          "intervention_value": 0.0,
+          "metric": "residual",
+          "status": "no_effect_detected"
+        }
+      ],
+      "intervention_id": "iteration_budget_8"
+    },
+    {
+      "candidate_id": "newton",
+      "effects": [
+        {
+          "absolute_delta": 0.0,
+          "baseline_value": 0.7390851332151607,
+          "delta": 0.0,
+          "effect_bound": 1e-10,
+          "factor_type": "environment",
+          "interpretation": "Observed contrast under one environment change in this run; neither detection nor nondetection is a general causal identification.",
+          "intervention_value": 0.7390851332151607,
+          "metric": "root",
+          "status": "no_effect_detected"
+        },
+        {
+          "absolute_delta": 0.0,
+          "baseline_value": 0.0,
+          "delta": 0.0,
+          "effect_bound": 1e-12,
+          "factor_type": "environment",
+          "interpretation": "Observed contrast under one environment change in this run; neither detection nor nondetection is a general causal identification.",
+          "intervention_value": 0.0,
+          "metric": "residual",
+          "status": "no_effect_detected"
+        }
+      ],
+      "intervention_id": "omp_threads_2"
+    }
+  ],
+  "intervention_report_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/outputs/final/synthetic-example/intervention_report.json",
+  "metric_comparison": [
+    {
+      "baseline": [
+        {
+          "absolute_error": 1.5160650512768825e-11,
+          "actual_value": 0.7390851332151607,
+          "bound": 1e-06,
+          "locator": "Target table, row fixed-point",
+          "metric": "root",
+          "paper_value": 0.7390851332,
+          "source": "synthetic_note",
+          "status": "matched",
+          "tolerance": {
+            "abs": 1e-06,
+            "rel": 0.0
+          }
+        }
+      ],
+      "candidate_id": "bisection",
+      "interventions": [
+        {
+          "comparisons": [
+            {
+              "absolute_error": 0.0011492417999999782,
+              "actual_value": 0.740234375,
+              "bound": 1e-06,
+              "locator": "Target table, row fixed-point",
+              "metric": "root",
+              "paper_value": 0.7390851332,
+              "source": "synthetic_note",
+              "status": "mismatched",
+              "tolerance": {
+                "abs": 1e-06,
+                "rel": 0.0
+              }
+            }
+          ],
+          "id": "iteration_budget_8"
+        },
+        {
+          "comparisons": [
+            {
+              "absolute_error": 1.5160650512768825e-11,
+              "actual_value": 0.7390851332151607,
+              "bound": 1e-06,
+              "locator": "Target table, row fixed-point",
+              "metric": "root",
+              "paper_value": 0.7390851332,
+              "source": "synthetic_note",
+              "status": "matched",
+              "tolerance": {
+                "abs": 1e-06,
+                "rel": 0.0
+              }
+            }
+          ],
+          "id": "omp_threads_2"
+        }
+      ]
+    },
+    {
+      "baseline": [
+        {
+          "absolute_error": 1.5160650512768825e-11,
+          "actual_value": 0.7390851332151607,
+          "bound": 1e-06,
+          "locator": "Target table, row fixed-point",
+          "metric": "root",
+          "paper_value": 0.7390851332,
+          "source": "synthetic_note",
+          "status": "matched",
+          "tolerance": {
+            "abs": 1e-06,
+            "rel": 0.0
+          }
+        }
+      ],
+      "candidate_id": "newton",
+      "interventions": [
+        {
+          "comparisons": [
+            {
+              "absolute_error": 1.5160650512768825e-11,
+              "actual_value": 0.7390851332151607,
+              "bound": 1e-06,
+              "locator": "Target table, row fixed-point",
+              "metric": "root",
+              "paper_value": 0.7390851332,
+              "source": "synthetic_note",
+              "status": "matched",
+              "tolerance": {
+                "abs": 1e-06,
+                "rel": 0.0
+              }
+            }
+          ],
+          "id": "iteration_budget_8"
+        },
+        {
+          "comparisons": [
+            {
+              "absolute_error": 1.5160650512768825e-11,
+              "actual_value": 0.7390851332151607,
+              "bound": 1e-06,
+              "locator": "Target table, row fixed-point",
+              "metric": "root",
+              "paper_value": 0.7390851332,
+              "source": "synthetic_note",
+              "status": "matched",
+              "tolerance": {
+                "abs": 1e-06,
+                "rel": 0.0
+              }
+            }
+          ],
+          "id": "omp_threads_2"
+        }
+      ]
+    }
+  ],
+  "reproduction_summary": {
+    "classification": "partial",
+    "completion_status": "complete",
+    "statement": "The experiment compares bisection and Newton baselines with two preregistered one-factor interventions. It is synthetic and does not reproduce an original author run."
+  },
+  "sources": [
+    {
+      "bytes": 499,
+      "loaded": true,
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples/case.json",
+      "role": "case.json",
+      "sha256": "a9114d19d045cefce49da88959d7415f3e3ab623d84c16e708dcdef45c0e945a"
+    },
+    {
+      "bytes": 484,
+      "loaded": true,
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples/task.md",
+      "role": "task.md",
+      "sha256": "9214aac1325beda1ac7e2cbd9cd3d1f25d9b86dfee351956ac378cddc033f96b"
+    },
+    {
+      "bytes": 725,
+      "id": "synthetic_note",
+      "loaded": true,
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples/synthetic_note.txt",
+      "role": "synthetic equation, target and tolerance note",
+      "sha256": "43a839961790ef18d6fc02c3892e347e59b4a14b318e9557e10afe77be1671b5"
+    },
+    {
+      "author_code": false,
+      "bytes": 666,
+      "candidate_id": "bisection",
+      "loaded": true,
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples/candidate_bisection.py",
+      "role": "candidate source",
+      "sha256": "89f49363a84e343e57d25c26289370de1b22da8aa058b65c79153f379e8a5639"
+    },
+    {
+      "author_code": false,
+      "bytes": 555,
+      "candidate_id": "newton",
+      "loaded": true,
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples/candidate_newton.py",
+      "role": "candidate source",
+      "sha256": "b95091e799d031fe23cca6db1dbac0c24990161e3f702e14c5a9fbbe92413e19"
+    }
+  ],
+  "status": "partial",
+  "uncertainty": [
+    "Controlled associations are limited to the executed candidates, inputs and interventions; implementation and stochastic alternatives may remain.",
+    "The controller compares candidate outputs and declared paper targets but supplies no independent mathematical oracle.",
+    "Synthetic organizer-written candidates and target only; no original author code, raw dataset, physical experiment, or full benchmark reproduction is claimed."
+  ]
+}

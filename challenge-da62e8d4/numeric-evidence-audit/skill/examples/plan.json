@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "evaluation_mode": "synthetic",
+  "case_file": "case.json",
+  "task_file": "task.md",
+  "environment_keys": [
+    "PYTHONHASHSEED",
+    "OMP_NUM_THREADS"
+  ],
+  "materials": [
+    {
+      "id": "methods_note",
+      "path": "paper.txt",
+      "role": "synthetic paper-like methods and target note"
+    },
+    {
+      "id": "default_config",
+      "path": "repository_defaults.txt",
+      "role": "synthetic repository-default conflict note"
+    }
+  ],
+  "parameter_decisions": [
+    {
+      "name": "n",
+      "value": 100,
+      "unit": "equal subintervals",
+      "basis": "paper_explicit",
+      "source_id": "methods_note",
+      "locator": "Methods note, paragraph 2",
+      "conflicts": [
+        {
+          "source_id": "default_config",
+          "locator": "Configuration line 1",
+          "value": 12,
+          "resolution": "Use the task-specified methods-note value and record the conflict; do not silently accept the program default."
+        }
+      ]
+    }
+  ],
+  "paper_targets": {
+    "integral": {
+      "value": 2.0,
+      "source_id": "methods_note",
+      "locator": "Target table, row sine",
+      "tolerance": {
+        "abs": 0.00005,
+        "rel": 0.0
+      }
+    }
+  },
+  "candidates": [
+    {
+      "id": "trapezoid_n100",
+      "source_path": "candidate_trapezoid.py",
+      "author_code": false,
+      "cwd": "{plan_dir}",
+      "argv": [
+        "python3",
+        "candidate_trapezoid.py",
+        "--n",
+        "100"
+      ],
+      "timeout_seconds": 10,
+      "output": {
+        "mode": "last_json_line"
+      }
+    },
+    {
+      "id": "simpson_n100",
+      "source_path": "candidate_simpson.py",
+      "author_code": false,
+      "cwd": "{plan_dir}",
+      "argv": [
+        "python3",
+        "candidate_simpson.py",
+        "--n",
+        "100"
+      ],
+      "timeout_seconds": 10,
+      "output": {
+        "mode": "last_json_line"
+      }
+    }
+  ],
+  "contract_values": {
+    "reproduction_summary": {
+      "statement": "Synthetic provenance audit of two candidates with n=100; numerical outcomes are populated from the actual comparisons. This is not original-author reproduction.",
+      "classification": "partial"
+    },
+    "difference_attribution": {
+      "observed": "Observed candidate metrics and target errors are populated from execution; both candidates are assigned the same n.",
+      "source_level_context": "The candidates implement different quadrature rules; no refinement or controlled implementation intervention was performed, so this audit does not quantify a causal error decomposition.",
+      "unresolved": "No original data, author repository, original runtime, or author logs are available."
+    }
+  },
+  "completion_witness": {
+    "materials_reviewed": [
+      "paper.txt: Methods note paragraph 2 and Target table row sine",
+      "repository_defaults.txt: Configuration line 1"
+    ],
+    "parameter_provenance_complete": [
+      "n=100 selected from paper-like note; n=12 conflict retained"
+    ],
+    "paper_comparisons_reviewed": [
+      "integral target 2.0 with abs=0.00005, rel=0"
+    ],
+    "difference_attribution": [
+      "Different quadrature rules observed; no stronger causal claim"
+    ],
+    "raw_data_repository_status": [
+      "Original raw data and author repository absent; synthetic files only"
+    ]
+  }
+}

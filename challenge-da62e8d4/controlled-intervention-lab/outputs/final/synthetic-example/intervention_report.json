@@ -1,0 +1,590 @@
+{
+  "baseline_cross_candidate": [
+    {
+      "all_within_pairwise_tolerance": true,
+      "candidates": {
+        "bisection": 0.7390851332151607,
+        "newton": 0.7390851332151607
+      },
+      "metric": "root",
+      "range": 0.0,
+      "range_bound_using_extreme_pair": 1e-10
+    },
+    {
+      "all_within_pairwise_tolerance": true,
+      "candidates": {
+        "bisection": 0.0,
+        "newton": 0.0
+      },
+      "metric": "residual",
+      "range": 0.0,
+      "range_bound_using_extreme_pair": 1e-12
+    }
+  ],
+  "budget_seconds": 900.0,
+  "candidates": [
+    {
+      "author_code": false,
+      "baseline": {
+        "factor_type": "baseline",
+        "hypothesis": "Baseline before any intervention.",
+        "intervention_id": "baseline",
+        "metric_errors": [],
+        "metric_values": {
+          "residual": 0.0,
+          "root": 0.7390851332151607
+        },
+        "paper_comparisons": [
+          {
+            "absolute_error": 1.5160650512768825e-11,
+            "actual_value": 0.7390851332151607,
+            "bound": 1e-06,
+            "locator": "Target table, row fixed-point",
+            "metric": "root",
+            "paper_value": 0.7390851332,
+            "source": "synthetic_note",
+            "status": "matched",
+            "tolerance": {
+              "abs": 1e-06,
+              "rel": 0.0
+            }
+          }
+        ],
+        "parse": {
+          "error": null,
+          "location": "last nonempty stdout line",
+          "status": "parsed"
+        },
+        "parsed_output": {
+          "iterations": 60,
+          "method": "bisection",
+          "residual": 0.0,
+          "root": 0.7390851332151607
+        },
+        "process": {
+          "argv": [
+            "python3",
+            "candidate_bisection.py",
+            "--iterations",
+            "60"
+          ],
+          "cwd": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples",
+          "duration_seconds": 0.16469795804005116,
+          "exit_code": 0,
+          "finished_at": "2026-12-16T04:40:08.288995+00:00",
+          "observed_environment": {
+            "OMP_NUM_THREADS": "1"
+          },
+          "started_at": "2026-12-16T04:40:08.124298+00:00",
+          "stderr": "",
+          "stdout": "{\"method\": \"bisection\", \"iterations\": 60, \"root\": 0.7390851332151607, \"residual\": 0.0}\n",
+          "timed_out": false,
+          "timeout_seconds": 10.0
+        },
+        "run_id": "baseline"
+      },
+      "id": "bisection",
+      "interventions": [
+        {
+          "effects": [
+            {
+              "absolute_delta": 0.0011492417848393277,
+              "baseline_value": 0.7390851332151607,
+              "delta": 0.0011492417848393277,
+              "effect_bound": 1e-10,
+              "factor_type": "argv_overrides",
+              "interpretation": "Observed contrast under one argv_overrides change in this run; neither detection nor nondetection is a general causal identification.",
+              "intervention_value": 0.740234375,
+              "metric": "root",
+              "status": "effect_detected"
+            },
+            {
+              "absolute_delta": 0.001923872780897673,
+              "baseline_value": 0.0,
+              "delta": -0.001923872780897673,
+              "effect_bound": 1e-12,
+              "factor_type": "argv_overrides",
+              "interpretation": "Observed contrast under one argv_overrides change in this run; neither detection nor nondetection is a general causal identification.",
+              "intervention_value": -0.001923872780897673,
+              "metric": "residual",
+              "status": "effect_detected"
+            }
+          ],
+          "factor_type": "argv_overrides",
+          "hypothesis": "Reducing only the iteration budget to 8 may change root and residual differently for the two methods; the direction and size are measured, not presupposed.",
+          "intervention_id": "iteration_budget_8",
+          "metric_errors": [],
+          "metric_values": {
+            "residual": -0.001923872780897673,
+            "root": 0.740234375
+          },
+          "paper_comparisons": [
+            {
+              "absolute_error": 0.0011492417999999782,
+              "actual_value": 0.740234375,
+              "bound": 1e-06,
+              "locator": "Target table, row fixed-point",
+              "metric": "root",
+              "paper_value": 0.7390851332,
+              "source": "synthetic_note",
+              "status": "mismatched",
+              "tolerance": {
+                "abs": 1e-06,
+                "rel": 0.0
+              }
+            }
+          ],
+          "parse": {
+            "error": null,
+            "location": "last nonempty stdout line",
+            "status": "parsed"
+          },
+          "parsed_output": {
+            "iterations": 8,
+            "method": "bisection",
+            "residual": -0.001923872780897673,
+            "root": 0.740234375
+          },
+          "process": {
+            "argv": [
+              "python3",
+              "candidate_bisection.py",
+              "--iterations",
+              "8"
+            ],
+            "cwd": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples",
+            "duration_seconds": 0.15737537492532283,
+            "exit_code": 0,
+            "finished_at": "2026-12-16T04:40:08.447518+00:00",
+            "observed_environment": {
+              "OMP_NUM_THREADS": "1"
+            },
+            "started_at": "2026-12-16T04:40:08.290141+00:00",
+            "stderr": "",
+            "stdout": "{\"method\": \"bisection\", \"iterations\": 8, \"root\": 0.740234375, \"residual\": -0.001923872780897673}\n",
+            "timed_out": false,
+            "timeout_seconds": 10.0
+          },
+          "run_id": "intervention:iteration_budget_8"
+        },
+        {
+          "effects": [
+            {
+              "absolute_delta": 0.0,
+              "baseline_value": 0.7390851332151607,
+              "delta": 0.0,
+              "effect_bound": 1e-10,
+              "factor_type": "environment",
+              "interpretation": "Observed contrast under one environment change in this run; neither detection nor nondetection is a general causal identification.",
+              "intervention_value": 0.7390851332151607,
+              "metric": "root",
+              "status": "no_effect_detected"
+            },
+            {
+              "absolute_delta": 0.0,
+              "baseline_value": 0.0,
+              "delta": 0.0,
+              "effect_bound": 1e-12,
+              "factor_type": "environment",
+              "interpretation": "Observed contrast under one environment change in this run; neither detection nor nondetection is a general causal identification.",
+              "intervention_value": 0.0,
+              "metric": "residual",
+              "status": "no_effect_detected"
+            }
+          ],
+          "factor_type": "environment",
+          "hypothesis": "Changing only OMP_NUM_THREADS from 1 to 2 tests whether an observable metric association exists in these stdlib-only synthetic candidates; no effect is also a valid result.",
+          "intervention_id": "omp_threads_2",
+          "metric_errors": [],
+          "metric_values": {
+            "residual": 0.0,
+            "root": 0.7390851332151607
+          },
+          "paper_comparisons": [
+            {
+              "absolute_error": 1.5160650512768825e-11,
+              "actual_value": 0.7390851332151607,
+              "bound": 1e-06,
+              "locator": "Target table, row fixed-point",
+              "metric": "root",
+              "paper_value": 0.7390851332,
+              "source": "synthetic_note",
+              "status": "matched",
+              "tolerance": {
+                "abs": 1e-06,
+                "rel": 0.0
+              }
+            }
+          ],
+          "parse": {
+            "error": null,
+            "location": "last nonempty stdout line",
+            "status": "parsed"
+          },
+          "parsed_output": {
+            "iterations": 60,
+            "method": "bisection",
+            "residual": 0.0,
+            "root": 0.7390851332151607
+          },
+          "process": {
+            "argv": [
+              "python3",
+              "candidate_bisection.py",
+              "--iterations",
+              "60"
+            ],
+            "cwd": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples",
+            "duration_seconds": 0.15915366704575717,
+            "exit_code": 0,
+            "finished_at": "2026-12-16T04:40:08.607956+00:00",
+            "observed_environment": {
+              "OMP_NUM_THREADS": "2"
+            },
+            "started_at": "2026-12-16T04:40:08.448801+00:00",
+            "stderr": "",
+            "stdout": "{\"method\": \"bisection\", \"iterations\": 60, \"root\": 0.7390851332151607, \"residual\": 0.0}\n",
+            "timed_out": false,
+            "timeout_seconds": 10.0
+          },
+          "run_id": "intervention:omp_threads_2"
+        }
+      ]
+    },
+    {
+      "author_code": false,
+      "baseline": {
+        "factor_type": "baseline",
+        "hypothesis": "Baseline before any intervention.",
+        "intervention_id": "baseline",
+        "metric_errors": [],
+        "metric_values": {
+          "residual": 0.0,
+          "root": 0.7390851332151607
+        },
+        "paper_comparisons": [
+          {
+            "absolute_error": 1.5160650512768825e-11,
+            "actual_value": 0.7390851332151607,
+            "bound": 1e-06,
+            "locator": "Target table, row fixed-point",
+            "metric": "root",
+            "paper_value": 0.7390851332,
+            "source": "synthetic_note",
+            "status": "matched",
+            "tolerance": {
+              "abs": 1e-06,
+              "rel": 0.0
+            }
+          }
+        ],
+        "parse": {
+          "error": null,
+          "location": "last nonempty stdout line",
+          "status": "parsed"
+        },
+        "parsed_output": {
+          "iterations": 20,
+          "method": "newton",
+          "residual": 0.0,
+          "root": 0.7390851332151607
+        },
+        "process": {
+          "argv": [
+            "python3",
+            "candidate_newton.py",
+            "--iterations",
+            "20"
+          ],
+          "cwd": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples",
+          "duration_seconds": 0.15090587502345443,
+          "exit_code": 0,
+          "finished_at": "2026-12-16T04:40:08.760375+00:00",
+          "observed_environment": {
+            "OMP_NUM_THREADS": "1"
+          },
+          "started_at": "2026-12-16T04:40:08.609468+00:00",
+          "stderr": "",
+          "stdout": "{\"method\": \"newton\", \"iterations\": 20, \"root\": 0.7390851332151607, \"residual\": 0.0}\n",
+          "timed_out": false,
+          "timeout_seconds": 10.0
+        },
+        "run_id": "baseline"
+      },
+      "id": "newton",
+      "interventions": [
+        {
+          "effects": [
+            {
+              "absolute_delta": 0.0,
+              "baseline_value": 0.7390851332151607,
+              "delta": 0.0,
+              "effect_bound": 1e-10,
+              "factor_type": "argv_overrides",
+              "interpretation": "Observed contrast under one argv_overrides change in this run; neither detection nor nondetection is a general causal identification.",
+              "intervention_value": 0.7390851332151607,
+              "metric": "root",
+              "status": "no_effect_detected"
+            },
+            {
+              "absolute_delta": 0.0,
+              "baseline_value": 0.0,
+              "delta": 0.0,
+              "effect_bound": 1e-12,
+              "factor_type": "argv_overrides",
+              "interpretation": "Observed contrast under one argv_overrides change in this run; neither detection nor nondetection is a general causal identification.",
+              "intervention_value": 0.0,
+              "metric": "residual",
+              "status": "no_effect_detected"
+            }
+          ],
+          "factor_type": "argv_overrides",
+          "hypothesis": "Reducing only the iteration budget to 8 may change root and residual differently for the two methods; the direction and size are measured, not presupposed.",
+          "intervention_id": "iteration_budget_8",
+          "metric_errors": [],
+          "metric_values": {
+            "residual": 0.0,
+            "root": 0.7390851332151607
+          },
+          "paper_comparisons": [
+            {
+              "absolute_error": 1.5160650512768825e-11,
+              "actual_value": 0.7390851332151607,
+              "bound": 1e-06,
+              "locator": "Target table, row fixed-point",
+              "metric": "root",
+              "paper_value": 0.7390851332,
+              "source": "synthetic_note",
+              "status": "matched",
+              "tolerance": {
+                "abs": 1e-06,
+                "rel": 0.0
+              }
+            }
+          ],
+          "parse": {
+            "error": null,
+            "location": "last nonempty stdout line",
+            "status": "parsed"
+          },
+          "parsed_output": {
+            "iterations": 8,
+            "method": "newton",
+            "residual": 0.0,
+            "root": 0.7390851332151607
+          },
+          "process": {
+            "argv": [
+              "python3",
+              "candidate_newton.py",
+              "--iterations",
+              "8"
+            ],
+            "cwd": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples",
+            "duration_seconds": 0.16134637501090765,
+            "exit_code": 0,
+            "finished_at": "2026-12-16T04:40:08.923174+00:00",
+            "observed_environment": {
+              "OMP_NUM_THREADS": "1"
+            },
+            "started_at": "2026-12-16T04:40:08.761826+00:00",
+            "stderr": "",
+            "stdout": "{\"method\": \"newton\", \"iterations\": 8, \"root\": 0.7390851332151607, \"residual\": 0.0}\n",
+            "timed_out": false,
+            "timeout_seconds": 10.0
+          },
+          "run_id": "intervention:iteration_budget_8"
+        },
+        {
+          "effects": [
+            {
+              "absolute_delta": 0.0,
+              "baseline_value": 0.7390851332151607,
+              "delta": 0.0,
+              "effect_bound": 1e-10,
+              "factor_type": "environment",
+              "interpretation": "Observed contrast under one environment change in this run; neither detection nor nondetection is a general causal identification.",
+              "intervention_value": 0.7390851332151607,
+              "metric": "root",
+              "status": "no_effect_detected"
+            },
+            {
+              "absolute_delta": 0.0,
+              "baseline_value": 0.0,
+              "delta": 0.0,
+              "effect_bound": 1e-12,
+              "factor_type": "environment",
+              "interpretation": "Observed contrast under one environment change in this run; neither detection nor nondetection is a general causal identification.",
+              "intervention_value": 0.0,
+              "metric": "residual",
+              "status": "no_effect_detected"
+            }
+          ],
+          "factor_type": "environment",
+          "hypothesis": "Changing only OMP_NUM_THREADS from 1 to 2 tests whether an observable metric association exists in these stdlib-only synthetic candidates; no effect is also a valid result.",
+          "intervention_id": "omp_threads_2",
+          "metric_errors": [],
+          "metric_values": {
+            "residual": 0.0,
+            "root": 0.7390851332151607
+          },
+          "paper_comparisons": [
+            {
+              "absolute_error": 1.5160650512768825e-11,
+              "actual_value": 0.7390851332151607,
+              "bound": 1e-06,
+              "locator": "Target table, row fixed-point",
+              "metric": "root",
+              "paper_value": 0.7390851332,
+              "source": "synthetic_note",
+              "status": "matched",
+              "tolerance": {
+                "abs": 1e-06,
+                "rel": 0.0
+              }
+            }
+          ],
+          "parse": {
+            "error": null,
+            "location": "last nonempty stdout line",
+            "status": "parsed"
+          },
+          "parsed_output": {
+            "iterations": 20,
+            "method": "newton",
+            "residual": 0.0,
+            "root": 0.7390851332151607
+          },
+          "process": {
+            "argv": [
+              "python3",
+              "candidate_newton.py",
+              "--iterations",
+              "20"
+            ],
+            "cwd": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples",
+            "duration_seconds": 0.15344033297151327,
+            "exit_code": 0,
+            "finished_at": "2026-12-16T04:40:09.078119+00:00",
+            "observed_environment": {
+              "OMP_NUM_THREADS": "2"
+            },
+            "started_at": "2026-12-16T04:40:08.924681+00:00",
+            "stderr": "",
+            "stdout": "{\"method\": \"newton\", \"iterations\": 20, \"root\": 0.7390851332151607, \"residual\": 0.0}\n",
+            "timed_out": false,
+            "timeout_seconds": 10.0
+          },
+          "run_id": "intervention:omp_threads_2"
+        }
+      ]
+    }
+  ],
+  "completion_status": "complete",
+  "effect_tolerances": {
+    "residual": {
+      "abs": 1e-12,
+      "rel": 0.0
+    },
+    "root": {
+      "abs": 1e-10,
+      "rel": 0.0
+    }
+  },
+  "environment": {
+    "machine": "arm64",
+    "note": "Only explicitly manipulated/observed variables are recorded per child process.",
+    "platform": "macOS-15.7.4-arm64-arm-64bit",
+    "python_executable": "/Users/liuhengshen/Library/Application Support/com.bohrium.runtime/darwin-aarch64/python-de66ff4b2cc30dc6/dependencies/python/bin/python3",
+    "python_version": "3.12.14 (main, Aug 14 2026, 15:24:41) [Clang 22.1.3 ]"
+  },
+  "evaluation_mode": "synthetic",
+  "finished_at": "2026-12-16T04:40:09.079463+00:00",
+  "intervention_design": [
+    {
+      "argv_overrides": {
+        "--iterations": "8"
+      },
+      "hypothesis": "Reducing only the iteration budget to 8 may change root and residual differently for the two methods; the direction and size are measured, not presupposed.",
+      "id": "iteration_budget_8"
+    },
+    {
+      "environment": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "hypothesis": "Changing only OMP_NUM_THREADS from 1 to 2 tests whether an observable metric association exists in these stdlib-only synthetic candidates; no effect is also a valid result.",
+      "id": "omp_threads_2"
+    }
+  ],
+  "metrics": [
+    "root",
+    "residual"
+  ],
+  "paper_targets": {
+    "root": {
+      "locator": "Target table, row fixed-point",
+      "source": "synthetic_note",
+      "tolerance": {
+        "abs": 1e-06,
+        "rel": 0.0
+      },
+      "value": 0.7390851332
+    }
+  },
+  "plan_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples/experiment.json",
+  "plan_sha256": "5028d91d4007c706e372667b0bb65aed78ec303a64990419395ca3bfa30b9e0b",
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "bytes": 499,
+      "loaded": true,
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples/case.json",
+      "role": "case.json",
+      "sha256": "a9114d19d045cefce49da88959d7415f3e3ab623d84c16e708dcdef45c0e945a"
+    },
+    {
+      "bytes": 484,
+      "loaded": true,
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples/task.md",
+      "role": "task.md",
+      "sha256": "9214aac1325beda1ac7e2cbd9cd3d1f25d9b86dfee351956ac378cddc033f96b"
+    },
+    {
+      "bytes": 725,
+      "id": "synthetic_note",
+      "loaded": true,
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples/synthetic_note.txt",
+      "role": "synthetic equation, target and tolerance note",
+      "sha256": "43a839961790ef18d6fc02c3892e347e59b4a14b318e9557e10afe77be1671b5"
+    },
+    {
+      "author_code": false,
+      "bytes": 666,
+      "candidate_id": "bisection",
+      "loaded": true,
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples/candidate_bisection.py",
+      "role": "candidate source",
+      "sha256": "89f49363a84e343e57d25c26289370de1b22da8aa058b65c79153f379e8a5639"
+    },
+    {
+      "author_code": false,
+      "bytes": 555,
+      "candidate_id": "newton",
+      "loaded": true,
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/da62e8d4__controlled-intervention-lab/skill/examples/candidate_newton.py",
+      "role": "candidate source",
+      "sha256": "b95091e799d031fe23cca6db1dbac0c24990161e3f702e14c5a9fbbe92413e19"
+    }
+  ],
+  "started_at": "2026-12-16T04:40:08.116347+00:00",
+  "status": "partial",
+  "tool": {
+    "name": "controlled-intervention-lab",
+    "version": "1.0.0"
+  },
+  "uncertainties": [
+    "Controlled associations are limited to the executed candidates, inputs and interventions; implementation and stochastic alternatives may remain.",
+    "The controller compares candidate outputs and declared paper targets but supplies no independent mathematical oracle.",
+    "Synthetic organizer-written candidates and target only; no original author code, raw dataset, physical experiment, or full benchmark reproduction is claimed."
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "evaluation_mode": "synthetic",
+  "case_file": "case.json",
+  "task_file": "task.md",
+  "metrics": [
+    "root",
+    "residual"
+  ],
+  "effect_tolerances": {
+    "root": {
+      "abs": 1e-10,
+      "rel": 0.0
+    },
+    "residual": {
+      "abs": 1e-12,
+      "rel": 0.0
+    }
+  },
+  "paper_targets": {
+    "root": {
+      "value": 0.7390851332,
+      "source": "synthetic_note",
+      "locator": "Target table, row fixed-point",
+      "tolerance": {
+        "abs": 0.000001,
+        "rel": 0.0
+      }
+    }
+  },
+  "materials": [
+    {
+      "id": "synthetic_note",
+      "path": "synthetic_note.txt",
+      "role": "synthetic equation, target and tolerance note"
+    }
+  ],
+  "baseline": {
+    "environment": {
+      "OMP_NUM_THREADS": "1"
+    }
+  },
+  "candidates": [
+    {
+      "id": "bisection",
+      "source_path": "candidate_bisection.py",
+      "author_code": false,
+      "cwd": "{plan_dir}",
+      "argv": [
+        "python3",
+        "candidate_bisection.py",
+        "--iterations",
+        "60"
+      ],
+      "timeout_seconds": 10,
+      "output": {
+        "mode": "stdout_json"
+      }
+    },
+    {
+      "id": "newton",
+      "source_path": "candidate_newton.py",
+      "author_code": false,
+      "cwd": "{plan_dir}",
+      "argv": [
+        "python3",
+        "candidate_newton.py",
+        "--iterations",
+        "20"
+      ],
+      "timeout_seconds": 10,
+      "output": {
+        "mode": "stdout_json"
+      }
+    }
+  ],
+  "interventions": [
+    {
+      "id": "iteration_budget_8",
+      "hypothesis": "Reducing only the iteration budget to 8 may change root and residual differently for the two methods; the direction and size are measured, not presupposed.",
+      "argv_overrides": {
+        "--iterations": "8"
+      }
+    },
+    {
+      "id": "omp_threads_2",
+      "hypothesis": "Changing only OMP_NUM_THREADS from 1 to 2 tests whether an observable metric association exists in these stdlib-only synthetic candidates; no effect is also a valid result.",
+      "environment": {
+        "OMP_NUM_THREADS": "2"
+      }
+    }
+  ],
+  "contract_values": {
+    "reproduction_summary": {
+      "statement": "The experiment compares bisection and Newton baselines with two preregistered one-factor interventions. It is synthetic and does not reproduce an original author run.",
+      "classification": "partial"
+    },
+    "difference_attribution": {
+      "observed_design": "The iteration intervention changes one CLI value; the thread intervention changes one environment variable. Every contrast uses the same candidate's baseline.",
+      "interpretation_limit": "Any detected method-specific iteration effect supports sensitivity only within this fixture. Cross-method implementation differences remain uncontrolled, and any OMP result applies only to these stdlib candidates.",
+      "unresolved": "No original raw data, author repository, original runtime, random variability estimate, or author logs are available."
+    }
+  },
+  "completion_witness": {
+    "baseline_and_interventions_reviewed": [
+      "Two baselines plus iteration_budget_8 and omp_threads_2 for each candidate"
+    ],
+    "single_factor_design_reviewed": [
+      "Only --iterations changes in iteration_budget_8",
+      "Only OMP_NUM_THREADS changes in omp_threads_2"
+    ],
+    "paper_comparisons_reviewed": [
+      "Root target 0.7390851332 with abs=0.000001 and rel=0"
+    ],
+    "difference_attribution": [
+      "Effects are reported per candidate without claiming a universal method ranking"
+    ],
+    "raw_data_repository_status": [
+      "No original raw data or author repository; synthetic source files only"
+    ]
+  }
+}
