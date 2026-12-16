@@ -1,0 +1,94 @@
+{
+  "format": "evidence-merged-v1",
+  "synthetic": true,
+  "sources": [
+    {"source_id": "crossref", "name": "Crossref synthetic snapshot", "snapshot": "crossref.json"},
+    {"source_id": "europepmc", "name": "Europe PMC synthetic snapshot", "snapshot": "europepmc.json"},
+    {"source_id": "publisher", "name": "Synthetic publisher snapshot", "snapshot": "publisher.json"}
+  ],
+  "queries": [
+    {"query_id": "q-cr", "source_id": "crossref", "text": "synthetic evidence rendering"},
+    {"query_id": "q-epmc", "source_id": "europepmc", "text": "synthetic evidence rendering"},
+    {"query_id": "q-pub", "source_id": "publisher", "text": "synthetic evidence rendering"}
+  ],
+  "reference_graph": {
+    "synthetic": true,
+    "nodes": [
+      {"identity_id": "syn-work-001", "evidence_id": "E001"},
+      {"identity_id": "syn-work-002", "evidence_id": "E002"}
+    ],
+    "edges": [
+      {"from_identity_id": "syn-work-001", "to_identity_id": "syn-work-002", "relation": "synthetic-reference"}
+    ]
+  },
+  "query_ledger": [
+    {"iteration": 1, "source_id": "crossref", "query_id": "q-cr", "status": "imported"},
+    {"iteration": 2, "source_id": "europepmc", "query_id": "q-epmc", "status": "imported"},
+    {"iteration": 2, "source_id": "publisher", "query_id": "q-pub", "status": "imported"}
+  ],
+  "incremental": {
+    "baseline": "iteration-1",
+    "current": "iteration-2",
+    "change_records": [
+      {"sequence": 1, "iteration": 2, "action": "add", "evidence_id": "E003"}
+    ]
+  },
+  "iterations": [
+    {"iteration": 1, "operation": "initial-import", "record_count": 2},
+    {"iteration": 2, "operation": "incremental-import", "record_count": 1}
+  ],
+  "quality_state": {"synthetic": true, "status": "locally-reviewed"},
+  "import_state": {"synthetic": true, "status": "complete", "imported_occurrences": 3},
+  "records": [
+    {
+      "evidence_id": "E001",
+      "identity_id": "syn-work-001",
+      "title": "Synthetic evidence rendering study alpha",
+      "authors": ["A. Synthetic"],
+      "year": "2025",
+      "venue": "Synthetic Journal",
+      "identifiers": {"doi": "10.0000/synthetic.alpha"},
+      "decision": "include",
+      "screening_reason": "Synthetic example: title and supplied abstract surrogate match the rendering topic.",
+      "relevance_reason": "Synthetic example: explicitly concerns traceable evidence displays.",
+      "references": [{"evidence_id": "E002", "identity_id": "syn-work-002", "relation": "synthetic-reference"}],
+      "reference_assertions": [{"assertion_id": "syn-assert-001", "evidence_id": "E002", "status": "supplied"}],
+      "citation_edges": [{"from_identity_id": "syn-work-001", "to_identity_id": "syn-work-002"}],
+      "ranking": {"iteration": 2, "rank": 1, "basis": "synthetic input order metadata"},
+      "score": {"synthetic_upstream_score": 0.5},
+      "conflicts": [],
+      "screening_history": [{"iteration": 1, "decision": "pending"}, {"iteration": 2, "decision": "include"}],
+      "import_status": "imported-at-iteration-1",
+      "change_records": [{"iteration": 2, "action": "screening-update"}],
+      "provenance": [
+        {"source_id": "crossref", "query_id": "q-cr", "raw_locator": {"file": "crossref.json", "json_pointer": "/message/items/0"}},
+        {"source_id": "europepmc", "query_id": "q-epmc", "raw_locator": {"file": "europepmc.json", "json_pointer": "/resultList/result/1"}}
+      ]
+    },
+    {
+      "evidence_id": "E002",
+      "identity_id": "syn-work-002",
+      "title": "Synthetic unrelated laboratory methods record",
+      "authors": ["B. Example"],
+      "year": "2024",
+      "venue": "Synthetic Methods",
+      "identifiers": {"pmid": "SYNTHETIC-002"},
+      "decision": "pending",
+      "provenance": [
+        {"source_id": "europepmc", "query_id": "q-epmc", "raw_locator": {"file": "europepmc.json", "json_pointer": "/resultList/result/0"}}
+      ]
+    },
+    {
+      "evidence_id": "E003",
+      "identity_id": "syn-work-003",
+      "title": "Synthetic publisher-only evidence note",
+      "authors": ["C. Example"],
+      "year": "2026",
+      "venue": "Synthetic Publisher",
+      "decision": "pending",
+      "provenance": [
+        {"source_id": "publisher", "query_id": "q-pub", "raw_locator": {"file": "publisher.json", "json_pointer": "/records/0"}}
+      ]
+    }
+  ]
+}

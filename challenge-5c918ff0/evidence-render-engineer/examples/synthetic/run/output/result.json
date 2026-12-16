@@ -1,0 +1,1051 @@
+{
+  "annotation_audit": {
+    "available_paths": [
+      "annotations.json"
+    ],
+    "priority": "explicit --annotations > work/annotations.json > input annotations.json",
+    "selected_count": 1,
+    "selected_path": "annotations.json"
+  },
+  "artifacts": {
+    "coverage.svg": {
+      "bytes": 1994,
+      "sha256": "5fafe5e013545d7ec886ab2e17a8bf89fa2e151d99fe42d347dd15815c921362"
+    },
+    "evidence_cards.json": {
+      "bytes": 6602,
+      "sha256": "7b6d736822abe3f650218fe5d48551f4c1602d34dcb520ea28969b104a2dfe87"
+    },
+    "evidence_explorer.html": {
+      "bytes": 24033,
+      "sha256": "e4ba416882a200b5d3eb379a8ceb098bf85397cae6205749f420f27c510f2ba4"
+    },
+    "evidence_explorer.md": {
+      "bytes": 7783,
+      "sha256": "12659d478f246bb7c30f042874b887f72e9f10deda126900c6b749150401688a"
+    },
+    "process_ledger.json": {
+      "bytes": 4505,
+      "sha256": "ea770005730f86727ebf1db796c5109a8c724a89ad31a99ff0d2060d1ed49d20"
+    },
+    "qc_manifest.json": {
+      "bytes": 3340,
+      "sha256": "b387f764c968bae1cc620818d43092fd3d101854727c87b0d5f85efa8b4a95d7"
+    },
+    "render_manifest.json": {
+      "bytes": 3169,
+      "sha256": "1809971f4151f547e6047c6b89b99ea3e52e87bfd86a90cb40b0b9be76863da9"
+    },
+    "review_queue.json": {
+      "bytes": 360,
+      "sha256": "c8dec1b5ee22abdb97f7af8548e5355c57ee80b5e7f8f467498c8c16c51624c4"
+    }
+  },
+  "card_file": "evidence_cards.json",
+  "case_id": "SYNTHETIC-RENDER-001",
+  "change_log": [
+    {
+      "detail": "Explicit unknown contract fields written before rendering.",
+      "event": "partial_result_initialized",
+      "sequence": 1
+    },
+    {
+      "detail": "mode=merged; records=3; annotations=1; annotation_source=annotations.json",
+      "event": "input_adapted",
+      "sequence": 2
+    },
+    {
+      "detail": "errors=0; warnings=2",
+      "event": "qc_evaluated",
+      "sequence": 3
+    },
+    {
+      "detail": "status=complete; exit_code=0",
+      "event": "artifacts_rendered",
+      "sequence": 4
+    }
+  ],
+  "contract_status": "satisfied",
+  "coverage": {
+    "exclude": 1,
+    "include": 1,
+    "pending": 1,
+    "total": 3
+  },
+  "evidence_cards": [
+    {
+      "annotation_applied": false,
+      "annotation_index": null,
+      "annotation_source": null,
+      "authors": [
+        "A. Synthetic"
+      ],
+      "decision": "include",
+      "dedup_status": "upstream_merged_identity_accepted_not_recomputed",
+      "evidence_id": "E001",
+      "extensions": {
+        "change_records": [
+          {
+            "action": "screening-update",
+            "iteration": 2
+          }
+        ],
+        "citation_edges": [
+          {
+            "from_identity_id": "syn-work-001",
+            "to_identity_id": "syn-work-002"
+          }
+        ],
+        "conflicts": [],
+        "import_status": "imported-at-iteration-1",
+        "ranking": {
+          "basis": "synthetic input order metadata",
+          "iteration": 2,
+          "rank": 1
+        },
+        "reference_assertions": [
+          {
+            "assertion_id": "syn-assert-001",
+            "evidence_id": "E002",
+            "status": "supplied"
+          }
+        ],
+        "references": [
+          {
+            "evidence_id": "E002",
+            "identity_id": "syn-work-002",
+            "relation": "synthetic-reference"
+          }
+        ],
+        "score": {
+          "synthetic_upstream_score": 0.5
+        },
+        "screening_history": [
+          {
+            "decision": "pending",
+            "iteration": 1
+          },
+          {
+            "decision": "include",
+            "iteration": 2
+          }
+        ]
+      },
+      "fingerprint": "b14ec44d3c6f1703f76be1d5d88abc0b5fb580d8f1a68843a0eb3a09cbc036bb",
+      "id_assignment": "explicit_input",
+      "identifiers": {
+        "doi": "10.0000/synthetic.alpha"
+      },
+      "identity_id": "syn-work-001",
+      "identity_status": "merged_input",
+      "provenance": [
+        {
+          "locator_status": "verified",
+          "query_id": "q-cr",
+          "query_status": "registered",
+          "raw_locator": {
+            "file": "crossref.json",
+            "json_pointer": "/message/items/0"
+          },
+          "source_id": "crossref",
+          "source_status": "registered"
+        },
+        {
+          "locator_status": "verified",
+          "query_id": "q-epmc",
+          "query_status": "registered",
+          "raw_locator": {
+            "file": "europepmc.json",
+            "json_pointer": "/resultList/result/1"
+          },
+          "source_id": "europepmc",
+          "source_status": "registered"
+        }
+      ],
+      "qc_issues": [],
+      "record_key": "b14ec44d3c6f1703f76be1d5d88abc0b5fb580d8f1a68843a0eb3a09cbc036bb",
+      "relevance_reason": "Synthetic example: explicitly concerns traceable evidence displays.",
+      "screening_reason": "Synthetic example: title and supplied abstract surrogate match the rendering topic.",
+      "title": "Synthetic evidence rendering study alpha",
+      "venue": "Synthetic Journal",
+      "year": "2025"
+    },
+    {
+      "annotation_applied": true,
+      "annotation_index": 0,
+      "annotation_source": "annotations.json",
+      "authors": [
+        "B. Example"
+      ],
+      "decision": "exclude",
+      "dedup_status": "upstream_merged_identity_accepted_not_recomputed",
+      "evidence_id": "E002",
+      "extensions": {},
+      "fingerprint": "c1730e23237983d6bcbc56e3c22779f4faa35e17b52975c9be3af3126d6eec25",
+      "id_assignment": "explicit_input",
+      "identifiers": {
+        "pmid": "SYNTHETIC-002"
+      },
+      "identity_id": "syn-work-002",
+      "identity_status": "merged_input",
+      "provenance": [
+        {
+          "locator_status": "verified",
+          "query_id": "q-epmc",
+          "query_status": "registered",
+          "raw_locator": {
+            "file": "europepmc.json",
+            "json_pointer": "/resultList/result/0"
+          },
+          "source_id": "europepmc",
+          "source_status": "registered"
+        }
+      ],
+      "qc_issues": [],
+      "record_key": "c1730e23237983d6bcbc56e3c22779f4faa35e17b52975c9be3af3126d6eec25",
+      "relevance_reason": "Synthetic annotation: no supplied evidence connects this record to evidence rendering.",
+      "screening_reason": "Synthetic annotation: exclude because the supplied metadata describe an unrelated methods record.",
+      "title": "Synthetic unrelated laboratory methods record",
+      "venue": "Synthetic Methods",
+      "year": "2024"
+    },
+    {
+      "annotation_applied": false,
+      "annotation_index": null,
+      "annotation_source": null,
+      "authors": [
+        "C. Example"
+      ],
+      "decision": "pending",
+      "dedup_status": "upstream_merged_identity_accepted_not_recomputed",
+      "evidence_id": "E003",
+      "extensions": {},
+      "fingerprint": "dcd2c661642db982a09edd32715f4981bd8285d9887cdd9cf437963e15df6ada",
+      "id_assignment": "explicit_input",
+      "identifiers": {},
+      "identity_id": "syn-work-003",
+      "identity_status": "merged_input",
+      "provenance": [
+        {
+          "locator_status": "verified",
+          "query_id": "q-pub",
+          "query_status": "registered",
+          "raw_locator": {
+            "file": "publisher.json",
+            "json_pointer": "/records/0"
+          },
+          "source_id": "publisher",
+          "source_status": "registered"
+        }
+      ],
+      "qc_issues": [
+        {
+          "code": "missing_screening_reason",
+          "evidence_id": "E003",
+          "message": "Screening reason was not supplied.",
+          "severity": "warning"
+        },
+        {
+          "code": "missing_relevance_rationale",
+          "evidence_id": "E003",
+          "message": "Relevance rationale was not supplied.",
+          "severity": "warning"
+        }
+      ],
+      "record_key": "dcd2c661642db982a09edd32715f4981bd8285d9887cdd9cf437963e15df6ada",
+      "relevance_reason": "MISSING — no relevance rationale supplied.",
+      "screening_reason": "Pending: no screening decision was supplied; manual review is required.",
+      "title": "Synthetic publisher-only evidence note",
+      "venue": "Synthetic Publisher",
+      "year": "2026"
+    }
+  ],
+  "identity_policy": "Upstream merged identities supplied; renderer did not deduplicate.",
+  "input_mode": "merged",
+  "material_selection": {
+    "policy": "Only explicitly selected materials contribute cards; other snapshots remain available for QC.",
+    "requested": [
+      "merged.json"
+    ],
+    "status": "explicit"
+  },
+  "output_contract": {
+    "card_file": {
+      "mapping": "artifact:evidence_cards.json",
+      "reason": null,
+      "status": "resolved",
+      "value": "evidence_cards.json"
+    },
+    "coverage": {
+      "mapping": "coverage",
+      "reason": null,
+      "status": "resolved",
+      "value": {
+        "exclude": 1,
+        "include": 1,
+        "pending": 1,
+        "total": 3
+      }
+    },
+    "evidence_cards": {
+      "mapping": "evidence_cards",
+      "reason": null,
+      "status": "resolved",
+      "value": [
+        {
+          "annotation_applied": false,
+          "annotation_index": null,
+          "annotation_source": null,
+          "authors": [
+            "A. Synthetic"
+          ],
+          "decision": "include",
+          "dedup_status": "upstream_merged_identity_accepted_not_recomputed",
+          "evidence_id": "E001",
+          "extensions": {
+            "change_records": [
+              {
+                "action": "screening-update",
+                "iteration": 2
+              }
+            ],
+            "citation_edges": [
+              {
+                "from_identity_id": "syn-work-001",
+                "to_identity_id": "syn-work-002"
+              }
+            ],
+            "conflicts": [],
+            "import_status": "imported-at-iteration-1",
+            "ranking": {
+              "basis": "synthetic input order metadata",
+              "iteration": 2,
+              "rank": 1
+            },
+            "reference_assertions": [
+              {
+                "assertion_id": "syn-assert-001",
+                "evidence_id": "E002",
+                "status": "supplied"
+              }
+            ],
+            "references": [
+              {
+                "evidence_id": "E002",
+                "identity_id": "syn-work-002",
+                "relation": "synthetic-reference"
+              }
+            ],
+            "score": {
+              "synthetic_upstream_score": 0.5
+            },
+            "screening_history": [
+              {
+                "decision": "pending",
+                "iteration": 1
+              },
+              {
+                "decision": "include",
+                "iteration": 2
+              }
+            ]
+          },
+          "fingerprint": "b14ec44d3c6f1703f76be1d5d88abc0b5fb580d8f1a68843a0eb3a09cbc036bb",
+          "id_assignment": "explicit_input",
+          "identifiers": {
+            "doi": "10.0000/synthetic.alpha"
+          },
+          "identity_id": "syn-work-001",
+          "identity_status": "merged_input",
+          "provenance": [
+            {
+              "locator_status": "verified",
+              "query_id": "q-cr",
+              "query_status": "registered",
+              "raw_locator": {
+                "file": "crossref.json",
+                "json_pointer": "/message/items/0"
+              },
+              "source_id": "crossref",
+              "source_status": "registered"
+            },
+            {
+              "locator_status": "verified",
+              "query_id": "q-epmc",
+              "query_status": "registered",
+              "raw_locator": {
+                "file": "europepmc.json",
+                "json_pointer": "/resultList/result/1"
+              },
+              "source_id": "europepmc",
+              "source_status": "registered"
+            }
+          ],
+          "qc_issues": [],
+          "record_key": "b14ec44d3c6f1703f76be1d5d88abc0b5fb580d8f1a68843a0eb3a09cbc036bb",
+          "relevance_reason": "Synthetic example: explicitly concerns traceable evidence displays.",
+          "screening_reason": "Synthetic example: title and supplied abstract surrogate match the rendering topic.",
+          "title": "Synthetic evidence rendering study alpha",
+          "venue": "Synthetic Journal",
+          "year": "2025"
+        },
+        {
+          "annotation_applied": true,
+          "annotation_index": 0,
+          "annotation_source": "annotations.json",
+          "authors": [
+            "B. Example"
+          ],
+          "decision": "exclude",
+          "dedup_status": "upstream_merged_identity_accepted_not_recomputed",
+          "evidence_id": "E002",
+          "extensions": {},
+          "fingerprint": "c1730e23237983d6bcbc56e3c22779f4faa35e17b52975c9be3af3126d6eec25",
+          "id_assignment": "explicit_input",
+          "identifiers": {
+            "pmid": "SYNTHETIC-002"
+          },
+          "identity_id": "syn-work-002",
+          "identity_status": "merged_input",
+          "provenance": [
+            {
+              "locator_status": "verified",
+              "query_id": "q-epmc",
+              "query_status": "registered",
+              "raw_locator": {
+                "file": "europepmc.json",
+                "json_pointer": "/resultList/result/0"
+              },
+              "source_id": "europepmc",
+              "source_status": "registered"
+            }
+          ],
+          "qc_issues": [],
+          "record_key": "c1730e23237983d6bcbc56e3c22779f4faa35e17b52975c9be3af3126d6eec25",
+          "relevance_reason": "Synthetic annotation: no supplied evidence connects this record to evidence rendering.",
+          "screening_reason": "Synthetic annotation: exclude because the supplied metadata describe an unrelated methods record.",
+          "title": "Synthetic unrelated laboratory methods record",
+          "venue": "Synthetic Methods",
+          "year": "2024"
+        },
+        {
+          "annotation_applied": false,
+          "annotation_index": null,
+          "annotation_source": null,
+          "authors": [
+            "C. Example"
+          ],
+          "decision": "pending",
+          "dedup_status": "upstream_merged_identity_accepted_not_recomputed",
+          "evidence_id": "E003",
+          "extensions": {},
+          "fingerprint": "dcd2c661642db982a09edd32715f4981bd8285d9887cdd9cf437963e15df6ada",
+          "id_assignment": "explicit_input",
+          "identifiers": {},
+          "identity_id": "syn-work-003",
+          "identity_status": "merged_input",
+          "provenance": [
+            {
+              "locator_status": "verified",
+              "query_id": "q-pub",
+              "query_status": "registered",
+              "raw_locator": {
+                "file": "publisher.json",
+                "json_pointer": "/records/0"
+              },
+              "source_id": "publisher",
+              "source_status": "registered"
+            }
+          ],
+          "qc_issues": [
+            {
+              "code": "missing_screening_reason",
+              "evidence_id": "E003",
+              "message": "Screening reason was not supplied.",
+              "severity": "warning"
+            },
+            {
+              "code": "missing_relevance_rationale",
+              "evidence_id": "E003",
+              "message": "Relevance rationale was not supplied.",
+              "severity": "warning"
+            }
+          ],
+          "record_key": "dcd2c661642db982a09edd32715f4981bd8285d9887cdd9cf437963e15df6ada",
+          "relevance_reason": "MISSING — no relevance rationale supplied.",
+          "screening_reason": "Pending: no screening decision was supplied; manual review is required.",
+          "title": "Synthetic publisher-only evidence note",
+          "venue": "Synthetic Publisher",
+          "year": "2026"
+        }
+      ]
+    },
+    "process_ledger": {
+      "mapping": "process_ledger_document",
+      "reason": null,
+      "status": "resolved",
+      "value": {
+        "active_materials": [
+          "merged.json"
+        ],
+        "annotation_audit": {
+          "available_paths": [
+            "annotations.json"
+          ],
+          "priority": "explicit --annotations > work/annotations.json > input annotations.json",
+          "selected_count": 1,
+          "selected_path": "annotations.json"
+        },
+        "case_id": "SYNTHETIC-RENDER-001",
+        "import_states": [
+          {
+            "file": "merged.json",
+            "json_pointer": "/import_state",
+            "value": {
+              "imported_occurrences": 3,
+              "status": "complete",
+              "synthetic": true
+            }
+          }
+        ],
+        "iterations": [
+          {
+            "file": "merged.json",
+            "json_pointer": "/iterations",
+            "value": [
+              {
+                "iteration": 1,
+                "operation": "initial-import",
+                "record_count": 2
+              },
+              {
+                "iteration": 2,
+                "operation": "incremental-import",
+                "record_count": 1
+              }
+            ]
+          },
+          {
+            "file": "merged.json",
+            "json_pointer": "/incremental",
+            "value": {
+              "baseline": "iteration-1",
+              "change_records": [
+                {
+                  "action": "add",
+                  "evidence_id": "E003",
+                  "iteration": 2,
+                  "sequence": 1
+                }
+              ],
+              "current": "iteration-2"
+            }
+          }
+        ],
+        "link_policy": "Only explicit evidence_id/identity_id values identify cards; no title, DOI or array-order identity inference.",
+        "material_selection": {
+          "policy": "Only explicitly selected materials contribute cards; other snapshots remain available for QC.",
+          "requested": [
+            "merged.json"
+          ],
+          "status": "explicit"
+        },
+        "quality_states": [
+          {
+            "file": "merged.json",
+            "json_pointer": "/quality_state",
+            "value": {
+              "status": "locally-reviewed",
+              "synthetic": true
+            }
+          }
+        ],
+        "query_ledger": [
+          {
+            "file": "merged.json",
+            "json_pointer": "/query_ledger",
+            "value": [
+              {
+                "iteration": 1,
+                "query_id": "q-cr",
+                "source_id": "crossref",
+                "status": "imported"
+              },
+              {
+                "iteration": 2,
+                "query_id": "q-epmc",
+                "source_id": "europepmc",
+                "status": "imported"
+              },
+              {
+                "iteration": 2,
+                "query_id": "q-pub",
+                "source_id": "publisher",
+                "status": "imported"
+              }
+            ]
+          }
+        ],
+        "raw_locators": [
+          {
+            "evidence_id": "E001",
+            "identity_id": "syn-work-001",
+            "locator_status": "verified",
+            "query_id": "q-cr",
+            "raw_locator": {
+              "file": "crossref.json",
+              "json_pointer": "/message/items/0"
+            },
+            "record_key": "b14ec44d3c6f1703f76be1d5d88abc0b5fb580d8f1a68843a0eb3a09cbc036bb",
+            "source_id": "crossref"
+          },
+          {
+            "evidence_id": "E001",
+            "identity_id": "syn-work-001",
+            "locator_status": "verified",
+            "query_id": "q-epmc",
+            "raw_locator": {
+              "file": "europepmc.json",
+              "json_pointer": "/resultList/result/1"
+            },
+            "record_key": "b14ec44d3c6f1703f76be1d5d88abc0b5fb580d8f1a68843a0eb3a09cbc036bb",
+            "source_id": "europepmc"
+          },
+          {
+            "evidence_id": "E002",
+            "identity_id": "syn-work-002",
+            "locator_status": "verified",
+            "query_id": "q-epmc",
+            "raw_locator": {
+              "file": "europepmc.json",
+              "json_pointer": "/resultList/result/0"
+            },
+            "record_key": "c1730e23237983d6bcbc56e3c22779f4faa35e17b52975c9be3af3126d6eec25",
+            "source_id": "europepmc"
+          },
+          {
+            "evidence_id": "E003",
+            "identity_id": "syn-work-003",
+            "locator_status": "verified",
+            "query_id": "q-pub",
+            "raw_locator": {
+              "file": "publisher.json",
+              "json_pointer": "/records/0"
+            },
+            "record_key": "dcd2c661642db982a09edd32715f4981bd8285d9887cdd9cf437963e15df6ada",
+            "source_id": "publisher"
+          }
+        ],
+        "reference_graph": [
+          {
+            "file": "merged.json",
+            "json_pointer": "/reference_graph",
+            "value": {
+              "edges": [
+                {
+                  "from_identity_id": "syn-work-001",
+                  "relation": "synthetic-reference",
+                  "to_identity_id": "syn-work-002"
+                }
+              ],
+              "nodes": [
+                {
+                  "evidence_id": "E001",
+                  "identity_id": "syn-work-001"
+                },
+                {
+                  "evidence_id": "E002",
+                  "identity_id": "syn-work-002"
+                }
+              ],
+              "synthetic": true
+            }
+          }
+        ],
+        "schema_version": "evidence-render-v1"
+      }
+    },
+    "process_ledger_name": {
+      "mapping": "process_ledger_name",
+      "reason": null,
+      "status": "resolved",
+      "value": "process_ledger.json"
+    },
+    "qc_issues": {
+      "mapping": "qc_issues",
+      "reason": null,
+      "status": "resolved",
+      "value": [
+        {
+          "code": "missing_screening_reason",
+          "evidence_id": "E003",
+          "message": "Screening reason was not supplied.",
+          "severity": "warning"
+        },
+        {
+          "code": "missing_relevance_rationale",
+          "evidence_id": "E003",
+          "message": "Relevance rationale was not supplied.",
+          "severity": "warning"
+        }
+      ]
+    },
+    "review_queue": {
+      "mapping": "review_queue",
+      "reason": null,
+      "status": "resolved",
+      "value": [
+        {
+          "deep_link": "evidence_explorer.html#E003",
+          "evidence_id": "E003",
+          "identity_id": "syn-work-003",
+          "reasons": [
+            "Screening decision is pending."
+          ],
+          "title": "Synthetic publisher-only evidence note"
+        }
+      ]
+    },
+    "run_status": {
+      "mapping": "status",
+      "reason": null,
+      "status": "resolved",
+      "value": "complete"
+    },
+    "sources": {
+      "mapping": "sources",
+      "reason": null,
+      "status": "resolved",
+      "value": [
+        {
+          "name": "Crossref synthetic snapshot",
+          "origins": [
+            "crossref.json",
+            "merged.json"
+          ],
+          "queries": [
+            "q-cr"
+          ],
+          "raw_adapter_origins": [
+            "crossref.json"
+          ],
+          "snapshot": "crossref.json",
+          "snapshots": [
+            "crossref.json"
+          ],
+          "source_id": "crossref"
+        },
+        {
+          "name": "Europe PMC synthetic snapshot",
+          "origins": [
+            "europepmc.json",
+            "merged.json"
+          ],
+          "queries": [
+            "q-epmc"
+          ],
+          "raw_adapter_origins": [
+            "europepmc.json"
+          ],
+          "snapshot": "europepmc.json",
+          "snapshots": [
+            "europepmc.json"
+          ],
+          "source_id": "europepmc"
+        },
+        {
+          "name": "Synthetic publisher snapshot",
+          "origins": [
+            "merged.json",
+            "publisher.json"
+          ],
+          "queries": [
+            "q-pub"
+          ],
+          "raw_adapter_origins": [
+            "publisher.json"
+          ],
+          "snapshot": "publisher.json",
+          "snapshots": [
+            "publisher.json"
+          ],
+          "source_id": "publisher"
+        }
+      ]
+    }
+  },
+  "process_ledger": {
+    "active_materials": [
+      "merged.json"
+    ],
+    "annotation_audit": {
+      "available_paths": [
+        "annotations.json"
+      ],
+      "priority": "explicit --annotations > work/annotations.json > input annotations.json",
+      "selected_count": 1,
+      "selected_path": "annotations.json"
+    },
+    "case_id": "SYNTHETIC-RENDER-001",
+    "import_states": [
+      {
+        "file": "merged.json",
+        "json_pointer": "/import_state",
+        "value": {
+          "imported_occurrences": 3,
+          "status": "complete",
+          "synthetic": true
+        }
+      }
+    ],
+    "iterations": [
+      {
+        "file": "merged.json",
+        "json_pointer": "/iterations",
+        "value": [
+          {
+            "iteration": 1,
+            "operation": "initial-import",
+            "record_count": 2
+          },
+          {
+            "iteration": 2,
+            "operation": "incremental-import",
+            "record_count": 1
+          }
+        ]
+      },
+      {
+        "file": "merged.json",
+        "json_pointer": "/incremental",
+        "value": {
+          "baseline": "iteration-1",
+          "change_records": [
+            {
+              "action": "add",
+              "evidence_id": "E003",
+              "iteration": 2,
+              "sequence": 1
+            }
+          ],
+          "current": "iteration-2"
+        }
+      }
+    ],
+    "link_policy": "Only explicit evidence_id/identity_id values identify cards; no title, DOI or array-order identity inference.",
+    "material_selection": {
+      "policy": "Only explicitly selected materials contribute cards; other snapshots remain available for QC.",
+      "requested": [
+        "merged.json"
+      ],
+      "status": "explicit"
+    },
+    "quality_states": [
+      {
+        "file": "merged.json",
+        "json_pointer": "/quality_state",
+        "value": {
+          "status": "locally-reviewed",
+          "synthetic": true
+        }
+      }
+    ],
+    "query_ledger": [
+      {
+        "file": "merged.json",
+        "json_pointer": "/query_ledger",
+        "value": [
+          {
+            "iteration": 1,
+            "query_id": "q-cr",
+            "source_id": "crossref",
+            "status": "imported"
+          },
+          {
+            "iteration": 2,
+            "query_id": "q-epmc",
+            "source_id": "europepmc",
+            "status": "imported"
+          },
+          {
+            "iteration": 2,
+            "query_id": "q-pub",
+            "source_id": "publisher",
+            "status": "imported"
+          }
+        ]
+      }
+    ],
+    "raw_locators": [
+      {
+        "evidence_id": "E001",
+        "identity_id": "syn-work-001",
+        "locator_status": "verified",
+        "query_id": "q-cr",
+        "raw_locator": {
+          "file": "crossref.json",
+          "json_pointer": "/message/items/0"
+        },
+        "record_key": "b14ec44d3c6f1703f76be1d5d88abc0b5fb580d8f1a68843a0eb3a09cbc036bb",
+        "source_id": "crossref"
+      },
+      {
+        "evidence_id": "E001",
+        "identity_id": "syn-work-001",
+        "locator_status": "verified",
+        "query_id": "q-epmc",
+        "raw_locator": {
+          "file": "europepmc.json",
+          "json_pointer": "/resultList/result/1"
+        },
+        "record_key": "b14ec44d3c6f1703f76be1d5d88abc0b5fb580d8f1a68843a0eb3a09cbc036bb",
+        "source_id": "europepmc"
+      },
+      {
+        "evidence_id": "E002",
+        "identity_id": "syn-work-002",
+        "locator_status": "verified",
+        "query_id": "q-epmc",
+        "raw_locator": {
+          "file": "europepmc.json",
+          "json_pointer": "/resultList/result/0"
+        },
+        "record_key": "c1730e23237983d6bcbc56e3c22779f4faa35e17b52975c9be3af3126d6eec25",
+        "source_id": "europepmc"
+      },
+      {
+        "evidence_id": "E003",
+        "identity_id": "syn-work-003",
+        "locator_status": "verified",
+        "query_id": "q-pub",
+        "raw_locator": {
+          "file": "publisher.json",
+          "json_pointer": "/records/0"
+        },
+        "record_key": "dcd2c661642db982a09edd32715f4981bd8285d9887cdd9cf437963e15df6ada",
+        "source_id": "publisher"
+      }
+    ],
+    "reference_graph": [
+      {
+        "file": "merged.json",
+        "json_pointer": "/reference_graph",
+        "value": {
+          "edges": [
+            {
+              "from_identity_id": "syn-work-001",
+              "relation": "synthetic-reference",
+              "to_identity_id": "syn-work-002"
+            }
+          ],
+          "nodes": [
+            {
+              "evidence_id": "E001",
+              "identity_id": "syn-work-001"
+            },
+            {
+              "evidence_id": "E002",
+              "identity_id": "syn-work-002"
+            }
+          ],
+          "synthetic": true
+        }
+      }
+    ],
+    "schema_version": "evidence-render-v1"
+  },
+  "process_ledger_name": "process_ledger.json",
+  "qc_issues": [
+    {
+      "code": "missing_screening_reason",
+      "evidence_id": "E003",
+      "message": "Screening reason was not supplied.",
+      "severity": "warning"
+    },
+    {
+      "code": "missing_relevance_rationale",
+      "evidence_id": "E003",
+      "message": "Relevance rationale was not supplied.",
+      "severity": "warning"
+    }
+  ],
+  "qc_summary": {
+    "errors": 0,
+    "total": 2,
+    "warnings": 2
+  },
+  "review_queue": [
+    {
+      "deep_link": "evidence_explorer.html#E003",
+      "evidence_id": "E003",
+      "identity_id": "syn-work-003",
+      "reasons": [
+        "Screening decision is pending."
+      ],
+      "title": "Synthetic publisher-only evidence note"
+    }
+  ],
+  "run_status": "complete",
+  "sources": [
+    {
+      "name": "Crossref synthetic snapshot",
+      "origins": [
+        "crossref.json",
+        "merged.json"
+      ],
+      "queries": [
+        "q-cr"
+      ],
+      "raw_adapter_origins": [
+        "crossref.json"
+      ],
+      "snapshot": "crossref.json",
+      "snapshots": [
+        "crossref.json"
+      ],
+      "source_id": "crossref"
+    },
+    {
+      "name": "Europe PMC synthetic snapshot",
+      "origins": [
+        "europepmc.json",
+        "merged.json"
+      ],
+      "queries": [
+        "q-epmc"
+      ],
+      "raw_adapter_origins": [
+        "europepmc.json"
+      ],
+      "snapshot": "europepmc.json",
+      "snapshots": [
+        "europepmc.json"
+      ],
+      "source_id": "europepmc"
+    },
+    {
+      "name": "Synthetic publisher snapshot",
+      "origins": [
+        "merged.json",
+        "publisher.json"
+      ],
+      "queries": [
+        "q-pub"
+      ],
+      "raw_adapter_origins": [
+        "publisher.json"
+      ],
+      "snapshot": "publisher.json",
+      "snapshots": [
+        "publisher.json"
+      ],
+      "source_id": "publisher"
+    }
+  ],
+  "status": "complete",
+  "uncertainty": [
+    "Screening reason was not supplied.",
+    "Relevance rationale was not supplied.",
+    "Scope is limited to supplied local snapshots; no remote coverage or global novelty assessment was performed."
+  ]
+}

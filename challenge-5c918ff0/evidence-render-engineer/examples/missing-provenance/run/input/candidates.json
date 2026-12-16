@@ -1,0 +1,27 @@
+{
+  "format": "evidence-candidates-v1",
+  "synthetic": true,
+  "sources": [
+    {"source_id": "crossref", "name": "Crossref synthetic snapshot", "snapshot": "crossref.json"}
+  ],
+  "queries": [
+    {"query_id": "q-cr", "source_id": "crossref", "text": "synthetic missing provenance"}
+  ],
+  "candidates": [
+    {
+      "evidence_id": "E001",
+      "title": "Synthetic candidate with traceable provenance",
+      "decision": "pending",
+      "provenance": [
+        {"source_id": "crossref", "query_id": "q-cr", "raw_locator": {"file": "crossref.json", "json_pointer": "/message/items/0"}}
+      ]
+    },
+    {
+      "evidence_id": "E002",
+      "title": "Synthetic candidate missing all provenance",
+      "decision": "include",
+      "screening_reason": "Synthetic example decision supplied to isolate the missing-provenance failure.",
+      "relevance_reason": "Synthetic example relevance supplied; source, query and raw locator are deliberately absent."
+    }
+  ]
+}

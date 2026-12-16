@@ -1,0 +1,180 @@
+{
+  "active_materials": [
+    "merged.json"
+  ],
+  "annotation_audit": {
+    "available_paths": [
+      "annotations.json"
+    ],
+    "priority": "explicit --annotations > work/annotations.json > input annotations.json",
+    "selected_count": 1,
+    "selected_path": "annotations.json"
+  },
+  "case_id": "SYNTHETIC-RENDER-001",
+  "import_states": [
+    {
+      "file": "merged.json",
+      "json_pointer": "/import_state",
+      "value": {
+        "imported_occurrences": 3,
+        "status": "complete",
+        "synthetic": true
+      }
+    }
+  ],
+  "iterations": [
+    {
+      "file": "merged.json",
+      "json_pointer": "/iterations",
+      "value": [
+        {
+          "iteration": 1,
+          "operation": "initial-import",
+          "record_count": 2
+        },
+        {
+          "iteration": 2,
+          "operation": "incremental-import",
+          "record_count": 1
+        }
+      ]
+    },
+    {
+      "file": "merged.json",
+      "json_pointer": "/incremental",
+      "value": {
+        "baseline": "iteration-1",
+        "change_records": [
+          {
+            "action": "add",
+            "evidence_id": "E003",
+            "iteration": 2,
+            "sequence": 1
+          }
+        ],
+        "current": "iteration-2"
+      }
+    }
+  ],
+  "link_policy": "Only explicit evidence_id/identity_id values identify cards; no title, DOI or array-order identity inference.",
+  "material_selection": {
+    "policy": "Only explicitly selected materials contribute cards; other snapshots remain available for QC.",
+    "requested": [
+      "merged.json"
+    ],
+    "status": "explicit"
+  },
+  "quality_states": [
+    {
+      "file": "merged.json",
+      "json_pointer": "/quality_state",
+      "value": {
+        "status": "locally-reviewed",
+        "synthetic": true
+      }
+    }
+  ],
+  "query_ledger": [
+    {
+      "file": "merged.json",
+      "json_pointer": "/query_ledger",
+      "value": [
+        {
+          "iteration": 1,
+          "query_id": "q-cr",
+          "source_id": "crossref",
+          "status": "imported"
+        },
+        {
+          "iteration": 2,
+          "query_id": "q-epmc",
+          "source_id": "europepmc",
+          "status": "imported"
+        },
+        {
+          "iteration": 2,
+          "query_id": "q-pub",
+          "source_id": "publisher",
+          "status": "imported"
+        }
+      ]
+    }
+  ],
+  "raw_locators": [
+    {
+      "evidence_id": "E001",
+      "identity_id": "syn-work-001",
+      "locator_status": "verified",
+      "query_id": "q-cr",
+      "raw_locator": {
+        "file": "crossref.json",
+        "json_pointer": "/message/items/0"
+      },
+      "record_key": "b14ec44d3c6f1703f76be1d5d88abc0b5fb580d8f1a68843a0eb3a09cbc036bb",
+      "source_id": "crossref"
+    },
+    {
+      "evidence_id": "E001",
+      "identity_id": "syn-work-001",
+      "locator_status": "verified",
+      "query_id": "q-epmc",
+      "raw_locator": {
+        "file": "europepmc.json",
+        "json_pointer": "/resultList/result/1"
+      },
+      "record_key": "b14ec44d3c6f1703f76be1d5d88abc0b5fb580d8f1a68843a0eb3a09cbc036bb",
+      "source_id": "europepmc"
+    },
+    {
+      "evidence_id": "E002",
+      "identity_id": "syn-work-002",
+      "locator_status": "verified",
+      "query_id": "q-epmc",
+      "raw_locator": {
+        "file": "europepmc.json",
+        "json_pointer": "/resultList/result/0"
+      },
+      "record_key": "c1730e23237983d6bcbc56e3c22779f4faa35e17b52975c9be3af3126d6eec25",
+      "source_id": "europepmc"
+    },
+    {
+      "evidence_id": "E003",
+      "identity_id": "syn-work-003",
+      "locator_status": "verified",
+      "query_id": "q-pub",
+      "raw_locator": {
+        "file": "publisher.json",
+        "json_pointer": "/records/0"
+      },
+      "record_key": "dcd2c661642db982a09edd32715f4981bd8285d9887cdd9cf437963e15df6ada",
+      "source_id": "publisher"
+    }
+  ],
+  "reference_graph": [
+    {
+      "file": "merged.json",
+      "json_pointer": "/reference_graph",
+      "value": {
+        "edges": [
+          {
+            "from_identity_id": "syn-work-001",
+            "relation": "synthetic-reference",
+            "to_identity_id": "syn-work-002"
+          }
+        ],
+        "nodes": [
+          {
+            "evidence_id": "E001",
+            "identity_id": "syn-work-001"
+          },
+          {
+            "evidence_id": "E002",
+            "identity_id": "syn-work-002"
+          }
+        ],
+        "synthetic": true
+      }
+    }
+  ],
+  "schema_version": "evidence-render-v1"
+}

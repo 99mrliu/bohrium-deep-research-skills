@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence explorer — SYNTHETIC-MISSING-PROVENANCE-001</title>
+<style>
+:root{color-scheme:light;--ink:#17202a;--muted:#52606d;--line:#9aa5b1;--paper:#fff;--soft:#f3f5f7;--focus:#174ea6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#174ea6;text-decoration-thickness:.1em;text-underline-offset:.15em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header,main,footer{max-width:1100px;margin:auto;padding:1rem 1.25rem}.summary{border:1px solid var(--line);padding:1rem;background:var(--soft)}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin:1rem 0;padding:1rem;border:1px solid var(--line)}
+.controls button{padding:.55rem .8rem;border:1px solid #59636e;background:#fff;color:#17202a;cursor:pointer}.controls button[aria-pressed="true"]{border:3px solid #17202a;font-weight:700}
+.search{display:flex;flex-direction:column;gap:.25rem;min-width:min(100%,22rem)}.search input{font:inherit;padding:.5rem;border:1px solid #59636e}
+.card{border:2px solid #697680;margin:1.25rem 0;padding:1rem;scroll-margin-top:1rem;break-inside:avoid}.card:target{outline:5px solid #174ea6;outline-offset:3px}
+.card h2{margin:.2rem 0;font-size:1.25rem;overflow-wrap:anywhere}.badges{display:flex;gap:.5rem;flex-wrap:wrap}.badge{display:inline-block;padding:.2rem .5rem;border:1px solid currentColor;font-weight:700;background:#fff}
+.badge.include{border-left:8px solid #146c2e}.badge.exclude{border-left:8px solid #8a2525}.badge.pending{border-left:8px solid #725400}
+.meta{display:grid;grid-template-columns:max-content 1fr;gap:.3rem .8rem}.meta dt{font-weight:700}.meta dd{margin:0;overflow-wrap:anywhere}
+.provenance{border-top:1px solid var(--line);padding:.7rem 0}.provenance code{overflow-wrap:anywhere;white-space:normal}.qc{border-left:5px solid #8a2525;padding:.5rem .8rem;background:#fff5f5}.ok{border-left-color:#146c2e;background:#f3faf4}
+.small{font-size:.92rem;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32rem;overflow:auto}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.sr-only:focus{position:static;width:auto;height:auto;padding:.5rem;margin:0;overflow:visible;clip:auto;white-space:normal}
+@media(max-width:600px){.meta{grid-template-columns:1fr}.meta dt{margin-top:.4rem}}
+@media print{body{font-size:11pt;color:#000}header,main,footer{max-width:none;padding:.4rem}.controls,.no-print{display:none!important}.card{page-break-inside:avoid;border:1px solid #000;margin:.7rem 0}.card[hidden]{display:block!important}.card:target{outline:none}.badge{border:1px solid #000;background:#fff}a{color:#000;text-decoration:none}code{white-space:pre-wrap}.summary{background:#fff}}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#evidence-list">Skip to evidence cards</a>
+<header>
+<h1>Evidence explorer</h1>
+<p><strong>Case:</strong> SYNTHETIC-MISSING-PROVENANCE-001</p>
+<div class="summary" role="region" aria-label="Evidence summary">
+<p id="summary-text">Total <strong>2</strong>; include <strong>1</strong>; exclude <strong>0</strong>; pending <strong>1</strong>.</p><p><strong>Input mode:</strong> candidates_unmerged. No merged identities were supplied. These are unmerged occurrences; no deduplication was performed.</p><p>This offline view makes no accessible-remote coverage, global novelty, or latest-publication claim.</p></div>
+<p><a href="evidence_explorer.md">Markdown fallback</a> · <a href="evidence_cards.json">Evidence JSON</a> · <a href="review_queue.json">Review queue</a> · <a href="process_ledger.json">Process ledger</a> · <a href="coverage.svg">Coverage SVG</a> · <a href="qc_manifest.json">QC manifest</a></p>
+</header>
+<main>
+<noscript><p>JavaScript is unavailable. All cards remain visible and stable E### deep links still work; use the Markdown fallback if needed.</p></noscript><section class="controls no-print" aria-label="Evidence filters"><div role="group" aria-label="Filter by decision"><button type="button" data-filter="all" aria-pressed="true">All (2)</button><button type="button" data-filter="include" aria-pressed="false">Include (1)</button><button type="button" data-filter="exclude" aria-pressed="false">Exclude (0)</button><button type="button" data-filter="pending" aria-pressed="false">Pending (1)</button></div>
+<label class="search">Search titles, reasons, identifiers and provenance
+<input id="search" type="search" autocomplete="off" placeholder="Type to filter">
+</label>
+<p id="visible-status" role="status" aria-live="polite">Showing all 2 cards.</p>
+</section>
+<section id="evidence-list" aria-label="Evidence cards">
+<article class="card" id="E001" data-decision="pending" data-search="{&quot;annotation_applied&quot;: false, &quot;annotation_index&quot;: null, &quot;annotation_source&quot;: null, &quot;authors&quot;: [], &quot;decision&quot;: &quot;pending&quot;, &quot;dedup_status&quot;: &quot;not_performed_no_merged_identity&quot;, &quot;evidence_id&quot;: &quot;e001&quot;, &quot;extensions&quot;: {}, &quot;fingerprint&quot;: &quot;d1db4d5bcf8cbdad6a477a566ee08bdbc757a5ee336d1fc166bcff4bca5d72ba&quot;, &quot;id_assignment&quot;: &quot;explicit_input&quot;, &quot;identifiers&quot;: {}, &quot;identity_id&quot;: null, &quot;identity_status&quot;: &quot;unmerged_input&quot;, &quot;provenance&quot;: [{&quot;locator_status&quot;: &quot;verified&quot;, &quot;query_id&quot;: &quot;q-cr&quot;, &quot;query_status&quot;: &quot;registered&quot;, &quot;raw_locator&quot;: {&quot;file&quot;: &quot;crossref.json&quot;, &quot;json_pointer&quot;: &quot;/message/items/0&quot;}, &quot;source_id&quot;: &quot;crossref&quot;, &quot;source_status&quot;: &quot;registered&quot;}], &quot;qc_issues&quot;: [{&quot;code&quot;: &quot;missing_screening_reason&quot;, &quot;evidence_id&quot;: &quot;e001&quot;, &quot;message&quot;: &quot;screening reason was not supplied.&quot;, &quot;severity&quot;: &quot;warning&quot;}, {&quot;code&quot;: &quot;missing_relevance_rationale&quot;, &quot;evidence_id&quot;: &quot;e001&quot;, &quot;message&quot;: &quot;relevance rationale was not supplied.&quot;, &quot;severity&quot;: &quot;warning&quot;}], &quot;record_key&quot;: &quot;d1db4d5bcf8cbdad6a477a566ee08bdbc757a5ee336d1fc166bcff4bca5d72ba&quot;, &quot;relevance_reason&quot;: &quot;missing — no relevance rationale supplied.&quot;, &quot;screening_reason&quot;: &quot;pending: no screening decision was supplied; manual review is required.&quot;, &quot;title&quot;: &quot;synthetic candidate with traceable provenance&quot;, &quot;venue&quot;: &quot;unknown&quot;, &quot;year&quot;: &quot;unknown&quot;}"><h2><a href="#E001" aria-label="Deep link to evidence E001">E001</a> — Synthetic candidate with traceable provenance</h2><div class="badges"><span class="badge pending">Decision: PENDING</span><span class="badge">Identity: unmerged_input</span><span class="badge">Deduplication: not_performed_no_merged_identity</span></div><dl class="meta"><dt>Screening reason</dt><dd>Pending: no screening decision was supplied; manual review is required.</dd><dt>Relevance basis</dt><dd>MISSING — no relevance rationale supplied.</dd><dt>Authors</dt><dd>unknown</dd><dt>Year</dt><dd>unknown</dd><dt>Venue</dt><dd>unknown</dd><dt>Identifiers</dt><dd>{}</dd><dt>Record key</dt><dd>d1db4d5bcf8cbdad6a477a566ee08bdbc757a5ee336d1fc166bcff4bca5d72ba</dd><dt>Fingerprint</dt><dd>d1db4d5bcf8cbdad6a477a566ee08bdbc757a5ee336d1fc166bcff4bca5d72ba</dd><dt>Annotation</dt><dd>none</dd><dt>Process extensions</dt><dd>{}</dd></dl><h3>Source, query and raw locator</h3><div class="provenance"><p><strong>Source:</strong> crossref — <span>registered</span><br><strong>Query:</strong> q-cr — <span>registered</span>; synthetic missing provenance<br><strong>Raw locator:</strong> <code>crossref.json#/message/items/0</code> — <span>verified</span></p></div><div class="qc"><strong>QC issues (text):</strong><ul><li>missing_screening_reason: Screening reason was not supplied.</li><li>missing_relevance_rationale: Relevance rationale was not supplied.</li></ul></div></article><article class="card" id="E002" data-decision="include" data-search="{&quot;annotation_applied&quot;: false, &quot;annotation_index&quot;: null, &quot;annotation_source&quot;: null, &quot;authors&quot;: [], &quot;decision&quot;: &quot;include&quot;, &quot;dedup_status&quot;: &quot;not_performed_no_merged_identity&quot;, &quot;evidence_id&quot;: &quot;e002&quot;, &quot;extensions&quot;: {}, &quot;fingerprint&quot;: &quot;eb8f4868d6d027e79cb29670382e02ec7c47f276641e8cfae2a9c2b8e3314a44&quot;, &quot;id_assignment&quot;: &quot;explicit_input&quot;, &quot;identifiers&quot;: {}, &quot;identity_id&quot;: null, &quot;identity_status&quot;: &quot;unmerged_input&quot;, &quot;provenance&quot;: [], &quot;qc_issues&quot;: [{&quot;code&quot;: &quot;missing_provenance&quot;, &quot;evidence_id&quot;: &quot;e002&quot;, &quot;message&quot;: &quot;no source/query/raw locator provenance was supplied.&quot;, &quot;severity&quot;: &quot;error&quot;}], &quot;record_key&quot;: &quot;eb8f4868d6d027e79cb29670382e02ec7c47f276641e8cfae2a9c2b8e3314a44&quot;, &quot;relevance_reason&quot;: &quot;synthetic example relevance supplied; source, query and raw locator are deliberately absent.&quot;, &quot;screening_reason&quot;: &quot;synthetic example decision supplied to isolate the missing-provenance failure.&quot;, &quot;title&quot;: &quot;synthetic candidate missing all provenance&quot;, &quot;venue&quot;: &quot;unknown&quot;, &quot;year&quot;: &quot;unknown&quot;}"><h2><a href="#E002" aria-label="Deep link to evidence E002">E002</a> — Synthetic candidate missing all provenance</h2><div class="badges"><span class="badge include">Decision: INCLUDE</span><span class="badge">Identity: unmerged_input</span><span class="badge">Deduplication: not_performed_no_merged_identity</span></div><dl class="meta"><dt>Screening reason</dt><dd>Synthetic example decision supplied to isolate the missing-provenance failure.</dd><dt>Relevance basis</dt><dd>Synthetic example relevance supplied; source, query and raw locator are deliberately absent.</dd><dt>Authors</dt><dd>unknown</dd><dt>Year</dt><dd>unknown</dd><dt>Venue</dt><dd>unknown</dd><dt>Identifiers</dt><dd>{}</dd><dt>Record key</dt><dd>eb8f4868d6d027e79cb29670382e02ec7c47f276641e8cfae2a9c2b8e3314a44</dd><dt>Fingerprint</dt><dd>eb8f4868d6d027e79cb29670382e02ec7c47f276641e8cfae2a9c2b8e3314a44</dd><dt>Annotation</dt><dd>none</dd><dt>Process extensions</dt><dd>{}</dd></dl><h3>Source, query and raw locator</h3><p class="qc"><strong>MISSING:</strong> no provenance supplied.</p><div class="qc"><strong>QC issues (text):</strong><ul><li>missing_provenance: No source/query/raw locator provenance was supplied.</li></ul></div></article></section><section id="process-ledger" aria-labelledby="process-ledger-title"><h2 id="process-ledger-title">Process ledger</h2><p><strong>Active materials:</strong> [&quot;candidates.json&quot;]</p><p><strong>Material selection:</strong> {&quot;status&quot;: &quot;implicit_single_or_raw&quot;}</p><h3>reference_graph</h3><pre>[]</pre><h3>query_ledger</h3><pre>[]</pre><h3>iterations</h3><pre>[]</pre><h3>quality_states</h3><pre>[]</pre><h3>import_states</h3><pre>[]</pre><h3>Raw locators</h3><pre>[{&quot;evidence_id&quot;: &quot;E001&quot;, &quot;identity_id&quot;: null, &quot;locator_status&quot;: &quot;verified&quot;, &quot;query_id&quot;: &quot;q-cr&quot;, &quot;raw_locator&quot;: {&quot;file&quot;: &quot;crossref.json&quot;, &quot;json_pointer&quot;: &quot;/message/items/0&quot;}, &quot;record_key&quot;: &quot;d1db4d5bcf8cbdad6a477a566ee08bdbc757a5ee336d1fc166bcff4bca5d72ba&quot;, &quot;source_id&quot;: &quot;crossref&quot;}]</pre><p>Links and identity are not inferred from titles, DOIs, citations or process ordering; only explicit evidence_id/identity_id values identify cards.</p></section></main><footer><p>Generated entirely from local input and annotation JSON. HTML is regenerated by the renderer; do not hand-edit it.</p></footer>
+<script>
+(function(){
+  'use strict';
+  var filter='all';
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var buttons=Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var search=document.getElementById('search');
+  var status=document.getElementById('visible-status');
+  function apply(){
+    var needle=search.value.trim().toLowerCase(), visible=0;
+    cards.forEach(function(card){
+      var show=(filter==='all'||card.getAttribute('data-decision')===filter)&&(!needle||card.getAttribute('data-search').indexOf(needle)!==-1);
+      card.hidden=!show;if(show){visible+=1;}
+    });
+    status.textContent='Showing '+visible+' of '+cards.length+' cards; decision filter '+filter+'; text filter '+(needle||'none')+'.';
+  }
+  buttons.forEach(function(button){button.addEventListener('click',function(){
+    filter=button.getAttribute('data-filter');
+    buttons.forEach(function(other){other.setAttribute('aria-pressed',other===button?'true':'false');});
+    apply();
+  });});
+  search.addEventListener('input',apply);
+  window.addEventListener('hashchange',function(){
+    if(window.location.hash){filter='all';search.value='';buttons.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')==='all'?'true':'false');});apply();}
+  });
+  apply();
+})();
+</script>
+</body></html>

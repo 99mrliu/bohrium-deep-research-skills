@@ -1,0 +1,411 @@
+{
+  "annotation_audit": {
+    "available_paths": [],
+    "priority": "explicit --annotations > work/annotations.json > input annotations.json",
+    "selected_count": 0,
+    "selected_path": null
+  },
+  "artifacts": {
+    "coverage.svg": {
+      "bytes": 1955,
+      "sha256": "83a466ef01251a88c75101338c8581847984e05c9df0bbf4afd5623062a118cd"
+    },
+    "evidence_cards.json": {
+      "bytes": 3263,
+      "sha256": "be1b0066c7d0d8e2b472a1d25d850e6ec83878cb45dbf688a91b23a70085e0a0"
+    },
+    "evidence_explorer.html": {
+      "bytes": 13682,
+      "sha256": "0d06ff4462bf0ed51172a29456f51f8080bbc2e151ddf0f7bb65ead4c5dc0162"
+    },
+    "evidence_explorer.md": {
+      "bytes": 3714,
+      "sha256": "bcd1605901e329ab7031dbd13dc2bb0cff341a73d53381240a955fa791d73fa9"
+    },
+    "process_ledger.json": {
+      "bytes": 1038,
+      "sha256": "e91bd69875b0a11ebb93ea2aba1ef6b697f868472bd4f6b00ef76b5d8bc9f146"
+    },
+    "qc_manifest.json": {
+      "bytes": 3656,
+      "sha256": "86255da11d85d477482751cfbb5a774cfe9bce0f9da0084d326145ac64485765"
+    },
+    "render_manifest.json": {
+      "bytes": 2416,
+      "sha256": "e1229a69510b54856506bbf2990e521d322a8261dcd46a9b281736a86ec8c4a1"
+    },
+    "review_queue.json": {
+      "bytes": 875,
+      "sha256": "687a8269cd1e944871c9bf0c88e4febf46b0bb7fdab39880ea8dbb9b0e1310c8"
+    }
+  },
+  "case_id": "SYNTHETIC-MISSING-PROVENANCE-001",
+  "change_log": [
+    {
+      "detail": "Explicit unknown contract fields written before rendering.",
+      "event": "partial_result_initialized",
+      "sequence": 1
+    },
+    {
+      "detail": "mode=candidates_unmerged; records=2; annotations=0; annotation_source=none",
+      "event": "input_adapted",
+      "sequence": 2
+    },
+    {
+      "detail": "errors=2; warnings=3",
+      "event": "qc_evaluated",
+      "sequence": 3
+    },
+    {
+      "detail": "status=partial; exit_code=2",
+      "event": "artifacts_rendered",
+      "sequence": 4
+    }
+  ],
+  "contract_status": "partial",
+  "coverage": {
+    "exclude": 0,
+    "include": 1,
+    "pending": 1,
+    "total": 2
+  },
+  "evidence_cards": [
+    {
+      "annotation_applied": false,
+      "annotation_index": null,
+      "annotation_source": null,
+      "authors": [],
+      "decision": "pending",
+      "dedup_status": "not_performed_no_merged_identity",
+      "evidence_id": "E001",
+      "extensions": {},
+      "fingerprint": "d1db4d5bcf8cbdad6a477a566ee08bdbc757a5ee336d1fc166bcff4bca5d72ba",
+      "id_assignment": "explicit_input",
+      "identifiers": {},
+      "identity_id": null,
+      "identity_status": "unmerged_input",
+      "provenance": [
+        {
+          "locator_status": "verified",
+          "query_id": "q-cr",
+          "query_status": "registered",
+          "raw_locator": {
+            "file": "crossref.json",
+            "json_pointer": "/message/items/0"
+          },
+          "source_id": "crossref",
+          "source_status": "registered"
+        }
+      ],
+      "qc_issues": [
+        {
+          "code": "missing_screening_reason",
+          "evidence_id": "E001",
+          "message": "Screening reason was not supplied.",
+          "severity": "warning"
+        },
+        {
+          "code": "missing_relevance_rationale",
+          "evidence_id": "E001",
+          "message": "Relevance rationale was not supplied.",
+          "severity": "warning"
+        }
+      ],
+      "record_key": "d1db4d5bcf8cbdad6a477a566ee08bdbc757a5ee336d1fc166bcff4bca5d72ba",
+      "relevance_reason": "MISSING — no relevance rationale supplied.",
+      "screening_reason": "Pending: no screening decision was supplied; manual review is required.",
+      "title": "Synthetic candidate with traceable provenance",
+      "venue": "unknown",
+      "year": "unknown"
+    },
+    {
+      "annotation_applied": false,
+      "annotation_index": null,
+      "annotation_source": null,
+      "authors": [],
+      "decision": "include",
+      "dedup_status": "not_performed_no_merged_identity",
+      "evidence_id": "E002",
+      "extensions": {},
+      "fingerprint": "eb8f4868d6d027e79cb29670382e02ec7c47f276641e8cfae2a9c2b8e3314a44",
+      "id_assignment": "explicit_input",
+      "identifiers": {},
+      "identity_id": null,
+      "identity_status": "unmerged_input",
+      "provenance": [],
+      "qc_issues": [
+        {
+          "code": "missing_provenance",
+          "evidence_id": "E002",
+          "message": "No source/query/raw locator provenance was supplied.",
+          "severity": "error"
+        }
+      ],
+      "record_key": "eb8f4868d6d027e79cb29670382e02ec7c47f276641e8cfae2a9c2b8e3314a44",
+      "relevance_reason": "Synthetic example relevance supplied; source, query and raw locator are deliberately absent.",
+      "screening_reason": "Synthetic example decision supplied to isolate the missing-provenance failure.",
+      "title": "Synthetic candidate missing all provenance",
+      "venue": "unknown",
+      "year": "unknown"
+    }
+  ],
+  "identity_policy": "No merged identity supplied; cards are unmerged occurrences and were not deduplicated.",
+  "input_mode": "candidates_unmerged",
+  "material_selection": {},
+  "output_contract": {
+    "coverage": {
+      "mapping": "coverage",
+      "reason": null,
+      "status": "resolved",
+      "value": {
+        "exclude": 0,
+        "include": 1,
+        "pending": 1,
+        "total": 2
+      }
+    },
+    "evidence_cards": {
+      "mapping": "evidence_cards",
+      "reason": "Mapped evidence source has QC errors.",
+      "status": "partial",
+      "value": [
+        {
+          "annotation_applied": false,
+          "annotation_index": null,
+          "annotation_source": null,
+          "authors": [],
+          "decision": "pending",
+          "dedup_status": "not_performed_no_merged_identity",
+          "evidence_id": "E001",
+          "extensions": {},
+          "fingerprint": "d1db4d5bcf8cbdad6a477a566ee08bdbc757a5ee336d1fc166bcff4bca5d72ba",
+          "id_assignment": "explicit_input",
+          "identifiers": {},
+          "identity_id": null,
+          "identity_status": "unmerged_input",
+          "provenance": [
+            {
+              "locator_status": "verified",
+              "query_id": "q-cr",
+              "query_status": "registered",
+              "raw_locator": {
+                "file": "crossref.json",
+                "json_pointer": "/message/items/0"
+              },
+              "source_id": "crossref",
+              "source_status": "registered"
+            }
+          ],
+          "qc_issues": [
+            {
+              "code": "missing_screening_reason",
+              "evidence_id": "E001",
+              "message": "Screening reason was not supplied.",
+              "severity": "warning"
+            },
+            {
+              "code": "missing_relevance_rationale",
+              "evidence_id": "E001",
+              "message": "Relevance rationale was not supplied.",
+              "severity": "warning"
+            }
+          ],
+          "record_key": "d1db4d5bcf8cbdad6a477a566ee08bdbc757a5ee336d1fc166bcff4bca5d72ba",
+          "relevance_reason": "MISSING — no relevance rationale supplied.",
+          "screening_reason": "Pending: no screening decision was supplied; manual review is required.",
+          "title": "Synthetic candidate with traceable provenance",
+          "venue": "unknown",
+          "year": "unknown"
+        },
+        {
+          "annotation_applied": false,
+          "annotation_index": null,
+          "annotation_source": null,
+          "authors": [],
+          "decision": "include",
+          "dedup_status": "not_performed_no_merged_identity",
+          "evidence_id": "E002",
+          "extensions": {},
+          "fingerprint": "eb8f4868d6d027e79cb29670382e02ec7c47f276641e8cfae2a9c2b8e3314a44",
+          "id_assignment": "explicit_input",
+          "identifiers": {},
+          "identity_id": null,
+          "identity_status": "unmerged_input",
+          "provenance": [],
+          "qc_issues": [
+            {
+              "code": "missing_provenance",
+              "evidence_id": "E002",
+              "message": "No source/query/raw locator provenance was supplied.",
+              "severity": "error"
+            }
+          ],
+          "record_key": "eb8f4868d6d027e79cb29670382e02ec7c47f276641e8cfae2a9c2b8e3314a44",
+          "relevance_reason": "Synthetic example relevance supplied; source, query and raw locator are deliberately absent.",
+          "screening_reason": "Synthetic example decision supplied to isolate the missing-provenance failure.",
+          "title": "Synthetic candidate missing all provenance",
+          "venue": "unknown",
+          "year": "unknown"
+        }
+      ]
+    },
+    "qc_issues": {
+      "mapping": "qc_issues",
+      "reason": null,
+      "status": "resolved",
+      "value": [
+        {
+          "code": "merged_identity_absent",
+          "evidence_id": null,
+          "message": "No merged identities were supplied. Cards represent unmerged occurrences; no deduplication was performed.",
+          "severity": "warning"
+        },
+        {
+          "code": "missing_screening_reason",
+          "evidence_id": "E001",
+          "message": "Screening reason was not supplied.",
+          "severity": "warning"
+        },
+        {
+          "code": "missing_relevance_rationale",
+          "evidence_id": "E001",
+          "message": "Relevance rationale was not supplied.",
+          "severity": "warning"
+        },
+        {
+          "code": "missing_provenance",
+          "evidence_id": "E002",
+          "message": "No source/query/raw locator provenance was supplied.",
+          "severity": "error"
+        },
+        {
+          "code": "contract_field_partial",
+          "evidence_id": null,
+          "field": "evidence_cards",
+          "message": "Contract field 'evidence_cards' is only partially resolved because evidence QC failed.",
+          "severity": "error"
+        }
+      ]
+    },
+    "review_queue": {
+      "mapping": "review_queue",
+      "reason": null,
+      "status": "resolved",
+      "value": [
+        {
+          "deep_link": "evidence_explorer.html#E001",
+          "evidence_id": "E001",
+          "identity_id": null,
+          "reasons": [
+            "Screening decision is pending."
+          ],
+          "title": "Synthetic candidate with traceable provenance"
+        },
+        {
+          "deep_link": "evidence_explorer.html#E002",
+          "evidence_id": "E002",
+          "identity_id": null,
+          "reasons": [
+            "No source/query/raw locator provenance was supplied."
+          ],
+          "title": "Synthetic candidate missing all provenance"
+        }
+      ]
+    },
+    "run_status": {
+      "mapping": "status",
+      "reason": "Run is partial because QC or another contract field is unresolved.",
+      "status": "partial",
+      "value": "partial"
+    }
+  },
+  "process_ledger_name": "process_ledger.json",
+  "qc_issues": [
+    {
+      "code": "merged_identity_absent",
+      "evidence_id": null,
+      "message": "No merged identities were supplied. Cards represent unmerged occurrences; no deduplication was performed.",
+      "severity": "warning"
+    },
+    {
+      "code": "missing_screening_reason",
+      "evidence_id": "E001",
+      "message": "Screening reason was not supplied.",
+      "severity": "warning"
+    },
+    {
+      "code": "missing_relevance_rationale",
+      "evidence_id": "E001",
+      "message": "Relevance rationale was not supplied.",
+      "severity": "warning"
+    },
+    {
+      "code": "missing_provenance",
+      "evidence_id": "E002",
+      "message": "No source/query/raw locator provenance was supplied.",
+      "severity": "error"
+    },
+    {
+      "code": "contract_field_partial",
+      "evidence_id": null,
+      "field": "evidence_cards",
+      "message": "Contract field 'evidence_cards' is only partially resolved because evidence QC failed.",
+      "severity": "error"
+    }
+  ],
+  "qc_summary": {
+    "errors": 2,
+    "total": 5,
+    "warnings": 3
+  },
+  "review_queue": [
+    {
+      "deep_link": "evidence_explorer.html#E001",
+      "evidence_id": "E001",
+      "identity_id": null,
+      "reasons": [
+        "Screening decision is pending."
+      ],
+      "title": "Synthetic candidate with traceable provenance"
+    },
+    {
+      "deep_link": "evidence_explorer.html#E002",
+      "evidence_id": "E002",
+      "identity_id": null,
+      "reasons": [
+        "No source/query/raw locator provenance was supplied."
+      ],
+      "title": "Synthetic candidate missing all provenance"
+    }
+  ],
+  "run_status": "partial",
+  "sources": [
+    {
+      "name": "Crossref synthetic snapshot",
+      "origins": [
+        "candidates.json",
+        "crossref.json"
+      ],
+      "queries": [
+        "q-cr"
+      ],
+      "raw_adapter_origins": [
+        "crossref.json"
+      ],
+      "snapshot": "crossref.json",
+      "snapshots": [
+        "crossref.json"
+      ],
+      "source_id": "crossref"
+    }
+  ],
+  "status": "partial",
+  "uncertainty": [
+    "No merged identities were supplied. Cards represent unmerged occurrences; no deduplication was performed.",
+    "Screening reason was not supplied.",
+    "Relevance rationale was not supplied.",
+    "No source/query/raw locator provenance was supplied.",
+    "Contract field 'evidence_cards' is only partially resolved because evidence QC failed.",
+    "Scope is limited to supplied local snapshots; no remote coverage or global novelty assessment was performed."
+  ]
+}
