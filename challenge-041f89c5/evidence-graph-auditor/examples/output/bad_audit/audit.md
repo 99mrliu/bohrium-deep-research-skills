@@ -12,6 +12,13 @@ Exact-text and graph audit only; semantic support and global novelty require Age
 - claims: 1
 - conflicting_claims: 0
 
+## Question and decision coverage
+
+- Missing question fields: object, variables, comparator, outcome, falsification_condition
+- Missing core decision areas: feasibility, novelty, prior_work
+- Search mode: None
+- Search limits: None
+
 ## Source identity and hashes
 
 | source | identity | text SHA-256 | artifact SHA-256 |
@@ -29,6 +36,14 @@ Exact-text and graph audit only; semantic support and global novelty require Age
 
 ## Warnings
 
-- None
+- question object is required for falsifiable problem definition
+- incomplete question fields: object, variables, comparator, outcome, falsification_condition
+- search protocol is required; use prospective mode for planned searches
+- search.mode must be one of ['executed', 'material_inventory', 'mixed', 'prospective']
+- search.entries must be an array
+- search protocol has no executed or planned entries
+- search.limits must state coverage and stopping limits
+- C-WRONG: decision_area must list valid assessment areas
+- decision coverage missing: feasibility, novelty, prior_work
 
 Machine validation does not establish semantic support or global novelty.

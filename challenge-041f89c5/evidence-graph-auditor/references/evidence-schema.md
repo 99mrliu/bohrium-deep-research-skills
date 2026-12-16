@@ -1,6 +1,12 @@
 # Evidence ledger schema
 
-`evidence.json` is one UTF-8 JSON object with `case_id`, `sources`, `passages`, and `claims`. Pass `--case /input/case.json` to require exact case identity matching. Add `example_kind: "synthetic"` only for synthetic examples. Unknown optional values should be `null`, not invented.
+`evidence.json` is one UTF-8 JSON object with `case_id`, `question`, `search`, `sources`, `passages`, and `claims`. Pass `--case /input/case.json` to require exact case identity matching. Add `example_kind: "synthetic"` only for synthetic examples. Unknown optional values should be `null`, not invented.
+
+## `question` and `search`
+
+`question` requires the strings `object`, `variables`, `comparator`, `outcome`, and `falsification_condition`. Missing fields are coverage warnings because an evidence graph cannot compensate for an untestable question.
+
+`search.mode` is `material_inventory`, `executed`, `prospective`, or `mixed`. `search.entries[]` records `channel`, `status` (`planned` or `executed`), literal `query`, `hits_observed`, and optional `date_executed`. Planned entries must have null hit counts and no execution date, retrieved titles, result summaries, screening outcomes, or zero-result claims; executed entries may report an observed nonnegative integer or null when the interface does not expose a count. `prospective` accepts only planned entries, `executed` and `material_inventory` accept only executed entries, and `mixed` requires both statuses. `search.limits` and `unsearched_sources` delimit the conclusion. Detailed rules are in `protocol-and-assembly.md`.
 
 ## `sources[]`: one input record
 
@@ -27,7 +33,7 @@ Do not place paraphrases in `quote`. For PDF evidence, retain page boundaries in
 
 ## `claims[]`: scientific statements
 
-Each claim has `claim_id`, `text`, `kind`, and `evidence`.
+Each claim has `claim_id`, `text`, `kind`, `decision_area`, and `evidence`. `decision_area` is a nonempty array drawn from `prior_work`, `novelty`, `feasibility`, `conflict`, `research_gap`, and `background`; at least the three core areas prior work, novelty, and feasibility must be covered across the ledger.
 
 - `fact`: directly reported observation, method, result, or constraint. At least one `supports` link is required.
 - `inference`: Agent synthesis from evidence. At least one `supports` link and a nonempty `reasoning` field are required. Reasoning must name the step not explicitly stated by the source.
@@ -35,6 +41,8 @@ Each claim has `claim_id`, `text`, `kind`, and `evidence`.
 - `adjudication`: required when the same claim has both supporting and contradicting passages. If no justified resolution exists, keep the conflict unresolved and put it in `uncertainty`.
 
 Each evidence link is `{ "passage_id": "P01", "role": "supports" }`. Roles are `supports`, `contradicts`, or `context`. Context explains background but does not satisfy support coverage.
+
+A claim whose areas include `novelty` must also name `nearest_work` with a registered `source_id`, `shared`, `residual`, and `status` (`covered_in_scope`, `residual_difference_in_scope`, or `unresolved`). If no close work was found, provide `no_nearest_work_reason` summarizing the actual or proposed coverage instead; this does not establish global novelty.
 
 ## Exit and status semantics
 

@@ -15,6 +15,15 @@ from pathlib import Path
 ROLES = {"supports", "contradicts", "context"}
 KINDS = {"fact", "inference", "unknown"}
 FINAL_STATES = {"success", "partial", "failed"}
+QUESTION_KEYS = ("object", "variables", "comparator", "outcome", "falsification_condition")
+SEARCH_MODES = {"executed", "prospective", "mixed", "material_inventory"}
+SEARCH_STATUSES = {"planned", "executed"}
+DECISION_AREAS = {"prior_work", "novelty", "feasibility", "conflict", "research_gap", "background"}
+CORE_AREAS = {"prior_work", "novelty", "feasibility"}
+RESULT_FIELDS = ("results", "result", "results_summary", "retrieved_titles",
+                 "records_retrieved", "screened_records", "included_records",
+                 "excluded_records", "zero_results")
+NOVELTY_STATES = {"covered_in_scope", "residual_difference_in_scope", "unresolved"}
 
 
 def read_json(path):
@@ -73,6 +82,73 @@ def identity(source):
     return f"title:{title}|year:{year}" if title else None
 
 
+def inspect_protocol(ledger):
+    errors, warnings = [], []
+    question = ledger.get("question")
+    if not isinstance(question, dict):
+        warnings.append("question object is required for falsifiable problem definition")
+        question = {}
+    missing_question = [key for key in QUESTION_KEYS if not filled(question.get(key))]
+    if missing_question:
+        warnings.append("incomplete question fields: " + ", ".join(missing_question))
+    search = ledger.get("search")
+    if not isinstance(search, dict):
+        warnings.append("search protocol is required; use prospective mode for planned searches")
+        search = {}
+    mode = search.get("mode")
+    if not isinstance(mode, str) or mode not in SEARCH_MODES:
+        warnings.append(f"search.mode must be one of {sorted(SEARCH_MODES)}")
+    entries = search.get("entries")
+    if not isinstance(entries, list):
+        warnings.append("search.entries must be an array")
+        entries = []
+    entry_rows = []
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            errors.append(f"search.entries[{index}] must be an object")
+            continue
+        channel = entry.get("channel")
+        status = entry.get("status")
+        if not filled(channel):
+            errors.append(f"search.entries[{index}] needs a channel")
+        if not isinstance(status, str) or status not in SEARCH_STATUSES:
+            errors.append(f"search.entries[{index}] status must be planned/executed")
+        if not filled(entry.get("query")):
+            errors.append(f"search.entries[{index}] needs a literal query or material-inventory rule")
+        hits = entry.get("hits_observed")
+        if status == "planned" and hits is not None:
+            errors.append(f"search.entries[{index}] planned query cannot report hits_observed")
+        if status == "planned":
+            if entry.get("date_executed") is not None:
+                errors.append(f"search.entries[{index}] planned query cannot report date_executed")
+            for field in RESULT_FIELDS:
+                value = entry.get(field)
+                if value is not None and value != "" and value != [] and value != {}:
+                    errors.append(f"search.entries[{index}] planned query cannot report {field}")
+        if status == "executed" and hits is not None and (isinstance(hits, bool) or not isinstance(hits, int) or hits < 0):
+            errors.append(f"search.entries[{index}] hits_observed must be a nonnegative integer or null")
+        if status == "executed" and hits is None:
+            warnings.append(f"search.entries[{index}] executed query has no observed hit count")
+        entry_rows.append({"channel": channel, "status": status,
+                           "query": entry.get("query"), "hits_observed": hits,
+                           "date_executed": entry.get("date_executed")})
+    observed_statuses = {row["status"] for row in entry_rows if isinstance(row["status"], str)}
+    if mode == "prospective" and "executed" in observed_statuses:
+        errors.append("prospective search cannot contain executed entries; use mixed mode")
+    if mode in {"executed", "material_inventory"} and "planned" in observed_statuses:
+        errors.append(f"{mode} search cannot contain planned entries; use mixed mode")
+    if mode == "mixed" and entries and observed_statuses != SEARCH_STATUSES:
+        errors.append("mixed search requires both planned and executed entries")
+    if not entries:
+        warnings.append("search protocol has no executed or planned entries")
+    if not filled(search.get("limits")):
+        warnings.append("search.limits must state coverage and stopping limits")
+    summary = {"mode": mode, "entries": entry_rows,
+               "limits": search.get("limits"),
+               "unsearched_sources": search.get("unsearched_sources", [])}
+    return errors, warnings, {"model": question, "missing_fields": missing_question}, summary
+
+
 def contract_fields(contract):
     """Accept direct maps and common JSON-Schema-like contract wrappers."""
     if isinstance(contract, list):
@@ -116,6 +192,10 @@ def audit(ledger, material_root, expected_case_id=None):
             errors.append(f"{field} must be an array")
     if errors:
         return {"status": "failed", "errors": errors, "warnings": warnings}
+
+    protocol_errors, protocol_warnings, question_summary, search_summary = inspect_protocol(ledger)
+    errors.extend(protocol_errors)
+    warnings.extend(protocol_warnings)
 
     source_map, identity_groups = {}, defaultdict(list)
     source_rows = []
@@ -201,6 +281,7 @@ def audit(ledger, material_root, expected_case_id=None):
 
     claim_rows, conflict_rows = [], []
     claim_ids = set()
+    area_counts = Counter()
     used_passages = set()
     for index, claim in enumerate(claims):
         label = claim.get("claim_id", f"claims[{index}]") if isinstance(claim, dict) else f"claims[{index}]"
@@ -216,8 +297,14 @@ def audit(ledger, material_root, expected_case_id=None):
         claim_ids.add(cid)
         if not filled(claim.get("text")):
             errors.append(f"{cid}: nonempty claim text required")
-        if kind not in KINDS:
+        if not isinstance(kind, str) or kind not in KINDS:
             errors.append(f"{cid}: kind must be one of {sorted(KINDS)}")
+        areas = claim.get("decision_area")
+        if not isinstance(areas, list) or not areas or any(not isinstance(area, str) or area not in DECISION_AREAS for area in areas):
+            warnings.append(f"{cid}: decision_area must list valid assessment areas")
+            areas = []
+        area_set = set(areas)
+        area_counts.update(area_set)
         links = claim.get("evidence", [])
         if not isinstance(links, list):
             errors.append(f"{cid}: evidence must be an array")
@@ -233,19 +320,34 @@ def audit(ledger, material_root, expected_case_id=None):
                 errors.append(f"{cid}: unknown passage_id {pid!r}")
                 continue
             used_passages.add(pid)
-            if role not in ROLES:
+            if not isinstance(role, str) or role not in ROLES:
                 errors.append(f"{cid}/{pid}: invalid role {role!r}")
                 continue
             roles[role] += 1
             passage_row = next((p for p in passage_rows if p["passage_id"] == pid), None)
             if role == "supports" and passage_row and passage_row["exact_quote_match"]:
                 valid_support = True
-        if kind in {"fact", "inference"} and not valid_support:
+        if isinstance(kind, str) and kind in {"fact", "inference"} and not valid_support:
             errors.append(f"{cid}: {kind} lacks a verified supports passage")
         if kind == "inference" and not filled(claim.get("reasoning")):
             errors.append(f"{cid}: inference requires explicit reasoning")
         if kind == "unknown" and not filled(claim.get("reason")):
             errors.append(f"{cid}: unknown requires a reason")
+        if "novelty" in area_set:
+            nearest = claim.get("nearest_work")
+            if not isinstance(nearest, dict):
+                if not filled(claim.get("no_nearest_work_reason")):
+                    warnings.append(f"{cid}: novelty claim lacks nearest_work or no_nearest_work_reason")
+            else:
+                nearest_source = nearest.get("source_id")
+                if not isinstance(nearest_source, str) or nearest_source not in source_map:
+                    errors.append(f"{cid}: nearest_work.source_id must reference a registered source")
+                for field in ("shared", "residual"):
+                    if not filled(nearest.get(field)):
+                        warnings.append(f"{cid}: nearest_work needs {field}")
+                nearest_status = nearest.get("status")
+                if not isinstance(nearest_status, str) or nearest_status not in NOVELTY_STATES:
+                    warnings.append(f"{cid}: nearest_work.status must be one of {sorted(NOVELTY_STATES)}")
         if roles["supports"] and roles["contradicts"]:
             row = {"claim_id": cid,
                    "resolved": filled(claim.get("adjudication"))}
@@ -253,6 +355,8 @@ def audit(ledger, material_root, expected_case_id=None):
             if not row["resolved"]:
                 warnings.append(f"{cid}: conflicting evidence has no adjudication")
         claim_rows.append({"claim_id": cid, "kind": kind,
+                           "decision_area": sorted(area_set),
+                           "nearest_work": claim.get("nearest_work"),
                            "roles": dict(roles), "verified_support": valid_support})
 
     duplicate_groups = [{"identity_key": key, "source_ids": ids}
@@ -268,6 +372,10 @@ def audit(ledger, material_root, expected_case_id=None):
     for pid in sorted(set(passage_map) - used_passages):
         warnings.append(f"{pid}: passage is not linked to any claim")
 
+    missing_core = sorted(CORE_AREAS - set(area_counts))
+    if missing_core:
+        warnings.append("decision coverage missing: " + ", ".join(missing_core))
+
     status = "failed" if errors else ("partial" if warnings else "success")
     return {
         "status": status,
@@ -280,6 +388,10 @@ def audit(ledger, material_root, expected_case_id=None):
                    "conflicting_claims": len(conflict_rows)},
         "source_ledger": [{k: v for k, v in row.items() if k != "normalized_text"}
                           for row in source_rows],
+        "question_coverage": question_summary,
+        "search_protocol": search_summary,
+        "decision_coverage": {"claim_counts_by_area": dict(sorted(area_counts.items())),
+                              "missing_core_areas": missing_core},
         "duplicate_identity_groups": duplicate_groups,
         "passage_checks": passage_rows,
         "claim_coverage": claim_rows,
@@ -295,6 +407,15 @@ def markdown(report):
              "## Counts", ""]
     for key, value in report.get("counts", {}).items():
         lines.append(f"- {key}: {value}")
+    lines += ["", "## Question and decision coverage", "",
+              "- Missing question fields: " + (", ".join(report.get("question_coverage", {}).get("missing_fields", [])) or "none"),
+              "- Missing core decision areas: " + (", ".join(report.get("decision_coverage", {}).get("missing_core_areas", [])) or "none"),
+              "- Search mode: " + str(report.get("search_protocol", {}).get("mode")),
+              "- Search limits: " + str(report.get("search_protocol", {}).get("limits"))]
+    for entry in report.get("search_protocol", {}).get("entries", []):
+        lines.append("- Search `{status}` {channel}: {query}; hits={hits}; date={date}".format(
+            status=entry.get("status"), channel=entry.get("channel"), query=entry.get("query"),
+            hits=entry.get("hits_observed"), date=entry.get("date_executed")))
     lines += ["", "## Source identity and hashes", "",
               "| source | identity | text SHA-256 | artifact SHA-256 |",
               "|---|---|---|---|"]

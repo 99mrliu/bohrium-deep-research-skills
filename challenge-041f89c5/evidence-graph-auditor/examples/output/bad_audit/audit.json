@@ -19,6 +19,30 @@
       "text_sha256": "dc63b616f1455a9e4e8ae1cd723a9e098794b2f7ac3fb1db2d8584500c91fc57"
     }
   ],
+  "question_coverage": {
+    "model": {},
+    "missing_fields": [
+      "object",
+      "variables",
+      "comparator",
+      "outcome",
+      "falsification_condition"
+    ]
+  },
+  "search_protocol": {
+    "mode": null,
+    "entries": [],
+    "limits": null,
+    "unsearched_sources": []
+  },
+  "decision_coverage": {
+    "claim_counts_by_area": {},
+    "missing_core_areas": [
+      "feasibility",
+      "novelty",
+      "prior_work"
+    ]
+  },
   "duplicate_identity_groups": [],
   "passage_checks": [
     {
@@ -32,6 +56,8 @@
     {
       "claim_id": "C-WRONG",
       "kind": "fact",
+      "decision_area": [],
+      "nearest_work": null,
       "roles": {
         "supports": 1
       },
@@ -43,5 +69,15 @@
     "P-WRONG: quote is not an exact whitespace-normalized substring",
     "C-WRONG: fact lacks a verified supports passage"
   ],
-  "warnings": []
+  "warnings": [
+    "question object is required for falsifiable problem definition",
+    "incomplete question fields: object, variables, comparator, outcome, falsification_condition",
+    "search protocol is required; use prospective mode for planned searches",
+    "search.mode must be one of ['executed', 'material_inventory', 'mixed', 'prospective']",
+    "search.entries must be an array",
+    "search protocol has no executed or planned entries",
+    "search.limits must state coverage and stopping limits",
+    "C-WRONG: decision_area must list valid assessment areas",
+    "decision coverage missing: feasibility, novelty, prior_work"
+  ]
 }

@@ -1,6 +1,21 @@
 {
   "case_id": "synthetic-evidence-001",
   "example_kind": "synthetic — not an official case or real literature",
+  "question": {
+    "object": "Method M on synthetic Datasets D and E",
+    "variables": "Method M versus baseline under splits S and T",
+    "comparator": "Baseline error under the same split",
+    "outcome": "Error in the units reported by each synthetic study",
+    "falsification_condition": "Method M does not reduce error under a prespecified split comparison"
+  },
+  "search": {
+    "mode": "material_inventory",
+    "entries": [
+      {"channel": "two supplied synthetic text records", "status": "executed", "query": "inventory every file under examples/input/materials", "hits_observed": 2, "date_executed": null}
+    ],
+    "limits": "Only two synthetic supplied records; no external literature or global novelty search.",
+    "unsearched_sources": ["all external databases"]
+  },
   "sources": [
     {
       "source_id": "S-A",
@@ -42,6 +57,7 @@
     {
       "claim_id": "C1",
       "kind": "inference",
+      "decision_area": ["prior_work", "conflict"],
       "text": "Method M improves performance regardless of split.",
       "reasoning": "Study A's positive result could be overgeneralized beyond split S.",
       "evidence": [
@@ -53,6 +69,7 @@
     {
       "claim_id": "C2",
       "kind": "inference",
+      "decision_area": ["feasibility"],
       "text": "Split robustness remains a necessary validation condition.",
       "reasoning": "The contrasting outcomes under S and T imply that split choice can change the conclusion.",
       "evidence": [
@@ -63,10 +80,28 @@
     {
       "claim_id": "C3",
       "kind": "unknown",
+      "decision_area": ["research_gap"],
       "text": "Performance on Dataset E is unknown.",
       "reason": "Dataset E was not tested by Study A.",
       "evidence": [
         {"passage_id": "P-A2", "role": "context"}
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "kind": "inference",
+      "decision_area": ["novelty"],
+      "text": "Relative to Study A, a prespecified cross-split robustness evaluation is a residual evaluation-design difference within the supplied records.",
+      "reasoning": "Study A evaluates split S only, while Study B shows that split choice changes the result; the proposal therefore adds an evaluation dimension not reported by Study A, not a new Method M mechanism.",
+      "nearest_work": {
+        "source_id": "S-A",
+        "shared": "Method M and error evaluation on Dataset D under split S",
+        "residual": "Prospective cross-split robustness evaluation using Study B as a contrasting condition",
+        "status": "residual_difference_in_scope"
+      },
+      "evidence": [
+        {"passage_id": "P-A1", "role": "supports"},
+        {"passage_id": "P-B1", "role": "supports"}
       ]
     }
   ]

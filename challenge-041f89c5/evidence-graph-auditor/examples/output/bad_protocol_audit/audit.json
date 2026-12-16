@@ -1,0 +1,82 @@
+{
+  "status": "failed",
+  "example_kind": "synthetic invalid prospective-protocol fixture",
+  "case_id": "synthetic-evidence-001",
+  "scope_note": "Exact-text and graph audit only; semantic support and global novelty require Agent review.",
+  "counts": {
+    "source_records": 0,
+    "unique_identities": 0,
+    "passages": 0,
+    "claims": 1,
+    "conflicting_claims": 0
+  },
+  "source_ledger": [],
+  "question_coverage": {
+    "model": {
+      "object": "Synthetic Method M",
+      "variables": "Method M versus baseline",
+      "comparator": "Baseline",
+      "outcome": "Error",
+      "falsification_condition": "No error reduction"
+    },
+    "missing_fields": []
+  },
+  "search_protocol": {
+    "mode": "prospective",
+    "entries": [
+      {
+        "channel": "synthetic future database",
+        "status": "planned",
+        "query": "synthetic future query",
+        "hits_observed": 7,
+        "date_executed": "2026-01-01"
+      },
+      {
+        "channel": "synthetic contradictory executed channel",
+        "status": "executed",
+        "query": "synthetic query inserted to contradict prospective mode",
+        "hits_observed": 0,
+        "date_executed": "2026-01-02"
+      }
+    ],
+    "limits": "Invalid fixture: planned-only protocol with fabricated outcomes and an executed entry.",
+    "unsearched_sources": [
+      "synthetic future database"
+    ]
+  },
+  "decision_coverage": {
+    "claim_counts_by_area": {
+      "feasibility": 1,
+      "novelty": 1,
+      "prior_work": 1
+    },
+    "missing_core_areas": []
+  },
+  "duplicate_identity_groups": [],
+  "passage_checks": [],
+  "claim_coverage": [
+    {
+      "claim_id": "C-PLANNED",
+      "kind": "unknown",
+      "decision_area": [
+        "feasibility",
+        "novelty",
+        "prior_work"
+      ],
+      "nearest_work": null,
+      "roles": {},
+      "verified_support": false
+    }
+  ],
+  "conflicts": [],
+  "errors": [
+    "search.entries[0] planned query cannot report hits_observed",
+    "search.entries[0] planned query cannot report date_executed",
+    "search.entries[0] planned query cannot report results_summary",
+    "search.entries[0] planned query cannot report retrieved_titles",
+    "prospective search cannot contain executed entries; use mixed mode"
+  ],
+  "warnings": [
+    "C-PLANNED: novelty claim lacks nearest_work or no_nearest_work_reason"
+  ]
+}

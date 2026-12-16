@@ -7,7 +7,7 @@
     "source_records": 2,
     "unique_identities": 2,
     "passages": 3,
-    "claims": 3,
+    "claims": 4,
     "conflicting_claims": 1
   },
   "source_ledger": [
@@ -27,6 +27,42 @@
       "text_sha256": "700f8d265eecbb05eced3cfe3f339145bdf3992eac56e46ca428d5801e0c93e4"
     }
   ],
+  "question_coverage": {
+    "model": {
+      "object": "Method M on synthetic Datasets D and E",
+      "variables": "Method M versus baseline under splits S and T",
+      "comparator": "Baseline error under the same split",
+      "outcome": "Error in the units reported by each synthetic study",
+      "falsification_condition": "Method M does not reduce error under a prespecified split comparison"
+    },
+    "missing_fields": []
+  },
+  "search_protocol": {
+    "mode": "material_inventory",
+    "entries": [
+      {
+        "channel": "two supplied synthetic text records",
+        "status": "executed",
+        "query": "inventory every file under examples/input/materials",
+        "hits_observed": 2,
+        "date_executed": null
+      }
+    ],
+    "limits": "Only two synthetic supplied records; no external literature or global novelty search.",
+    "unsearched_sources": [
+      "all external databases"
+    ]
+  },
+  "decision_coverage": {
+    "claim_counts_by_area": {
+      "conflict": 1,
+      "feasibility": 1,
+      "novelty": 1,
+      "prior_work": 1,
+      "research_gap": 1
+    },
+    "missing_core_areas": []
+  },
   "duplicate_identity_groups": [],
   "passage_checks": [
     {
@@ -61,6 +97,11 @@
     {
       "claim_id": "C1",
       "kind": "inference",
+      "decision_area": [
+        "conflict",
+        "prior_work"
+      ],
+      "nearest_work": null,
       "roles": {
         "supports": 1,
         "contradicts": 1
@@ -70,6 +111,10 @@
     {
       "claim_id": "C2",
       "kind": "inference",
+      "decision_area": [
+        "feasibility"
+      ],
+      "nearest_work": null,
       "roles": {
         "supports": 2
       },
@@ -78,10 +123,31 @@
     {
       "claim_id": "C3",
       "kind": "unknown",
+      "decision_area": [
+        "research_gap"
+      ],
+      "nearest_work": null,
       "roles": {
         "context": 1
       },
       "verified_support": false
+    },
+    {
+      "claim_id": "C4",
+      "kind": "inference",
+      "decision_area": [
+        "novelty"
+      ],
+      "nearest_work": {
+        "source_id": "S-A",
+        "shared": "Method M and error evaluation on Dataset D under split S",
+        "residual": "Prospective cross-split robustness evaluation using Study B as a contrasting condition",
+        "status": "residual_difference_in_scope"
+      },
+      "roles": {
+        "supports": 2
+      },
+      "verified_support": true
     }
   ],
   "conflicts": [
