@@ -138,7 +138,7 @@ def main() -> int:
         randomized = questions["q-randomization"]
         assert randomized["hits"][0]["path"] == "methods.json"
         assert any(x["from"] == "randomized" and x["to"] == "randomised" for x in randomized["query_plan"]["expansions"])
-        assert questions["q-cjk"]["hits"][0]["path"] == "中文批注.txt"
+        assert questions["q-cjk"]["hits"][0]["path"] == "cjk-annotation.txt"
         old = questions["q-old-version"]
         assert old["filters"]["include_superseded"] is True and old["hits"][0]["path"] == "notes_v1.md"
         zero = questions["q-zero"]
