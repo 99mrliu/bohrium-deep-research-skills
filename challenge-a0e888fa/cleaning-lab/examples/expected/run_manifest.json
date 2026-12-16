@@ -1,0 +1,54 @@
+{
+  "case_id": "synthetic-renamed-schema-001",
+  "started_at": "2026-12-16T07:20:08.263085Z",
+  "finished_at": "2026-12-16T07:20:08.266555Z",
+  "sources": {
+    "table": {
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/a0e888fa__cleaning-lab/skill/examples/input.csv",
+      "sha256": "007fee8370754e5e19c495507513c64398dd064cb60c92984fee3783e5cf5a3a"
+    },
+    "rules": {
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/a0e888fa__cleaning-lab/skill/examples/rules.json",
+      "sha256": "cb58be99a549a14e3f76a843c74e3dfe2c386ac86434963678583af17a027b5d"
+    },
+    "case": {
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/a0e888fa__cleaning-lab/skill/examples/case.json",
+      "sha256": "d5e7aededcf31aedd3da3764763724b25050410b0509431016a8922208b3e823"
+    }
+  },
+  "input_sha256": "007fee8370754e5e19c495507513c64398dd064cb60c92984fee3783e5cf5a3a",
+  "input_snapshot": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/a0e888fa__cleaning-lab/skill/.scratch/expected-work/input_snapshot.csv",
+  "snapshot_sha256": "007fee8370754e5e19c495507513c64398dd064cb60c92984fee3783e5cf5a3a",
+  "rules_sha256": "cb58be99a549a14e3f76a843c74e3dfe2c386ac86434963678583af17a027b5d",
+  "changes": {
+    "metrics": {
+      "input_rows": 7,
+      "cleaned_rows": 6,
+      "duplicate_archive_rows": 1,
+      "quarantine_rows": 2,
+      "unique_rows": 3,
+      "kept_rows": 1,
+      "exact_duplicate_rows": 1,
+      "exact_duplicate_groups": 1,
+      "conflicting_duplicate_rows": 2,
+      "quarantine_groups": 1,
+      "qc_flagged_cells": 1
+    },
+    "exact_duplicates_excluded_from_cleaned": true,
+    "conflicting_duplicates_retained_in_cleaned": true
+  },
+  "uncertainty": [
+    "The outputs enforce the declared rules and internal consistency; they do not establish external measurement truth or provenance.",
+    "Datetime cells are validated as ISO 8601 and retained verbatim; no timezone normalization is performed.",
+    "result.json and verification.json are excluded from run_manifest.json output hashes to avoid self-reference."
+  ],
+  "outputs": {
+    "cleaned.csv": "21a1f0dcf29dde287186b4880cc0f2736076328ec245f662424410f9c43a555d",
+    "cell_ledger.jsonl": "5b84b378d4357731c8a4e6c391069b9b54c3690ef1941e7f193f5104e6f7c2cb",
+    "row_ledger.json": "065681344203b0d02732bea5e7851eaae986524d83df0604c686339ca2120cac",
+    "duplicate_archive.csv": "e466c9b21b01b0bccd8af64765dda6bf6acc5baadd0584d32f8a82d74dff54ef",
+    "quarantine.csv": "f7d736d916bf3d8ef1ce06d555e15324dad6f41529b2c142aebf949ef85f211b",
+    "quality_report.json": "c7acee45ec57a661c661bef63354393b4d942a259c808189b7dcf36c6d643de8",
+    "quality_report.md": "91c3365b8ccc1906ba1d4af42e0214e15161978631b8502c6aa1b1bbbf79b9d5"
+  }
+}

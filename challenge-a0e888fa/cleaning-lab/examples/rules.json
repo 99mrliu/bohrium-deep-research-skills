@@ -1,0 +1,34 @@
+{
+  "columns": {
+    "site_code": {"type": "string"},
+    "parameter": {"type": "string"},
+    "concentration": {
+      "type": "decimal",
+      "missing_tokens": {
+        "-999": "below_detection_limit",
+        "NA": "not_recorded"
+      },
+      "conversion": {
+        "from_unit": "ppb",
+        "to_unit": "ppm",
+        "multiplier": "0.001",
+        "unit_column": "concentration_unit"
+      },
+      "ranges": {
+        "physical": {"min": "0", "max": "100"},
+        "qc": {"min": "0", "max": "10"}
+      }
+    },
+    "concentration_unit": {"type": "string"},
+    "collected_at": {"type": "datetime"},
+    "operator": {"type": "string"}
+  },
+  "duplicates": {
+    "key_columns": ["site_code", "parameter"],
+    "payload_columns": ["concentration", "concentration_unit", "collected_at"],
+    "normalization": ["trim", "NFKC", "casefold"],
+    "keep": "earliest_source_row",
+    "exact_payload": "archive",
+    "conflicting": "quarantine_retain_all"
+  }
+}

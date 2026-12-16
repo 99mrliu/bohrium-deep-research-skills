@@ -1,0 +1,76 @@
+{
+  "case_id": "SYNTHETIC-PROVENANCE-001",
+  "status": "partial",
+  "success": false,
+  "phase": "complete",
+  "summary": "Audited 3 numeric cells; applied 1 approved correction(s); 1 unmatched value(s) remain unchanged.",
+  "sources": [
+    {
+      "source_id": "source_1",
+      "path": "synthetic_source.txt",
+      "sha256": "d7a843462fa4f59568544d9167971486881a19d3d12ab731143e66a2dfcb0b5f",
+      "kind": "text",
+      "extraction": "UTF-8 text; form-feed page boundaries retained when present",
+      "page_count": 1,
+      "numeric_token_count": 2
+    }
+  ],
+  "uncertainty": [
+    "Numeric token equality supports provenance but does not independently prove semantic row/column alignment; inspect each match's row_anchor_matches, column_context_match, and evidence_strength. A value_only match makes no row-alignment claim.",
+    "Unresolved r0004c0002 at row:4, column yield_mg: original value '8888' was not found in the supplied source text and remains unchanged."
+  ],
+  "changes": [
+    {
+      "correction_index": 1,
+      "cell_id": "r0002c0002",
+      "row_anchor": "row:2",
+      "source_row_anchors": [
+        "SYN-002"
+      ],
+      "column": "yield_mg",
+      "column_index": 2,
+      "approved": true,
+      "old_value": "7.20",
+      "new_value": "7.25",
+      "canonical_new_value": "7.25",
+      "rationale": "Synthetic source line explicitly gives 7.25 for SYN-002; replace only the demonstrated transcription mismatch.",
+      "source_evidence": {
+        "source_id": "source_1",
+        "source_path": "synthetic_source.txt",
+        "source_sha256": "d7a843462fa4f59568544d9167971486881a19d3d12ab731143e66a2dfcb0b5f",
+        "token": "7.25",
+        "canonical_value": "7.25",
+        "page": 1,
+        "line": 4,
+        "column": 18,
+        "line_text": "SYN-002 yield_mg 7.25"
+      }
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "counts": {
+    "columns": 3,
+    "rows": 4,
+    "total_cells": 12,
+    "numeric_cells": 3,
+    "non_numeric_cells": 9,
+    "matched_original": 1,
+    "unmatched_original": 2,
+    "corrected": 1,
+    "unresolved_unmatched": 1,
+    "corrections_submitted": 1,
+    "corrections_applied": 1
+  },
+  "artifacts": {
+    "source_crosswalk.json": "372e2d32d88e3cf5f85baf6527db728bfcd71351b77d37da92282651282f26fb",
+    "provenance_report.md": "9ad0671380edfd40b5cb0bf9f71ecbed7f0b87268c668756bc536d9e0162644f",
+    "cell_ledger.json": "1794b734afaab3e059ecf732c542a410c3f441138f8a34dcc1963fbd1fc7ea72",
+    "recovered_table.csv": "db547e2c74672201138532457a773fb9e6cd09a90d824207422423fa1c88eff3",
+    "input_manifest.json": "98a492fbcf34b976c95de3a47f91b7da11e03a290d88d71f4199abdcb53bea3a"
+  },
+  "tool_version": "1.1.0",
+  "started_at": "2026-12-16T07:14:09.691024Z",
+  "review_note": "Synthetic example field retained to demonstrate generic contract handling.",
+  "finished_at": "2026-12-16T07:14:09.694686Z"
+}

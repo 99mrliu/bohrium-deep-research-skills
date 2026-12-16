@@ -1,0 +1,61 @@
+{
+  "case_id": "synthetic-renamed-schema-001",
+  "input_sha256": "007fee8370754e5e19c495507513c64398dd064cb60c92984fee3783e5cf5a3a",
+  "generated_from": [
+    "cleaned.csv",
+    "duplicate_archive.csv",
+    "quarantine.csv"
+  ],
+  "metrics": {
+    "input_rows": 7,
+    "cleaned_rows": 6,
+    "duplicate_archive_rows": 1,
+    "quarantine_rows": 2,
+    "unique_rows": 3,
+    "kept_rows": 1,
+    "exact_duplicate_rows": 1,
+    "exact_duplicate_groups": 1,
+    "conflicting_duplicate_rows": 2,
+    "quarantine_groups": 1,
+    "qc_flagged_cells": 1
+  },
+  "fields": {
+    "concentration": {
+      "observed": 5,
+      "missing_total": 2,
+      "missing_reasons": {
+        "below_detection_limit": 1,
+        "not_recorded": 1
+      },
+      "observed_zero": 2,
+      "conversions": {
+        "converted": 2,
+        "unchanged": 3,
+        "not_configured": 0,
+        "not_applicable": 2
+      },
+      "range_flags": {
+        "physical_out_of_range": 0,
+        "qc_out_of_range": 1,
+        "flagged_cells": 1,
+        "pass": 4,
+        "not_applicable": 2
+      }
+    }
+  },
+  "row_conservation": {
+    "equation": "input_rows = cleaned_rows + duplicate_archive_rows",
+    "input_rows": 7,
+    "cleaned_rows": 6,
+    "duplicate_archive_rows": 1,
+    "quarantine_rows": 2,
+    "holds": true,
+    "quarantine_is_subset": true
+  },
+  "notes": [
+    "Canonical field metrics count cleaned plus archived rows exactly once; quarantine is a non-additive subset of cleaned.",
+    "Observed zero is not missing. Missing tokens acquire only their explicitly declared reason.",
+    "Ranges are inclusive and evaluated after conversion; flags never remove rows.",
+    "Exact duplicates are excluded from cleaned.csv and archived; conflicting duplicates remain in cleaned.csv and are copied to quarantine.csv."
+  ]
+}

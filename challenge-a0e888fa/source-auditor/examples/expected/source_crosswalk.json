@@ -1,0 +1,131 @@
+{
+  "case_id": "SYNTHETIC-PROVENANCE-001",
+  "method": "canonical Decimal equality; no float",
+  "numeric_cells": [
+    {
+      "cell_id": "r0001c0002",
+      "value": "12.5",
+      "canonical_value": "12.5",
+      "original_status": "matched",
+      "status": "matched",
+      "row_index": 1,
+      "row_anchor": "row:1",
+      "table_line_start": 2,
+      "table_line_end": 2,
+      "column_context": {
+        "index": 2,
+        "name": "yield_mg"
+      },
+      "row_context": {
+        "sample_id": "SYN-001",
+        "yield_mg": "12.5",
+        "note": "synthetic control"
+      },
+      "match_count": 1,
+      "matches": [
+        {
+          "source_id": "source_1",
+          "source_path": "synthetic_source.txt",
+          "source_sha256": "d7a843462fa4f59568544d9167971486881a19d3d12ab731143e66a2dfcb0b5f",
+          "token": "12.50",
+          "canonical_value": "12.5",
+          "page": 1,
+          "line": 3,
+          "column": 18,
+          "line_text": "SYN-001 yield_mg 12.50",
+          "row_anchor_matches": [
+            "SYN-001"
+          ],
+          "column_context_match": true,
+          "evidence_strength": "row_and_column"
+        }
+      ],
+      "final_value": "12.5"
+    },
+    {
+      "cell_id": "r0002c0002",
+      "value": "7.20",
+      "canonical_value": "7.2",
+      "original_status": "unmatched",
+      "status": "corrected",
+      "row_index": 2,
+      "row_anchor": "row:2",
+      "table_line_start": 3,
+      "table_line_end": 3,
+      "column_context": {
+        "index": 2,
+        "name": "yield_mg"
+      },
+      "row_context": {
+        "sample_id": "SYN-002",
+        "yield_mg": "7.20",
+        "note": "synthetic transcription mismatch"
+      },
+      "match_count": 0,
+      "matches": [],
+      "final_value": "7.25",
+      "correction": {
+        "correction_index": 1,
+        "cell_id": "r0002c0002",
+        "row_anchor": "row:2",
+        "source_row_anchors": [
+          "SYN-002"
+        ],
+        "column": "yield_mg",
+        "column_index": 2,
+        "approved": true,
+        "old_value": "7.20",
+        "new_value": "7.25",
+        "canonical_new_value": "7.25",
+        "rationale": "Synthetic source line explicitly gives 7.25 for SYN-002; replace only the demonstrated transcription mismatch.",
+        "source_evidence": {
+          "source_id": "source_1",
+          "source_path": "synthetic_source.txt",
+          "source_sha256": "d7a843462fa4f59568544d9167971486881a19d3d12ab731143e66a2dfcb0b5f",
+          "token": "7.25",
+          "canonical_value": "7.25",
+          "page": 1,
+          "line": 4,
+          "column": 18,
+          "line_text": "SYN-002 yield_mg 7.25"
+        }
+      }
+    },
+    {
+      "cell_id": "r0004c0002",
+      "value": "8888",
+      "canonical_value": "8888",
+      "original_status": "unmatched",
+      "status": "unmatched",
+      "row_index": 4,
+      "row_anchor": "row:4",
+      "table_line_start": 5,
+      "table_line_end": 5,
+      "column_context": {
+        "index": 2,
+        "name": "yield_mg"
+      },
+      "row_context": {
+        "sample_id": "SYN-004",
+        "yield_mg": "8888",
+        "note": "synthetic unmatched value"
+      },
+      "match_count": 0,
+      "matches": [],
+      "final_value": "8888"
+    }
+  ],
+  "counts": {
+    "columns": 3,
+    "rows": 4,
+    "total_cells": 12,
+    "numeric_cells": 3,
+    "non_numeric_cells": 9,
+    "matched_original": 1,
+    "unmatched_original": 2,
+    "corrected": 1,
+    "unresolved_unmatched": 1,
+    "corrections_submitted": 1,
+    "corrections_applied": 1
+  }
+}
