@@ -1,0 +1,814 @@
+{
+  "artifacts": {
+    "candidates": "candidates.json",
+    "conflicts": "conflicts.json",
+    "coverage": "coverage.json",
+    "evidence_observations": "evidence_observations.jsonl",
+    "import_state": "import_state.json",
+    "query_ledger": "query_ledger.json",
+    "records": "records.json",
+    "reference_graph": "reference_graph.json",
+    "report": "report.md",
+    "result": "result.json",
+    "review_queue": "review_queue.json",
+    "source_only": "source_only.json"
+  },
+  "candidates": {
+    "artifact": "candidates.json",
+    "count": 5
+  },
+  "case_id": "SYNTHETIC-SOURCE-TRUST-001",
+  "change_log": {
+    "deleted": [],
+    "deletion_policy": "Absence is reported as not_observed_in_current_input; no deletion is inferred or fabricated.",
+    "records": {
+      "added": [],
+      "changed": [],
+      "not_observed_in_current_input": [],
+      "unchanged": [
+        "rec_0232907dcfb981de3fcf",
+        "rec_34b099945518e1f2e088",
+        "rec_34d54b285d109cac6040",
+        "rec_83b46298b05de0ac2b87",
+        "rec_92ed9c3c6d149afc3eb5",
+        "rec_b71efebab774b9823031"
+      ]
+    },
+    "sources": {
+      "added": [],
+      "changed": [],
+      "not_observed_in_current_input": [],
+      "unchanged": [
+        "synthetic_crossref",
+        "synthetic_europepmc",
+        "synthetic_publisher"
+      ]
+    }
+  },
+  "conflicts": [
+    {
+      "candidate_id": "pair_437292593b6a5f2b33bf",
+      "conflict_id": "conf_b0bc873a440da1eb99db",
+      "kind": "identifier_conflict",
+      "observation_ids": [
+        "obs_b7199a512d4f92cb6944",
+        "obs_6bc730e58e0b002df9ef"
+      ],
+      "resolution": "not_auto_merged",
+      "values": [
+        {
+          "kind": "doi",
+          "left": [
+            "10.9999/synthetic.delta"
+          ],
+          "right": [
+            "10.9999/synthetic.delta.other"
+          ]
+        }
+      ]
+    },
+    {
+      "alternative_count": 3,
+      "conflict_id": "conf_466fbff31c7839a72079",
+      "field": "authors",
+      "kind": "field_value_conflict",
+      "observation_ids": [
+        "obs_3a43f5266698933a335d",
+        "obs_6b080c3fc76a4151d405",
+        "obs_ea5bd022114b24fc4b83"
+      ],
+      "record_id": "rec_34b099945518e1f2e088",
+      "resolution": "display_value_selected_all_alternatives_retained"
+    },
+    {
+      "alternative_count": 2,
+      "conflict_id": "conf_2aa61fd8f26d9839a427",
+      "field": "publication_type",
+      "kind": "formatting_variant",
+      "observation_ids": [
+        "obs_6b080c3fc76a4151d405",
+        "obs_ea5bd022114b24fc4b83"
+      ],
+      "record_id": "rec_34b099945518e1f2e088",
+      "resolution": "display_value_selected_all_alternatives_retained"
+    },
+    {
+      "alternative_count": 2,
+      "conflict_id": "conf_07c56ffc90cf5e63b54f",
+      "field": "title",
+      "kind": "formatting_variant",
+      "observation_ids": [
+        "obs_3a43f5266698933a335d",
+        "obs_6b080c3fc76a4151d405",
+        "obs_ea5bd022114b24fc4b83"
+      ],
+      "record_id": "rec_34b099945518e1f2e088",
+      "resolution": "display_value_selected_all_alternatives_retained"
+    }
+  ],
+  "coverage": {
+    "merged_record_field_presence": {
+      "authors": {
+        "denominator": 6,
+        "missing_records": 0,
+        "present_records": 6
+      },
+      "doi": {
+        "denominator": 6,
+        "missing_records": 1,
+        "present_records": 5
+      },
+      "first_page": {
+        "denominator": 6,
+        "missing_records": 5,
+        "present_records": 1
+      },
+      "issue": {
+        "denominator": 6,
+        "missing_records": 5,
+        "present_records": 1
+      },
+      "journal": {
+        "denominator": 6,
+        "missing_records": 1,
+        "present_records": 5
+      },
+      "last_page": {
+        "denominator": 6,
+        "missing_records": 5,
+        "present_records": 1
+      },
+      "pages": {
+        "denominator": 6,
+        "missing_records": 5,
+        "present_records": 1
+      },
+      "pmid": {
+        "denominator": 6,
+        "missing_records": 3,
+        "present_records": 3
+      },
+      "publication_type": {
+        "denominator": 6,
+        "missing_records": 0,
+        "present_records": 6
+      },
+      "publisher": {
+        "denominator": 6,
+        "missing_records": 5,
+        "present_records": 1
+      },
+      "title": {
+        "denominator": 6,
+        "missing_records": 0,
+        "present_records": 6
+      },
+      "volume": {
+        "denominator": 6,
+        "missing_records": 5,
+        "present_records": 1
+      }
+    },
+    "per_source": {
+      "synthetic_crossref": {
+        "adapter": "crossref",
+        "fields": {
+          "authors": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 4
+          },
+          "doi": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 4
+          },
+          "first_page": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 4,
+            "present_observations": 0
+          },
+          "issue": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 3,
+            "present_observations": 1
+          },
+          "journal": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 4
+          },
+          "last_page": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 4,
+            "present_observations": 0
+          },
+          "pages": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 3,
+            "present_observations": 1
+          },
+          "pmid": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 4,
+            "present_observations": 0
+          },
+          "publication_type": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 4
+          },
+          "publisher": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 3,
+            "present_observations": 1
+          },
+          "title": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 4
+          },
+          "volume": {
+            "denominator": 4,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 3,
+            "present_observations": 1
+          }
+        },
+        "observation_count": 4,
+        "status": "recognized"
+      },
+      "synthetic_europepmc": {
+        "adapter": "europepmc",
+        "fields": {
+          "authors": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 3
+          },
+          "doi": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 1,
+            "present_observations": 2
+          },
+          "first_page": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 3,
+            "present_observations": 0
+          },
+          "issue": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 2,
+            "present_observations": 1
+          },
+          "journal": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 1,
+            "present_observations": 2
+          },
+          "last_page": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 3,
+            "present_observations": 0
+          },
+          "pages": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 2,
+            "present_observations": 1
+          },
+          "pmid": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 3
+          },
+          "publication_type": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 3
+          },
+          "publisher": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 3,
+            "present_observations": 0
+          },
+          "title": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 3
+          },
+          "volume": {
+            "denominator": 3,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 2,
+            "present_observations": 1
+          }
+        },
+        "observation_count": 3,
+        "status": "recognized"
+      },
+      "synthetic_publisher": {
+        "adapter": "publisher",
+        "fields": {
+          "authors": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 1
+          },
+          "doi": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 1
+          },
+          "first_page": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 1
+          },
+          "issue": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 1
+          },
+          "journal": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 1
+          },
+          "last_page": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 1
+          },
+          "pages": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 1,
+            "present_observations": 0
+          },
+          "pmid": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 1,
+            "present_observations": 0
+          },
+          "publication_type": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 1,
+            "present_observations": 0
+          },
+          "publisher": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 1
+          },
+          "title": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 1
+          },
+          "volume": {
+            "denominator": 1,
+            "meaning": "observed field presence in this snapshot, not database-wide coverage",
+            "missing_observations": 0,
+            "present_observations": 1
+          }
+        },
+        "observation_count": 1,
+        "status": "recognized"
+      }
+    },
+    "scope": "Supplied offline snapshots only; no live coverage, recall, global novelty, or latest-publication estimate."
+  },
+  "evidence_observations": {
+    "artifact": "evidence_observations.jsonl",
+    "count": 8
+  },
+  "import_state": {
+    "artifact": "import_state.json",
+    "last_run": {
+      "deletion_policy": "Absence is reported as not_observed_in_current_input; no deletion is inferred or fabricated.",
+      "records": {
+        "added": [],
+        "changed": [],
+        "not_observed_in_current_input": [],
+        "unchanged": [
+          "rec_0232907dcfb981de3fcf",
+          "rec_34b099945518e1f2e088",
+          "rec_34d54b285d109cac6040",
+          "rec_83b46298b05de0ac2b87",
+          "rec_92ed9c3c6d149afc3eb5",
+          "rec_b71efebab774b9823031"
+        ]
+      },
+      "sources": {
+        "added": [],
+        "changed": [],
+        "not_observed_in_current_input": [],
+        "unchanged": [
+          "synthetic_crossref",
+          "synthetic_europepmc",
+          "synthetic_publisher"
+        ]
+      }
+    }
+  },
+  "merged_records": [
+    {
+      "content_hash": "623758e36436638b45c90dd429ea2c680ffbcf9092e21b089a76c0fbfc7b6f71",
+      "identity": {
+        "doi": [],
+        "identity_basis": "Exact DOI/PMID and/or reviewed high-confidence fuzzy complete-link cluster; see candidates.json.",
+        "pmcid": [],
+        "pmid": [
+          "90000003"
+        ]
+      },
+      "record_id": "rec_0232907dcfb981de3fcf"
+    },
+    {
+      "content_hash": "87348c5989bc9201b15720789bcee52eb7672c7f123001d277e604584f69b26b",
+      "identity": {
+        "doi": [
+          "10.9999/synthetic.alpha"
+        ],
+        "identity_basis": "Exact DOI/PMID and/or reviewed high-confidence fuzzy complete-link cluster; see candidates.json.",
+        "pmcid": [],
+        "pmid": [
+          "90000001"
+        ]
+      },
+      "record_id": "rec_34b099945518e1f2e088"
+    },
+    {
+      "content_hash": "354d3881050f3276ce8c178114dc7fd707d38349c8ff9a367e4b74a3df131a5d",
+      "identity": {
+        "doi": [
+          "10.9999/synthetic.beta"
+        ],
+        "identity_basis": "Exact DOI/PMID and/or reviewed high-confidence fuzzy complete-link cluster; see candidates.json.",
+        "pmcid": [],
+        "pmid": []
+      },
+      "record_id": "rec_92ed9c3c6d149afc3eb5"
+    },
+    {
+      "content_hash": "2a2b9dda74f056c0aa902a6750087a833a5fbd6f4f79919678796a456d7ef4b5",
+      "identity": {
+        "doi": [
+          "10.9999/synthetic.delta"
+        ],
+        "identity_basis": "Exact DOI/PMID and/or reviewed high-confidence fuzzy complete-link cluster; see candidates.json.",
+        "pmcid": [],
+        "pmid": []
+      },
+      "record_id": "rec_b71efebab774b9823031"
+    },
+    {
+      "content_hash": "87397f6473d4be445228aab960704d73e3c828c980b975b9d9f560169a63db9c",
+      "identity": {
+        "doi": [
+          "10.9999/synthetic.delta.other"
+        ],
+        "identity_basis": "Exact DOI/PMID and/or reviewed high-confidence fuzzy complete-link cluster; see candidates.json.",
+        "pmcid": [],
+        "pmid": [
+          "90000004"
+        ]
+      },
+      "record_id": "rec_34d54b285d109cac6040"
+    },
+    {
+      "content_hash": "eff34f9d5c91ba7ddfc92eab978d746b83b45e4ef77b4ddf6f9ce36017641f5d",
+      "identity": {
+        "doi": [
+          "10.9999/synthetic.gamma"
+        ],
+        "identity_basis": "Exact DOI/PMID and/or reviewed high-confidence fuzzy complete-link cluster; see candidates.json.",
+        "pmcid": [],
+        "pmid": []
+      },
+      "record_id": "rec_83b46298b05de0ac2b87"
+    }
+  ],
+  "open_reviews": 2,
+  "output_contract": {
+    "contract_map": "contract-map.json",
+    "required_fields": [
+      "case_id",
+      "status",
+      "sources",
+      "uncertainty",
+      "change_log",
+      "merged_records",
+      "open_reviews",
+      "provenance_file"
+    ],
+    "resolution_rule": "Core fields are reserved; known outputs use built-ins; unknown fields require explicit map or remain unresolved.",
+    "unresolved_fields": []
+  },
+  "partial_reasons": [
+    "Identity/version/retraction review queue is open; ambiguous records were not force-merged."
+  ],
+  "phase": "final",
+  "provenance_file": "evidence_observations.jsonl",
+  "query_ledger": [
+    {
+      "notes": "Offline organizer-provided snapshot; no live request was sent.",
+      "observation_count": 4,
+      "query": {
+        "database_label": "SYNTHETIC Crossref-shaped snapshot",
+        "text": "synthetic evidence graph identity audit"
+      },
+      "query_id": "q_5d0e62a12a7835ab",
+      "request_context": {
+        "endpoint_offline": "crossref/works",
+        "network_request_sent": false,
+        "params": {
+          "query.bibliographic": "synthetic evidence graph",
+          "rows": 20
+        }
+      },
+      "sha256": "750536423dc8b3ba830a63a46a2ff0ee7d3529922aeae33ae13440dc0d6d429e",
+      "snapshot_at": "2025-01-15T00:00:00Z",
+      "source_id": "synthetic_crossref",
+      "source_path": "snapshots/crossref.json",
+      "status": "recognized"
+    },
+    {
+      "notes": "Offline organizer-provided snapshot; no live request was sent.",
+      "observation_count": 3,
+      "query": {
+        "database_label": "SYNTHETIC EuropePMC-shaped snapshot",
+        "text": "synthetic evidence graph identity audit"
+      },
+      "query_id": "q_9a451998d888215d",
+      "request_context": {
+        "endpoint_offline": "search",
+        "network_request_sent": false,
+        "params": {
+          "format": "json",
+          "query": "synthetic evidence graph"
+        }
+      },
+      "sha256": "5f143f464bab5f68e99578aef35624be66cdbefb9f2ca88a2ec668520ce70217",
+      "snapshot_at": "2025-01-16T00:00:00Z",
+      "source_id": "synthetic_europepmc",
+      "source_path": "snapshots/europepmc.json",
+      "status": "recognized"
+    },
+    {
+      "notes": "Offline organizer-provided snapshot; no live request was sent.",
+      "observation_count": 1,
+      "query": {
+        "database_label": "SYNTHETIC publisher citation-meta page",
+        "text": "synthetic evidence graph identity audit"
+      },
+      "query_id": "q_64bc75e01e253e53",
+      "request_context": {
+        "network_request_sent": false,
+        "url": "https://publisher.invalid/synthetic-alpha"
+      },
+      "sha256": "4c73f1c43e8d690e320e4b33834187a1352a8a71a9d29612342a6111db803862",
+      "snapshot_at": "2025-01-17T00:00:00Z",
+      "source_id": "synthetic_publisher",
+      "source_path": "snapshots/publisher.html",
+      "status": "recognized"
+    }
+  ],
+  "records": {
+    "artifact": "records.json",
+    "count": 6,
+    "record_ids": [
+      "rec_0232907dcfb981de3fcf",
+      "rec_34b099945518e1f2e088",
+      "rec_92ed9c3c6d149afc3eb5",
+      "rec_b71efebab774b9823031",
+      "rec_34d54b285d109cac6040",
+      "rec_83b46298b05de0ac2b87"
+    ]
+  },
+  "reference_graph": {
+    "artifact": "reference_graph.json",
+    "assertion_count": 4,
+    "unresolved_count": 1
+  },
+  "review_queue": [
+    {
+      "candidate_id": "pair_ffb8766bb09f9a324483",
+      "kind": "version_ambiguity",
+      "observation_ids": [
+        "obs_0752072c655e1c0baae2",
+        "obs_398e7d688a0b4c6f8c20"
+      ],
+      "reason": "Preprint/journal version ambiguity requires review; no automatic merge.",
+      "required_action": "Human/source-owner adjudication; preserve both identities meanwhile.",
+      "review_id": "rev_8980218b3a23718d71c7",
+      "status": "open"
+    },
+    {
+      "candidate_id": "pair_437292593b6a5f2b33bf",
+      "kind": "identifier_conflict",
+      "observation_ids": [
+        "obs_b7199a512d4f92cb6944",
+        "obs_6bc730e58e0b002df9ef"
+      ],
+      "reason": "Contradictory DOI/PMID values prohibit automatic merging.",
+      "required_action": "Human/source-owner adjudication; preserve both identities meanwhile.",
+      "review_id": "rev_4de358c9fbd3ac93ecf8",
+      "status": "open"
+    }
+  ],
+  "source_only": [
+    {
+      "observation_ids": [
+        "obs_398e7d688a0b4c6f8c20"
+      ],
+      "reason": "Only this supplied source occurs in the merged identity cluster; this is not a global uniqueness claim.",
+      "record_id": "rec_0232907dcfb981de3fcf",
+      "source_id": "synthetic_europepmc"
+    },
+    {
+      "observation_ids": [
+        "obs_cf10ec4886279822e7fe"
+      ],
+      "reason": "Only this supplied source occurs in the merged identity cluster; this is not a global uniqueness claim.",
+      "record_id": "rec_92ed9c3c6d149afc3eb5",
+      "source_id": "synthetic_crossref"
+    },
+    {
+      "observation_ids": [
+        "obs_b7199a512d4f92cb6944"
+      ],
+      "reason": "Only this supplied source occurs in the merged identity cluster; this is not a global uniqueness claim.",
+      "record_id": "rec_b71efebab774b9823031",
+      "source_id": "synthetic_crossref"
+    },
+    {
+      "observation_ids": [
+        "obs_6bc730e58e0b002df9ef"
+      ],
+      "reason": "Only this supplied source occurs in the merged identity cluster; this is not a global uniqueness claim.",
+      "record_id": "rec_34d54b285d109cac6040",
+      "source_id": "synthetic_europepmc"
+    },
+    {
+      "observation_ids": [
+        "obs_0752072c655e1c0baae2"
+      ],
+      "reason": "Only this supplied source occurs in the merged identity cluster; this is not a global uniqueness claim.",
+      "record_id": "rec_83b46298b05de0ac2b87",
+      "source_id": "synthetic_crossref"
+    }
+  ],
+  "sources": [
+    {
+      "adapter": "crossref",
+      "adapter_declaration": "declared",
+      "adapter_requested": "crossref",
+      "declared_context": {
+        "adapter": "crossref",
+        "snapshot_at": "2025-01-15T00:00:00Z",
+        "source_id": "synthetic_crossref"
+      },
+      "errors": [],
+      "input_relative_path": "snapshots/crossref.json",
+      "integrity_evidence": "SHA-256 is computed from the exact local bytes; it is not a signature or proof of upstream origin.",
+      "observation_count": 4,
+      "path_scope": "relative_to_input_root",
+      "query": {
+        "database_label": "SYNTHETIC Crossref-shaped snapshot",
+        "text": "synthetic evidence graph identity audit"
+      },
+      "query_id": "q_5d0e62a12a7835ab",
+      "request_context": {
+        "endpoint_offline": "crossref/works",
+        "network_request_sent": false,
+        "params": {
+          "query.bibliographic": "synthetic evidence graph",
+          "rows": 20
+        }
+      },
+      "sha256": "750536423dc8b3ba830a63a46a2ff0ee7d3529922aeae33ae13440dc0d6d429e",
+      "shape_validation": "at_least_one_record_parsed",
+      "snapshot_at": "2025-01-15T00:00:00Z",
+      "source_id": "synthetic_crossref",
+      "source_path": "snapshots/crossref.json",
+      "status": "recognized",
+      "upstream_identity_status": "declared_by_organizer_input_not_independently_verified"
+    },
+    {
+      "adapter": "europepmc",
+      "adapter_declaration": "declared",
+      "adapter_requested": "europepmc",
+      "declared_context": {
+        "adapter": "europepmc",
+        "snapshot_at": "2025-01-16T00:00:00Z",
+        "source_id": "synthetic_europepmc"
+      },
+      "errors": [],
+      "input_relative_path": "snapshots/europepmc.json",
+      "integrity_evidence": "SHA-256 is computed from the exact local bytes; it is not a signature or proof of upstream origin.",
+      "observation_count": 3,
+      "path_scope": "relative_to_input_root",
+      "query": {
+        "database_label": "SYNTHETIC EuropePMC-shaped snapshot",
+        "text": "synthetic evidence graph identity audit"
+      },
+      "query_id": "q_9a451998d888215d",
+      "request_context": {
+        "endpoint_offline": "search",
+        "network_request_sent": false,
+        "params": {
+          "format": "json",
+          "query": "synthetic evidence graph"
+        }
+      },
+      "sha256": "5f143f464bab5f68e99578aef35624be66cdbefb9f2ca88a2ec668520ce70217",
+      "shape_validation": "at_least_one_record_parsed",
+      "snapshot_at": "2025-01-16T00:00:00Z",
+      "source_id": "synthetic_europepmc",
+      "source_path": "snapshots/europepmc.json",
+      "status": "recognized",
+      "upstream_identity_status": "declared_by_organizer_input_not_independently_verified"
+    },
+    {
+      "adapter": "publisher",
+      "adapter_declaration": "declared",
+      "adapter_requested": "publisher",
+      "declared_context": {
+        "adapter": "publisher",
+        "snapshot_at": "2025-01-17T00:00:00Z",
+        "source_id": "synthetic_publisher"
+      },
+      "errors": [],
+      "input_relative_path": "snapshots/publisher.html",
+      "integrity_evidence": "SHA-256 is computed from the exact local bytes; it is not a signature or proof of upstream origin.",
+      "observation_count": 1,
+      "path_scope": "relative_to_input_root",
+      "query": {
+        "database_label": "SYNTHETIC publisher citation-meta page",
+        "text": "synthetic evidence graph identity audit"
+      },
+      "query_id": "q_64bc75e01e253e53",
+      "request_context": {
+        "network_request_sent": false,
+        "url": "https://publisher.invalid/synthetic-alpha"
+      },
+      "sha256": "4c73f1c43e8d690e320e4b33834187a1352a8a71a9d29612342a6111db803862",
+      "shape_validation": "at_least_one_record_parsed",
+      "snapshot_at": "2025-01-17T00:00:00Z",
+      "source_id": "synthetic_publisher",
+      "source_path": "snapshots/publisher.html",
+      "status": "recognized",
+      "upstream_identity_status": "declared_by_organizer_input_not_independently_verified"
+    }
+  ],
+  "status": "partial",
+  "summary": {
+    "candidate_pair_count": 5,
+    "conflict_count": 4,
+    "observation_count": 8,
+    "open_review_count": 2,
+    "record_count": 6,
+    "reference_assertion_count": 4,
+    "source_only_count": 5,
+    "unresolved_reference_count": 1
+  },
+  "uncertainty": [
+    {
+      "code": "open_review_queue",
+      "open_items": 2
+    }
+  ]
+}
