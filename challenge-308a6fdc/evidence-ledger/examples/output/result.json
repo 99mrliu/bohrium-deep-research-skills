@@ -1,0 +1,49 @@
+{
+  "case_id": "synthetic-evidence-ledger-001",
+  "manuscript_path": "examples/output/manuscript.md",
+  "evidence_ledger_path": "examples/output/claims.json",
+  "audit_markdown_path": "examples/output/audit.md",
+  "audit_json_path": "examples/output/audit.json",
+  "sources": [
+    "examples/materials/observations.txt"
+  ],
+  "uncertainty": [
+    {
+      "id": "U-SAMPLE-SIZE",
+      "type": "conflict",
+      "description": "合成材料第5行记录 n=12，第7行记录未录入笔记本的 n=11；样本量冲突未解决，正文不采用任一样本量。",
+      "related_claims": [],
+      "status": "open",
+      "origin": "ledger"
+    }
+  ],
+  "change_records": [
+    "合成示例：审计未改写稿件，仅复制可编辑稿件到输出目录并生成审计产物。"
+  ],
+  "status": "complete",
+  "partial": false,
+  "_audit": {
+    "status": "pass",
+    "partial": false,
+    "audit_json": "examples/output/audit.json",
+    "audit_markdown": "examples/output/audit.md",
+    "summary": {
+      "claims_total": 3,
+      "claims_passed": 3,
+      "errors": 0,
+      "warnings": 0,
+      "missing_result_fields": 0
+    },
+    "uncertainty": [
+      {
+        "id": "U-SAMPLE-SIZE",
+        "type": "conflict",
+        "description": "合成材料第5行记录 n=12，第7行记录未录入笔记本的 n=11；样本量冲突未解决，正文不采用任一样本量。",
+        "related_claims": [],
+        "status": "open",
+        "origin": "ledger"
+      }
+    ],
+    "semantic_entailment": "not_proven_by_mechanical_audit"
+  }
+}

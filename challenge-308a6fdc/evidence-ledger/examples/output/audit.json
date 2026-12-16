@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-evidence-ledger-001",
+  "status": "pass",
+  "partial": false,
+  "strict": true,
+  "summary": {
+    "claims_total": 3,
+    "claims_passed": 3,
+    "errors": 0,
+    "warnings": 0,
+    "missing_result_fields": 0
+  },
+  "claims": [
+    {
+      "claim_id": "C-DIRECT",
+      "support_type": "direct",
+      "strength": "descriptive",
+      "scope": {
+        "population": "合成示例 Group A",
+        "conditions": "仅该观察日志，不外推"
+      },
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "semantic_entailment": "not_proven_by_mechanical_audit"
+    },
+    {
+      "claim_id": "C-DERIVED",
+      "support_type": "derived",
+      "strength": "descriptive",
+      "scope": {
+        "population": "合成示例 Group A",
+        "formula": "(after-before)/before*100"
+      },
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "semantic_entailment": "not_proven_by_mechanical_audit"
+    },
+    {
+      "claim_id": "C-INTERP",
+      "support_type": "interpretation",
+      "strength": "associational",
+      "scope": {
+        "population": "合成观察日志",
+        "limits": "只作相关表述，不识别因果"
+      },
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "semantic_entailment": "not_proven_by_mechanical_audit"
+    }
+  ],
+  "issues": [],
+  "uncertainty": [
+    {
+      "id": "U-SAMPLE-SIZE",
+      "type": "conflict",
+      "description": "合成材料第5行记录 n=12，第7行记录未录入笔记本的 n=11；样本量冲突未解决，正文不采用任一样本量。",
+      "related_claims": [],
+      "status": "open",
+      "origin": "ledger"
+    }
+  ],
+  "result_fields": {
+    "missing": [],
+    "extra_not_inserted": []
+  },
+  "inputs": {
+    "case": "examples/case.json",
+    "claims": "examples/output/claims.json",
+    "manuscript": "examples/output/manuscript.md",
+    "fields": "examples/output/result_fields.json",
+    "materials_root": "examples"
+  },
+  "limitations": [
+    "Exact quote and line matching do not prove semantic entailment.",
+    "Numeric agreement and safe recomputation do not validate study design or dimensional correctness.",
+    "Causal wording detection is a conservative lexical heuristic, not a causal inference test."
+  ]
+}

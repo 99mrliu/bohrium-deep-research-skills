@@ -1,0 +1,529 @@
+{
+  "title": "面向可编辑交付的论文输出契约编译：一个合成演示",
+  "audience": "需要可编辑论文交付与可重复验收的写作团队",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "primary_format": "markdown",
+  "deliverables": [
+    "manuscript.zh.md",
+    "summary.en.md"
+  ],
+  "required_sections": [
+    "摘要",
+    "引言",
+    "方法",
+    "结果",
+    "讨论",
+    "结论",
+    "参考文献"
+  ],
+  "required_declarations": [
+    "利益冲突声明",
+    "数据与材料可用性声明",
+    "作者贡献声明"
+  ],
+  "word_range": {
+    "zh_min": 900,
+    "zh_max": 2400,
+    "en_min": 180,
+    "en_max": 450
+  },
+  "citation_style": "numeric-bracket",
+  "requires_binary_preview": false,
+  "synthetic_notice": "合成示例，非正式案例结果",
+  "case_id": "synthetic-contract-001",
+  "status": "complete",
+  "partial": false,
+  "sources": [
+    {
+      "id": 1,
+      "text": "合成作者甲. 下游交付契约的结构化表达：合成示例[J]. 虚拟写作研究, 2026, 1(1): 1-8."
+    },
+    {
+      "id": 2,
+      "text": "合成作者乙. 可复核交付状态的本地验收方法：虚构演示[J]. 虚拟出版流程, 2026, 2(1): 9-16."
+    },
+    {
+      "id": 3,
+      "text": "合成作者丙. 双语可编辑文稿的术语保持练习：合成案例[J]. 虚拟学术传播, 2026, 3(1): 17-24."
+    }
+  ],
+  "uncertainty": [
+    "全部场景、数值、作者和参考文献均为合成构造；机械通过不表示科学有效性、翻译语义等价或期刊适配已经得到人工认可。"
+  ],
+  "change_log": [
+    {
+      "version": 1,
+      "summary": "Agent 根据 task.md 将初始化骨架改为就绪计划，绑定两份实际 Markdown 产物、章节、声明、字数、图表、引用和双语术语规则。"
+    }
+  ],
+  "_delivery": {
+    "status": "complete",
+    "complete": true,
+    "plan_schema": "manuscript-contract-plan/v1",
+    "summary": {
+      "checks_total": 76,
+      "checks_passed": 76,
+      "checks_failed": 0,
+      "artifacts_total": 2
+    },
+    "artifacts": [
+      {
+        "id": "manuscript-zh",
+        "path": "manuscript.zh.md",
+        "required": true,
+        "present": true,
+        "word_count": 2205,
+        "status": "validated"
+      },
+      {
+        "id": "summary-en",
+        "path": "summary.en.md",
+        "required": true,
+        "present": true,
+        "word_count": 409,
+        "status": "validated"
+      }
+    ],
+    "checks": [
+      {
+        "code": "task.nonempty",
+        "status": "pass",
+        "message": "task.md is readable UTF-8 and non-empty"
+      },
+      {
+        "code": "plan.schema",
+        "status": "pass",
+        "message": "manuscript-contract-plan/v1"
+      },
+      {
+        "code": "plan.status",
+        "status": "pass",
+        "message": "plan status must be ready"
+      },
+      {
+        "code": "plan.case_id",
+        "status": "pass",
+        "message": "case_id=synthetic-contract-001"
+      },
+      {
+        "code": "plan.contract_snapshot",
+        "status": "pass",
+        "message": "plan output_contract must exactly match case output_contract"
+      },
+      {
+        "code": "plan.task_summary",
+        "status": "pass",
+        "message": "Agent must summarize the actual task in task_summary"
+      },
+      {
+        "code": "contract_values.coverage",
+        "status": "pass",
+        "message": "all output_contract keys have compiled values"
+      },
+      {
+        "code": "contract_values.nonempty",
+        "status": "pass",
+        "message": "all contract leaves have actual values"
+      },
+      {
+        "code": "plan.change_log",
+        "status": "pass",
+        "message": "change_log must record at least one non-empty Agent change"
+      },
+      {
+        "code": "artifact.path",
+        "status": "pass",
+        "message": "safe output-relative path",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "artifact.nonempty",
+        "status": "pass",
+        "message": "file is non-empty",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.utf8",
+        "status": "pass",
+        "message": "valid UTF-8 without NUL",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.no_placeholders",
+        "status": "pass",
+        "message": "no explicit placeholder/missing marker",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.single_h1",
+        "status": "pass",
+        "message": "expected one H1, found 1",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.has_headings",
+        "status": "pass",
+        "message": "found 11 ATX headings",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.heading_shape",
+        "status": "pass",
+        "message": "manuscript-zh has valid shape"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: 摘要",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: 引言",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: 方法",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: 结果",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: 讨论",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: 结论",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: 参考文献",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.declaration_shape",
+        "status": "pass",
+        "message": "manuscript-zh has valid shape"
+      },
+      {
+        "code": "markdown.required_declaration",
+        "status": "pass",
+        "message": "declaration heading and non-empty body: 利益冲突声明",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.required_declaration",
+        "status": "pass",
+        "message": "declaration heading and non-empty body: 数据与材料可用性声明",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "markdown.required_declaration",
+        "status": "pass",
+        "message": "declaration heading and non-empty body: 作者贡献声明",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "words.bounds",
+        "status": "pass",
+        "message": "min_words=900, max_words=2400",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "words.range",
+        "status": "pass",
+        "message": "word count 2205; required range 900..2400",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "artifact.path",
+        "status": "pass",
+        "message": "safe output-relative path",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "artifact.nonempty",
+        "status": "pass",
+        "message": "file is non-empty",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "markdown.utf8",
+        "status": "pass",
+        "message": "valid UTF-8 without NUL",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "markdown.no_placeholders",
+        "status": "pass",
+        "message": "no explicit placeholder/missing marker",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "markdown.single_h1",
+        "status": "pass",
+        "message": "expected one H1, found 1",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "markdown.has_headings",
+        "status": "pass",
+        "message": "found 6 ATX headings",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "markdown.heading_shape",
+        "status": "pass",
+        "message": "summary-en has valid shape"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: Purpose",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: Delivered Materials",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: Synthetic Results",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: Limitations",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "markdown.required_heading",
+        "status": "pass",
+        "message": "required heading: Declarations",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "markdown.declaration_shape",
+        "status": "pass",
+        "message": "summary-en has valid shape"
+      },
+      {
+        "code": "words.bounds",
+        "status": "pass",
+        "message": "min_words=180, max_words=450",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "words.range",
+        "status": "pass",
+        "message": "word count 409; required range 180..450",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "contract.deliverables",
+        "status": "pass",
+        "message": "all original deliverables are bound to required artifacts"
+      },
+      {
+        "code": "contract.required_sections",
+        "status": "pass",
+        "message": "primary artifact retains all required_sections",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "contract.required_declarations",
+        "status": "pass",
+        "message": "primary artifact retains all required_declarations",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "contract.numeric_citations",
+        "status": "pass",
+        "message": "original numeric citation style has a validation rule"
+      },
+      {
+        "code": "citations.reference_heading",
+        "status": "pass",
+        "message": "参考文献",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "citations.syntax",
+        "status": "pass",
+        "message": "numeric citation syntax and ranges are valid",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "citations.minimum",
+        "status": "pass",
+        "message": "found 3 references; minimum 3",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "citations.nonempty",
+        "status": "pass",
+        "message": "found 3 in-text citations and 3 entries",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "citations.reference_duplicates",
+        "status": "pass",
+        "message": "reference entry numbers are unique",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "citations.reference_text",
+        "status": "pass",
+        "message": "reference entries have bibliographic text",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "citations.continuous",
+        "status": "pass",
+        "message": "reference numbers must be ordered 1..N; found [1, 2, 3]",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "citations.reference_correspondence",
+        "status": "pass",
+        "message": "cited=[1, 2, 3], references=[1, 2, 3]",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "citations.first_appearance",
+        "status": "pass",
+        "message": "first-appearance order: [1, 2, 3]",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "sources.item",
+        "status": "pass",
+        "message": "source index 0 needs integer id and text"
+      },
+      {
+        "code": "sources.item",
+        "status": "pass",
+        "message": "source index 1 needs integer id and text"
+      },
+      {
+        "code": "sources.item",
+        "status": "pass",
+        "message": "source index 2 needs integer id and text"
+      },
+      {
+        "code": "sources.unique",
+        "status": "pass",
+        "message": "source ids are unique"
+      },
+      {
+        "code": "sources.required",
+        "status": "pass",
+        "message": "numeric references require sources"
+      },
+      {
+        "code": "sources.reference_correspondence",
+        "status": "pass",
+        "message": "source ids=[1, 2, 3], reference numbers=[1, 2, 3]"
+      },
+      {
+        "code": "figures.caption",
+        "status": "pass",
+        "message": "图1: expected one non-empty caption, found 1",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "figures.cross_reference",
+        "status": "pass",
+        "message": "图1: needs at least one in-text reference outside its caption",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "tables.caption",
+        "status": "pass",
+        "message": "表1: expected one non-empty caption, found 1",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "tables.cross_reference",
+        "status": "pass",
+        "message": "表1: needs at least one in-text reference outside its caption",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "bilingual.pair",
+        "status": "pass",
+        "message": "source='manuscript-zh', target='summary-en'"
+      },
+      {
+        "code": "bilingual.term_source",
+        "status": "pass",
+        "message": "source term present: 输出契约",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "bilingual.term_target",
+        "status": "pass",
+        "message": "target term present: output contract",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "bilingual.term_source",
+        "status": "pass",
+        "message": "source term present: 可编辑交付",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "bilingual.term_target",
+        "status": "pass",
+        "message": "target term present: editable delivery",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "bilingual.term_source",
+        "status": "pass",
+        "message": "source term present: 交付验收",
+        "artifact": "manuscript-zh"
+      },
+      {
+        "code": "bilingual.term_target",
+        "status": "pass",
+        "message": "target term present: delivery acceptance",
+        "artifact": "summary-en"
+      },
+      {
+        "code": "manual_review.status",
+        "status": "pass",
+        "message": "without previews use not_required, or record a real passed review"
+      },
+      {
+        "code": "delivery.no_gaps",
+        "status": "pass",
+        "message": "no declared delivery gaps"
+      }
+    ],
+    "declared_gaps": [],
+    "partial_reasons": [],
+    "preview_scope": "existence, non-empty content, and PDF/PNG magic bytes only; never a claim of visual inspection",
+    "manual_visual_review_required": false
+  }
+}
