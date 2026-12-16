@@ -1,0 +1,442 @@
+{
+  "case_id": "synthetic-ad3e9357-001",
+  "status": "ok",
+  "sources": [
+    {
+      "path": "case.json",
+      "bytes": 973,
+      "sha256": "cf109d0e960b29f782b367d0558534c9c84a7bee040df2fa9e1156c8ca3c26f1"
+    },
+    {
+      "path": "materials/corpus.txt",
+      "bytes": 1027,
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e"
+    },
+    {
+      "path": "task.md",
+      "bytes": 340,
+      "sha256": "dbe0b2d0664e54a22dfda7b1dce06155d21be9ba4cf66d32932600600b9026a1"
+    }
+  ],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "at": "2026-01-15T10:00:00Z",
+      "change": "synthetic_record_created",
+      "reason": "演示完整证据审计流程"
+    },
+    {
+      "at": "2026-12-16T07:04:16Z",
+      "change": "audited",
+      "reason": "来源、引文、筛选和字段护栏检查",
+      "outcome": "ok"
+    },
+    {
+      "at": "2026-12-16T07:12:50Z",
+      "change": "audited",
+      "reason": "来源、引文、筛选和字段护栏检查",
+      "outcome": "ok"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "C1",
+      "document_id": "P1",
+      "document_kind": "patent",
+      "title": "Porous ceramic coating for thermal management",
+      "identifiers": [
+        {
+          "raw": "US 2024/0123456 A1",
+          "normalized": "US2024/0123456A1",
+          "role": "publication",
+          "kind_code": "A1"
+        }
+      ],
+      "metadata": {
+        "publication_date": null,
+        "applicants": [],
+        "ipc": [],
+        "cpc": [],
+        "doi": null
+      },
+      "relevance": {
+        "matched_concepts": [
+          "porous ceramic",
+          "thermal management",
+          "interconnected channels"
+        ],
+        "rationale": "标题、摘要和权利要求均直接出现目标涂层与通道概念。"
+      },
+      "screening": {
+        "decision": "include",
+        "reason": "技术对象和用途均匹配合成研究问题。"
+      },
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "candidate_id": "C2",
+      "document_id": "P2",
+      "document_kind": "patent",
+      "title": "Ceramic coating with interconnected cooling channels",
+      "identifiers": [
+        {
+          "raw": "US 2024/0765432 A1",
+          "normalized": "US2024/0765432A1",
+          "role": "publication",
+          "kind_code": "A1"
+        }
+      ],
+      "metadata": {
+        "publication_date": null,
+        "applicants": [],
+        "ipc": [],
+        "cpc": [],
+        "doi": null
+      },
+      "relevance": {
+        "matched_concepts": [
+          "ceramic coating",
+          "interconnected cooling channels"
+        ],
+        "rationale": "标题直接涉及陶瓷涂层与连通冷却通道。"
+      },
+      "screening": {
+        "decision": "include",
+        "reason": "技术对象与传热结构相关；未据此推断与 P1 的完整族关系。"
+      },
+      "evidence_ids": [
+        "E4"
+      ]
+    },
+    {
+      "candidate_id": "C3",
+      "document_id": "N1",
+      "document_kind": "patent",
+      "title": "Dense cosmetic pigment composition",
+      "identifiers": [],
+      "metadata": {
+        "publication_date": null,
+        "applicants": [],
+        "ipc": [],
+        "cpc": [],
+        "doi": null
+      },
+      "relevance": {
+        "matched_concepts": [
+          "coating composition"
+        ],
+        "rationale": "仅属于广义组合物，摘要明确不具有热管理功能。"
+      },
+      "screening": {
+        "decision": "exclude",
+        "reason": "用途和结构均不满足目标技术概念。"
+      },
+      "evidence_ids": [
+        "E5"
+      ]
+    },
+    {
+      "candidate_id": "C4",
+      "document_id": "L1",
+      "document_kind": "paper",
+      "title": "Heat transfer in porous ceramic coatings",
+      "identifiers": [],
+      "metadata": {
+        "publication_date": null,
+        "applicants": [],
+        "ipc": [],
+        "cpc": [],
+        "doi": "10.0000/synthetic.thermal.001"
+      },
+      "relevance": {
+        "matched_concepts": [
+          "heat transfer",
+          "porous ceramic coating",
+          "interconnected channels"
+        ],
+        "rationale": "合成摘要同时覆盖传热、多孔陶瓷涂层与连通通道。"
+      },
+      "screening": {
+        "decision": "include",
+        "reason": "作为同主题非专利技术文献纳入。"
+      },
+      "evidence_ids": [
+        "E6"
+      ]
+    }
+  ],
+  "search_queries": [
+    {
+      "query_id": "Q1",
+      "database": "SYNTHETIC-CORPUS-v1",
+      "exact_query": "(porous ceramic coating) AND (heat transfer OR thermal management)",
+      "query_date": "2026-01-15",
+      "filters": {
+        "document_kind": [
+          "patent",
+          "paper"
+        ]
+      },
+      "outcome": "hits",
+      "hit_count": 3,
+      "raw_response_path": null,
+      "access_class": "green",
+      "source_version": "synthetic-v1",
+      "coverage_limit": "仅检索合成语料，不代表现实数据库覆盖。"
+    },
+    {
+      "query_id": "Q2",
+      "database": "SYNTHETIC-CORPUS-v1",
+      "exact_query": "\"interconnected channels\"",
+      "query_date": "2026-01-15",
+      "filters": {
+        "fields": [
+          "title",
+          "abstract",
+          "claim"
+        ]
+      },
+      "outcome": "hits",
+      "hit_count": 3,
+      "raw_response_path": null,
+      "access_class": "green",
+      "source_version": "synthetic-v1",
+      "coverage_limit": "精确短语路径用于补充关键词路径，不证明穷尽。"
+    }
+  ],
+  "patent_families": [
+    {
+      "group_id": "F1",
+      "family_basis": "observed_link",
+      "member_ids": [
+        "P1",
+        "P2"
+      ],
+      "evidence_ids": [
+        "E7"
+      ],
+      "completeness": "observed_only",
+      "note": "仅记录合成语料中的观察链接，未主张简单族或扩展族完整。"
+    }
+  ],
+  "legal_status": [
+    {
+      "document_id": "P1",
+      "jurisdiction": "US",
+      "status": "unknown",
+      "event_date": null,
+      "as_of": null,
+      "evidence_ids": [],
+      "note": "当前官方法律状态未核验；合成语料不是登记来源。"
+    },
+    {
+      "document_id": "P2",
+      "jurisdiction": "US",
+      "status": "unknown",
+      "event_date": null,
+      "as_of": null,
+      "evidence_ids": [],
+      "note": "当前官方法律状态未核验；合成语料不是登记来源。"
+    }
+  ],
+  "claim_versions": [
+    {
+      "claim_id": "CL1",
+      "document_id": "P1",
+      "version_label": "publication",
+      "claim_numbers": [
+        "1"
+      ],
+      "evidence_ids": [
+        "E3"
+      ],
+      "comparison_to": null,
+      "scope_relation": "unknown",
+      "note": "仅定位合成公开版本权利要求1，不作保护范围判断。"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "title",
+      "quote": "Title: Porous ceramic coating for thermal management",
+      "locator": {
+        "page": null,
+        "char_start": 89,
+        "char_end": 141
+      },
+      "source_role": "official_facsimile",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-publication-v1",
+      "access_class": "green",
+      "license_note": "合成文本，可展示",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null
+    },
+    {
+      "evidence_id": "E2",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "abstract",
+      "quote": "Abstract: A porous ceramic coating with interconnected channels for heat transfer.",
+      "locator": {
+        "page": null,
+        "char_start": 142,
+        "char_end": 224
+      },
+      "source_role": "official_facsimile",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-publication-v1",
+      "access_class": "green",
+      "license_note": "合成文本，可展示",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null
+    },
+    {
+      "evidence_id": "E3",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "claim",
+      "quote": "Claim 1: A coating comprising a porous ceramic layer having interconnected channels.",
+      "locator": {
+        "page": null,
+        "char_start": 252,
+        "char_end": 336
+      },
+      "source_role": "official_facsimile",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-publication-v1",
+      "access_class": "green",
+      "license_note": "合成文本，可展示",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null
+    },
+    {
+      "evidence_id": "E4",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "title",
+      "quote": "Title: Ceramic coating with interconnected cooling channels",
+      "locator": {
+        "page": null,
+        "char_start": 471,
+        "char_end": 530
+      },
+      "source_role": "official_facsimile",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-publication-v1",
+      "access_class": "green",
+      "license_note": "合成文本，可展示",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null
+    },
+    {
+      "evidence_id": "E5",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "abstract",
+      "quote": "Abstract: A dense pigment composition for coloration, without a thermal management function.",
+      "locator": {
+        "page": null,
+        "char_start": 732,
+        "char_end": 824
+      },
+      "source_role": "user_material",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-v1",
+      "access_class": "green",
+      "license_note": "合成文本，可展示",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null
+    },
+    {
+      "evidence_id": "E6",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "abstract",
+      "quote": "Abstract: A synthetic study of heat transfer through porous ceramic coatings with interconnected channels.",
+      "locator": {
+        "page": null,
+        "char_start": 918,
+        "char_end": 1024
+      },
+      "source_role": "publisher",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-paper-v1",
+      "access_class": "green",
+      "license_note": "合成文本，可展示",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null
+    },
+    {
+      "evidence_id": "E7",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "family_link",
+      "quote": "Observed link: P1 cites related publication P2; no exhaustive family search was performed.",
+      "locator": {
+        "page": null,
+        "char_start": 337,
+        "char_end": 427
+      },
+      "source_role": "index",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-index-v1",
+      "access_class": "green",
+      "license_note": "合成文本，可展示",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null
+    }
+  ],
+  "omissions": [
+    {
+      "area": "external_databases",
+      "description": "合成示例未访问任何外部专利或论文数据库。",
+      "impact": "不能据此评价现实检索召回率。"
+    },
+    {
+      "area": "legal_status",
+      "description": "未查询官方登记。",
+      "impact": "当前法律状态保持 unknown。"
+    }
+  ],
+  "summary": "纳入 3 条，排除 1 条，待定 0 条；登记 2 条查询。",
+  "scope": {
+    "research_question": "筛选与多孔陶瓷热管理涂层及连通通道相关的合成专利和论文",
+    "jurisdictions": [
+      "US"
+    ],
+    "date_limits": [],
+    "required_claim_versions": [
+      "publication"
+    ]
+  },
+  "synthetic_example": true
+}

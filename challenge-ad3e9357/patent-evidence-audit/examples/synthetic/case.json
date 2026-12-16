@@ -1,0 +1,22 @@
+{
+  "case_id": "synthetic-ad3e9357-001",
+  "task": "合成示例：围绕示例性热管理涂层筛选专利与论文，并审计号码、观察族、法律状态和权利要求版本。",
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "case_id": {"type": "string"},
+      "candidates": {"type": "array"},
+      "search_queries": {"type": "array"},
+      "patent_families": {"type": "array"},
+      "legal_status": {"type": "array"},
+      "claim_versions": {"type": "array"},
+      "evidence": {"type": "array"},
+      "sources": {"type": "array"},
+      "status": {"type": "string", "enum": ["ok", "partial", "failed"]},
+      "uncertainty": {"type": "array"},
+      "omissions": {"type": "array"},
+      "change_records": {"type": "array"}
+    },
+    "required": ["case_id", "candidates", "search_queries", "patent_families", "legal_status", "claim_versions", "evidence", "sources", "status", "uncertainty", "omissions", "change_records"]
+  }
+}
