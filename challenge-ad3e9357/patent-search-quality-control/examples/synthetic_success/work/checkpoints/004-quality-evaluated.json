@@ -1,0 +1,317 @@
+{
+  "stage": "quality_evaluated",
+  "saved_at": "2026-12-16T07:12:51.120105+00:00",
+  "result": {
+    "case_id": "SYN-QC-SUCCESS-001",
+    "status": "partial",
+    "ok": false,
+    "stage": "quality_evaluated",
+    "example_type": "合成示例",
+    "research_question": "合成技术主题甲的检索是否覆盖两个既定检索面，并保留纳入与排除依据？",
+    "scope": {
+      "description": "仅用于测试运行契约，不对应真实专利或真实数据库。",
+      "required_coverage": [
+        "COV001",
+        "COV002"
+      ]
+    },
+    "queries": [
+      {
+        "query_id": "Q001",
+        "source": "合成检索库A",
+        "query": "主题甲 AND 结构子",
+        "status": "completed",
+        "coverage_ids": [
+          "COV001"
+        ],
+        "result_count": 2,
+        "error": ""
+      },
+      {
+        "query_id": "Q002",
+        "source": "合成检索库A",
+        "query": "主题乙 AND 不存在子",
+        "status": "empty",
+        "coverage_ids": [
+          "COV002"
+        ],
+        "result_count": 0,
+        "error": ""
+      }
+    ],
+    "candidates": [
+      {
+        "candidate_id": "CAND001",
+        "title": "合成文献甲：主题甲结构",
+        "source": "合成检索库A",
+        "locator": "synthetic://record/A001",
+        "matched_query_ids": [
+          "Q001"
+        ],
+        "coverage_ids": [
+          "COV001"
+        ],
+        "relevance": "标题与合成检索范围直接对应。",
+        "decision": "included",
+        "exclusion_reason": "",
+        "missing_metadata": []
+      },
+      {
+        "candidate_id": "CAND002",
+        "title": "合成文献乙：无关主题",
+        "source": "合成检索库A",
+        "locator": "synthetic://record/A002",
+        "matched_query_ids": [
+          "Q001"
+        ],
+        "coverage_ids": [
+          "COV001"
+        ],
+        "relevance": "仅命中合成检索词，技术主题不符。",
+        "decision": "excluded",
+        "exclusion_reason": "技术主题不在合成案例范围内。",
+        "missing_metadata": []
+      }
+    ],
+    "exclusions": [
+      {
+        "exclusion_id": "EX-AUTO-CAND002",
+        "candidate_id": "CAND002",
+        "coverage_ids": [
+          "COV001"
+        ],
+        "query_ids": [
+          "Q001"
+        ],
+        "reason": "技术主题不在合成案例范围内。",
+        "derivation": "candidate.decision=excluded"
+      }
+    ],
+    "omissions": [],
+    "conflicts": [],
+    "coverage_matrix": {
+      "obligations": [
+        {
+          "coverage_id": "COV001",
+          "requirement": "合成技术主题甲的关键词检索与候选筛选",
+          "required": true,
+          "query_ids": [
+            "Q001"
+          ],
+          "successful_query_ids": [
+            "Q001"
+          ],
+          "candidate_ids": [
+            "CAND001",
+            "CAND002"
+          ],
+          "included_candidate_ids": [
+            "CAND001"
+          ],
+          "exclusion_ids": [
+            "EX-AUTO-CAND002"
+          ],
+          "omission_ids": [],
+          "conflict_ids": [],
+          "status": "covered",
+          "gaps": [],
+          "next_action": ""
+        },
+        {
+          "coverage_id": "COV002",
+          "requirement": "合成技术主题乙的零命中补充检索",
+          "required": true,
+          "query_ids": [
+            "Q002"
+          ],
+          "successful_query_ids": [
+            "Q002"
+          ],
+          "candidate_ids": [],
+          "included_candidate_ids": [],
+          "exclusion_ids": [],
+          "omission_ids": [],
+          "conflict_ids": [],
+          "status": "covered",
+          "gaps": [],
+          "next_action": ""
+        }
+      ],
+      "query_coverage": [
+        {
+          "query_id": "Q001",
+          "coverage_ids": [
+            "COV001"
+          ],
+          "status": "completed",
+          "candidate_ids": [
+            "CAND001",
+            "CAND002"
+          ]
+        },
+        {
+          "query_id": "Q002",
+          "coverage_ids": [
+            "COV002"
+          ],
+          "status": "empty",
+          "candidate_ids": []
+        }
+      ],
+      "candidate_coverage": [
+        {
+          "candidate_id": "CAND001",
+          "coverage_ids": [
+            "COV001"
+          ],
+          "matched_query_ids": [
+            "Q001"
+          ],
+          "decision": "included"
+        },
+        {
+          "candidate_id": "CAND002",
+          "coverage_ids": [
+            "COV001"
+          ],
+          "matched_query_ids": [
+            "Q001"
+          ],
+          "decision": "excluded"
+        }
+      ],
+      "exclusion_coverage": [
+        {
+          "exclusion_id": "EX-AUTO-CAND002",
+          "candidate_id": "CAND002",
+          "coverage_ids": [
+            "COV001"
+          ],
+          "reason_recorded": true
+        }
+      ],
+      "omission_coverage": []
+    },
+    "quality_gates": [
+      {
+        "gate_id": "G1",
+        "name": "案例标识与输出契约",
+        "status": "pass",
+        "findings": []
+      },
+      {
+        "gate_id": "G2",
+        "name": "任务、材料与范围完整性",
+        "status": "pass",
+        "findings": []
+      },
+      {
+        "gate_id": "G3",
+        "name": "查询执行与状态真实性",
+        "status": "pass",
+        "findings": []
+      },
+      {
+        "gate_id": "G4",
+        "name": "候选可追溯性与决策",
+        "status": "pass",
+        "findings": []
+      },
+      {
+        "gate_id": "G5",
+        "name": "排除理由与反向一致性",
+        "status": "pass",
+        "findings": []
+      },
+      {
+        "gate_id": "G6",
+        "name": "覆盖与遗漏闭环",
+        "status": "pass",
+        "findings": []
+      },
+      {
+        "gate_id": "G7",
+        "name": "冲突披露与解决",
+        "status": "pass",
+        "findings": []
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "SRC001",
+        "name": "合成检索库A",
+        "query_ids": [
+          "Q001",
+          "Q002"
+        ],
+        "candidate_ids": [
+          "CAND001",
+          "CAND002"
+        ],
+        "versions": [
+          "synthetic-v1"
+        ],
+        "query_dates": [
+          "2026-01-15"
+        ],
+        "verification": "traceability_only_not_authenticity_verification"
+      }
+    ],
+    "materials": [
+      {
+        "material_id": "M001",
+        "path": "materials/brief.txt",
+        "required": true,
+        "content_reviewed": false,
+        "available": true,
+        "error": ""
+      }
+    ],
+    "task_record": {
+      "path": "examples/synthetic_success/task.md",
+      "available": true,
+      "sha256": "f4f073be81a8ad3429cd0d48e7bd83ed327818f0b46bc73416df675ad660a185",
+      "bytes": 259
+    },
+    "uncertainties": [
+      "Q002 零命中仅适用于所记录的来源、检索式与条件，不证明文献不存在。"
+    ],
+    "limitations": [],
+    "missing_fields": [],
+    "defaulted_fields": [],
+    "errors": [],
+    "change_records": [
+      {
+        "stage": "initialized",
+        "at": "2026-12-16T07:12:51.115800+00:00",
+        "detail": "已尽早保存 partial 骨架；尚未声明检索完成"
+      },
+      {
+        "stage": "inputs_loaded",
+        "at": "2026-12-16T07:12:51.117666+00:00",
+        "detail": "已读取实际输入并镜像契约；异常与材料状态已登记"
+      },
+      {
+        "stage": "coverage_built",
+        "at": "2026-12-16T07:12:51.118681+00:00",
+        "detail": "已建立查询、候选、排除与遗漏覆盖矩阵"
+      },
+      {
+        "stage": "quality_evaluated",
+        "at": "2026-12-16T07:12:51.119990+00:00",
+        "detail": "已执行输入至冲突质量门，未通过项保持 partial"
+      }
+    ],
+    "summary": {
+      "query_count": 2,
+      "candidate_count": 2,
+      "exclusion_count": 1,
+      "omission_count": 0,
+      "conflict_count": 0
+    },
+    "contract_validation": {
+      "valid": false,
+      "errors": []
+    }
+  }
+}

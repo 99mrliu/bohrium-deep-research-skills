@@ -1,0 +1,54 @@
+{
+  "example_type": "合成示例",
+  "queries": [
+    {
+      "query_id": "Q101",
+      "source": "合成检索库B",
+      "query": "主题丙 AND 可检索子",
+      "coverage_ids": ["COV101"],
+      "status": "completed",
+      "result_count": 1
+    },
+    {
+      "query_id": "Q102",
+      "source": "合成检索库B",
+      "query": "主题丁 AND 补充子",
+      "coverage_ids": ["COV102"],
+      "status": "rate_limited",
+      "error": "合成 429；未重试，未把异常改写为空结果。"
+    },
+    {
+      "query_id": "Q103",
+      "source": "合成受限库C",
+      "query": "主题戊",
+      "coverage_ids": ["COV103"],
+      "status": "permission_denied",
+      "error": "合成 403；没有绕过权限。"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "CAND101",
+      "title": "合成文献丙：仍可用的一条结果",
+      "source": "合成检索库B",
+      "locator": "synthetic://record/B101",
+      "matched_query_ids": ["Q101"],
+      "coverage_ids": ["COV101"],
+      "relevance": "与合成主题丙对应。",
+      "decision": "included",
+      "missing_metadata": []
+    }
+  ],
+  "exclusions": [],
+  "omissions": [],
+  "conflicts": [
+    {
+      "conflict_id": "CONF101",
+      "candidate_id": "CAND101",
+      "coverage_id": "COV101",
+      "description": "两条合成运行记录对候选版本标识不一致。",
+      "status": "unresolved",
+      "resolution": ""
+    }
+  ]
+}

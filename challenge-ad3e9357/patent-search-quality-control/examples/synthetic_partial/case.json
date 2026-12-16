@@ -1,0 +1,66 @@
+{
+  "example_type": "合成示例",
+  "case_id": "SYN-QC-PARTIAL-001",
+  "research_question": "在限流、权限失败、材料缺失和未填契约字段同时出现时，能否保留可用结果并诚实报告 partial？",
+  "scope": {
+    "description": "纯合成异常场景，不发起真实访问。"
+  },
+  "coverage_requirements": [
+    {
+      "coverage_id": "COV101",
+      "requirement": "已完成的合成主题检索",
+      "required": true
+    },
+    {
+      "coverage_id": "COV102",
+      "requirement": "因合成限流而尚未完成的补充检索",
+      "required": true
+    },
+    {
+      "coverage_id": "COV103",
+      "requirement": "因合成权限限制而未执行的受限库检索",
+      "required": true
+    }
+  ],
+  "materials": [
+    {
+      "material_id": "M101",
+      "path": "materials/not-provided.txt",
+      "required": true
+    }
+  ],
+  "output_contract": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "case_id",
+      "status",
+      "example_type",
+      "queries",
+      "candidates",
+      "materials",
+      "coverage_matrix",
+      "quality_gates",
+      "missing_fields",
+      "limitations",
+      "errors",
+      "contract_validation",
+      "required_review"
+    ],
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string", "enum": ["ok", "partial", "failed"]},
+      "example_type": {"type": "string", "const": "合成示例"},
+      "queries": {"type": "array"},
+      "candidates": {"type": "array"},
+      "materials": {"type": "array"},
+      "coverage_matrix": {"type": "object"},
+      "quality_gates": {"type": "array"},
+      "missing_fields": {"type": "array", "items": {"type": "string"}},
+      "limitations": {"type": "array", "items": {"type": "string"}},
+      "errors": {"type": "array", "items": {"type": "string"}},
+      "contract_validation": {"type": "object"},
+      "required_review": {"type": "string"}
+    }
+  }
+}

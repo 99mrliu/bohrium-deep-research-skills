@@ -1,0 +1,44 @@
+{
+  "record_type": "search_quality_control_work_record",
+  "example_type": "合成示例",
+  "case_id": "SYN-QC-PARTIAL-001",
+  "tool_version": "1.0.0",
+  "command": "python3 scripts/run_case.py --case examples/synthetic_partial/case.json --task examples/synthetic_partial/task.md --work examples/synthetic_partial/work --output examples/synthetic_partial/output --record examples/synthetic_partial/runtime_record.json",
+  "inputs": {
+    "case": "examples/synthetic_partial/case.json",
+    "task": "examples/synthetic_partial/task.md"
+  },
+  "work_directory": "examples/synthetic_partial/work",
+  "output_file": "examples/synthetic_partial/output/result.json",
+  "status": "partial",
+  "last_stage": "final_validated",
+  "last_checkpoint": "checkpoints/005-final-validated.json",
+  "updated_at": "2026-12-16T07:12:51.153640+00:00",
+  "events": [
+    {
+      "stage": "initialized",
+      "at": "2026-12-16T07:12:51.148266+00:00",
+      "detail": "已尽早保存 partial 骨架；尚未声明检索完成"
+    },
+    {
+      "stage": "inputs_loaded",
+      "at": "2026-12-16T07:12:51.149706+00:00",
+      "detail": "已读取实际输入并镜像契约；异常与材料状态已登记"
+    },
+    {
+      "stage": "coverage_built",
+      "at": "2026-12-16T07:12:51.150469+00:00",
+      "detail": "已建立查询、候选、排除与遗漏覆盖矩阵"
+    },
+    {
+      "stage": "quality_evaluated",
+      "at": "2026-12-16T07:12:51.151420+00:00",
+      "detail": "已执行输入至冲突质量门，未通过项保持 partial"
+    },
+    {
+      "stage": "final_validated",
+      "at": "2026-12-16T07:12:51.152659+00:00",
+      "detail": "已保存最终状态与递归契约校验结果"
+    }
+  ]
+}

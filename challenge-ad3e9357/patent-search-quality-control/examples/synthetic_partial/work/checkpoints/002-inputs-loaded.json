@@ -1,0 +1,86 @@
+{
+  "stage": "inputs_loaded",
+  "saved_at": "2026-12-16T07:12:51.149741+00:00",
+  "result": {
+    "case_id": "SYN-QC-PARTIAL-001",
+    "status": "partial",
+    "example_type": "合成示例",
+    "queries": [
+      {
+        "query_id": "Q101",
+        "source": "合成检索库B",
+        "query": "主题丙 AND 可检索子",
+        "coverage_ids": [
+          "COV101"
+        ],
+        "status": "completed",
+        "result_count": 1,
+        "error": ""
+      },
+      {
+        "query_id": "Q102",
+        "source": "合成检索库B",
+        "query": "主题丁 AND 补充子",
+        "coverage_ids": [
+          "COV102"
+        ],
+        "status": "rate_limited",
+        "error": "合成 429；未重试，未把异常改写为空结果。",
+        "result_count": null
+      },
+      {
+        "query_id": "Q103",
+        "source": "合成受限库C",
+        "query": "主题戊",
+        "coverage_ids": [
+          "COV103"
+        ],
+        "status": "permission_denied",
+        "error": "合成 403；没有绕过权限。",
+        "result_count": null
+      }
+    ],
+    "candidates": [
+      {
+        "candidate_id": "CAND101",
+        "title": "合成文献丙：仍可用的一条结果",
+        "source": "合成检索库B",
+        "locator": "synthetic://record/B101",
+        "matched_query_ids": [
+          "Q101"
+        ],
+        "coverage_ids": [
+          "COV101"
+        ],
+        "relevance": "与合成主题丙对应。",
+        "decision": "included",
+        "missing_metadata": [],
+        "exclusion_reason": ""
+      }
+    ],
+    "materials": [
+      {
+        "material_id": "M101",
+        "path": "materials/not-provided.txt",
+        "required": true,
+        "content_reviewed": false,
+        "available": false,
+        "error": "missing"
+      }
+    ],
+    "coverage_matrix": {},
+    "quality_gates": [],
+    "missing_fields": [
+      "input:materials"
+    ],
+    "limitations": [
+      "材料 M101 不存在或不是文件。"
+    ],
+    "errors": [],
+    "contract_validation": {
+      "valid": false,
+      "errors": []
+    },
+    "required_review": ""
+  }
+}

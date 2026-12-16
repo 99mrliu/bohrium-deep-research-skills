@@ -1,0 +1,295 @@
+{
+  "case_id": "SYN-QC-PARTIAL-001",
+  "status": "partial",
+  "example_type": "合成示例",
+  "queries": [
+    {
+      "query_id": "Q101",
+      "source": "合成检索库B",
+      "query": "主题丙 AND 可检索子",
+      "coverage_ids": [
+        "COV101"
+      ],
+      "status": "completed",
+      "result_count": 1,
+      "error": ""
+    },
+    {
+      "query_id": "Q102",
+      "source": "合成检索库B",
+      "query": "主题丁 AND 补充子",
+      "coverage_ids": [
+        "COV102"
+      ],
+      "status": "rate_limited",
+      "error": "合成 429；未重试，未把异常改写为空结果。",
+      "result_count": null
+    },
+    {
+      "query_id": "Q103",
+      "source": "合成受限库C",
+      "query": "主题戊",
+      "coverage_ids": [
+        "COV103"
+      ],
+      "status": "permission_denied",
+      "error": "合成 403；没有绕过权限。",
+      "result_count": null
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "CAND101",
+      "title": "合成文献丙：仍可用的一条结果",
+      "source": "合成检索库B",
+      "locator": "synthetic://record/B101",
+      "matched_query_ids": [
+        "Q101"
+      ],
+      "coverage_ids": [
+        "COV101"
+      ],
+      "relevance": "与合成主题丙对应。",
+      "decision": "included",
+      "missing_metadata": [],
+      "exclusion_reason": ""
+    }
+  ],
+  "materials": [
+    {
+      "material_id": "M101",
+      "path": "materials/not-provided.txt",
+      "required": true,
+      "content_reviewed": false,
+      "available": false,
+      "error": "missing"
+    }
+  ],
+  "coverage_matrix": {
+    "obligations": [
+      {
+        "coverage_id": "COV101",
+        "requirement": "已完成的合成主题检索",
+        "required": true,
+        "query_ids": [
+          "Q101"
+        ],
+        "successful_query_ids": [
+          "Q101"
+        ],
+        "candidate_ids": [
+          "CAND101"
+        ],
+        "included_candidate_ids": [
+          "CAND101"
+        ],
+        "exclusion_ids": [],
+        "omission_ids": [],
+        "conflict_ids": [
+          "CONF101"
+        ],
+        "status": "partial",
+        "gaps": [
+          "存在未解决冲突"
+        ],
+        "next_action": "补充或修复查询并关联证据"
+      },
+      {
+        "coverage_id": "COV102",
+        "requirement": "因合成限流而尚未完成的补充检索",
+        "required": true,
+        "query_ids": [
+          "Q102"
+        ],
+        "successful_query_ids": [],
+        "candidate_ids": [],
+        "included_candidate_ids": [],
+        "exclusion_ids": [],
+        "omission_ids": [
+          "O-AUTO-Q102-COV102"
+        ],
+        "conflict_ids": [],
+        "status": "uncovered",
+        "gaps": [
+          "无成功执行的关联查询",
+          "存在未补救查询异常或未执行查询",
+          "存在开放遗漏"
+        ],
+        "next_action": "补充或修复查询并关联证据"
+      },
+      {
+        "coverage_id": "COV103",
+        "requirement": "因合成权限限制而未执行的受限库检索",
+        "required": true,
+        "query_ids": [
+          "Q103"
+        ],
+        "successful_query_ids": [],
+        "candidate_ids": [],
+        "included_candidate_ids": [],
+        "exclusion_ids": [],
+        "omission_ids": [
+          "O-AUTO-Q103-COV103"
+        ],
+        "conflict_ids": [],
+        "status": "uncovered",
+        "gaps": [
+          "无成功执行的关联查询",
+          "存在未补救查询异常或未执行查询",
+          "存在开放遗漏"
+        ],
+        "next_action": "补充或修复查询并关联证据"
+      }
+    ],
+    "query_coverage": [
+      {
+        "query_id": "Q101",
+        "coverage_ids": [
+          "COV101"
+        ],
+        "status": "completed",
+        "candidate_ids": [
+          "CAND101"
+        ]
+      },
+      {
+        "query_id": "Q102",
+        "coverage_ids": [
+          "COV102"
+        ],
+        "status": "rate_limited",
+        "candidate_ids": []
+      },
+      {
+        "query_id": "Q103",
+        "coverage_ids": [
+          "COV103"
+        ],
+        "status": "permission_denied",
+        "candidate_ids": []
+      }
+    ],
+    "candidate_coverage": [
+      {
+        "candidate_id": "CAND101",
+        "coverage_ids": [
+          "COV101"
+        ],
+        "matched_query_ids": [
+          "Q101"
+        ],
+        "decision": "included"
+      }
+    ],
+    "exclusion_coverage": [],
+    "omission_coverage": [
+      {
+        "omission_id": "O-AUTO-Q102-COV102",
+        "coverage_id": "COV102",
+        "status": "open",
+        "reason": "查询 Q102 状态为 rate_limited，不能记为完成。",
+        "followup_query_ids": [],
+        "followup_statuses": {},
+        "resolution": ""
+      },
+      {
+        "omission_id": "O-AUTO-Q103-COV103",
+        "coverage_id": "COV103",
+        "status": "open",
+        "reason": "查询 Q103 状态为 permission_denied，不能记为完成。",
+        "followup_query_ids": [],
+        "followup_statuses": {},
+        "resolution": ""
+      }
+    ]
+  },
+  "quality_gates": [
+    {
+      "gate_id": "G1",
+      "name": "案例标识与输出契约",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "gate_id": "G2",
+      "name": "任务、材料与范围完整性",
+      "status": "fail",
+      "findings": [
+        "input:materials",
+        "一项或多项材料不可用"
+      ]
+    },
+    {
+      "gate_id": "G3",
+      "name": "查询执行与状态真实性",
+      "status": "fail",
+      "findings": [
+        "Q102 未完成：rate_limited",
+        "Q103 未完成：permission_denied"
+      ]
+    },
+    {
+      "gate_id": "G4",
+      "name": "候选可追溯性与决策",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "gate_id": "G5",
+      "name": "排除理由与反向一致性",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "gate_id": "G6",
+      "name": "覆盖与遗漏闭环",
+      "status": "fail",
+      "findings": [
+        "COV101 覆盖状态为 partial",
+        "COV102 覆盖状态为 uncovered",
+        "COV103 覆盖状态为 uncovered",
+        "O-AUTO-Q102-COV102 遗漏未关闭",
+        "O-AUTO-Q103-COV103 遗漏未关闭"
+      ]
+    },
+    {
+      "gate_id": "G7",
+      "name": "冲突披露与解决",
+      "status": "fail",
+      "findings": [
+        "CONF101 冲突未解决"
+      ]
+    },
+    {
+      "gate_id": "G8",
+      "name": "最终契约镜像与类型校验",
+      "status": "fail",
+      "findings": [
+        "未填契约字段：$.required_review"
+      ]
+    }
+  ],
+  "missing_fields": [
+    "input:materials",
+    "$.required_review"
+  ],
+  "limitations": [
+    "材料 M101 不存在或不是文件。",
+    "G2 任务、材料与范围完整性：input:materials；一项或多项材料不可用",
+    "G3 查询执行与状态真实性：Q102 未完成：rate_limited；Q103 未完成：permission_denied",
+    "G6 覆盖与遗漏闭环：COV101 覆盖状态为 partial；COV102 覆盖状态为 uncovered；COV103 覆盖状态为 uncovered；O-AUTO-Q102-COV102 遗漏未关闭；O-AUTO-Q103-COV103 遗漏未关闭",
+    "G7 冲突披露与解决：CONF101 冲突未解决",
+    "G8 最终契约镜像与类型校验：未填契约字段：$.required_review"
+  ],
+  "errors": [],
+  "contract_validation": {
+    "valid": true,
+    "errors": [],
+    "missing_fields": [
+      "$.required_review"
+    ],
+    "defaulted_fields": [],
+    "checked_at": "2026-12-16T07:12:51.152657+00:00"
+  },
+  "required_review": ""
+}

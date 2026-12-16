@@ -1,0 +1,146 @@
+{
+  "example_type": "合成示例",
+  "case_id": "SYN-QC-SUCCESS-001",
+  "research_question": "合成技术主题甲的检索是否覆盖两个既定检索面，并保留纳入与排除依据？",
+  "scope": {
+    "description": "仅用于测试运行契约，不对应真实专利或真实数据库。",
+    "required_coverage": ["COV001", "COV002"]
+  },
+  "coverage_requirements": [
+    {
+      "coverage_id": "COV001",
+      "requirement": "合成技术主题甲的关键词检索与候选筛选",
+      "required": true
+    },
+    {
+      "coverage_id": "COV002",
+      "requirement": "合成技术主题乙的零命中补充检索",
+      "required": true
+    }
+  ],
+  "materials": [
+    {
+      "material_id": "M001",
+      "path": "materials/brief.txt",
+      "required": true
+    }
+  ],
+  "output_contract": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "case_id",
+      "status",
+      "ok",
+      "example_type",
+      "research_question",
+      "scope",
+      "queries",
+      "candidates",
+      "exclusions",
+      "omissions",
+      "conflicts",
+      "coverage_matrix",
+      "quality_gates",
+      "sources",
+      "materials",
+      "task_record",
+      "uncertainties",
+      "limitations",
+      "missing_fields",
+      "defaulted_fields",
+      "errors",
+      "change_records",
+      "summary",
+      "contract_validation",
+      "stage"
+    ],
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string", "enum": ["ok", "partial", "failed"]},
+      "ok": {"type": "boolean"},
+      "stage": {"type": "string"},
+      "example_type": {"type": "string", "const": "合成示例"},
+      "research_question": {"type": "string"},
+      "scope": {"type": "object"},
+      "queries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["query_id", "source", "query", "status", "coverage_ids", "result_count", "error"],
+          "properties": {
+            "query_id": {"type": "string"},
+            "source": {"type": "string"},
+            "query": {"type": "string"},
+            "status": {"type": "string"},
+            "coverage_ids": {"type": "array", "items": {"type": "string"}},
+            "result_count": {"type": ["integer", "null"]},
+            "error": {"type": "string"}
+          }
+        }
+      },
+      "candidates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["candidate_id", "title", "source", "locator", "matched_query_ids", "coverage_ids", "relevance", "decision", "exclusion_reason", "missing_metadata"],
+          "properties": {
+            "candidate_id": {"type": "string"},
+            "title": {"type": "string"},
+            "source": {"type": "string"},
+            "locator": {"type": "string"},
+            "matched_query_ids": {"type": "array", "items": {"type": "string"}},
+            "coverage_ids": {"type": "array", "items": {"type": "string"}},
+            "relevance": {"type": "string"},
+            "decision": {"type": "string", "enum": ["included", "excluded", "pending"]},
+            "exclusion_reason": {"type": "string"},
+            "missing_metadata": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      },
+      "exclusions": {"type": "array"},
+      "omissions": {"type": "array"},
+      "conflicts": {"type": "array"},
+      "coverage_matrix": {"type": "object"},
+      "quality_gates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gate_id", "name", "status", "findings"],
+          "properties": {
+            "gate_id": {"type": "string"},
+            "name": {"type": "string"},
+            "status": {"type": "string", "enum": ["pass", "fail"]},
+            "findings": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      },
+      "sources": {"type": "array"},
+      "materials": {"type": "array"},
+      "task_record": {"type": "object"},
+      "uncertainties": {"type": "array", "items": {"type": "string"}},
+      "limitations": {"type": "array", "items": {"type": "string"}},
+      "missing_fields": {"type": "array", "items": {"type": "string"}},
+      "defaulted_fields": {"type": "array", "items": {"type": "string"}},
+      "errors": {"type": "array", "items": {"type": "string"}},
+      "change_records": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["stage", "at", "detail"],
+          "properties": {
+            "stage": {"type": "string"},
+            "at": {"type": "string"},
+            "detail": {"type": "string"}
+          }
+        }
+      },
+      "summary": {"type": "object"},
+      "contract_validation": {"type": "object"}
+    }
+  }
+}

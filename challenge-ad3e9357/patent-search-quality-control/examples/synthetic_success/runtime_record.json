@@ -1,0 +1,54 @@
+{
+  "example_type": "合成示例",
+  "queries": [
+    {
+      "query_id": "Q001",
+      "source": "合成检索库A",
+      "source_version": "synthetic-v1",
+      "query_date": "2026-01-15",
+      "query": "主题甲 AND 结构子",
+      "coverage_ids": ["COV001"],
+      "status": "completed",
+      "result_count": 2
+    },
+    {
+      "query_id": "Q002",
+      "source": "合成检索库A",
+      "source_version": "synthetic-v1",
+      "query_date": "2026-01-15",
+      "query": "主题乙 AND 不存在子",
+      "coverage_ids": ["COV002"],
+      "status": "empty",
+      "result_count": 0
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "CAND001",
+      "title": "合成文献甲：主题甲结构",
+      "source": "合成检索库A",
+      "locator": "synthetic://record/A001",
+      "matched_query_ids": ["Q001"],
+      "coverage_ids": ["COV001"],
+      "relevance": "标题与合成检索范围直接对应。",
+      "decision": "included",
+      "exclusion_reason": "",
+      "missing_metadata": []
+    },
+    {
+      "candidate_id": "CAND002",
+      "title": "合成文献乙：无关主题",
+      "source": "合成检索库A",
+      "locator": "synthetic://record/A002",
+      "matched_query_ids": ["Q001"],
+      "coverage_ids": ["COV001"],
+      "relevance": "仅命中合成检索词，技术主题不符。",
+      "decision": "excluded",
+      "exclusion_reason": "技术主题不在合成案例范围内。",
+      "missing_metadata": []
+    }
+  ],
+  "exclusions": [],
+  "omissions": [],
+  "conflicts": []
+}
