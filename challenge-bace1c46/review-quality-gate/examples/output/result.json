@@ -1,0 +1,1282 @@
+{
+  "case_id": "synthetic-review-001",
+  "status": "success",
+  "output_contract": {
+    "overall_quality_grade": "some_concerns",
+    "final_appraisal": [
+      {
+        "document_id": "doc01",
+        "source": "paper.txt",
+        "identified_design": "回顾性观察性队列",
+        "items": [
+          {
+            "item_id": "doc01.bias",
+            "dimension": "bias_risk",
+            "checkpoint": "自我选择与混杂",
+            "a_label": "low",
+            "b_label": "some_concerns",
+            "reviewer_a_rationale": "A 将年龄和基线结局调整视为部分控制，但未充分处理自愿参加造成的剩余混杂。",
+            "reviewer_b_rationale": "自愿参加与动机差异可能造成剩余混杂，仅调整年龄和基线结局不能消除该疑点。",
+            "decision": {
+              "document_id": "doc01",
+              "item_id": "doc01.bias",
+              "final_label": "some_concerns",
+              "rationale": "重新查看方法、结果和讨论后，自愿参加及动机差异与有限调整共同构成剩余混杂疑点；材料不足以称为高风险，也不能判为低风险。",
+              "evidence_refs": [
+                {
+                  "source": "paper.txt",
+                  "page": 1,
+                  "section": "Methods",
+                  "quote": "We adjusted the regression for age and baseline productivity only."
+                },
+                {
+                  "source": "paper.txt",
+                  "page": 1,
+                  "section": "Discussion",
+                  "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+                }
+              ],
+              "basis": "re_read_source",
+              "change_records": [
+                {
+                  "from": "A=low/B=some_concerns",
+                  "to": "some_concerns",
+                  "reason": "重新阅读自我选择与调整变量证据"
+                }
+              ]
+            },
+            "final_label": "some_concerns",
+            "resolution": "adjudicated",
+            "rationale": "重新查看方法、结果和讨论后，自愿参加及动机差异与有限调整共同构成剩余混杂疑点；材料不足以称为高风险，也不能判为低风险。",
+            "evidence_refs": [
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Methods",
+                "quote": "We adjusted the regression for age and baseline productivity only."
+              },
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Discussion",
+                "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+              }
+            ],
+            "absence_scope": null
+          },
+          {
+            "item_id": "doc01.design",
+            "dimension": "research_design",
+            "checkpoint": "设计识别与比较组",
+            "a_label": "low",
+            "b_label": "low",
+            "reviewer_a_rationale": "原文明确为回顾性自愿参加者与未参加者比较。",
+            "reviewer_b_rationale": "方法段直接给出回顾性比较和两组来源。",
+            "decision": null,
+            "final_label": "low",
+            "resolution": "consensus",
+            "rationale": "原文明确为回顾性自愿参加者与未参加者比较。",
+            "evidence_refs": [
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Methods",
+                "quote": "We retrospectively compared employees who volunteered for a training program with employees who did not volunteer."
+              }
+            ],
+            "absence_scope": null
+          },
+          {
+            "item_id": "doc01.reporting",
+            "dimension": "reporting_completeness",
+            "checkpoint": "局限与资金报告",
+            "a_label": "low",
+            "b_label": "low",
+            "reviewer_a_rationale": "原文报告了剩余混杂、精度和资金信息。",
+            "reviewer_b_rationale": "局限和资金声明均有原文位置。",
+            "decision": null,
+            "final_label": "low",
+            "resolution": "consensus",
+            "rationale": "原文报告了剩余混杂、精度和资金信息。",
+            "evidence_refs": [
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Discussion",
+                "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+              },
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Declarations",
+                "quote": "No external funding was reported."
+              }
+            ],
+            "absence_scope": null
+          },
+          {
+            "item_id": "doc01.stats",
+            "dimension": "statistical_analysis",
+            "checkpoint": "模型调整与效应不确定性",
+            "a_label": "insufficient_evidence",
+            "b_label": "insufficient_evidence",
+            "reviewer_a_rationale": "虽给出调整变量和 p 值，但没有完整模型或置信区间，无法独立复核效应精度。",
+            "reviewer_b_rationale": "p 值不能替代置信区间和完整模型信息，故保留未知。",
+            "decision": null,
+            "final_label": "insufficient_evidence",
+            "resolution": "consensus",
+            "rationale": "虽给出调整变量和 p 值，但没有完整模型或置信区间，无法独立复核效应精度。",
+            "evidence_refs": [
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Results",
+                "quote": "The adjusted difference was 1.4 points with a reported p value of 0.04."
+              }
+            ],
+            "absence_scope": "已查看合成全文 Methods 和 Results；未提供完整模型、置信区间或敏感性分析。"
+          },
+          {
+            "item_id": "doc01.sufficiency",
+            "dimension": "evidence_sufficiency",
+            "checkpoint": "样本、缺失与精度",
+            "a_label": "some_concerns",
+            "b_label": "some_concerns",
+            "reviewer_a_rationale": "60 人且 12 条结局缺失，作者也说明样本小，证据充分性存在疑点。",
+            "reviewer_b_rationale": "缺失结局被排除且作者承同样本限制，支持存在证据充分性疑点。",
+            "decision": null,
+            "final_label": "some_concerns",
+            "resolution": "consensus",
+            "rationale": "60 人且 12 条结局缺失，作者也说明样本小，证据充分性存在疑点。",
+            "evidence_refs": [
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Results",
+                "quote": "The study included 60 employees; 12 had missing outcome records and were excluded from the analysis."
+              },
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Discussion",
+                "quote": "The authors stated that the small sample limited precision."
+              }
+            ],
+            "absence_scope": null
+          }
+        ],
+        "overall_risk": "some_concerns"
+      }
+    ],
+    "agreement": {
+      "paired_items": 5,
+      "agreeing_items": 4,
+      "observed_agreement": 0.8,
+      "expected_agreement": 0.36000000000000004,
+      "cohen_kappa": 0.6875000000000001,
+      "label_distribution": {
+        "insufficient_evidence": {
+          "a": 1,
+          "b": 1
+        },
+        "low": {
+          "a": 3,
+          "b": 2
+        },
+        "some_concerns": {
+          "a": 1,
+          "b": 2
+        }
+      },
+      "interpretation": "agreement measures repeatability, not correctness; null kappa is not zero agreement"
+    },
+    "disagreements": [
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.bias",
+        "dimension": "bias_risk",
+        "checkpoint": "自我选择与混杂",
+        "status": "disagree",
+        "a_label": "low",
+        "b_label": "some_concerns",
+        "a": {
+          "document_id": "doc01",
+          "item_id": "doc01.bias",
+          "dimension": "bias_risk",
+          "checkpoint": "自我选择与混杂",
+          "label": "low",
+          "rationale": "A 将年龄和基线结局调整视为部分控制，但未充分处理自愿参加造成的剩余混杂。",
+          "evidence_refs": [
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Methods",
+              "quote": "We adjusted the regression for age and baseline productivity only."
+            }
+          ],
+          "absence_scope": null
+        },
+        "b": {
+          "document_id": "doc01",
+          "item_id": "doc01.bias",
+          "dimension": "bias_risk",
+          "checkpoint": "自我选择与混杂",
+          "label": "some_concerns",
+          "rationale": "自愿参加与动机差异可能造成剩余混杂，仅调整年龄和基线结局不能消除该疑点。",
+          "evidence_refs": [
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Discussion",
+              "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+            }
+          ],
+          "absence_scope": null
+        },
+        "evidence_overlap": 0
+      }
+    ],
+    "adjudications": [
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.bias",
+        "final_label": "some_concerns",
+        "rationale": "重新查看方法、结果和讨论后，自愿参加及动机差异与有限调整共同构成剩余混杂疑点；材料不足以称为高风险，也不能判为低风险。",
+        "evidence_refs": [
+          {
+            "source": "paper.txt",
+            "page": 1,
+            "section": "Methods",
+            "quote": "We adjusted the regression for age and baseline productivity only."
+          },
+          {
+            "source": "paper.txt",
+            "page": 1,
+            "section": "Discussion",
+            "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+          }
+        ],
+        "basis": "re_read_source",
+        "change_records": [
+          {
+            "from": "A=low/B=some_concerns",
+            "to": "some_concerns",
+            "reason": "重新阅读自我选择与调整变量证据"
+          }
+        ]
+      }
+    ],
+    "quality_gates": {
+      "independent_reviews": true,
+      "core_coverage": true,
+      "evidence_complete": true,
+      "all_disagreements_resolved": true,
+      "search_documented": true,
+      "contract_fields_handled": true
+    },
+    "evidence_records": [
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.bias",
+        "resolution": "adjudicated",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Methods",
+          "quote": "We adjusted the regression for age and baseline productivity only."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.bias",
+        "resolution": "adjudicated",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Discussion",
+          "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.design",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Methods",
+          "quote": "We retrospectively compared employees who volunteered for a training program with employees who did not volunteer."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.reporting",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Discussion",
+          "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.reporting",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Declarations",
+          "quote": "No external funding was reported."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.stats",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Results",
+          "quote": "The adjusted difference was 1.4 points with a reported p value of 0.04."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.sufficiency",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Results",
+          "quote": "The study included 60 employees; 12 had missing outcome records and were excluded from the analysis."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.sufficiency",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Discussion",
+          "quote": "The authors stated that the small sample limited precision."
+        }
+      }
+    ],
+    "search_trace": {
+      "scope": "只覆盖合成目录内一个离线结果，不声明真实数据库覆盖。",
+      "queries": [
+        {
+          "iteration": 1,
+          "query": "synthetic workplace training cohort",
+          "source": "search_snapshot.json",
+          "hit_count": 1
+        }
+      ],
+      "screening": [
+        {
+          "stage": "title",
+          "rule": "标题直接匹配合成问题",
+          "included": 1,
+          "excluded": 0
+        }
+      ],
+      "reference_tracking": [
+        {
+          "from": "cand01",
+          "action": "none",
+          "result": "未提供引用图"
+        }
+      ],
+      "iterations": [
+        {
+          "iteration": 1,
+          "change": "无",
+          "rationale": "单次合成快照"
+        }
+      ]
+    },
+    "omissions": [
+      {
+        "kind": "unsearched_source",
+        "detail": "没有其他数据库或引用图。",
+        "impact": "不能排除快照外遗漏。"
+      }
+    ],
+    "uncertainties": [
+      "完全合成示例；A 的 low 是故意设置的可争议初始判断，不是真实人工评审。",
+      "完全合成示例；B 是独立模型通道的虚构记录，不是真实人类评审。",
+      "这是完全合成示例；裁决由合成模型通道记录演示，不是真实人类裁决。"
+    ]
+  },
+  "main_results": {
+    "final_appraisal": [
+      {
+        "document_id": "doc01",
+        "source": "paper.txt",
+        "identified_design": "回顾性观察性队列",
+        "items": [
+          {
+            "item_id": "doc01.bias",
+            "dimension": "bias_risk",
+            "checkpoint": "自我选择与混杂",
+            "a_label": "low",
+            "b_label": "some_concerns",
+            "reviewer_a_rationale": "A 将年龄和基线结局调整视为部分控制，但未充分处理自愿参加造成的剩余混杂。",
+            "reviewer_b_rationale": "自愿参加与动机差异可能造成剩余混杂，仅调整年龄和基线结局不能消除该疑点。",
+            "decision": {
+              "document_id": "doc01",
+              "item_id": "doc01.bias",
+              "final_label": "some_concerns",
+              "rationale": "重新查看方法、结果和讨论后，自愿参加及动机差异与有限调整共同构成剩余混杂疑点；材料不足以称为高风险，也不能判为低风险。",
+              "evidence_refs": [
+                {
+                  "source": "paper.txt",
+                  "page": 1,
+                  "section": "Methods",
+                  "quote": "We adjusted the regression for age and baseline productivity only."
+                },
+                {
+                  "source": "paper.txt",
+                  "page": 1,
+                  "section": "Discussion",
+                  "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+                }
+              ],
+              "basis": "re_read_source",
+              "change_records": [
+                {
+                  "from": "A=low/B=some_concerns",
+                  "to": "some_concerns",
+                  "reason": "重新阅读自我选择与调整变量证据"
+                }
+              ]
+            },
+            "final_label": "some_concerns",
+            "resolution": "adjudicated",
+            "rationale": "重新查看方法、结果和讨论后，自愿参加及动机差异与有限调整共同构成剩余混杂疑点；材料不足以称为高风险，也不能判为低风险。",
+            "evidence_refs": [
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Methods",
+                "quote": "We adjusted the regression for age and baseline productivity only."
+              },
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Discussion",
+                "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+              }
+            ],
+            "absence_scope": null
+          },
+          {
+            "item_id": "doc01.design",
+            "dimension": "research_design",
+            "checkpoint": "设计识别与比较组",
+            "a_label": "low",
+            "b_label": "low",
+            "reviewer_a_rationale": "原文明确为回顾性自愿参加者与未参加者比较。",
+            "reviewer_b_rationale": "方法段直接给出回顾性比较和两组来源。",
+            "decision": null,
+            "final_label": "low",
+            "resolution": "consensus",
+            "rationale": "原文明确为回顾性自愿参加者与未参加者比较。",
+            "evidence_refs": [
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Methods",
+                "quote": "We retrospectively compared employees who volunteered for a training program with employees who did not volunteer."
+              }
+            ],
+            "absence_scope": null
+          },
+          {
+            "item_id": "doc01.reporting",
+            "dimension": "reporting_completeness",
+            "checkpoint": "局限与资金报告",
+            "a_label": "low",
+            "b_label": "low",
+            "reviewer_a_rationale": "原文报告了剩余混杂、精度和资金信息。",
+            "reviewer_b_rationale": "局限和资金声明均有原文位置。",
+            "decision": null,
+            "final_label": "low",
+            "resolution": "consensus",
+            "rationale": "原文报告了剩余混杂、精度和资金信息。",
+            "evidence_refs": [
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Discussion",
+                "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+              },
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Declarations",
+                "quote": "No external funding was reported."
+              }
+            ],
+            "absence_scope": null
+          },
+          {
+            "item_id": "doc01.stats",
+            "dimension": "statistical_analysis",
+            "checkpoint": "模型调整与效应不确定性",
+            "a_label": "insufficient_evidence",
+            "b_label": "insufficient_evidence",
+            "reviewer_a_rationale": "虽给出调整变量和 p 值，但没有完整模型或置信区间，无法独立复核效应精度。",
+            "reviewer_b_rationale": "p 值不能替代置信区间和完整模型信息，故保留未知。",
+            "decision": null,
+            "final_label": "insufficient_evidence",
+            "resolution": "consensus",
+            "rationale": "虽给出调整变量和 p 值，但没有完整模型或置信区间，无法独立复核效应精度。",
+            "evidence_refs": [
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Results",
+                "quote": "The adjusted difference was 1.4 points with a reported p value of 0.04."
+              }
+            ],
+            "absence_scope": "已查看合成全文 Methods 和 Results；未提供完整模型、置信区间或敏感性分析。"
+          },
+          {
+            "item_id": "doc01.sufficiency",
+            "dimension": "evidence_sufficiency",
+            "checkpoint": "样本、缺失与精度",
+            "a_label": "some_concerns",
+            "b_label": "some_concerns",
+            "reviewer_a_rationale": "60 人且 12 条结局缺失，作者也说明样本小，证据充分性存在疑点。",
+            "reviewer_b_rationale": "缺失结局被排除且作者承同样本限制，支持存在证据充分性疑点。",
+            "decision": null,
+            "final_label": "some_concerns",
+            "resolution": "consensus",
+            "rationale": "60 人且 12 条结局缺失，作者也说明样本小，证据充分性存在疑点。",
+            "evidence_refs": [
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Results",
+                "quote": "The study included 60 employees; 12 had missing outcome records and were excluded from the analysis."
+              },
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Discussion",
+                "quote": "The authors stated that the small sample limited precision."
+              }
+            ],
+            "absence_scope": null
+          }
+        ],
+        "overall_risk": "some_concerns"
+      }
+    ],
+    "agreement": {
+      "paired_items": 5,
+      "agreeing_items": 4,
+      "observed_agreement": 0.8,
+      "expected_agreement": 0.36000000000000004,
+      "cohen_kappa": 0.6875000000000001,
+      "label_distribution": {
+        "insufficient_evidence": {
+          "a": 1,
+          "b": 1
+        },
+        "low": {
+          "a": 3,
+          "b": 2
+        },
+        "some_concerns": {
+          "a": 1,
+          "b": 2
+        }
+      },
+      "interpretation": "agreement measures repeatability, not correctness; null kappa is not zero agreement"
+    },
+    "disagreements": [
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.bias",
+        "dimension": "bias_risk",
+        "checkpoint": "自我选择与混杂",
+        "status": "disagree",
+        "a_label": "low",
+        "b_label": "some_concerns",
+        "a": {
+          "document_id": "doc01",
+          "item_id": "doc01.bias",
+          "dimension": "bias_risk",
+          "checkpoint": "自我选择与混杂",
+          "label": "low",
+          "rationale": "A 将年龄和基线结局调整视为部分控制，但未充分处理自愿参加造成的剩余混杂。",
+          "evidence_refs": [
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Methods",
+              "quote": "We adjusted the regression for age and baseline productivity only."
+            }
+          ],
+          "absence_scope": null
+        },
+        "b": {
+          "document_id": "doc01",
+          "item_id": "doc01.bias",
+          "dimension": "bias_risk",
+          "checkpoint": "自我选择与混杂",
+          "label": "some_concerns",
+          "rationale": "自愿参加与动机差异可能造成剩余混杂，仅调整年龄和基线结局不能消除该疑点。",
+          "evidence_refs": [
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Discussion",
+              "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+            }
+          ],
+          "absence_scope": null
+        },
+        "evidence_overlap": 0
+      }
+    ],
+    "adjudications": [
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.bias",
+        "final_label": "some_concerns",
+        "rationale": "重新查看方法、结果和讨论后，自愿参加及动机差异与有限调整共同构成剩余混杂疑点；材料不足以称为高风险，也不能判为低风险。",
+        "evidence_refs": [
+          {
+            "source": "paper.txt",
+            "page": 1,
+            "section": "Methods",
+            "quote": "We adjusted the regression for age and baseline productivity only."
+          },
+          {
+            "source": "paper.txt",
+            "page": 1,
+            "section": "Discussion",
+            "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+          }
+        ],
+        "basis": "re_read_source",
+        "change_records": [
+          {
+            "from": "A=low/B=some_concerns",
+            "to": "some_concerns",
+            "reason": "重新阅读自我选择与调整变量证据"
+          }
+        ]
+      }
+    ],
+    "quality_gates": {
+      "independent_reviews": true,
+      "core_coverage": true,
+      "evidence_complete": true,
+      "all_disagreements_resolved": true,
+      "search_documented": true,
+      "contract_fields_handled": true
+    },
+    "candidates": [
+      {
+        "candidate_id": "cand01",
+        "title": "A Synthetic Retrospective Cohort of a Workplace Intervention",
+        "source": "search_snapshot.json#/resultList/result/0",
+        "decision": "included",
+        "relevance": "直接对应合成问题的工作场所干预与八周结局。",
+        "exclusion_reason": null
+      }
+    ],
+    "search_trace": {
+      "scope": "只覆盖合成目录内一个离线结果，不声明真实数据库覆盖。",
+      "queries": [
+        {
+          "iteration": 1,
+          "query": "synthetic workplace training cohort",
+          "source": "search_snapshot.json",
+          "hit_count": 1
+        }
+      ],
+      "screening": [
+        {
+          "stage": "title",
+          "rule": "标题直接匹配合成问题",
+          "included": 1,
+          "excluded": 0
+        }
+      ],
+      "reference_tracking": [
+        {
+          "from": "cand01",
+          "action": "none",
+          "result": "未提供引用图"
+        }
+      ],
+      "iterations": [
+        {
+          "iteration": 1,
+          "change": "无",
+          "rationale": "单次合成快照"
+        }
+      ]
+    },
+    "omissions": [
+      {
+        "kind": "unsearched_source",
+        "detail": "没有其他数据库或引用图。",
+        "impact": "不能排除快照外遗漏。"
+      }
+    ],
+    "coverage": {
+      "doc01": {
+        "missing_core_dimensions": [],
+        "missing_core_dimensions_a": [],
+        "missing_core_dimensions_b": [],
+        "compared_items": 5
+      }
+    },
+    "overall_risk": "some_concerns",
+    "key_findings": [
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.bias",
+        "final_label": "some_concerns",
+        "rationale": "重新查看方法、结果和讨论后，自愿参加及动机差异与有限调整共同构成剩余混杂疑点；材料不足以称为高风险，也不能判为低风险。"
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.stats",
+        "final_label": "insufficient_evidence",
+        "rationale": "虽给出调整变量和 p 值，但没有完整模型或置信区间，无法独立复核效应精度。"
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.sufficiency",
+        "final_label": "some_concerns",
+        "rationale": "60 人且 12 条结局缺失，作者也说明样本小，证据充分性存在疑点。"
+      }
+    ]
+  },
+  "evidence": {
+    "review_a": "/Users/liuhengshen/Desktop/bhr_product/5th/search/bace1c46__review-quality-gate/skill/examples/review_a.json",
+    "review_b": "/Users/liuhengshen/Desktop/bhr_product/5th/search/bace1c46__review-quality-gate/skill/examples/review_b.json",
+    "comparison": "/Users/liuhengshen/Desktop/bhr_product/_inbox/bace1c46-review-finalrun.7lXV8d/work/comparison.json",
+    "adjudication": "/Users/liuhengshen/Desktop/bhr_product/5th/search/bace1c46__review-quality-gate/skill/examples/adjudication.json",
+    "records": [
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.bias",
+        "resolution": "adjudicated",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Methods",
+          "quote": "We adjusted the regression for age and baseline productivity only."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.bias",
+        "resolution": "adjudicated",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Discussion",
+          "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.design",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Methods",
+          "quote": "We retrospectively compared employees who volunteered for a training program with employees who did not volunteer."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.reporting",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Discussion",
+          "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.reporting",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Declarations",
+          "quote": "No external funding was reported."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.stats",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Results",
+          "quote": "The adjusted difference was 1.4 points with a reported p value of 0.04."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.sufficiency",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Results",
+          "quote": "The study included 60 employees; 12 had missing outcome records and were excluded from the analysis."
+        }
+      },
+      {
+        "document_id": "doc01",
+        "item_id": "doc01.sufficiency",
+        "resolution": "consensus",
+        "ref": {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Discussion",
+          "quote": "The authors stated that the small sample limited precision."
+        }
+      }
+    ],
+    "report": "/Users/liuhengshen/Desktop/bhr_product/_inbox/bace1c46-review-finalrun.7lXV8d/output/review_report.md"
+  },
+  "uncertainties": [
+    "完全合成示例；A 的 low 是故意设置的可争议初始判断，不是真实人工评审。",
+    "完全合成示例；B 是独立模型通道的虚构记录，不是真实人类评审。",
+    "这是完全合成示例；裁决由合成模型通道记录演示，不是真实人类裁决。"
+  ],
+  "change_records": [
+    {
+      "step": "adjudication",
+      "action": "记录一处标签分歧的显式裁决",
+      "reason": "保留 A/B 原值并生成最终标签"
+    },
+    {
+      "step": "finalize_review",
+      "action": "applied explicit decisions and quality gates",
+      "decision_count": 1,
+      "unresolved_count": 0
+    }
+  ],
+  "overall_quality_grade": "some_concerns",
+  "final_appraisal": [
+    {
+      "document_id": "doc01",
+      "source": "paper.txt",
+      "identified_design": "回顾性观察性队列",
+      "items": [
+        {
+          "item_id": "doc01.bias",
+          "dimension": "bias_risk",
+          "checkpoint": "自我选择与混杂",
+          "a_label": "low",
+          "b_label": "some_concerns",
+          "reviewer_a_rationale": "A 将年龄和基线结局调整视为部分控制，但未充分处理自愿参加造成的剩余混杂。",
+          "reviewer_b_rationale": "自愿参加与动机差异可能造成剩余混杂，仅调整年龄和基线结局不能消除该疑点。",
+          "decision": {
+            "document_id": "doc01",
+            "item_id": "doc01.bias",
+            "final_label": "some_concerns",
+            "rationale": "重新查看方法、结果和讨论后，自愿参加及动机差异与有限调整共同构成剩余混杂疑点；材料不足以称为高风险，也不能判为低风险。",
+            "evidence_refs": [
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Methods",
+                "quote": "We adjusted the regression for age and baseline productivity only."
+              },
+              {
+                "source": "paper.txt",
+                "page": 1,
+                "section": "Discussion",
+                "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+              }
+            ],
+            "basis": "re_read_source",
+            "change_records": [
+              {
+                "from": "A=low/B=some_concerns",
+                "to": "some_concerns",
+                "reason": "重新阅读自我选择与调整变量证据"
+              }
+            ]
+          },
+          "final_label": "some_concerns",
+          "resolution": "adjudicated",
+          "rationale": "重新查看方法、结果和讨论后，自愿参加及动机差异与有限调整共同构成剩余混杂疑点；材料不足以称为高风险，也不能判为低风险。",
+          "evidence_refs": [
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Methods",
+              "quote": "We adjusted the regression for age and baseline productivity only."
+            },
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Discussion",
+              "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+            }
+          ],
+          "absence_scope": null
+        },
+        {
+          "item_id": "doc01.design",
+          "dimension": "research_design",
+          "checkpoint": "设计识别与比较组",
+          "a_label": "low",
+          "b_label": "low",
+          "reviewer_a_rationale": "原文明确为回顾性自愿参加者与未参加者比较。",
+          "reviewer_b_rationale": "方法段直接给出回顾性比较和两组来源。",
+          "decision": null,
+          "final_label": "low",
+          "resolution": "consensus",
+          "rationale": "原文明确为回顾性自愿参加者与未参加者比较。",
+          "evidence_refs": [
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Methods",
+              "quote": "We retrospectively compared employees who volunteered for a training program with employees who did not volunteer."
+            }
+          ],
+          "absence_scope": null
+        },
+        {
+          "item_id": "doc01.reporting",
+          "dimension": "reporting_completeness",
+          "checkpoint": "局限与资金报告",
+          "a_label": "low",
+          "b_label": "low",
+          "reviewer_a_rationale": "原文报告了剩余混杂、精度和资金信息。",
+          "reviewer_b_rationale": "局限和资金声明均有原文位置。",
+          "decision": null,
+          "final_label": "low",
+          "resolution": "consensus",
+          "rationale": "原文报告了剩余混杂、精度和资金信息。",
+          "evidence_refs": [
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Discussion",
+              "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+            },
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Declarations",
+              "quote": "No external funding was reported."
+            }
+          ],
+          "absence_scope": null
+        },
+        {
+          "item_id": "doc01.stats",
+          "dimension": "statistical_analysis",
+          "checkpoint": "模型调整与效应不确定性",
+          "a_label": "insufficient_evidence",
+          "b_label": "insufficient_evidence",
+          "reviewer_a_rationale": "虽给出调整变量和 p 值，但没有完整模型或置信区间，无法独立复核效应精度。",
+          "reviewer_b_rationale": "p 值不能替代置信区间和完整模型信息，故保留未知。",
+          "decision": null,
+          "final_label": "insufficient_evidence",
+          "resolution": "consensus",
+          "rationale": "虽给出调整变量和 p 值，但没有完整模型或置信区间，无法独立复核效应精度。",
+          "evidence_refs": [
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Results",
+              "quote": "The adjusted difference was 1.4 points with a reported p value of 0.04."
+            }
+          ],
+          "absence_scope": "已查看合成全文 Methods 和 Results；未提供完整模型、置信区间或敏感性分析。"
+        },
+        {
+          "item_id": "doc01.sufficiency",
+          "dimension": "evidence_sufficiency",
+          "checkpoint": "样本、缺失与精度",
+          "a_label": "some_concerns",
+          "b_label": "some_concerns",
+          "reviewer_a_rationale": "60 人且 12 条结局缺失，作者也说明样本小，证据充分性存在疑点。",
+          "reviewer_b_rationale": "缺失结局被排除且作者承同样本限制，支持存在证据充分性疑点。",
+          "decision": null,
+          "final_label": "some_concerns",
+          "resolution": "consensus",
+          "rationale": "60 人且 12 条结局缺失，作者也说明样本小，证据充分性存在疑点。",
+          "evidence_refs": [
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Results",
+              "quote": "The study included 60 employees; 12 had missing outcome records and were excluded from the analysis."
+            },
+            {
+              "source": "paper.txt",
+              "page": 1,
+              "section": "Discussion",
+              "quote": "The authors stated that the small sample limited precision."
+            }
+          ],
+          "absence_scope": null
+        }
+      ],
+      "overall_risk": "some_concerns"
+    }
+  ],
+  "agreement": {
+    "paired_items": 5,
+    "agreeing_items": 4,
+    "observed_agreement": 0.8,
+    "expected_agreement": 0.36000000000000004,
+    "cohen_kappa": 0.6875000000000001,
+    "label_distribution": {
+      "insufficient_evidence": {
+        "a": 1,
+        "b": 1
+      },
+      "low": {
+        "a": 3,
+        "b": 2
+      },
+      "some_concerns": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    "interpretation": "agreement measures repeatability, not correctness; null kappa is not zero agreement"
+  },
+  "disagreements": [
+    {
+      "document_id": "doc01",
+      "item_id": "doc01.bias",
+      "dimension": "bias_risk",
+      "checkpoint": "自我选择与混杂",
+      "status": "disagree",
+      "a_label": "low",
+      "b_label": "some_concerns",
+      "a": {
+        "document_id": "doc01",
+        "item_id": "doc01.bias",
+        "dimension": "bias_risk",
+        "checkpoint": "自我选择与混杂",
+        "label": "low",
+        "rationale": "A 将年龄和基线结局调整视为部分控制，但未充分处理自愿参加造成的剩余混杂。",
+        "evidence_refs": [
+          {
+            "source": "paper.txt",
+            "page": 1,
+            "section": "Methods",
+            "quote": "We adjusted the regression for age and baseline productivity only."
+          }
+        ],
+        "absence_scope": null
+      },
+      "b": {
+        "document_id": "doc01",
+        "item_id": "doc01.bias",
+        "dimension": "bias_risk",
+        "checkpoint": "自我选择与混杂",
+        "label": "some_concerns",
+        "rationale": "自愿参加与动机差异可能造成剩余混杂，仅调整年龄和基线结局不能消除该疑点。",
+        "evidence_refs": [
+          {
+            "source": "paper.txt",
+            "page": 1,
+            "section": "Discussion",
+            "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+          }
+        ],
+        "absence_scope": null
+      },
+      "evidence_overlap": 0
+    }
+  ],
+  "adjudications": [
+    {
+      "document_id": "doc01",
+      "item_id": "doc01.bias",
+      "final_label": "some_concerns",
+      "rationale": "重新查看方法、结果和讨论后，自愿参加及动机差异与有限调整共同构成剩余混杂疑点；材料不足以称为高风险，也不能判为低风险。",
+      "evidence_refs": [
+        {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Methods",
+          "quote": "We adjusted the regression for age and baseline productivity only."
+        },
+        {
+          "source": "paper.txt",
+          "page": 1,
+          "section": "Discussion",
+          "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+        }
+      ],
+      "basis": "re_read_source",
+      "change_records": [
+        {
+          "from": "A=low/B=some_concerns",
+          "to": "some_concerns",
+          "reason": "重新阅读自我选择与调整变量证据"
+        }
+      ]
+    }
+  ],
+  "quality_gates": {
+    "independent_reviews": true,
+    "core_coverage": true,
+    "evidence_complete": true,
+    "all_disagreements_resolved": true,
+    "search_documented": true,
+    "contract_fields_handled": true
+  },
+  "evidence_records": [
+    {
+      "document_id": "doc01",
+      "item_id": "doc01.bias",
+      "resolution": "adjudicated",
+      "ref": {
+        "source": "paper.txt",
+        "page": 1,
+        "section": "Methods",
+        "quote": "We adjusted the regression for age and baseline productivity only."
+      }
+    },
+    {
+      "document_id": "doc01",
+      "item_id": "doc01.bias",
+      "resolution": "adjudicated",
+      "ref": {
+        "source": "paper.txt",
+        "page": 1,
+        "section": "Discussion",
+        "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+      }
+    },
+    {
+      "document_id": "doc01",
+      "item_id": "doc01.design",
+      "resolution": "consensus",
+      "ref": {
+        "source": "paper.txt",
+        "page": 1,
+        "section": "Methods",
+        "quote": "We retrospectively compared employees who volunteered for a training program with employees who did not volunteer."
+      }
+    },
+    {
+      "document_id": "doc01",
+      "item_id": "doc01.reporting",
+      "resolution": "consensus",
+      "ref": {
+        "source": "paper.txt",
+        "page": 1,
+        "section": "Discussion",
+        "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."
+      }
+    },
+    {
+      "document_id": "doc01",
+      "item_id": "doc01.reporting",
+      "resolution": "consensus",
+      "ref": {
+        "source": "paper.txt",
+        "page": 1,
+        "section": "Declarations",
+        "quote": "No external funding was reported."
+      }
+    },
+    {
+      "document_id": "doc01",
+      "item_id": "doc01.stats",
+      "resolution": "consensus",
+      "ref": {
+        "source": "paper.txt",
+        "page": 1,
+        "section": "Results",
+        "quote": "The adjusted difference was 1.4 points with a reported p value of 0.04."
+      }
+    },
+    {
+      "document_id": "doc01",
+      "item_id": "doc01.sufficiency",
+      "resolution": "consensus",
+      "ref": {
+        "source": "paper.txt",
+        "page": 1,
+        "section": "Results",
+        "quote": "The study included 60 employees; 12 had missing outcome records and were excluded from the analysis."
+      }
+    },
+    {
+      "document_id": "doc01",
+      "item_id": "doc01.sufficiency",
+      "resolution": "consensus",
+      "ref": {
+        "source": "paper.txt",
+        "page": 1,
+        "section": "Discussion",
+        "quote": "The authors stated that the small sample limited precision."
+      }
+    }
+  ],
+  "search_trace": {
+    "scope": "只覆盖合成目录内一个离线结果，不声明真实数据库覆盖。",
+    "queries": [
+      {
+        "iteration": 1,
+        "query": "synthetic workplace training cohort",
+        "source": "search_snapshot.json",
+        "hit_count": 1
+      }
+    ],
+    "screening": [
+      {
+        "stage": "title",
+        "rule": "标题直接匹配合成问题",
+        "included": 1,
+        "excluded": 0
+      }
+    ],
+    "reference_tracking": [
+      {
+        "from": "cand01",
+        "action": "none",
+        "result": "未提供引用图"
+      }
+    ],
+    "iterations": [
+      {
+        "iteration": 1,
+        "change": "无",
+        "rationale": "单次合成快照"
+      }
+    ]
+  },
+  "omissions": [
+    {
+      "kind": "unsearched_source",
+      "detail": "没有其他数据库或引用图。",
+      "impact": "不能排除快照外遗漏。"
+    }
+  ]
+}

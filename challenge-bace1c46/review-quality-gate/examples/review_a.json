@@ -1,0 +1,19 @@
+{
+  "schema_version": "review-quality-gate/v1",
+  "reviewer_id": "synthetic-channel-a",
+  "reviewer_type": "model_independent_pass",
+  "independence": "合成演示：A 只使用任务书、原文和空白量表，未读取 B。",
+  "reviews": [{
+    "document_id": "doc01",
+    "source": "paper.txt",
+    "identified_design": "回顾性观察性队列",
+    "items": [
+      {"item_id": "doc01.design", "dimension": "research_design", "checkpoint": "设计识别与比较组", "label": "low", "rationale": "原文明确为回顾性自愿参加者与未参加者比较。", "evidence_refs": [{"source": "paper.txt", "page": 1, "section": "Methods", "quote": "We retrospectively compared employees who volunteered for a training program with employees who did not volunteer."}], "absence_scope": null},
+      {"item_id": "doc01.sufficiency", "dimension": "evidence_sufficiency", "checkpoint": "样本、缺失与精度", "label": "some_concerns", "rationale": "60 人且 12 条结局缺失，作者也说明样本小，证据充分性存在疑点。", "evidence_refs": [{"source": "paper.txt", "page": 1, "section": "Results", "quote": "The study included 60 employees; 12 had missing outcome records and were excluded from the analysis."}, {"source": "paper.txt", "page": 1, "section": "Discussion", "quote": "The authors stated that the small sample limited precision."}], "absence_scope": null},
+      {"item_id": "doc01.bias", "dimension": "bias_risk", "checkpoint": "自我选择与混杂", "label": "low", "rationale": "A 将年龄和基线结局调整视为部分控制，但未充分处理自愿参加造成的剩余混杂。", "evidence_refs": [{"source": "paper.txt", "page": 1, "section": "Methods", "quote": "We adjusted the regression for age and baseline productivity only."}], "absence_scope": null},
+      {"item_id": "doc01.reporting", "dimension": "reporting_completeness", "checkpoint": "局限与资金报告", "label": "low", "rationale": "原文报告了剩余混杂、精度和资金信息。", "evidence_refs": [{"source": "paper.txt", "page": 1, "section": "Discussion", "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."}, {"source": "paper.txt", "page": 1, "section": "Declarations", "quote": "No external funding was reported."}], "absence_scope": null},
+      {"item_id": "doc01.stats", "dimension": "statistical_analysis", "checkpoint": "模型调整与效应不确定性", "label": "insufficient_evidence", "rationale": "虽给出调整变量和 p 值，但没有完整模型或置信区间，无法独立复核效应精度。", "evidence_refs": [{"source": "paper.txt", "page": 1, "section": "Results", "quote": "The adjusted difference was 1.4 points with a reported p value of 0.04."}], "absence_scope": "已查看合成全文 Methods 和 Results；未提供完整模型、置信区间或敏感性分析。"}
+    ]
+  }],
+  "uncertainties": ["完全合成示例；A 的 low 是故意设置的可争议初始判断，不是真实人工评审。"]
+}

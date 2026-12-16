@@ -1,0 +1,19 @@
+{
+  "schema_version": "review-quality-gate/v1",
+  "reviewer_id": "synthetic-channel-b",
+  "reviewer_type": "model_independent_pass",
+  "independence": "合成演示：B 只使用任务书、原文和空白量表，未读取 A。",
+  "reviews": [{
+    "document_id": "doc01",
+    "source": "paper.txt",
+    "identified_design": "回顾性观察性队列",
+    "items": [
+      {"item_id": "doc01.design", "dimension": "research_design", "checkpoint": "设计识别与比较组", "label": "low", "rationale": "方法段直接给出回顾性比较和两组来源。", "evidence_refs": [{"source": "paper.txt", "page": 1, "section": "Methods", "quote": "We retrospectively compared employees who volunteered for a training program with employees who did not volunteer."}], "absence_scope": null},
+      {"item_id": "doc01.sufficiency", "dimension": "evidence_sufficiency", "checkpoint": "样本、缺失与精度", "label": "some_concerns", "rationale": "缺失结局被排除且作者承同样本限制，支持存在证据充分性疑点。", "evidence_refs": [{"source": "paper.txt", "page": 1, "section": "Results", "quote": "The study included 60 employees; 12 had missing outcome records and were excluded from the analysis."}], "absence_scope": null},
+      {"item_id": "doc01.bias", "dimension": "bias_risk", "checkpoint": "自我选择与混杂", "label": "some_concerns", "rationale": "自愿参加与动机差异可能造成剩余混杂，仅调整年龄和基线结局不能消除该疑点。", "evidence_refs": [{"source": "paper.txt", "page": 1, "section": "Discussion", "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."}], "absence_scope": null},
+      {"item_id": "doc01.reporting", "dimension": "reporting_completeness", "checkpoint": "局限与资金报告", "label": "low", "rationale": "局限和资金声明均有原文位置。", "evidence_refs": [{"source": "paper.txt", "page": 1, "section": "Discussion", "quote": "The authors stated that the small sample limited precision."}, {"source": "paper.txt", "page": 1, "section": "Declarations", "quote": "No external funding was reported."}], "absence_scope": null},
+      {"item_id": "doc01.stats", "dimension": "statistical_analysis", "checkpoint": "模型调整与效应不确定性", "label": "insufficient_evidence", "rationale": "p 值不能替代置信区间和完整模型信息，故保留未知。", "evidence_refs": [{"source": "paper.txt", "page": 1, "section": "Results", "quote": "The adjusted difference was 1.4 points with a reported p value of 0.04."}], "absence_scope": "已查看合成全文 Methods 和 Results；未提供完整模型、置信区间或敏感性分析。"}
+    ]
+  }],
+  "uncertainties": ["完全合成示例；B 是独立模型通道的虚构记录，不是真实人类评审。"]
+}

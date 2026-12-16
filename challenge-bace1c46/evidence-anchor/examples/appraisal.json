@@ -1,0 +1,108 @@
+{
+  "schema_version": "evidence-anchor/v1",
+  "candidates": [
+    {
+      "candidate_id": "cand01",
+      "title": "A Synthetic Parallel-Group Study of a Placebo Training Program",
+      "authors": ["A. Example", "B. Demonstration"],
+      "year": "2024",
+      "doi": "10.5555/synthetic.anchor.001",
+      "source": "search_snapshot.json#/resultList/result/0",
+      "relevance": "虚构随机平行组研究，直接对应合成问题中的训练干预与四周结局。",
+      "decision": "included",
+      "exclusion_reason": null
+    }
+  ],
+  "search_trace": {
+    "scope": "仅检查合成目录中的单个离线快照；不推断实时数据库覆盖。",
+    "queries": [
+      {"iteration": 1, "query": "synthetic placebo training randomized", "source": "search_snapshot.json", "hit_count": 1, "notes": "合成快照返回一条记录"}
+    ],
+    "screening": [{"stage": "title/abstract", "rule": "标题与合成研究问题直接匹配", "included": 1, "excluded": 0}],
+    "reference_tracking": [{"from": "cand01", "action": "none", "result": "合成材料未提供引用图，未声称已追踪"}],
+    "iterations": [{"iteration": 1, "change": "无", "rationale": "仅演示一次快照筛选"}]
+  },
+  "appraisals": [
+    {
+      "document_id": "doc01",
+      "source_id": "src01",
+      "identified_design": "随机、平行组、等待名单对照研究",
+      "items": [
+        {
+          "item_id": "doc01.design",
+          "dimension": "research_design",
+          "checkpoint": "设计与问题是否相称",
+          "judgment": "low",
+          "rationale": "原文明确说明随机平行组及等待名单比较，设计类型可直接核对。",
+          "evidence": [{"passage_id": "src01:p001:l0004", "quote": "We used a randomized, parallel-group design with a waiting-list comparison."}],
+          "absence_scope": null
+        },
+        {
+          "item_id": "doc01.sample",
+          "dimension": "sample_and_sampling",
+          "checkpoint": "样本量与组别分母",
+          "judgment": "low",
+          "rationale": "原文给出总样本和每组人数，分母明确；这不等于样本量充分。",
+          "evidence": [{"passage_id": "src01:p001:l0005", "quote": "Forty adults were allocated to the two groups, with twenty participants in each group."}],
+          "absence_scope": null
+        },
+        {
+          "item_id": "doc01.outcome",
+          "dimension": "measurement_and_outcomes",
+          "checkpoint": "结局定义与测量时间",
+          "judgment": "low",
+          "rationale": "主要结局、量表范围和测量时间均有明确定位。",
+          "evidence": [{"passage_id": "src01:p001:l0006", "quote": "The primary outcome was a ten-point self-report score measured at four weeks."}],
+          "absence_scope": null
+        },
+        {
+          "item_id": "doc01.analysis",
+          "dimension": "statistical_analysis",
+          "checkpoint": "统计模型与不确定性报告",
+          "judgment": "some_concerns",
+          "rationale": "说明了均值比较方法，但结果未报告置信区间，效应精度无法从所给文本复核。",
+          "evidence": [
+            {"passage_id": "src01:p001:l0007", "quote": "The analysis compared group means using a two-sample t test."},
+            {"passage_id": "src01:p001:l0010", "quote": "The mean difference was 2.1 points; confidence intervals were not reported."}
+          ],
+          "absence_scope": null
+        },
+        {
+          "item_id": "doc01.sufficiency",
+          "dimension": "evidence_sufficiency",
+          "checkpoint": "证据是否足以支持广泛结论",
+          "judgment": "some_concerns",
+          "rationale": "作者明确指出研究不足以检出小差异且仅探索一个结局，因此不宜外推为广泛疗效结论。",
+          "evidence": [{"passage_id": "src01:p001:l0012", "quote": "The study was not powered to detect small differences and explored one outcome only."}],
+          "absence_scope": null
+        },
+        {
+          "item_id": "doc01.bias",
+          "dimension": "bias_risk",
+          "checkpoint": "分配隐藏与盲法报告",
+          "judgment": "insufficient_evidence",
+          "rationale": "现有短文说明随机分配，但没有足够信息判断分配隐藏或盲法，不能据此判定低风险。",
+          "evidence": [{"passage_id": "src01:p001:l0004", "quote": "We used a randomized, parallel-group design with a waiting-list comparison."}],
+          "absence_scope": "已查看 Methods、Results、Discussion 和 Declarations 全部合成文本；未见分配隐藏、盲法或缺失处理细节。"
+        },
+        {
+          "item_id": "doc01.reporting",
+          "dimension": "reporting_completeness",
+          "checkpoint": "结果与局限的报告完整性",
+          "judgment": "some_concerns",
+          "rationale": "文本报告了完成人数和均值差，但明确缺少置信区间，统计报告不完整。",
+          "evidence": [
+            {"passage_id": "src01:p001:l0009", "quote": "All forty participants completed the four-week assessment."},
+            {"passage_id": "src01:p001:l0010", "quote": "The mean difference was 2.1 points; confidence intervals were not reported."}
+          ],
+          "absence_scope": null
+        }
+      ]
+    }
+  ],
+  "omissions": [
+    {"kind": "unsearched_source", "detail": "未提供其他数据库或引用图；本示例只覆盖一个合成快照。", "impact": "不能据此主张检索无遗漏。"}
+  ],
+  "uncertainties": ["这是完全合成示例，不能外推到真实论文或真实检索覆盖率。"],
+  "change_records": [{"step": "semantic_appraisal", "action": "按七个检查点录入合成判断", "reason": "演示引文回查与风险重算"}]
+}

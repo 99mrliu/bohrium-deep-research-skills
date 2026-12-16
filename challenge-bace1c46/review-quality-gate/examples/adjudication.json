@@ -1,0 +1,30 @@
+{
+  "schema_version": "review-quality-gate/v1",
+  "adjudicator": "synthetic-channel-c",
+  "adjudicator_type": "model_adjudication_pass",
+  "decisions": [
+    {
+      "document_id": "doc01",
+      "item_id": "doc01.bias",
+      "final_label": "some_concerns",
+      "rationale": "重新查看方法、结果和讨论后，自愿参加及动机差异与有限调整共同构成剩余混杂疑点；材料不足以称为高风险，也不能判为低风险。",
+      "evidence_refs": [
+        {"source": "paper.txt", "page": 1, "section": "Methods", "quote": "We adjusted the regression for age and baseline productivity only."},
+        {"source": "paper.txt", "page": 1, "section": "Discussion", "quote": "Volunteers may differ from non-volunteers in motivation, and residual confounding is possible."}
+      ],
+      "basis": "re_read_source",
+      "change_records": [{"from": "A=low/B=some_concerns", "to": "some_concerns", "reason": "重新阅读自我选择与调整变量证据"}]
+    }
+  ],
+  "candidates": [{"candidate_id": "cand01", "title": "A Synthetic Retrospective Cohort of a Workplace Intervention", "source": "search_snapshot.json#/resultList/result/0", "decision": "included", "relevance": "直接对应合成问题的工作场所干预与八周结局。", "exclusion_reason": null}],
+  "search_trace": {
+    "scope": "只覆盖合成目录内一个离线结果，不声明真实数据库覆盖。",
+    "queries": [{"iteration": 1, "query": "synthetic workplace training cohort", "source": "search_snapshot.json", "hit_count": 1}],
+    "screening": [{"stage": "title", "rule": "标题直接匹配合成问题", "included": 1, "excluded": 0}],
+    "reference_tracking": [{"from": "cand01", "action": "none", "result": "未提供引用图"}],
+    "iterations": [{"iteration": 1, "change": "无", "rationale": "单次合成快照"}]
+  },
+  "omissions": [{"kind": "unsearched_source", "detail": "没有其他数据库或引用图。", "impact": "不能排除快照外遗漏。"}],
+  "uncertainties": ["这是完全合成示例；裁决由合成模型通道记录演示，不是真实人类裁决。"],
+  "change_records": [{"step": "adjudication", "action": "记录一处标签分歧的显式裁决", "reason": "保留 A/B 原值并生成最终标签"}]
+}
