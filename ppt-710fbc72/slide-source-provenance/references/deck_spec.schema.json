@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "slide-source-provenance deck specification",
+  "type": "object",
+  "required": ["case_id", "template_path", "slides"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "synthetic": {"type": "boolean"},
+    "template_path": {
+      "type": "string",
+      "description": "Actual .pptx or .potx path relative to the input directory; no absolute paths or '..'."
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/slide"}
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["source_path", "page", "quote"],
+      "properties": {
+        "source_path": {"type": "string"},
+        "page": {"type": "integer", "minimum": 1},
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact contiguous quote from the cited indexed page after only NFKC and whitespace normalization."
+        },
+        "kind": {"type": "string", "enum": ["text", "figure", "table"], "default": "text"},
+        "ref": {
+          "type": "string",
+          "description": "Canonical Figure N or Table N; required when the assertion mentions or inserts that reference."
+        }
+      },
+      "additionalProperties": true
+    },
+    "assertion": {
+      "type": "object",
+      "required": ["id", "text"],
+      "properties": {
+        "id": {"type": "string"},
+        "text": {"type": "string", "minLength": 1},
+        "kind": {"type": "string", "enum": ["content", "numeric", "figure", "table"], "default": "content"},
+        "verification": {"type": "string", "enum": ["verified", "unverified"], "default": "verified"},
+        "reason": {"type": "string"},
+        "exclude": {"type": "boolean", "default": false},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"verification": {"const": "unverified"}}, "required": ["verification"]},
+          "then": {"required": ["reason"]}
+        }
+      ]
+    },
+    "figure": {
+      "type": "object",
+      "required": ["id", "assertion_id", "source_path", "page"],
+      "properties": {
+        "id": {"type": "string"},
+        "assertion_id": {"type": "string"},
+        "source_path": {"type": "string"},
+        "page": {"type": "integer", "minimum": 1},
+        "asset_path": {
+          "type": "string",
+          "description": "Optional actual image input used as pixels while source_path/page retain the cited PDF or text evidence locator."
+        },
+        "rect": {
+          "type": "array",
+          "description": "Optional PDF crop in page points [x0,y0,x1,y1]; insertion still preserves aspect ratio.",
+          "items": {"type": "number"},
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "additionalProperties": false
+    },
+    "slide": {
+      "type": "object",
+      "required": ["slide_id", "title", "assertions"],
+      "properties": {
+        "slide_id": {"type": "string"},
+        "title": {"type": "string", "minLength": 1},
+        "title_kind": {"type": "string", "enum": ["content", "structural"], "default": "content"},
+        "title_verification": {"type": "string", "enum": ["verified", "unverified"], "default": "verified"},
+        "title_unverified_reason": {"type": "string"},
+        "title_evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "layout": {
+          "description": "Actual template layout name or zero-based layout index; fallback is disclosed in layout_report.json."
+        },
+        "assertions": {"type": "array", "items": {"$ref": "#/$defs/assertion"}},
+        "figures": {"type": "array", "items": {"$ref": "#/$defs/figure"}},
+        "delivery_note": {
+          "type": "string",
+          "description": "Non-factual delivery guidance only; factual speaker content belongs in assertions."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
