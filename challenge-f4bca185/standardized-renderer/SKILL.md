@@ -1,0 +1,100 @@
+---
+name: standardized-renderer
+description: >-
+  对已经结构化的科研抽取记录执行确定性字段/属性/单位标准化、缺值与异常标记、上下文安全重复候选标记，并由同一最终结果对象事务式渲染 CSV、Markdown、JSON 和机器可读质量门。输入是 case.json、嵌套 rows/records 或 CSV/TSV，且需要保留全部行、原值、规则公式、来源与 output_contract 时使用；不要用于 PDF/OCR 证据抽取、科学冲突裁决、跨实验条件合并或通用 lineage 重建。
+---
+
+# Standardized Renderer
+
+## 何时触发
+
+满足以下任一情形且材料已经是结构化记录时使用：
+
+- 不同抽取表存在字段别名、属性同义写法、显式单位或数字区间，需要统一到规则化字段和目标单位。
+- 需要保留每一行及原值，同时给出缺值、异常、未知字段/单位和精确重复候选的可复核队列。
+- 需要区分 `exact duplicate candidate` 与 `same_core_different_context`，且不同来源、条件、方法或定位不能合并。
+- 需要从同一结果对象交付 `cleaned_rows.csv/json`、变更记录、质量报告和满足 `output_contract` 的 `result.json`。
+
+## 何时不触发
+
+- 只有 PDF、扫描件、图片或全文，需要先 OCR、阅读、定位或抽取数值时。本 Skill **不做上游 PDF 证据抽取**，不能依据文件名或领域标签编造记录；应先返回 honest partial，并说明缺少结构化输入。
+- 需要判断两条冲突实验值谁正确、推断未报告单位、给区间补中点、插补缺值或自动删除/合并实验时。
+- 需要通用文献血缘图谱、PDF 页面渲染或上游阅读证据链重建时。
+
+单位对齐只表示字面换算成功，不表示科学等价或实验条件相同。
+
+## 默认运行契约
+
+Harbor 默认路径为 `/input/case.json`、`/input/task.md`、`/app/work`、`/app/output`。在 Skill 安装目录执行：
+
+```bash
+cd /app/work
+python3 /skills/weekly-skill/scripts/render.py \
+  --case /input/case.json \
+  --task /input/task.md \
+  --work-dir /app/work \
+  --output-dir /app/output
+```
+
+`--rules` 默认指向安装目录的 `references/rules.json`；`--material-dir` 默认是 `case.json` 所在目录。也可显式指定：
+
+```bash
+python3 /skills/weekly-skill/scripts/render.py \
+  --case /input/case.json --task /input/task.md \
+  --material-dir /input --rules /skills/weekly-skill/references/rules.json \
+  --work-dir /app/work --output-dir /app/output
+```
+
+只依赖 Python 3 标准库；无安装、无网络、无随机数、无时间戳。参数均为显式 CLI。退出码：`0` 表示全部必需 gates 通过且无输入/契约处理错误；`2` 表示已写出 honest partial（gate 失败、无行、材料读取错误或未知契约字段等）；`1` 表示致命错误并尽力写出 partial。不要吞掉非零退出码，也不要把 partial 改述为 success。
+
+脚本在读取和清洗之前即写出一套 `status=partial` 的应急产物；成功后由最终产物覆盖。若运行中断，保留的 partial 会标明未完成原因。
+
+## 输入发现与保守处理
+
+1. 读取实际 `case.json`，支持根数组，以及对象内任意深度的 `rows` / `records` 数组；只有显式 `rows` / `records` 键下的嵌套数组被当作数据，`sources`、`required` 等元数据数组不会误作记录。
+2. 同时按路径排序发现材料目录中的 `.csv` / `.tsv`（UTF-8/UTF-8-SIG，TSV 用制表符，CSV 用逗号）。JSON 与 CSV/TSV 行共同进入结果，不二选一。
+3. 每条记录获得稳定的 `R000001` 风格内部行号和 `input_index`；原始记录以 canonical JSON 完整保存在 `raw_input`，另有 `raw_sha256` 和 `value_raw`。
+4. 字段、属性、单位、missing tokens、重复 core/context 字段均来自独立 `references/rules.json`。优先级、冲突和维护方式见 `references/RULEBOOK.md`。
+5. 缺值变 null；未识别字段保留在 `unmapped_fields` 并复核；未识别单位保留原文且标准数值为 null；无显式单位时不猜目标单位。
+6. 单值写入 `value`，区间只写 `value_min` / `value_max`，`value` 保持 null；不造中点。温度使用仿射公式，比例单位使用比例公式，所有端点独立复算。
+7. 重复检测只标记候选，不删行、不合并。精确候选必须具有相同标准化 core 和完整 context；core 相同但 context 不同的行全部保留并进入复核。
+
+## 同一最终对象的输出
+
+`/app/output` 至少包含：
+
+| 文件 | 内容 |
+|---|---|
+| `cleaned_rows.csv` | 全部最终行；嵌套数组/对象单元格为 canonical JSON |
+| `cleaned_rows.json` | 与 CSV 相同的最终行对象，含精确十进制字符串和 JSON 数值 |
+| `change_records.jsonl` | 每处字段映射、属性归一、数字解析、换算、缺值和重复标记；含规则编号、公式、原值、新值和来源 |
+| `review_queue.json` | 缺失、异常、未知字段/单位/属性、冲突和重复候选；均为 `unresolved` |
+| `quality_gates.json` | 七个机器可读 postcondition gates、详情和核心 artifact SHA-256 |
+| `quality_report.md` | 从同一最终结果对象渲染的 gates、全部行和复核摘要 |
+| `result.json` | 最终结构化结果及全部非自身 artifacts 的 SHA-256 |
+
+`result.json` 始终含 `case_id`、`status`、`sources`、`uncertainty`、`change_records`、`artifacts`，并另有 `cleaned_rows`、`review_queue`、`quality_gates`、`summary`、`unresolved`。`sources` 区分实际读取文件、case 声明来源和行级定位；不虚构页码或论文证据。
+
+### output_contract 适配
+
+支持 `output_contract.properties`、`output_contract.fields` / `required_fields`（对象或带 `name`/`field`/`key`/`path` 的数组）、字段到类型的简写对象、字段数组，以及 JSON/换行/逗号/分号分隔的字符串。所有顶层契约字段都会出现在 `result.json`；已知字段尽量按声明的 `dict/object`、`list/array`、`string` 渲染。已知主结果别名包括 `answer/main_result/result` 和 `rows/records/data/results`。
+
+未知契约字段输出 `null`，同时加入 `unresolved` 与 `review_queue`，运行状态为 partial。缺失 `case_id` 同样为 null、unresolved、partial。不能仅因字段存在就把未知内容写成事实。
+
+## 必须通过的 postcondition gates
+
+1. `row_conservation`：输入/输出行数相等，内部行号唯一，索引连续。
+2. `raw_immutable`：每行 `raw_input` 和 hash 与未修改输入记录一致。
+3. `conversion_recompute`：按 change record 的 scale、offset、精度和舍入方式复算每个单值/区间端点。
+4. `no_cross_context_merge`：`duplicate_of` 只能指向相同 exact/context key 的行，且行守恒。
+5. `csv_json_consistency`：逐行逐列比较 CSV 与同一最终行对象及 `cleaned_rows.json`。
+6. `output_contract_coverage`：契约和标准顶层字段齐全，已知 dict/list/string 类型正确；未知字段必须 null 且 unresolved。
+7. `artifact_hash`：四个核心数据 artifact 的 SHA-256 固定在 gate 清单中；`result.json` 另记录六个非自身 artifact 的实际 hash。`result.json` 不自哈希，避免循环定义。
+
+任一 gate 失败时 `status=partial` 且退出非零。存在未知单位、缺值或重复候选不自动意味着渲染失败；此时可以是操作上的 success，但 `uncertainty` 和复核队列仍明确保留科学未决项。
+
+## 合成示例与维护
+
+`examples/` 是 **“合成示例，非官方答案”**，含嵌套 JSON、CSV、TSV 输入及真实脚本生成的完整输出。复现命令和关键断言见 `examples/EXAMPLE.md`。正式案例必须重新读取实际输入并运行，禁止把示例或任何预制答案复制为正式结果。
+
+新增/修改规则时先读 `references/RULEBOOK.md`，保持 alias 唯一、规则编号稳定、公式可复算，并用合成样例及目标脏数据重新执行全部 gates。规则只能改善确定性映射，不能把人工科学裁决伪装成自动转换。

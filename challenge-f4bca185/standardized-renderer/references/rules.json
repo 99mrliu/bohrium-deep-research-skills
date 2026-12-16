@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "description": "Deterministic, conservative rules for already-structured extraction records. This file contains no paper-specific answers.",
+  "field_rules": [
+    {
+      "id": "F-ROW-ID",
+      "priority": 10,
+      "canonical": "input_row_id",
+      "aliases": ["input_row_id", "row_id", "record_id", "extraction_id"]
+    },
+    {
+      "id": "F-SOURCE-ID",
+      "priority": 20,
+      "canonical": "source_id",
+      "aliases": ["source_id", "paper_id", "document_id", "doi", "citation_id"]
+    },
+    {
+      "id": "F-SOURCE-LOCATOR",
+      "priority": 30,
+      "canonical": "source_locator",
+      "aliases": ["source_locator", "source_location", "locator", "evidence", "page", "pages", "figure", "table"]
+    },
+    {
+      "id": "F-ENTITY",
+      "priority": 40,
+      "canonical": "entity",
+      "aliases": ["entity", "material", "material_name", "compound", "substance", "sample", "sample_name", "chemical"]
+    },
+    {
+      "id": "F-PROPERTY",
+      "priority": 50,
+      "canonical": "property",
+      "aliases": ["property", "property_name", "attribute", "metric", "parameter", "measurement_name"]
+    },
+    {
+      "id": "F-VALUE",
+      "priority": 60,
+      "canonical": "value",
+      "aliases": ["value", "raw_value", "measurement", "measurement_value", "result", "numeric_value"]
+    },
+    {
+      "id": "F-UNIT",
+      "priority": 70,
+      "canonical": "unit",
+      "aliases": ["unit", "units", "value_unit", "measurement_unit", "uom"]
+    },
+    {
+      "id": "F-CONTEXT",
+      "priority": 80,
+      "canonical": "context",
+      "aliases": ["context", "condition", "conditions", "experiment_context", "experimental_conditions", "condition_text"]
+    },
+    {
+      "id": "F-TEMPERATURE",
+      "priority": 90,
+      "canonical": "temperature",
+      "aliases": ["temperature", "temp", "experiment_temperature", "reaction_temperature"]
+    },
+    {
+      "id": "F-PRESSURE",
+      "priority": 100,
+      "canonical": "pressure",
+      "aliases": ["pressure", "experiment_pressure", "reaction_pressure"]
+    },
+    {
+      "id": "F-METHOD",
+      "priority": 110,
+      "canonical": "method",
+      "aliases": ["method", "technique", "measurement_method", "experimental_method"]
+    }
+  ],
+  "property_rules": [
+    {
+      "id": "P-TEMPERATURE",
+      "priority": 10,
+      "canonical": "temperature",
+      "aliases": ["temperature", "temp", "t", "reaction temperature", "experimental temperature"],
+      "target_unit": "K",
+      "decimal_places": 12,
+      "valid_min": "0",
+      "valid_max": null
+    },
+    {
+      "id": "P-RATIO",
+      "priority": 20,
+      "canonical": "ratio",
+      "aliases": ["ratio", "fraction", "proportion", "mole fraction", "mass fraction", "conversion", "selectivity"],
+      "target_unit": "fraction",
+      "decimal_places": 12,
+      "valid_min": "0",
+      "valid_max": "1"
+    },
+    {
+      "id": "P-YIELD",
+      "priority": 30,
+      "canonical": "yield",
+      "aliases": ["yield", "reaction yield", "product yield", "isolated yield"],
+      "target_unit": "fraction",
+      "decimal_places": 12,
+      "valid_min": "0",
+      "valid_max": "1"
+    },
+    {
+      "id": "P-PRESSURE",
+      "priority": 40,
+      "canonical": "pressure",
+      "aliases": ["pressure", "reaction pressure", "experimental pressure"],
+      "target_unit": "Pa",
+      "decimal_places": 12,
+      "valid_min": "0",
+      "valid_max": null
+    },
+    {
+      "id": "P-TIME",
+      "priority": 50,
+      "canonical": "time",
+      "aliases": ["time", "duration", "reaction time", "residence time"],
+      "target_unit": "s",
+      "decimal_places": 12,
+      "valid_min": "0",
+      "valid_max": null
+    },
+    {
+      "id": "P-MOLAR-ENERGY",
+      "priority": 60,
+      "canonical": "molar_energy",
+      "aliases": ["molar energy", "activation energy", "reaction energy", "barrier"],
+      "target_unit": "kJ/mol",
+      "decimal_places": 12,
+      "valid_min": null,
+      "valid_max": null
+    }
+  ],
+  "unit_rules": [
+    {
+      "id": "U-KELVIN",
+      "dimension": "temperature",
+      "canonical": "K",
+      "aliases": ["K", "kelvin", "kelvins"],
+      "scale": "1",
+      "offset": "0",
+      "formula": "K = K * 1 + 0"
+    },
+    {
+      "id": "U-CELSIUS",
+      "dimension": "temperature",
+      "canonical": "°C",
+      "aliases": ["°C", "℃", "C", "degC", "degree C", "degrees C", "celsius", "centigrade"],
+      "scale": "1",
+      "offset": "273.15",
+      "formula": "K = °C * 1 + 273.15"
+    },
+    {
+      "id": "U-FRACTION",
+      "dimension": "ratio",
+      "canonical": "fraction",
+      "aliases": ["fraction", "1", "unitless", "dimensionless"],
+      "scale": "1",
+      "offset": "0",
+      "formula": "fraction = fraction * 1 + 0"
+    },
+    {
+      "id": "U-PERCENT",
+      "dimension": "ratio",
+      "canonical": "%",
+      "aliases": ["%", "percent", "percentage", "pct"],
+      "scale": "0.01",
+      "offset": "0",
+      "formula": "fraction = % * 0.01 + 0"
+    },
+    {
+      "id": "U-PASCAL",
+      "dimension": "pressure",
+      "canonical": "Pa",
+      "aliases": ["Pa", "pascal", "pascals"],
+      "scale": "1",
+      "offset": "0",
+      "formula": "Pa = Pa * 1 + 0"
+    },
+    {
+      "id": "U-KILOPASCAL",
+      "dimension": "pressure",
+      "canonical": "kPa",
+      "aliases": ["kPa", "kilopascal", "kilopascals"],
+      "scale": "1000",
+      "offset": "0",
+      "formula": "Pa = kPa * 1000 + 0"
+    },
+    {
+      "id": "U-BAR",
+      "dimension": "pressure",
+      "canonical": "bar",
+      "aliases": ["bar", "bars"],
+      "scale": "100000",
+      "offset": "0",
+      "formula": "Pa = bar * 100000 + 0"
+    },
+    {
+      "id": "U-ATM",
+      "dimension": "pressure",
+      "canonical": "atm",
+      "aliases": ["atm", "atmosphere", "atmospheres"],
+      "scale": "101325",
+      "offset": "0",
+      "formula": "Pa = atm * 101325 + 0"
+    },
+    {
+      "id": "U-SECOND",
+      "dimension": "time",
+      "canonical": "s",
+      "aliases": ["s", "sec", "second", "seconds"],
+      "scale": "1",
+      "offset": "0",
+      "formula": "s = s * 1 + 0"
+    },
+    {
+      "id": "U-MINUTE",
+      "dimension": "time",
+      "canonical": "min",
+      "aliases": ["min", "minute", "minutes"],
+      "scale": "60",
+      "offset": "0",
+      "formula": "s = min * 60 + 0"
+    },
+    {
+      "id": "U-HOUR",
+      "dimension": "time",
+      "canonical": "h",
+      "aliases": ["h", "hr", "hrs", "hour", "hours"],
+      "scale": "3600",
+      "offset": "0",
+      "formula": "s = h * 3600 + 0"
+    },
+    {
+      "id": "U-KJ-PER-MOL",
+      "dimension": "molar_energy",
+      "canonical": "kJ/mol",
+      "aliases": ["kJ/mol", "kJ mol^-1", "kJ mol-1", "kilojoules per mole"],
+      "scale": "1",
+      "offset": "0",
+      "formula": "kJ/mol = kJ/mol * 1 + 0"
+    },
+    {
+      "id": "U-J-PER-MOL",
+      "dimension": "molar_energy",
+      "canonical": "J/mol",
+      "aliases": ["J/mol", "J mol^-1", "J mol-1", "joules per mole"],
+      "scale": "0.001",
+      "offset": "0",
+      "formula": "kJ/mol = J/mol * 0.001 + 0"
+    },
+    {
+      "id": "U-KCAL-PER-MOL",
+      "dimension": "molar_energy",
+      "canonical": "kcal/mol",
+      "aliases": ["kcal/mol", "kcal mol^-1", "kcal mol-1", "kilocalories per mole"],
+      "scale": "4.184",
+      "offset": "0",
+      "formula": "kJ/mol = kcal/mol * 4.184 + 0"
+    }
+  ],
+  "missing_tokens": ["", "-", "--", "—", "–", "?", "n/a", "na", "n.r.", "nr", "not reported", "not available", "none", "null", "unknown", "unreported"],
+  "duplicate_rules": {
+    "exact_id": "D-EXACT",
+    "context_id": "D-CONTEXT",
+    "core_fields": ["source_id", "entity", "property", "value_exact", "value_min_exact", "value_max_exact", "unit"],
+    "context_fields": ["source_id", "entity", "property", "context", "temperature", "pressure", "method", "source_locator"],
+    "formula_exact": "exact_key = SHA256(canonical_json(core_fields + context_fields)); only equal keys are exact duplicate candidates",
+    "formula_context": "same core_key with more than one context_key => same_core_different_context; never merge"
+  }
+}

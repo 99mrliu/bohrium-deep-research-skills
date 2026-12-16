@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/2020-12/schema",
+  "$id": "source_registry.schema.json",
+  "title": "Exact source text registry used for quote and hash validation",
+  "type": "object",
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of original file when path exists; otherwise SHA-256 of embedded UTF-8 text."},
+          "path": {"type": "string", "description": "Original source path, resolved against source-root; never a network URL."},
+          "text": {"type": "string", "description": "Exact text extraction containing every cited quote. Extraction is not a scientific answer layer."},
+          "locator": {"description": "Optional source-level locator; each evidence item still needs its own locator."}
+        },
+        "required": ["source_id", "sha256", "text"],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": ["sources"],
+  "additionalProperties": false
+}

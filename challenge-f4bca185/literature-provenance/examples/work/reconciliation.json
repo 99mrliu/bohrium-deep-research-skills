@@ -1,0 +1,100 @@
+{
+  "notice": "合成示例，非官方答案。",
+  "rows": [
+    {
+      "row_id": "r_convert",
+      "input_row_sha256": "51dbe6f014c48829cc27b7b0ea4ef7120816aa6ec2a0da20d5e60a16c1276d53",
+      "source_id": "syn_paper_a",
+      "status": "corrected",
+      "raw_value": 2.5,
+      "normalized_value": 150,
+      "normalized_unit": "min",
+      "rule_id": "H_TO_MIN_V1",
+      "reason": "Mechanical unit conversion only; the 300 K run identity is unchanged.",
+      "conversion": {
+        "from_unit": "h",
+        "to_unit": "min",
+        "factor": 60,
+        "formula": "2.5 h × 60 min/h = 150 min",
+        "precision": "exact decimal; no rounding"
+      },
+      "evidence": [
+        {
+          "source_id": "syn_paper_a",
+          "source_sha256": "0ee4c7b809d2b481df2f630ad0042d33c1ddbc5ea81819f766eba5a5b083d10a",
+          "quote": "Run A at 300 K: duration 2.5 h; yield 64%.",
+          "locator": {"paragraph": "Run A at 300 K"}
+        }
+      ]
+    },
+    {
+      "row_id": "r_missing",
+      "input_row_sha256": "382a9e25402bd6c7b5ce7f50558f55a19ed1353cf6505a12610f6232ee0ac1c2",
+      "source_id": "syn_paper_a",
+      "status": "unreported",
+      "raw_value": null,
+      "normalized_value": null,
+      "normalized_unit": null,
+      "rule_id": "SCOPED_UNREPORTED_V1",
+      "unreported_reason": "absent_in_scope",
+      "reason": "The cited Run B sentence reports yield but not duration; this is not a claim of global absence.",
+      "evidence": [
+        {
+          "source_id": "syn_paper_a",
+          "source_sha256": "0ee4c7b809d2b481df2f630ad0042d33c1ddbc5ea81819f766eba5a5b083d10a",
+          "quote": "Run B at 300 K: yield 61%.",
+          "locator": {"paragraph": "Run B at 300 K", "field": "duration"}
+        }
+      ]
+    },
+    {
+      "row_id": "r_conflict",
+      "input_row_sha256": "7f6ef8c150e762152f28432786113dbeed055192b4bafcd490b99bfe38118f21",
+      "source_id": "syn_paper_b",
+      "status": "conflict",
+      "raw_value": "72% or 79%",
+      "normalized_value": null,
+      "normalized_unit": null,
+      "rule_id": "CONTEXT_CONFLICT_V1",
+      "reason": "The yields belong to different temperatures and figure/table contexts; neither conversion nor averaging can resolve them.",
+      "candidates": [
+        {"value": 72, "unit": "%", "context": {"temperature_K": 300, "locator": "Table 2"}},
+        {"value": 79, "unit": "%", "context": {"temperature_K": 350, "locator": "Figure 4"}}
+      ],
+      "evidence": [
+        {
+          "source_id": "syn_paper_b",
+          "source_sha256": "6762fece1c39005bdf7ef7f93bbb3c288f7b3a30d6a37aac8593875db7dca7c3",
+          "quote": "Table 2. Catalyst A at 300 K: yield = 72%.",
+          "locator": {"table": "2", "row_id": "r_conflict"}
+        },
+        {
+          "source_id": "syn_paper_b",
+          "source_sha256": "6762fece1c39005bdf7ef7f93bbb3c288f7b3a30d6a37aac8593875db7dca7c3",
+          "quote": "Figure 4. Catalyst A at 350 K: yield = 79%.",
+          "locator": {"figure": "4", "row_id": "r_conflict"}
+        }
+      ]
+    },
+    {
+      "row_id": "r_unknown",
+      "input_row_sha256": "fdd57e7f28ff6b1d671a2b28834431a8863f2c9e48f3d5ada7c8ef4867e1c4dc",
+      "source_id": "syn_paper_b",
+      "status": "unreported",
+      "raw_value": 8,
+      "normalized_value": null,
+      "normalized_unit": null,
+      "rule_id": "UNKNOWN_UNIT_NULL_V1",
+      "unreported_reason": "unknown_unit",
+      "reason": "The number is reported, but its unit is illegible; no target-unit value can be asserted.",
+      "evidence": [
+        {
+          "source_id": "syn_paper_b",
+          "source_sha256": "6762fece1c39005bdf7ef7f93bbb3c288f7b3a30d6a37aac8593875db7dca7c3",
+          "quote": "Run C: residence time 8 [unit illegible].",
+          "locator": {"paragraph": "Run C", "field": "residence_time"}
+        }
+      ]
+    }
+  ]
+}

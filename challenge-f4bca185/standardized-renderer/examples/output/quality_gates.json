@@ -1,0 +1,95 @@
+{
+  "gates": [
+    {
+      "details": {
+        "input_rows": 8,
+        "output_rows": 8,
+        "postcondition": "one output row per discovered input row; no merge or deletion",
+        "unique_row_ids": 8
+      },
+      "name": "row_conservation",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "checked_rows": 8,
+        "errors": [],
+        "postcondition": "canonical_json(raw_input) and raw_sha256 equal the untouched input record"
+      },
+      "name": "raw_immutable",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "checked_changes": 6,
+        "errors": [],
+        "postcondition": "ROUND_HALF_UP(raw * scale + offset, decimal_places) equals every stored endpoint and numeric value"
+      },
+      "name": "conversion_recompute",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "errors": [],
+        "postcondition": "duplicate_of targets share exact_key and context_key; every exact_key has one context; all rows remain",
+        "same_core_different_context_rows": 3
+      },
+      "name": "no_cross_context_merge",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "checked_rows": 8,
+        "columns": 36,
+        "errors": [],
+        "postcondition": "every CSV cell is the deterministic scalar/JSON rendering of the same final row object"
+      },
+      "name": "csv_json_consistency",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "contract_fields": [
+          "answer",
+          "artifacts",
+          "case_id",
+          "change_records",
+          "cleaned_rows",
+          "sources",
+          "status",
+          "uncertainty"
+        ],
+        "errors": [],
+        "postcondition": "all contract and standard top-level fields exist; known dict/list/string values have declared types; unknowns are null and unresolved",
+        "required_standard_fields": [
+          "artifacts",
+          "case_id",
+          "change_records",
+          "sources",
+          "status",
+          "uncertainty"
+        ],
+        "unknown_null_fields": []
+      },
+      "name": "output_contract_coverage",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "algorithm": "sha256",
+        "core_manifest": {
+          "change_records.jsonl": "4a8682471a40f53b8850ba9ae72e5e3810ffefb37f8def7be679d47532bd0bd1",
+          "cleaned_rows.csv": "f612e03c8cfc3181ae3aecefe9b1bd0c53a792ca8b59eaea97c32250f2463a08",
+          "cleaned_rows.json": "03323713a79dfe1652fddd0bcff906654dc8d40182ecbc3f4ae8311c39328e5c",
+          "review_queue.json": "f746547f251a226dc0ee0af7b3b4eabe023f25b1d16597e88e2c0a485ad58436"
+        },
+        "errors": [],
+        "postcondition": "core artifact bytes match SHA-256; final result.json lists hashes for all six non-self artifacts; result.json self-hash excluded"
+      },
+      "name": "artifact_hash",
+      "status": "pass"
+    }
+  ],
+  "schema_version": "1.0",
+  "status": "pass"
+}

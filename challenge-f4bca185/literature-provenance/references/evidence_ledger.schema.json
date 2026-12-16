@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/2020-12/schema",
+  "$id": "evidence_ledger.schema.json",
+  "title": "One evidence_ledger.jsonl record",
+  "description": "Each physical JSONL line is one object matching this schema. Script-generated evidence_id binds the quote to one raw row.",
+  "type": "object",
+  "properties": {
+    "evidence_id": {"type": "string"},
+    "row_id": {"type": "string"},
+    "source_id": {"type": ["string", "null"]},
+    "source_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "quote": {"type": ["string", "null"]},
+    "locator": {"type": ["object", "string", "null"]},
+    "quote_matched": {"type": "boolean"},
+    "valid": {"type": "boolean"},
+    "error": {"type": "string"}
+  },
+  "required": ["evidence_id", "row_id", "quote_matched", "valid"],
+  "additionalProperties": true
+}

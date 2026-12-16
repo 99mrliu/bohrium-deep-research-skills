@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/2020-12/schema",
+  "$id": "reconciliation.schema.json",
+  "title": "Agent-authored evidence-gated row reconciliation",
+  "type": "object",
+  "properties": {
+    "rows": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/row"}
+    }
+  },
+  "required": ["rows"],
+  "additionalProperties": true,
+  "$defs": {
+    "locator": {
+      "description": "A source-specific page/paragraph/table/figure/field/etc locator. Additional keys such as row_id are allowed.",
+      "type": ["object", "string"],
+      "minProperties": 1
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "quote": {"type": "string", "minLength": 1, "description": "Verbatim source substring; only whitespace may differ by normalization."},
+        "locator": {"$ref": "#/$defs/locator"},
+        "row_id": {"type": "string", "description": "Optional redundant identity; when present it must equal the containing row."}
+      },
+      "required": ["source_id", "source_sha256", "quote", "locator"],
+      "additionalProperties": true
+    },
+    "conversion": {
+      "type": "object",
+      "properties": {
+        "from_unit": {"type": "string", "minLength": 1},
+        "to_unit": {"type": "string", "minLength": 1},
+        "factor": {"type": ["number", "string"]},
+        "formula": {"type": "string", "minLength": 1},
+        "precision": {"type": "string", "minLength": 1}
+      },
+      "required": ["from_unit", "to_unit", "factor", "formula", "precision"],
+      "additionalProperties": false
+    },
+    "row": {
+      "type": "object",
+      "properties": {
+        "row_id": {"type": "string", "minLength": 1},
+        "input_row_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_id": {"type": "string", "minLength": 1},
+        "status": {"enum": ["confirmed", "corrected", "conflict", "unreported"]},
+        "raw_value": {"description": "Exact JSON value from the input row; null is valid and not interchangeable with a string."},
+        "normalized_value": {"description": "Required key. Null for conflict/unreported; never imputed."},
+        "normalized_unit": {"type": ["string", "null"]},
+        "rule_id": {"type": "string", "minLength": 1},
+        "reason": {"type": "string"},
+        "unreported_reason": {"enum": ["absent_in_scope", "unknown_unit", "illegible", "not_determinable", "other"]},
+        "candidates": {"type": "array", "items": {"type": "object"}},
+        "conversion": {"$ref": "#/$defs/conversion"},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}}
+      },
+      "required": ["row_id", "input_row_sha256", "source_id", "status", "raw_value", "normalized_value", "rule_id", "evidence"],
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"enum": ["confirmed", "corrected"]}}},
+          "then": {"properties": {"normalized_value": {"not": {"type": "null"}}}}
+        },
+        {
+          "if": {"properties": {"status": {"enum": ["conflict", "unreported"]}}},
+          "then": {"properties": {"normalized_value": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "corrected"}}},
+          "then": {"required": ["reason"]}
+        },
+        {
+          "if": {"properties": {"status": {"const": "unreported"}}},
+          "then": {"required": ["unreported_reason"]}
+        }
+      ]
+    }
+  }
+}

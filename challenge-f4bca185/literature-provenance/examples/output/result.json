@@ -1,0 +1,344 @@
+{
+  "artifacts": {
+    "change_records.jsonl": "change_records.jsonl",
+    "conflict_register.json": "conflict_register.json",
+    "evidence_ledger.jsonl": "evidence_ledger.jsonl",
+    "evidence_report.md": "evidence_report.md",
+    "reconciled_rows.csv": "reconciled_rows.csv",
+    "reconciled_rows.json": "reconciled_rows.json",
+    "result.json": "result.json",
+    "review_queue.json": "review_queue.json",
+    "validation.json": "validation.json"
+  },
+  "case_id": "synthetic-evidence-gate-001",
+  "change_records": [
+    {
+      "after": 150,
+      "applied": true,
+      "before": 2.5,
+      "conversion": {
+        "factor": 60,
+        "formula": "2.5 h × 60 min/h = 150 min",
+        "from_unit": "h",
+        "precision": "exact decimal; no rounding",
+        "to_unit": "min"
+      },
+      "evidence_ids": [
+        "EV-r_convert-001"
+      ],
+      "input_row_sha256": "51dbe6f014c48829cc27b7b0ea4ef7120816aa6ec2a0da20d5e60a16c1276d53",
+      "proposed_after": 150,
+      "reason": "Mechanical unit conversion only; the 300 K run identity is unchanged.",
+      "row_id": "r_convert",
+      "rule_id": "H_TO_MIN_V1"
+    }
+  ],
+  "conflict_register": [
+    {
+      "candidates": [
+        {
+          "context": {
+            "locator": "Table 2",
+            "temperature_K": 300
+          },
+          "unit": "%",
+          "value": 72
+        },
+        {
+          "context": {
+            "locator": "Figure 4",
+            "temperature_K": 350
+          },
+          "unit": "%",
+          "value": 79
+        }
+      ],
+      "evidence_ids": [
+        "EV-r_conflict-001",
+        "EV-r_conflict-002"
+      ],
+      "raw_context": {
+        "catalyst": "A",
+        "temperature_K": [
+          300,
+          350
+        ]
+      },
+      "raw_value": "72% or 79%",
+      "reason": "The yields belong to different temperatures and figure/table contexts; neither conversion nor averaging can resolve them.",
+      "resolution": null,
+      "row_id": "r_conflict",
+      "source_id": "syn_paper_b"
+    }
+  ],
+  "evidence_ledger": [
+    {
+      "evidence_id": "EV-r_convert-001",
+      "locator": {
+        "paragraph": "Run A at 300 K"
+      },
+      "quote": "Run A at 300 K: duration 2.5 h; yield 64%.",
+      "quote_matched": true,
+      "row_id": "r_convert",
+      "source_id": "syn_paper_a",
+      "source_sha256": "0ee4c7b809d2b481df2f630ad0042d33c1ddbc5ea81819f766eba5a5b083d10a",
+      "valid": true
+    },
+    {
+      "evidence_id": "EV-r_missing-001",
+      "locator": {
+        "field": "duration",
+        "paragraph": "Run B at 300 K"
+      },
+      "quote": "Run B at 300 K: yield 61%.",
+      "quote_matched": true,
+      "row_id": "r_missing",
+      "source_id": "syn_paper_a",
+      "source_sha256": "0ee4c7b809d2b481df2f630ad0042d33c1ddbc5ea81819f766eba5a5b083d10a",
+      "valid": true
+    },
+    {
+      "evidence_id": "EV-r_conflict-001",
+      "locator": {
+        "row_id": "r_conflict",
+        "table": "2"
+      },
+      "quote": "Table 2. Catalyst A at 300 K: yield = 72%.",
+      "quote_matched": true,
+      "row_id": "r_conflict",
+      "source_id": "syn_paper_b",
+      "source_sha256": "6762fece1c39005bdf7ef7f93bbb3c288f7b3a30d6a37aac8593875db7dca7c3",
+      "valid": true
+    },
+    {
+      "evidence_id": "EV-r_conflict-002",
+      "locator": {
+        "figure": "4",
+        "row_id": "r_conflict"
+      },
+      "quote": "Figure 4. Catalyst A at 350 K: yield = 79%.",
+      "quote_matched": true,
+      "row_id": "r_conflict",
+      "source_id": "syn_paper_b",
+      "source_sha256": "6762fece1c39005bdf7ef7f93bbb3c288f7b3a30d6a37aac8593875db7dca7c3",
+      "valid": true
+    },
+    {
+      "evidence_id": "EV-r_unknown-001",
+      "locator": {
+        "field": "residence_time",
+        "paragraph": "Run C"
+      },
+      "quote": "Run C: residence time 8 [unit illegible].",
+      "quote_matched": true,
+      "row_id": "r_unknown",
+      "source_id": "syn_paper_b",
+      "source_sha256": "6762fece1c39005bdf7ef7f93bbb3c288f7b3a30d6a37aac8593875db7dca7c3",
+      "valid": true
+    }
+  ],
+  "evidence_report": "evidence_report.md",
+  "notice": "合成示例，非官方答案；所有来源、数值与裁决均为虚构，仅用于测试。",
+  "reconciled_rows": [
+    {
+      "adjudication": "validated",
+      "evidence_ids": [
+        "EV-r_convert-001"
+      ],
+      "include_in_statistics": true,
+      "input_row_locator": "/records/0",
+      "input_row_sha256": "51dbe6f014c48829cc27b7b0ea4ef7120816aa6ec2a0da20d5e60a16c1276d53",
+      "normalized_unit": "min",
+      "normalized_value": 150,
+      "proposed_normalized_value": 150,
+      "raw_record": {
+        "context": {
+          "run": "A",
+          "temperature_K": 300
+        },
+        "field": "duration",
+        "raw_unit": "h",
+        "raw_value": 2.5,
+        "row_id": "r_convert",
+        "source_id": "syn_paper_a",
+        "target_unit": "min"
+      },
+      "raw_value": 2.5,
+      "reason": "Mechanical unit conversion only; the 300 K run identity is unchanged.",
+      "row_id": "r_convert",
+      "rule_id": "H_TO_MIN_V1",
+      "source_id": "syn_paper_a",
+      "status": "corrected",
+      "unreported_reason": null
+    },
+    {
+      "adjudication": "validated",
+      "evidence_ids": [
+        "EV-r_missing-001"
+      ],
+      "include_in_statistics": false,
+      "input_row_locator": "/records/1",
+      "input_row_sha256": "382a9e25402bd6c7b5ce7f50558f55a19ed1353cf6505a12610f6232ee0ac1c2",
+      "normalized_unit": null,
+      "normalized_value": null,
+      "proposed_normalized_value": null,
+      "raw_record": {
+        "context": {
+          "run": "B",
+          "temperature_K": 300
+        },
+        "field": "duration",
+        "raw_unit": null,
+        "raw_value": null,
+        "row_id": "r_missing",
+        "source_id": "syn_paper_a",
+        "target_unit": "min"
+      },
+      "raw_value": null,
+      "reason": "The cited Run B sentence reports yield but not duration; this is not a claim of global absence.",
+      "row_id": "r_missing",
+      "rule_id": "SCOPED_UNREPORTED_V1",
+      "source_id": "syn_paper_a",
+      "status": "unreported",
+      "unreported_reason": "absent_in_scope"
+    },
+    {
+      "adjudication": "validated",
+      "evidence_ids": [
+        "EV-r_conflict-001",
+        "EV-r_conflict-002"
+      ],
+      "include_in_statistics": false,
+      "input_row_locator": "/records/2",
+      "input_row_sha256": "7f6ef8c150e762152f28432786113dbeed055192b4bafcd490b99bfe38118f21",
+      "normalized_unit": null,
+      "normalized_value": null,
+      "proposed_normalized_value": null,
+      "raw_record": {
+        "context": {
+          "catalyst": "A",
+          "temperature_K": [
+            300,
+            350
+          ]
+        },
+        "field": "yield",
+        "raw_unit": "%",
+        "raw_value": "72% or 79%",
+        "row_id": "r_conflict",
+        "source_id": "syn_paper_b"
+      },
+      "raw_value": "72% or 79%",
+      "reason": "The yields belong to different temperatures and figure/table contexts; neither conversion nor averaging can resolve them.",
+      "row_id": "r_conflict",
+      "rule_id": "CONTEXT_CONFLICT_V1",
+      "source_id": "syn_paper_b",
+      "status": "conflict",
+      "unreported_reason": null
+    },
+    {
+      "adjudication": "validated",
+      "evidence_ids": [
+        "EV-r_unknown-001"
+      ],
+      "include_in_statistics": false,
+      "input_row_locator": "/records/3",
+      "input_row_sha256": "fdd57e7f28ff6b1d671a2b28834431a8863f2c9e48f3d5ada7c8ef4867e1c4dc",
+      "normalized_unit": null,
+      "normalized_value": null,
+      "proposed_normalized_value": null,
+      "raw_record": {
+        "context": {
+          "run": "C"
+        },
+        "field": "residence_time",
+        "raw_unit": "[unit illegible]",
+        "raw_value": 8,
+        "row_id": "r_unknown",
+        "source_id": "syn_paper_b",
+        "target_unit": "s"
+      },
+      "raw_value": 8,
+      "reason": "The number is reported, but its unit is illegible; no target-unit value can be asserted.",
+      "row_id": "r_unknown",
+      "rule_id": "UNKNOWN_UNIT_NULL_V1",
+      "source_id": "syn_paper_b",
+      "status": "unreported",
+      "unreported_reason": "unknown_unit"
+    }
+  ],
+  "review_queue": [
+    {
+      "action": "retain null; do not impute or infer a unit",
+      "evidence_ids": [
+        "EV-r_missing-001"
+      ],
+      "reason": "absent_in_scope",
+      "row_id": "r_missing"
+    },
+    {
+      "action": "human domain review; unit conversion cannot adjudicate",
+      "evidence_ids": [
+        "EV-r_conflict-001",
+        "EV-r_conflict-002"
+      ],
+      "reason": "scientific_or_context_conflict",
+      "row_id": "r_conflict"
+    },
+    {
+      "action": "retain null; do not impute or infer a unit",
+      "evidence_ids": [
+        "EV-r_unknown-001"
+      ],
+      "reason": "unknown_unit",
+      "row_id": "r_unknown"
+    }
+  ],
+  "sources": [
+    {
+      "hash_basis": "provided_text",
+      "sha256": "0ee4c7b809d2b481df2f630ad0042d33c1ddbc5ea81819f766eba5a5b083d10a",
+      "source_id": "syn_paper_a",
+      "text_available": true
+    },
+    {
+      "hash_basis": "provided_text",
+      "sha256": "6762fece1c39005bdf7ef7f93bbb3c288f7b3a30d6a37aac8593875db7dca7c3",
+      "source_id": "syn_paper_b",
+      "text_available": true
+    }
+  ],
+  "status": "complete",
+  "uncertainty": [
+    {
+      "action": "retain null; do not impute or infer a unit",
+      "evidence_ids": [
+        "EV-r_missing-001"
+      ],
+      "reason": "absent_in_scope",
+      "row_id": "r_missing"
+    },
+    {
+      "action": "human domain review; unit conversion cannot adjudicate",
+      "evidence_ids": [
+        "EV-r_conflict-001",
+        "EV-r_conflict-002"
+      ],
+      "reason": "scientific_or_context_conflict",
+      "row_id": "r_conflict"
+    },
+    {
+      "action": "retain null; do not impute or infer a unit",
+      "evidence_ids": [
+        "EV-r_unknown-001"
+      ],
+      "reason": "unknown_unit",
+      "row_id": "r_unknown"
+    }
+  ],
+  "unresolved": [],
+  "validation": {
+    "issues": [],
+    "status": "complete"
+  }
+}

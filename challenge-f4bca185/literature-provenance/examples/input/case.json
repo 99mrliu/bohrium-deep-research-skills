@@ -1,0 +1,73 @@
+{
+  "case_id": "synthetic-evidence-gate-001",
+  "notice": "合成示例，非官方答案；所有来源、数值与裁决均为虚构，仅用于测试。",
+  "sources": [
+    {
+      "source_id": "syn_paper_a",
+      "sha256": "0ee4c7b809d2b481df2f630ad0042d33c1ddbc5ea81819f766eba5a5b083d10a",
+      "content": "Run A at 300 K: duration 2.5 h; yield 64%. Run B at 300 K: yield 61%."
+    },
+    {
+      "source_id": "syn_paper_b",
+      "sha256": "6762fece1c39005bdf7ef7f93bbb3c288f7b3a30d6a37aac8593875db7dca7c3",
+      "content": "Table 2. Catalyst A at 300 K: yield = 72%. Figure 4. Catalyst A at 350 K: yield = 79%. Run C: residence time 8 [unit illegible]."
+    }
+  ],
+  "rules": [
+    {"rule_id": "H_TO_MIN_V1", "purpose": "Arithmetic conversion only; not conflict adjudication."},
+    {"rule_id": "CONTEXT_CONFLICT_V1", "purpose": "Retain incompatible experimental contexts without merging."},
+    {"rule_id": "SCOPED_UNREPORTED_V1", "purpose": "Null only for a stated source scope; no global absence claim."},
+    {"rule_id": "UNKNOWN_UNIT_NULL_V1", "purpose": "Keep raw number but emit null normalized value when unit is illegible."}
+  ],
+  "records": [
+    {
+      "row_id": "r_convert",
+      "source_id": "syn_paper_a",
+      "field": "duration",
+      "raw_value": 2.5,
+      "raw_unit": "h",
+      "target_unit": "min",
+      "context": {"run": "A", "temperature_K": 300}
+    },
+    {
+      "row_id": "r_missing",
+      "source_id": "syn_paper_a",
+      "field": "duration",
+      "raw_value": null,
+      "raw_unit": null,
+      "target_unit": "min",
+      "context": {"run": "B", "temperature_K": 300}
+    },
+    {
+      "row_id": "r_conflict",
+      "source_id": "syn_paper_b",
+      "field": "yield",
+      "raw_value": "72% or 79%",
+      "raw_unit": "%",
+      "context": {"catalyst": "A", "temperature_K": [300, 350]}
+    },
+    {
+      "row_id": "r_unknown",
+      "source_id": "syn_paper_b",
+      "field": "residence_time",
+      "raw_value": 8,
+      "raw_unit": "[unit illegible]",
+      "target_unit": "s",
+      "context": {"run": "C"}
+    }
+  ],
+  "output_contract": {
+    "status": "string",
+    "sources": "list",
+    "uncertainty": "list",
+    "change_records": "list",
+    "artifacts": "dict",
+    "reconciled_rows": "list",
+    "evidence_ledger": "list",
+    "conflict_register": "list",
+    "review_queue": "list",
+    "evidence_report": "string",
+    "validation": "dict",
+    "notice": "string"
+  }
+}
