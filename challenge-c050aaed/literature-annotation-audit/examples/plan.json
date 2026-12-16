@@ -1,0 +1,49 @@
+{
+  "case_id": "synthetic-nonofficial-001",
+  "operations": [
+    {
+      "op_id": "restore-001",
+      "op": "restore",
+      "source": "backup/recovered.txt",
+      "target": "restored/recovered.txt",
+      "expected_source_sha256": "2ccceec3484e125eb20bb05f3b7478af68beda0d9af1dacb7eecf673352c9b0f"
+    },
+    {
+      "op_id": "version-001",
+      "op": "version_link",
+      "from": "drafts/v2.txt",
+      "to": "drafts/v1.txt",
+      "relation": "supersedes",
+      "authority": "administrative",
+      "evidence": {
+        "source_path": "admin/version-notes.md",
+        "line_start": 2,
+        "line_end": 2,
+        "quote": "drafts/v2.txt supersedes drafts/v1.txt"
+      }
+    },
+    {
+      "op_id": "alias-001",
+      "op": "alias",
+      "alias_id": "latest-manuscript",
+      "target": "drafts/v2.txt",
+      "alias_path": "aliases/latest-manuscript.json",
+      "evidence": {
+        "source_path": "admin/version-notes.md",
+        "line_start": 3,
+        "line_end": 3,
+        "quote": "latest-manuscript points to drafts/v2.txt"
+      }
+    },
+    {
+      "op_id": "index-001",
+      "op": "rebuild_index",
+      "target": "index/library-index.json"
+    },
+    {
+      "op_id": "unsupported-001",
+      "op": "merge_by_title",
+      "paths": ["drafts/v1.txt", "drafts/v2.txt"]
+    }
+  ]
+}
