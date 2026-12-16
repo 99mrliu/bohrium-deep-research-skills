@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-atlas-001",
+  "status": "ok",
+  "deterministic": true,
+  "timestamp_policy": "不写时间戳；相同输入字节产生相同输出",
+  "hash_algorithm": "SHA256",
+  "hash_scope": "所有正式文本产物，render_manifest.json 自身除外",
+  "inputs": [
+    {
+      "path": "case.json",
+      "sha256": "23223c0f45b5e0e809a2d45922c082d0edbcad1904eaef5b5d2daef6b3333d96"
+    },
+    {
+      "path": "atlas.json",
+      "sha256": "27c48923ffaebc2750c634d53be5c60bca89a8bb9c18405d546cebbd1473f3a7"
+    }
+  ],
+  "files": [
+    {
+      "path": "atlas.html",
+      "sha256": "82ed457dc8f6910cd96f69364ecd60fdbc278ed31b7efc005ab8dc67efa20a97",
+      "bytes": 26359
+    },
+    {
+      "path": "trend.svg",
+      "sha256": "c8de45bb516d8f90fb1b4851de4d0054b84a557d3a47e677edcaba63fedc6b81",
+      "bytes": 4236
+    },
+    {
+      "path": "evolution.svg",
+      "sha256": "bd21a6746a9ce4b7c7900648049a88fffdb4c613310b99b2576a75be757ad3c2",
+      "bytes": 4687
+    },
+    {
+      "path": "evidence_matrix.csv",
+      "sha256": "a07429cd4376f948f80401b14806ce7b9a998e52139291ae83e53342b530cb58",
+      "bytes": 2289
+    },
+    {
+      "path": "review.md",
+      "sha256": "45ef8502f10fdfd1b2784efcdc452c8c239818cba06edd327ac2a72c14d730b3",
+      "bytes": 8150
+    },
+    {
+      "path": "result.json",
+      "sha256": "485dfab296d02c2fa7edbee9676fa4e1ab8b085417e4e6ec70d42fd3f1dd93f7",
+      "bytes": 1345
+    }
+  ],
+  "figure_data_checks": {
+    "trend": {
+      "mode": "grouped",
+      "input_cell_count": 12,
+      "rendered_cell_count": 12,
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "annual_totals_conserved": true,
+      "declared_grand_total": 51,
+      "rendered_grand_total": 51
+    },
+    "evolution": {
+      "node_count": 6,
+      "input_transition_count": 5,
+      "rendered_transition_count": 5,
+      "transition_ids": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ]
+    },
+    "evidence": {
+      "input_record_count": 9,
+      "matrix_row_count": 9,
+      "resolved_record_reference_count": 31,
+      "unresolved_record_references": []
+    }
+  },
+  "html": {
+    "self_contained": true,
+    "javascript": false,
+    "external_css": false,
+    "external_fonts": false
+  },
+  "external_dependency_count": 0,
+  "external_dependencies": [],
+  "warnings": []
+}

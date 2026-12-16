@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-bad-001",
+  "title": "SYNTHETIC BAD｜应被拒绝的虚构输入",
+  "themes": [{"id": "T", "label": "虚构主题"}],
+  "stages": [{"id": "S", "label": "虚构阶段", "start_year": 2024, "end_year": 2024}],
+  "annual_stats": [{"year": 2024, "theme_id": "T", "count": 2}],
+  "annual_totals": [{"year": 2024, "total": 3}],
+  "evidence": [
+    {
+      "id": "R1",
+      "title": "虚构证据",
+      "claim": "仅用于测试拒绝逻辑的虚构材料。",
+      "source": "SYNTHETIC BAD｜不是真实文献",
+      "locator": "虚构段落 1"
+    }
+  ],
+  "transitions": [],
+  "representative_works": [
+    {
+      "id": "W1",
+      "stage_id": "S",
+      "theme_id": "T",
+      "title": "虚构代表作",
+      "rationale": "测试计数不守恒。",
+      "status": "fact",
+      "record_ids": ["R1"],
+      "uncertainty": "完全虚构。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G-BROKEN",
+      "stage_id": "S",
+      "theme_id": "T",
+      "statement": "虚构空白包含不存在的证据引用。",
+      "boundary": "仅用于坏例测试。",
+      "status": "unresolved",
+      "record_ids": ["R-NOT-FOUND"],
+      "uncertainty": "完全虚构。"
+    }
+  ],
+  "conclusions": [],
+  "global_uncertainty": ["这个坏例必须非零退出。"],
+  "result_fields": {"atlas_report": "atlas.html"}
+}
