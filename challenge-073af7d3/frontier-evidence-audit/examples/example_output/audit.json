@@ -1,0 +1,795 @@
+{
+  "annual_audit": {
+    "breakpoint_algorithm": "对每个具有前后各3个日历年的内部年份t，比较mean(count[t-3:t])与mean(count[t:t+3])；|Δ|>=max(2,0.5*(before_mean+1))则列候选；无显著性检验",
+    "breakpoint_candidates": [
+      {
+        "after_mean": 3.333333,
+        "after_years": [
+          2020,
+          2021,
+          2022
+        ],
+        "before_mean": 1.333333,
+        "before_years": [
+          2017,
+          2018,
+          2019
+        ],
+        "candidate_year": 2020,
+        "delta_after_minus_before": 2.0,
+        "evidence_record_ids": [
+          "r001",
+          "r003",
+          "r004",
+          "r005",
+          "r006",
+          "r007",
+          "r008",
+          "r009",
+          "r010",
+          "r011",
+          "r013",
+          "r014",
+          "r017",
+          "r018"
+        ],
+        "interpretation": "探索性拐点候选；未做显著性检验，不证明结构突变或因果。",
+        "relative_to_before_plus_one": 0.857143,
+        "rule_threshold": 2.0
+      }
+    ],
+    "recent_year": {
+      "as_of_date": "2023-12-31",
+      "complete_through_year": 2022,
+      "most_recent_observed_year": 2023,
+      "most_recent_observed_year_potentially_incomplete": true,
+      "reasons": [
+        "最近观察年因检索与索引滞后始终视为潜在不完整",
+        "as_of 日期年份不晚于最近观察年",
+        "最近观察年晚于声明的 complete_through_year"
+      ],
+      "right_truncation_flag": true
+    },
+    "small_sample_years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "unknown_year_excluded_from_counts": [
+      "r012"
+    ],
+    "zero_filled_year_range": [
+      2017,
+      2023
+    ],
+    "zero_years": []
+  },
+  "audit_schema_version": "1.0.0",
+  "case_id": "synthetic-frontier-evidence-audit-v1",
+  "conclusion_audit": {
+    "all_evidence_ids_resolved_to_canonical": true,
+    "evidence_matrix": [
+      {
+        "analysis_basis": {
+          "after_mean": 3.333333,
+          "after_years": [
+            2020,
+            2021,
+            2022
+          ],
+          "algorithm": "three_year_before_after_mean_difference",
+          "before_mean": 1.333333,
+          "before_years": [
+            2017,
+            2018,
+            2019
+          ],
+          "candidate_year": 2020,
+          "delta": 2.0,
+          "source": "audit.json#/annual_audit/breakpoint_candidates"
+        },
+        "conclusion_id": "trend-2020-window",
+        "conclusion_type": "trend",
+        "evidence_record_ids": [
+          "r001",
+          "r003",
+          "r004",
+          "r005",
+          "r006",
+          "r007",
+          "r008",
+          "r009",
+          "r010",
+          "r011",
+          "r013",
+          "r014",
+          "r017",
+          "r018"
+        ],
+        "limitations": "小样本且未做显著性检验；候选点不证明结构突变或因果。",
+        "locator": null,
+        "scope": "2017–2022 年、first_public 口径下的合成 canonical 记录",
+        "statement": "在本合成样本中，2020 年候选点之前三年的年均 canonical 数为 1.333，当年起三年为 3.333，构成发文活动增强的探索性候选信号。",
+        "supporting_record_years": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022
+        ],
+        "validation_status": "traceable_references_resolved_narrative_not_independently_verified"
+      },
+      {
+        "analysis_basis": {
+          "counts": [
+            4,
+            2
+          ],
+          "right_truncation_flag_for_2023": true,
+          "source": "annual_counts.csv",
+          "years": [
+            2022,
+            2023
+          ]
+        },
+        "conclusion_id": "trend-recent-caution",
+        "conclusion_type": "trend",
+        "evidence_record_ids": [
+          "r013",
+          "r014",
+          "r015",
+          "r016",
+          "r017",
+          "r018"
+        ],
+        "limitations": "2023 年 right_truncation_flag=true；未知年记录 r012 未进入计数。",
+        "locator": null,
+        "scope": "本合成输入的 2022–2023 年 canonical 记录",
+        "statement": "2022 至 2023 年的合成计数由 4 变为 2，但由于最近年不完整且样本小，不能据此断言领域衰退。",
+        "supporting_record_years": [
+          2022,
+          2023
+        ],
+        "validation_status": "traceable_references_resolved_narrative_not_independently_verified"
+      },
+      {
+        "analysis_basis": {
+          "metric": "multi_topic_canonical_records",
+          "record_ids": [
+            "r001",
+            "r007",
+            "r011",
+            "r015",
+            "r017"
+          ],
+          "source": "topic_year_counts.csv"
+        },
+        "conclusion_id": "evolution-joint-theme",
+        "conclusion_type": "evolution",
+        "evidence_record_ids": [
+          "r003",
+          "r004",
+          "r007",
+          "r011",
+          "r015",
+          "r017"
+        ],
+        "limitations": "主题来自演示标注，未使用独立主题模型，也不代表真实领域主题全景。",
+        "locator": "synthetic://analysis/joint-theme#topic-assignments",
+        "scope": "仅限两条人工虚构主题轴及本输入记录",
+        "statement": "合成样本的主题标注由早期相对分离的时空表征与证据校准，逐步出现两者共同标注的记录，提示联合建模线索。",
+        "supporting_record_years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "validation_status": "traceable_references_resolved_narrative_not_independently_verified"
+      },
+      {
+        "analysis_basis": null,
+        "conclusion_id": "evolution-late-evaluation",
+        "conclusion_type": "evolution",
+        "evidence_record_ids": [
+          "r015",
+          "r016",
+          "r018"
+        ],
+        "limitations": "仅依据标题与给定定位形成线索，未据此推断实际方法优劣或领域普遍方向。",
+        "locator": "synthetic://analysis/late-evaluation#record-titles",
+        "scope": "2022–2023 年指定的三条虚构记录",
+        "statement": "后期合成记录中出现了统一评测、跨区域迁移和复算协议等表述，可作为从模型设计扩展到评测与复核的待核查演化线索。",
+        "supporting_record_years": [
+          2022,
+          2023
+        ],
+        "validation_status": "traceable_references_resolved_narrative_not_independently_verified"
+      },
+      {
+        "analysis_basis": {
+          "fields": [
+            "version_date_values_original",
+            "selected_date_source_record_id"
+          ],
+          "observation": "示例保留 preprint/online/print 差异，但没有外部来源核验材料",
+          "source": "normalized_records.jsonl"
+        },
+        "conclusion_id": "gap-version-date-validation",
+        "conclusion_type": "bounded_gap",
+        "evidence_record_ids": [
+          "r001",
+          "r011"
+        ],
+        "limitations": "未执行外部检索，‘不足’仅指本输入未提供，不宣称真实领域无人研究或完全空白。",
+        "locator": null,
+        "scope": "r001/r002 与 r011 所体现的虚构版本链；截至 2023-12-31 的输入材料",
+        "statement": "在本合成样本截至 2023 年、且仅观察所给版本记录的范围内，跨版本日期口径的外部真实性校验材料不足，可列为有限范围内的待核查方向。",
+        "supporting_record_years": [
+          2017,
+          2021
+        ],
+        "validation_status": "traceable_references_resolved_narrative_not_independently_verified"
+      },
+      {
+        "analysis_basis": null,
+        "conclusion_id": "gap-longitudinal-comparison",
+        "conclusion_type": "bounded_gap",
+        "evidence_record_ids": [
+          "r003",
+          "r007",
+          "r011",
+          "r015"
+        ],
+        "limitations": "记录数少、引用数有缺失、最近年右截断；证据有限不等于不存在相关研究。",
+        "locator": "synthetic://analysis/longitudinal#phase-coverage",
+        "scope": "本输入的阶段代表作及两个虚构主题，不外推至其他任务或真实文献库",
+        "statement": "在本合成样本两个主题、2017–2023 年的小样本范围内，可支持的长期跨阶段效果比较证据有限，后续可补充同口径纵向材料。",
+        "supporting_record_years": [
+          2018,
+          2020,
+          2021,
+          2023
+        ],
+        "validation_status": "traceable_references_resolved_narrative_not_independently_verified"
+      }
+    ],
+    "finding_count": 6,
+    "narratives_independently_verified": false
+  },
+  "configuration": {
+    "effective_date_priority": [
+      "first_public",
+      "preprint",
+      "online",
+      "print"
+    ],
+    "first_public_rule": "未提供 date_priority 时，在 first_public/preprint/online/print 的有效日期中取最早值；同日按该优先序列决胜；显式 date_priority 优先于该特殊规则",
+    "near_duplicate_rule": "双方规范标题均至少12字符，canonical 间 SequenceMatcher>=0.88 且 token Jaccard>=0.45；仅候选不合并",
+    "question_date_basis": "first_public",
+    "representative_max_per_phase": 3,
+    "representative_score": "0.45*citation_percentile_within_phase + 0.40*new_topic_coverage_gain + 0.15*source_locator_score",
+    "small_sample_threshold": 5
+  },
+  "date_audit": {
+    "invalid_or_incomplete_fields": [],
+    "original_dates_retained_in": "normalized_records.jsonl",
+    "selected_date_field_counts": {
+      "first_public": 0,
+      "online": 12,
+      "preprint": 3,
+      "print": 1,
+      "year": 0
+    },
+    "unknown_year_record_ids": [
+      "r012"
+    ],
+    "version_cluster_rule": "canonical 的计数日期按同一口径从完全重复簇的全部版本中选择；未自定义优先序列时 first_public 取簇内最早有效公开日期，其他口径先选字段再取该字段最早日期；version_date_values_original 保留各版本原值"
+  },
+  "deduplication": {
+    "canonical_record_count": 17,
+    "canonical_rule": "完全重复簇内依次偏好有 DOI、有有效年份、元数据/定位较完整者，再以 record_id 字典序决胜",
+    "counting_rule": "所有年度、主题、阶段和证据矩阵统计只计 canonical_record_id 对应的 canonical 记录",
+    "duplicate_groups": [
+      {
+        "canonical_record_id": "r001",
+        "match_reasons": [
+          "same_normalized_doi",
+          "same_normalized_title"
+        ],
+        "member_record_ids": [
+          "r001",
+          "r002"
+        ]
+      }
+    ],
+    "exact_duplicate_count": 1,
+    "near_duplicate_candidates": [
+      {
+        "canonical_record_ids": [
+          "r003",
+          "r009"
+        ],
+        "disposition": "candidate_only_not_merged",
+        "sequence_similarity": 0.928571,
+        "titles": [
+          "合成时空表征的序列建模方法",
+          "合成时空表征的序列建模方法扩展"
+        ],
+        "token_jaccard": 0.866667
+      }
+    ],
+    "raw_record_count": 18
+  },
+  "input_sha256": {
+    "analysis": "78678508fcd8cc5ce5d9ec63b54d5714d81494f130f8083b0738983f5a73fc4e",
+    "case": "82e2a5b7831ed8d245d4d6074700bcf9bfd60b65384d26e99ce99a0e7ae1c241",
+    "records": "e33476bd80f2490a10d39f8b7e27e3d6f3e7291ae9eeab4e888a4355f10918df"
+  },
+  "limitations": [
+    "统计只描述所给抽取记录，不自动代表完整领域；检索覆盖率与来源真实性需另行核验。",
+    "规范标题近似重复只提示候选，不自动合并；完全重复由规范 DOI 或无冲突 DOI 的完全相同规范标题聚类，标题不能桥接不同非空 DOI。",
+    "拐点规则是描述性候选生成器，不给出显著性、因果或预测结论。",
+    "结论校验只验证结构、证据 ID 可解析及定位/分析依据存在，不独立验证叙事真伪。"
+  ],
+  "partial_reasons": [
+    "存在 unknown_year，未进入年度/阶段计数",
+    "存在引用数缺失，代表作选择的引用分位信息不完整"
+  ],
+  "phase_audit": {
+    "coverage": {
+      "covers_all_dated_canonical_records": true,
+      "multiply_assigned_record_ids": [],
+      "unassigned_dated_record_ids": []
+    },
+    "phases": [
+      {
+        "canonical_record_count": 4,
+        "end_year": 2019,
+        "evidence_record_ids": [
+          "r001",
+          "r003",
+          "r004",
+          "r005"
+        ],
+        "label": "合成奠基期",
+        "phase_id": "phase-foundation",
+        "rationale": "仅为虚构示例设定的连续年份边界，覆盖早期的两类主题记录。",
+        "representative_works": [
+          {
+            "citation_percentile_within_phase": 1.0,
+            "citations": 18,
+            "record_id": "r001",
+            "selection_reasons": [
+              "新增主题覆盖: 时空表征、证据校准",
+              "阶段内引用分位=1.000（缺失时按0且不作高引声称）",
+              "证据定位完整度分=1"
+            ],
+            "selection_score": 1.0,
+            "source_locator_score": 1,
+            "title": "合成时空表征的证据校准框架",
+            "topic_coverage_gain": 1.0,
+            "topics": [
+              "时空表征",
+              "证据校准"
+            ],
+            "year": 2017
+          },
+          {
+            "citation_percentile_within_phase": 0.75,
+            "citations": 12,
+            "record_id": "r003",
+            "selection_reasons": [
+              "该主题已被已选作品覆盖，进入其余指标比较",
+              "阶段内引用分位=0.750（缺失时按0且不作高引声称）",
+              "证据定位完整度分=1"
+            ],
+            "selection_score": 0.4875,
+            "source_locator_score": 1,
+            "title": "合成时空表征的序列建模方法",
+            "topic_coverage_gain": 0.0,
+            "topics": [
+              "时空表征"
+            ],
+            "year": 2018
+          },
+          {
+            "citation_percentile_within_phase": 0.5,
+            "citations": 9,
+            "record_id": "r004",
+            "selection_reasons": [
+              "该主题已被已选作品覆盖，进入其余指标比较",
+              "阶段内引用分位=0.500（缺失时按0且不作高引声称）",
+              "证据定位完整度分=1"
+            ],
+            "selection_score": 0.375,
+            "source_locator_score": 1,
+            "title": "合成证据校准的分层采样设计",
+            "topic_coverage_gain": 0.0,
+            "topics": [
+              "证据校准"
+            ],
+            "year": 2019
+          }
+        ],
+        "small_sample_warning": true,
+        "start_year": 2017,
+        "uncovered_topics": []
+      },
+      {
+        "canonical_record_count": 6,
+        "end_year": 2021,
+        "evidence_record_ids": [
+          "r006",
+          "r007",
+          "r008",
+          "r009",
+          "r010",
+          "r011"
+        ],
+        "label": "合成扩散期",
+        "phase_id": "phase-expansion",
+        "rationale": "仅为虚构示例设定的连续年份边界，用于观察联合主题记录。",
+        "representative_works": [
+          {
+            "citation_percentile_within_phase": 1.0,
+            "citations": 30,
+            "record_id": "r011",
+            "selection_reasons": [
+              "新增主题覆盖: 时空表征、证据校准",
+              "阶段内引用分位=1.000（缺失时按0且不作高引声称）",
+              "证据定位完整度分=1"
+            ],
+            "selection_score": 1.0,
+            "source_locator_score": 1,
+            "title": "合成跨阶段时空证据融合模型",
+            "topic_coverage_gain": 1.0,
+            "topics": [
+              "时空表征",
+              "证据校准"
+            ],
+            "year": 2021
+          },
+          {
+            "citation_percentile_within_phase": 0.833333,
+            "citations": 25,
+            "record_id": "r006",
+            "selection_reasons": [
+              "该主题已被已选作品覆盖，进入其余指标比较",
+              "阶段内引用分位=0.833（缺失时按0且不作高引声称）",
+              "证据定位完整度分=1"
+            ],
+            "selection_score": 0.525,
+            "source_locator_score": 1,
+            "title": "合成证据校准中的时间权重学习",
+            "topic_coverage_gain": 0.0,
+            "topics": [
+              "证据校准"
+            ],
+            "year": 2020
+          },
+          {
+            "citation_percentile_within_phase": 0.666667,
+            "citations": 20,
+            "record_id": "r009",
+            "selection_reasons": [
+              "该主题已被已选作品覆盖，进入其余指标比较",
+              "阶段内引用分位=0.667（缺失时按0且不作高引声称）",
+              "证据定位完整度分=1"
+            ],
+            "selection_score": 0.45,
+            "source_locator_score": 1,
+            "title": "合成时空表征的序列建模方法扩展",
+            "topic_coverage_gain": 0.0,
+            "topics": [
+              "时空表征"
+            ],
+            "year": 2021
+          }
+        ],
+        "small_sample_warning": false,
+        "start_year": 2020,
+        "uncovered_topics": []
+      },
+      {
+        "canonical_record_count": 6,
+        "end_year": 2023,
+        "evidence_record_ids": [
+          "r013",
+          "r014",
+          "r015",
+          "r016",
+          "r017",
+          "r018"
+        ],
+        "label": "合成整合期",
+        "phase_id": "phase-integration",
+        "rationale": "仅为虚构示例设定的连续年份边界；2023 年受右截断警戒。",
+        "representative_works": [
+          {
+            "citation_percentile_within_phase": 0.6,
+            "citations": 7,
+            "record_id": "r015",
+            "selection_reasons": [
+              "新增主题覆盖: 时空表征、证据校准",
+              "阶段内引用分位=0.600（缺失时按0且不作高引声称）",
+              "证据定位完整度分=1"
+            ],
+            "selection_score": 0.82,
+            "source_locator_score": 1,
+            "title": "合成时空表征与证据校准统一评测",
+            "topic_coverage_gain": 1.0,
+            "topics": [
+              "时空表征",
+              "证据校准"
+            ],
+            "year": 2023
+          },
+          {
+            "citation_percentile_within_phase": 1.0,
+            "citations": 22,
+            "record_id": "r013",
+            "selection_reasons": [
+              "该主题已被已选作品覆盖，进入其余指标比较",
+              "阶段内引用分位=1.000（缺失时按0且不作高引声称）",
+              "证据定位完整度分=1"
+            ],
+            "selection_score": 0.6,
+            "source_locator_score": 1,
+            "title": "合成多尺度时空证据的可解释聚合",
+            "topic_coverage_gain": 0.0,
+            "topics": [
+              "时空表征"
+            ],
+            "year": 2022
+          },
+          {
+            "citation_percentile_within_phase": 0.8,
+            "citations": 14,
+            "record_id": "r014",
+            "selection_reasons": [
+              "该主题已被已选作品覆盖，进入其余指标比较",
+              "阶段内引用分位=0.800（缺失时按0且不作高引声称）",
+              "证据定位完整度分=1"
+            ],
+            "selection_score": 0.51,
+            "source_locator_score": 1,
+            "title": "合成证据校准的不确定性分层",
+            "topic_coverage_gain": 0.0,
+            "topics": [
+              "证据校准"
+            ],
+            "year": 2022
+          }
+        ],
+        "small_sample_warning": false,
+        "start_year": 2022,
+        "uncovered_topics": []
+      }
+    ],
+    "selection_is_not_total_citation_ranking": true,
+    "source": "analysis_supplied"
+  },
+  "research_protocol_audit": {
+    "missing_fields": [],
+    "note": "仅记录 Agent 声明的实际范围与操作，不把未执行的检索写成已执行。",
+    "value": {
+      "exclusion_criteria": "不排除原始记录；无有效年份者仅排除出年度与阶段计数，近似标题候选不自动合并。",
+      "inclusion_criteria": "保留本例全部虚构记录，重复版本进入谱系但仅 canonical 计数。",
+      "research_question": "虚构示例：2017–2023 年两条合成主题轴的计数与共同标注如何变化？",
+      "scope": "仅使用本例 18 条虚构记录；不声称覆盖任何真实数据库或研究领域。",
+      "sources_and_queries": "未执行外部检索；唯一来源是随附 synthetic_case/records.json，按 record_id 全量读取。"
+    }
+  },
+  "status": "partial",
+  "synthetic": true,
+  "topic_audit": {
+    "rows": [
+      {
+        "assignment_share_within_year": 0.5,
+        "canonical_record_count": 1,
+        "evidence_record_ids": [
+          "r001"
+        ],
+        "topic": "时空表征",
+        "year": 2017,
+        "year_topic_assignment_denominator": 2
+      },
+      {
+        "assignment_share_within_year": 0.5,
+        "canonical_record_count": 1,
+        "evidence_record_ids": [
+          "r001"
+        ],
+        "topic": "证据校准",
+        "year": 2017,
+        "year_topic_assignment_denominator": 2
+      },
+      {
+        "assignment_share_within_year": 1.0,
+        "canonical_record_count": 1,
+        "evidence_record_ids": [
+          "r003"
+        ],
+        "topic": "时空表征",
+        "year": 2018,
+        "year_topic_assignment_denominator": 1
+      },
+      {
+        "assignment_share_within_year": 0.5,
+        "canonical_record_count": 1,
+        "evidence_record_ids": [
+          "r005"
+        ],
+        "topic": "时空表征",
+        "year": 2019,
+        "year_topic_assignment_denominator": 2
+      },
+      {
+        "assignment_share_within_year": 0.5,
+        "canonical_record_count": 1,
+        "evidence_record_ids": [
+          "r004"
+        ],
+        "topic": "证据校准",
+        "year": 2019,
+        "year_topic_assignment_denominator": 2
+      },
+      {
+        "assignment_share_within_year": 0.25,
+        "canonical_record_count": 1,
+        "evidence_record_ids": [
+          "r007"
+        ],
+        "topic": "时空表征",
+        "year": 2020,
+        "year_topic_assignment_denominator": 4
+      },
+      {
+        "assignment_share_within_year": 0.75,
+        "canonical_record_count": 3,
+        "evidence_record_ids": [
+          "r006",
+          "r007",
+          "r008"
+        ],
+        "topic": "证据校准",
+        "year": 2020,
+        "year_topic_assignment_denominator": 4
+      },
+      {
+        "assignment_share_within_year": 0.5,
+        "canonical_record_count": 2,
+        "evidence_record_ids": [
+          "r009",
+          "r011"
+        ],
+        "topic": "时空表征",
+        "year": 2021,
+        "year_topic_assignment_denominator": 4
+      },
+      {
+        "assignment_share_within_year": 0.5,
+        "canonical_record_count": 2,
+        "evidence_record_ids": [
+          "r010",
+          "r011"
+        ],
+        "topic": "证据校准",
+        "year": 2021,
+        "year_topic_assignment_denominator": 4
+      },
+      {
+        "assignment_share_within_year": 0.4,
+        "canonical_record_count": 2,
+        "evidence_record_ids": [
+          "r013",
+          "r017"
+        ],
+        "topic": "时空表征",
+        "year": 2022,
+        "year_topic_assignment_denominator": 5
+      },
+      {
+        "assignment_share_within_year": 0.6,
+        "canonical_record_count": 3,
+        "evidence_record_ids": [
+          "r014",
+          "r017",
+          "r018"
+        ],
+        "topic": "证据校准",
+        "year": 2022,
+        "year_topic_assignment_denominator": 5
+      },
+      {
+        "assignment_share_within_year": 0.666667,
+        "canonical_record_count": 2,
+        "evidence_record_ids": [
+          "r015",
+          "r016"
+        ],
+        "topic": "时空表征",
+        "year": 2023,
+        "year_topic_assignment_denominator": 3
+      },
+      {
+        "assignment_share_within_year": 0.333333,
+        "canonical_record_count": 1,
+        "evidence_record_ids": [
+          "r015"
+        ],
+        "topic": "证据校准",
+        "year": 2023,
+        "year_topic_assignment_denominator": 3
+      }
+    ],
+    "share_denominator": "每年已标注 canonical 记录的主题指派总数；多主题记录重复计入分母；无主题记录排除",
+    "unlabeled_record_ids_excluded": []
+  },
+  "uncertainties": [
+    {
+      "affected_record_ids": [
+        "r012"
+      ],
+      "statement": "部分 canonical 记录缺有效年份，已排除出年度和阶段计数并单独列示。",
+      "type": "date_missing",
+      "uncertainty_id": "unknown-years"
+    },
+    {
+      "affected_years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "statement": "部分年度 canonical 记录数低于阈值，年度波动不宜解释为稳定趋势。",
+      "type": "small_sample",
+      "uncertainty_id": "small-year-samples"
+    },
+    {
+      "affected_years": [
+        2023
+      ],
+      "details": {
+        "as_of_date": "2023-12-31",
+        "complete_through_year": 2022,
+        "most_recent_observed_year": 2023,
+        "most_recent_observed_year_potentially_incomplete": true,
+        "reasons": [
+          "最近观察年因检索与索引滞后始终视为潜在不完整",
+          "as_of 日期年份不晚于最近观察年",
+          "最近观察年晚于声明的 complete_through_year"
+        ],
+        "right_truncation_flag": true
+      },
+      "statement": "最近观察年始终标记为潜在不完整；right_truncation_flag 另由 as_of/complete_through 信息触发。",
+      "type": "right_truncation",
+      "uncertainty_id": "recent-year-truncation"
+    },
+    {
+      "candidate_count": 1,
+      "statement": "规范标题近似对仅列为候选，未合并、未计入完全重复；需人工核对版本关系。",
+      "type": "deduplication_review",
+      "uncertainty_id": "near-duplicates"
+    },
+    {
+      "affected_record_ids": [
+        "r017"
+      ],
+      "statement": "引用数缺失记录在代表作引用分位中按0参与选择，不表示真实引用为0。",
+      "type": "citation_missing",
+      "uncertainty_id": "missing-citations"
+    }
+  ],
+  "unmapped_output_contract_fields": []
+}

@@ -1,0 +1,112 @@
+{
+  "synthetic": true,
+  "notice": "SYNTHETIC：以下结论全部是虚构演示，不是任何真实领域的事实陈述。",
+  "research_protocol": {
+    "research_question": "虚构示例：2017–2023 年两条合成主题轴的计数与共同标注如何变化？",
+    "scope": "仅使用本例 18 条虚构记录；不声称覆盖任何真实数据库或研究领域。",
+    "sources_and_queries": "未执行外部检索；唯一来源是随附 synthetic_case/records.json，按 record_id 全量读取。",
+    "inclusion_criteria": "保留本例全部虚构记录，重复版本进入谱系但仅 canonical 计数。",
+    "exclusion_criteria": "不排除原始记录；无有效年份者仅排除出年度与阶段计数，近似标题候选不自动合并。"
+  },
+  "representative_selection": {"max_per_phase": 3},
+  "phases": [
+    {
+      "phase_id": "phase-foundation",
+      "label": "合成奠基期",
+      "start_year": 2017,
+      "end_year": 2019,
+      "rationale": "仅为虚构示例设定的连续年份边界，覆盖早期的两类主题记录。"
+    },
+    {
+      "phase_id": "phase-expansion",
+      "label": "合成扩散期",
+      "start_year": 2020,
+      "end_year": 2021,
+      "rationale": "仅为虚构示例设定的连续年份边界，用于观察联合主题记录。"
+    },
+    {
+      "phase_id": "phase-integration",
+      "label": "合成整合期",
+      "start_year": 2022,
+      "end_year": 2023,
+      "rationale": "仅为虚构示例设定的连续年份边界；2023 年受右截断警戒。"
+    }
+  ],
+  "trend_findings": [
+    {
+      "finding_id": "trend-2020-window",
+      "statement": "在本合成样本中，2020 年候选点之前三年的年均 canonical 数为 1.333，当年起三年为 3.333，构成发文活动增强的探索性候选信号。",
+      "evidence_record_ids": ["r001", "r003", "r004", "r005", "r006", "r007", "r008", "r009", "r010", "r011", "r013", "r014", "r017", "r018"],
+      "analysis_basis": {
+        "source": "audit.json#/annual_audit/breakpoint_candidates",
+        "algorithm": "three_year_before_after_mean_difference",
+        "candidate_year": 2020,
+        "before_years": [2017, 2018, 2019],
+        "after_years": [2020, 2021, 2022],
+        "before_mean": 1.333333,
+        "after_mean": 3.333333,
+        "delta": 2.0
+      },
+      "scope": "2017–2022 年、first_public 口径下的合成 canonical 记录",
+      "limitations": "小样本且未做显著性检验；候选点不证明结构突变或因果。"
+    },
+    {
+      "finding_id": "trend-recent-caution",
+      "statement": "2022 至 2023 年的合成计数由 4 变为 2，但由于最近年不完整且样本小，不能据此断言领域衰退。",
+      "evidence_record_ids": ["r013", "r014", "r017", "r018", "r015", "r016"],
+      "analysis_basis": {
+        "source": "annual_counts.csv",
+        "years": [2022, 2023],
+        "counts": [4, 2],
+        "right_truncation_flag_for_2023": true
+      },
+      "scope": "本合成输入的 2022–2023 年 canonical 记录",
+      "limitations": "2023 年 right_truncation_flag=true；未知年记录 r012 未进入计数。"
+    }
+  ],
+  "evolution_findings": [
+    {
+      "finding_id": "evolution-joint-theme",
+      "statement": "合成样本的主题标注由早期相对分离的时空表征与证据校准，逐步出现两者共同标注的记录，提示联合建模线索。",
+      "evidence_record_ids": ["r003", "r004", "r007", "r011", "r015", "r017"],
+      "locator": "synthetic://analysis/joint-theme#topic-assignments",
+      "analysis_basis": {
+        "source": "topic_year_counts.csv",
+        "metric": "multi_topic_canonical_records",
+        "record_ids": ["r001", "r007", "r011", "r015", "r017"]
+      },
+      "scope": "仅限两条人工虚构主题轴及本输入记录",
+      "limitations": "主题来自演示标注，未使用独立主题模型，也不代表真实领域主题全景。"
+    },
+    {
+      "finding_id": "evolution-late-evaluation",
+      "statement": "后期合成记录中出现了统一评测、跨区域迁移和复算协议等表述，可作为从模型设计扩展到评测与复核的待核查演化线索。",
+      "evidence_record_ids": ["r015", "r016", "r018"],
+      "locator": "synthetic://analysis/late-evaluation#record-titles",
+      "scope": "2022–2023 年指定的三条虚构记录",
+      "limitations": "仅依据标题与给定定位形成线索，未据此推断实际方法优劣或领域普遍方向。"
+    }
+  ],
+  "gap_statements": [
+    {
+      "finding_id": "gap-version-date-validation",
+      "statement": "在本合成样本截至 2023 年、且仅观察所给版本记录的范围内，跨版本日期口径的外部真实性校验材料不足，可列为有限范围内的待核查方向。",
+      "evidence_record_ids": ["r001", "r002", "r011"],
+      "analysis_basis": {
+        "source": "normalized_records.jsonl",
+        "fields": ["version_date_values_original", "selected_date_source_record_id"],
+        "observation": "示例保留 preprint/online/print 差异，但没有外部来源核验材料"
+      },
+      "scope": "r001/r002 与 r011 所体现的虚构版本链；截至 2023-12-31 的输入材料",
+      "limitations": "未执行外部检索，‘不足’仅指本输入未提供，不宣称真实领域无人研究或完全空白。"
+    },
+    {
+      "finding_id": "gap-longitudinal-comparison",
+      "statement": "在本合成样本两个主题、2017–2023 年的小样本范围内，可支持的长期跨阶段效果比较证据有限，后续可补充同口径纵向材料。",
+      "evidence_record_ids": ["r003", "r007", "r011", "r015"],
+      "locator": "synthetic://analysis/longitudinal#phase-coverage",
+      "scope": "本输入的阶段代表作及两个虚构主题，不外推至其他任务或真实文献库",
+      "limitations": "记录数少、引用数有缺失、最近年右截断；证据有限不等于不存在相关研究。"
+    }
+  ]
+}
