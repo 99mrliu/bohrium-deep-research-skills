@@ -1,0 +1,60 @@
+{
+  "runs": [
+    {
+      "run_id": "crossref-main",
+      "source": "Crossref",
+      "query_family": "material_stability",
+      "query": "perovskite AND (moisture stability OR humidity)",
+      "status": "success",
+      "window": {"start": "2026-12-08T00:00:00Z", "end": "2026-12-16T00:00:00Z"},
+      "candidates": [
+        {
+          "DOI": "10.1000/SYNTH.INCLUDED",
+          "title": "Moisture stability of a synthetic perovskite",
+          "abstract": "A synthetic experiment measuring perovskite moisture stability under controlled humidity.",
+          "indexed_at": "2026-12-12T00:00:00Z"
+        },
+        {
+          "DOI": "10.1000/SYNTH.OLD",
+          "title": "Humidity response of a previously seen synthetic perovskite",
+          "abstract": "Synthetic perovskite humidity measurements retained for baseline testing.",
+          "indexed_at": "2026-12-10T00:00:00Z"
+        },
+        {
+          "DOI": "10.1000/SYNTH.EXCLUDED",
+          "title": "Synthetic catalyst kinetics",
+          "abstract": "A catalyst kinetics record without either declared research facet."
+        },
+        {
+          "DOI": "10.1000/SYNTH.REVIEW",
+          "title": "Perovskite moisture stability metadata-only record"
+        }
+      ]
+    },
+    {
+      "run_id": "crossref-repeat",
+      "source": "Crossref",
+      "query_family": "material_stability",
+      "query": "perovskite moisture stability",
+      "status": "success",
+      "window": {"start": "2026-12-08T00:00:00Z", "end": "2026-12-16T00:00:00Z"},
+      "candidates": [
+        {
+          "DOI": "10.1000/synth.included",
+          "title": "Moisture stability of a synthetic perovskite",
+          "abstract": "Exact duplicate candidate used to test screening workload reduction."
+        }
+      ]
+    },
+    {
+      "run_id": "europepmc-citations",
+      "source": "EuropePMC",
+      "query_family": "citation_expansion",
+      "query": "REF:SYNTHETIC-SEED",
+      "status": "timeout",
+      "window": {"start": "2026-12-08T00:00:00Z", "end": "2026-12-16T00:00:00Z"},
+      "error": "Synthetic timeout fixture; no real request occurred.",
+      "candidates": []
+    }
+  ]
+}

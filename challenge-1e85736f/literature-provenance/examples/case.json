@@ -1,0 +1,30 @@
+{
+  "case_id": "synthetic-provenance-001",
+  "subscription": {
+    "topic": "synthetic materials informatics tracking example",
+    "query": "example only; no network search is performed"
+  },
+  "window": {
+    "start": "2026-12-08T00:00:00Z",
+    "end": "2026-12-16T00:00:00Z"
+  },
+  "previous_snapshot": "previous_snapshot.json",
+  "current_sources": [
+    "current_crossref.json",
+    "current_europepmc.json"
+  ],
+  "requires_external_delivery": false,
+  "output_contract": {
+    "required": [
+      "case_id",
+      "window",
+      "new_publications",
+      "version_updates",
+      "notifications",
+      "sources",
+      "status",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

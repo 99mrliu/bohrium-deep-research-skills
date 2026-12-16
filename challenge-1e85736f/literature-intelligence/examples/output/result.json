@@ -1,0 +1,810 @@
+{
+  "artifacts": [
+    "result.json",
+    "screening.csv",
+    "coverage.md",
+    "replay.json"
+  ],
+  "candidates": [
+    {
+      "baseline_membership": "not_in_previous",
+      "candidate": {
+        "DOI": "10.1000/SYNTH.INCLUDED",
+        "abstract": "A synthetic experiment measuring perovskite moisture stability under controlled humidity.",
+        "indexed_at": "2026-12-12T00:00:00Z",
+        "title": "Moisture stability of a synthetic perovskite"
+      },
+      "doi": "10.1000/synth.included",
+      "duplicate_of": null,
+      "exact_review_key": "doi:10.1000/synth.included",
+      "locator": "search_runs.json#/runs/0/candidates/0",
+      "query": "perovskite AND (moisture stability OR humidity)",
+      "query_family": "material_stability",
+      "run_id": "crossref-main",
+      "screening": {
+        "criterion_ids": [
+          "MATERIAL",
+          "STABILITY"
+        ],
+        "decision": "include",
+        "evidence_fields": [
+          "abstract",
+          "title"
+        ],
+        "matched_facets": [
+          {
+            "facet_id": "MATERIAL",
+            "terms": [
+              "perovskite"
+            ]
+          },
+          {
+            "facet_id": "STABILITY",
+            "terms": [
+              "moisture stability",
+              "humidity"
+            ]
+          }
+        ],
+        "origin": "declared_rule",
+        "rationale": "All required declared facets matched in retained source text."
+      },
+      "source": "Crossref",
+      "title": "Moisture stability of a synthetic perovskite"
+    },
+    {
+      "baseline_membership": "seen_in_previous",
+      "candidate": {
+        "DOI": "10.1000/SYNTH.OLD",
+        "abstract": "Synthetic perovskite humidity measurements retained for baseline testing.",
+        "indexed_at": "2026-12-10T00:00:00Z",
+        "title": "Humidity response of a previously seen synthetic perovskite"
+      },
+      "doi": "10.1000/synth.old",
+      "duplicate_of": null,
+      "exact_review_key": "doi:10.1000/synth.old",
+      "locator": "search_runs.json#/runs/0/candidates/1",
+      "query": "perovskite AND (moisture stability OR humidity)",
+      "query_family": "material_stability",
+      "run_id": "crossref-main",
+      "screening": {
+        "criterion_ids": [
+          "MATERIAL",
+          "STABILITY"
+        ],
+        "decision": "include",
+        "evidence_fields": [
+          "abstract",
+          "title"
+        ],
+        "matched_facets": [
+          {
+            "facet_id": "MATERIAL",
+            "terms": [
+              "perovskite"
+            ]
+          },
+          {
+            "facet_id": "STABILITY",
+            "terms": [
+              "humidity"
+            ]
+          }
+        ],
+        "origin": "declared_rule",
+        "rationale": "All required declared facets matched in retained source text."
+      },
+      "source": "Crossref",
+      "title": "Humidity response of a previously seen synthetic perovskite"
+    },
+    {
+      "baseline_membership": "not_in_previous",
+      "candidate": {
+        "DOI": "10.1000/SYNTH.EXCLUDED",
+        "abstract": "A catalyst kinetics record without either declared research facet.",
+        "title": "Synthetic catalyst kinetics"
+      },
+      "doi": "10.1000/synth.excluded",
+      "duplicate_of": null,
+      "exact_review_key": "doi:10.1000/synth.excluded",
+      "locator": "search_runs.json#/runs/0/candidates/2",
+      "query": "perovskite AND (moisture stability OR humidity)",
+      "query_family": "material_stability",
+      "run_id": "crossref-main",
+      "screening": {
+        "criterion_ids": [
+          "REQUIRED_FACET_ABSENT"
+        ],
+        "decision": "exclude",
+        "evidence_fields": [],
+        "matched_facets": [],
+        "origin": "declared_rule",
+        "rationale": "Required facet(s) absent from declared searchable text: MATERIAL, STABILITY"
+      },
+      "source": "Crossref",
+      "title": "Synthetic catalyst kinetics"
+    },
+    {
+      "baseline_membership": "not_in_previous",
+      "candidate": {
+        "DOI": "10.1000/SYNTH.REVIEW",
+        "title": "Perovskite moisture stability metadata-only record"
+      },
+      "doi": "10.1000/synth.review",
+      "duplicate_of": null,
+      "exact_review_key": "doi:10.1000/synth.review",
+      "locator": "search_runs.json#/runs/0/candidates/3",
+      "query": "perovskite AND (moisture stability OR humidity)",
+      "query_family": "material_stability",
+      "run_id": "crossref-main",
+      "screening": {
+        "criterion_ids": [
+          "ABSTRACT_REQUIRED_FOR_INCLUSION"
+        ],
+        "decision": "review",
+        "evidence_fields": [
+          "title"
+        ],
+        "matched_facets": [
+          {
+            "facet_id": "MATERIAL",
+            "terms": [
+              "perovskite"
+            ]
+          },
+          {
+            "facet_id": "STABILITY",
+            "terms": [
+              "moisture stability"
+            ]
+          }
+        ],
+        "origin": "conservative_fallback",
+        "rationale": "Title/keyword facets matched, but this case requires abstract evidence for inclusion."
+      },
+      "source": "Crossref",
+      "title": "Perovskite moisture stability metadata-only record"
+    },
+    {
+      "baseline_membership": "not_in_previous",
+      "candidate": {
+        "DOI": "10.1000/synth.included",
+        "abstract": "Exact duplicate candidate used to test screening workload reduction.",
+        "title": "Moisture stability of a synthetic perovskite"
+      },
+      "doi": "10.1000/synth.included",
+      "duplicate_of": "search_runs.json#/runs/0/candidates/0",
+      "exact_review_key": "doi:10.1000/synth.included",
+      "locator": "search_runs.json#/runs/1/candidates/0",
+      "query": "perovskite moisture stability",
+      "query_family": "material_stability",
+      "run_id": "crossref-repeat",
+      "screening": {
+        "criterion_ids": [
+          "MATERIAL",
+          "STABILITY"
+        ],
+        "decision": "include",
+        "evidence_fields": [
+          "title"
+        ],
+        "matched_facets": [
+          {
+            "facet_id": "MATERIAL",
+            "terms": [
+              "perovskite"
+            ]
+          },
+          {
+            "facet_id": "STABILITY",
+            "terms": [
+              "moisture stability"
+            ]
+          }
+        ],
+        "origin": "declared_rule",
+        "rationale": "All required declared facets matched in retained source text.",
+        "review_action": "exact_duplicate_linked_not_double_counted"
+      },
+      "source": "Crossref",
+      "title": "Moisture stability of a synthetic perovskite"
+    }
+  ],
+  "case_id": "synthetic-quality-001",
+  "change_records": [
+    {
+      "canonical": "search_runs.json#/runs/0/candidates/0",
+      "duplicate": "search_runs.json#/runs/1/candidates/0",
+      "type": "exact_duplicate_link"
+    }
+  ],
+  "counts": {
+    "exact_duplicate_candidates": 1,
+    "exclude": 1,
+    "include": 2,
+    "known_items_found": 0,
+    "known_items_total": 1,
+    "raw_candidates": 5,
+    "review": 1,
+    "runs": 3,
+    "unique_review_units": 4
+  },
+  "coverage": [
+    {
+      "candidate_count": 4,
+      "error": null,
+      "query": "perovskite AND (moisture stability OR humidity)",
+      "query_family": "material_stability",
+      "response_locator": "search_runs.json#/runs/0",
+      "run_id": "crossref-main",
+      "source": "Crossref",
+      "status": "success",
+      "window": {
+        "end": "2026-12-16T00:00:00Z",
+        "start": "2026-12-08T00:00:00Z"
+      }
+    },
+    {
+      "candidate_count": 1,
+      "error": null,
+      "query": "perovskite moisture stability",
+      "query_family": "material_stability",
+      "response_locator": "search_runs.json#/runs/1",
+      "run_id": "crossref-repeat",
+      "source": "Crossref",
+      "status": "success",
+      "window": {
+        "end": "2026-12-16T00:00:00Z",
+        "start": "2026-12-08T00:00:00Z"
+      }
+    },
+    {
+      "candidate_count": 0,
+      "error": "Synthetic timeout fixture; no real request occurred.",
+      "query": "REF:SYNTHETIC-SEED",
+      "query_family": "citation_expansion",
+      "response_locator": "search_runs.json#/runs/2",
+      "run_id": "europepmc-citations",
+      "source": "EuropePMC",
+      "status": "timeout",
+      "window": {
+        "end": "2026-12-16T00:00:00Z",
+        "start": "2026-12-08T00:00:00Z"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "baseline_membership": "not_in_previous",
+      "candidate": {
+        "DOI": "10.1000/SYNTH.EXCLUDED",
+        "abstract": "A catalyst kinetics record without either declared research facet.",
+        "title": "Synthetic catalyst kinetics"
+      },
+      "doi": "10.1000/synth.excluded",
+      "duplicate_of": null,
+      "exact_review_key": "doi:10.1000/synth.excluded",
+      "locator": "search_runs.json#/runs/0/candidates/2",
+      "query": "perovskite AND (moisture stability OR humidity)",
+      "query_family": "material_stability",
+      "run_id": "crossref-main",
+      "screening": {
+        "criterion_ids": [
+          "REQUIRED_FACET_ABSENT"
+        ],
+        "decision": "exclude",
+        "evidence_fields": [],
+        "matched_facets": [],
+        "origin": "declared_rule",
+        "rationale": "Required facet(s) absent from declared searchable text: MATERIAL, STABILITY"
+      },
+      "source": "Crossref",
+      "title": "Synthetic catalyst kinetics"
+    }
+  ],
+  "included": [
+    {
+      "baseline_membership": "not_in_previous",
+      "candidate": {
+        "DOI": "10.1000/SYNTH.INCLUDED",
+        "abstract": "A synthetic experiment measuring perovskite moisture stability under controlled humidity.",
+        "indexed_at": "2026-12-12T00:00:00Z",
+        "title": "Moisture stability of a synthetic perovskite"
+      },
+      "doi": "10.1000/synth.included",
+      "duplicate_of": null,
+      "exact_review_key": "doi:10.1000/synth.included",
+      "locator": "search_runs.json#/runs/0/candidates/0",
+      "query": "perovskite AND (moisture stability OR humidity)",
+      "query_family": "material_stability",
+      "run_id": "crossref-main",
+      "screening": {
+        "criterion_ids": [
+          "MATERIAL",
+          "STABILITY"
+        ],
+        "decision": "include",
+        "evidence_fields": [
+          "abstract",
+          "title"
+        ],
+        "matched_facets": [
+          {
+            "facet_id": "MATERIAL",
+            "terms": [
+              "perovskite"
+            ]
+          },
+          {
+            "facet_id": "STABILITY",
+            "terms": [
+              "moisture stability",
+              "humidity"
+            ]
+          }
+        ],
+        "origin": "declared_rule",
+        "rationale": "All required declared facets matched in retained source text."
+      },
+      "source": "Crossref",
+      "title": "Moisture stability of a synthetic perovskite"
+    },
+    {
+      "baseline_membership": "seen_in_previous",
+      "candidate": {
+        "DOI": "10.1000/SYNTH.OLD",
+        "abstract": "Synthetic perovskite humidity measurements retained for baseline testing.",
+        "indexed_at": "2026-12-10T00:00:00Z",
+        "title": "Humidity response of a previously seen synthetic perovskite"
+      },
+      "doi": "10.1000/synth.old",
+      "duplicate_of": null,
+      "exact_review_key": "doi:10.1000/synth.old",
+      "locator": "search_runs.json#/runs/0/candidates/1",
+      "query": "perovskite AND (moisture stability OR humidity)",
+      "query_family": "material_stability",
+      "run_id": "crossref-main",
+      "screening": {
+        "criterion_ids": [
+          "MATERIAL",
+          "STABILITY"
+        ],
+        "decision": "include",
+        "evidence_fields": [
+          "abstract",
+          "title"
+        ],
+        "matched_facets": [
+          {
+            "facet_id": "MATERIAL",
+            "terms": [
+              "perovskite"
+            ]
+          },
+          {
+            "facet_id": "STABILITY",
+            "terms": [
+              "humidity"
+            ]
+          }
+        ],
+        "origin": "declared_rule",
+        "rationale": "All required declared facets matched in retained source text."
+      },
+      "source": "Crossref",
+      "title": "Humidity response of a previously seen synthetic perovskite"
+    }
+  ],
+  "incremental_results": [
+    {
+      "baseline_membership": "not_in_previous",
+      "exact_review_key": "doi:10.1000/synth.included",
+      "locator": "search_runs.json#/runs/0/candidates/0"
+    },
+    {
+      "baseline_membership": "seen_in_previous",
+      "exact_review_key": "doi:10.1000/synth.old",
+      "locator": "search_runs.json#/runs/0/candidates/1"
+    },
+    {
+      "baseline_membership": "not_in_previous",
+      "exact_review_key": "doi:10.1000/synth.excluded",
+      "locator": "search_runs.json#/runs/0/candidates/2"
+    },
+    {
+      "baseline_membership": "not_in_previous",
+      "exact_review_key": "doi:10.1000/synth.review",
+      "locator": "search_runs.json#/runs/0/candidates/3"
+    }
+  ],
+  "known_item_probes": [
+    {
+      "found_in_retained_candidates": false,
+      "id": "known-seed-1",
+      "match_basis": null
+    }
+  ],
+  "needs_review": [
+    {
+      "baseline_membership": "not_in_previous",
+      "candidate": {
+        "DOI": "10.1000/SYNTH.REVIEW",
+        "title": "Perovskite moisture stability metadata-only record"
+      },
+      "doi": "10.1000/synth.review",
+      "duplicate_of": null,
+      "exact_review_key": "doi:10.1000/synth.review",
+      "locator": "search_runs.json#/runs/0/candidates/3",
+      "query": "perovskite AND (moisture stability OR humidity)",
+      "query_family": "material_stability",
+      "run_id": "crossref-main",
+      "screening": {
+        "criterion_ids": [
+          "ABSTRACT_REQUIRED_FOR_INCLUSION"
+        ],
+        "decision": "review",
+        "evidence_fields": [
+          "title"
+        ],
+        "matched_facets": [
+          {
+            "facet_id": "MATERIAL",
+            "terms": [
+              "perovskite"
+            ]
+          },
+          {
+            "facet_id": "STABILITY",
+            "terms": [
+              "moisture stability"
+            ]
+          }
+        ],
+        "origin": "conservative_fallback",
+        "rationale": "Title/keyword facets matched, but this case requires abstract evidence for inclusion."
+      },
+      "source": "Crossref",
+      "title": "Perovskite moisture stability metadata-only record"
+    }
+  ],
+  "omissions": [
+    "Run europepmc-citations (EuropePMC) was timeout; its result set is not claimed complete.",
+    "Known-item probe known-seed-1 was not found; inspect query/source coverage without claiming global absence.",
+    "Expected source EuropePMC has no successful retained run.",
+    "Expected query family citation_expansion has no successful retained run.",
+    "Some records require relevance review because metadata or scope evidence is insufficient."
+  ],
+  "quality_comparison": {
+    "current": {
+      "exact_duplicate_candidates": 1,
+      "included": 2,
+      "known_item_recall": 0.0,
+      "successful_runs": 2,
+      "unique_candidates": 4
+    },
+    "reason": "No verified same-window/source/budget baseline was supplied.",
+    "status": "not_estimated"
+  },
+  "ranking_method": "Included first; then matched required-facet count, available metadata count, and title. This is relevance transparency, not scientific-quality scoring.",
+  "replay": {
+    "algorithm_version": "search-quality-auditor-1.0",
+    "case_id": "synthetic-quality-001",
+    "command": "python3 scripts/audit_search.py --case /input/case.json --output /app/output --work /app/work",
+    "input_case": {
+      "path": "case.json",
+      "sha256": "447fb00f4e38db387110b36eabb3a0ea9aec74fad6e60f767364194fd21cdb74"
+    },
+    "previous_snapshot_status": "loaded",
+    "scope": {
+      "exclusions": [
+        "editorial only"
+      ],
+      "facets": [
+        {
+          "id": "MATERIAL",
+          "label": "perovskite material",
+          "required": true,
+          "terms": [
+            "perovskite"
+          ]
+        },
+        {
+          "id": "STABILITY",
+          "label": "moisture stability",
+          "required": true,
+          "terms": [
+            "moisture stability",
+            "humidity"
+          ]
+        }
+      ],
+      "raw": {
+        "abstract_required_for_exclusion": true,
+        "abstract_required_for_inclusion": true,
+        "exclude_terms": [
+          "editorial only"
+        ],
+        "expected_sources": [
+          "Crossref",
+          "EuropePMC"
+        ],
+        "facets": [
+          {
+            "id": "MATERIAL",
+            "label": "perovskite material",
+            "required": true,
+            "terms": [
+              "perovskite"
+            ]
+          },
+          {
+            "id": "STABILITY",
+            "label": "moisture stability",
+            "required": true,
+            "terms": [
+              "moisture stability",
+              "humidity"
+            ]
+          }
+        ],
+        "query_families": [
+          "material_stability",
+          "citation_expansion"
+        ]
+      }
+    },
+    "search_runs": [
+      {
+        "candidate_count": 4,
+        "error": null,
+        "query": "perovskite AND (moisture stability OR humidity)",
+        "query_family": "material_stability",
+        "response_locator": "search_runs.json#/runs/0",
+        "run_id": "crossref-main",
+        "source": "Crossref",
+        "status": "success",
+        "window": {
+          "end": "2026-12-16T00:00:00Z",
+          "start": "2026-12-08T00:00:00Z"
+        }
+      },
+      {
+        "candidate_count": 1,
+        "error": null,
+        "query": "perovskite moisture stability",
+        "query_family": "material_stability",
+        "response_locator": "search_runs.json#/runs/1",
+        "run_id": "crossref-repeat",
+        "source": "Crossref",
+        "status": "success",
+        "window": {
+          "end": "2026-12-16T00:00:00Z",
+          "start": "2026-12-08T00:00:00Z"
+        }
+      },
+      {
+        "candidate_count": 0,
+        "error": "Synthetic timeout fixture; no real request occurred.",
+        "query": "REF:SYNTHETIC-SEED",
+        "query_family": "citation_expansion",
+        "response_locator": "search_runs.json#/runs/2",
+        "run_id": "europepmc-citations",
+        "source": "EuropePMC",
+        "status": "timeout",
+        "window": {
+          "end": "2026-12-16T00:00:00Z",
+          "start": "2026-12-08T00:00:00Z"
+        }
+      }
+    ]
+  },
+  "research_question": "Which synthetic studies address both perovskite materials and moisture stability?",
+  "scope": {
+    "exclusions": [
+      "editorial only"
+    ],
+    "facets": [
+      {
+        "id": "MATERIAL",
+        "label": "perovskite material",
+        "required": true,
+        "terms": [
+          "perovskite"
+        ]
+      },
+      {
+        "id": "STABILITY",
+        "label": "moisture stability",
+        "required": true,
+        "terms": [
+          "moisture stability",
+          "humidity"
+        ]
+      }
+    ],
+    "raw": {
+      "abstract_required_for_exclusion": true,
+      "abstract_required_for_inclusion": true,
+      "exclude_terms": [
+        "editorial only"
+      ],
+      "expected_sources": [
+        "Crossref",
+        "EuropePMC"
+      ],
+      "facets": [
+        {
+          "id": "MATERIAL",
+          "label": "perovskite material",
+          "required": true,
+          "terms": [
+            "perovskite"
+          ]
+        },
+        {
+          "id": "STABILITY",
+          "label": "moisture stability",
+          "required": true,
+          "terms": [
+            "moisture stability",
+            "humidity"
+          ]
+        }
+      ],
+      "query_families": [
+        "material_stability",
+        "citation_expansion"
+      ]
+    }
+  },
+  "screening_log": [
+    {
+      "criterion_ids": [
+        "MATERIAL",
+        "STABILITY"
+      ],
+      "decision": "include",
+      "evidence_fields": [
+        "abstract",
+        "title"
+      ],
+      "locator": "search_runs.json#/runs/0/candidates/0",
+      "matched_facets": [
+        {
+          "facet_id": "MATERIAL",
+          "terms": [
+            "perovskite"
+          ]
+        },
+        {
+          "facet_id": "STABILITY",
+          "terms": [
+            "moisture stability",
+            "humidity"
+          ]
+        }
+      ],
+      "origin": "declared_rule",
+      "rationale": "All required declared facets matched in retained source text."
+    },
+    {
+      "criterion_ids": [
+        "MATERIAL",
+        "STABILITY"
+      ],
+      "decision": "include",
+      "evidence_fields": [
+        "abstract",
+        "title"
+      ],
+      "locator": "search_runs.json#/runs/0/candidates/1",
+      "matched_facets": [
+        {
+          "facet_id": "MATERIAL",
+          "terms": [
+            "perovskite"
+          ]
+        },
+        {
+          "facet_id": "STABILITY",
+          "terms": [
+            "humidity"
+          ]
+        }
+      ],
+      "origin": "declared_rule",
+      "rationale": "All required declared facets matched in retained source text."
+    },
+    {
+      "criterion_ids": [
+        "REQUIRED_FACET_ABSENT"
+      ],
+      "decision": "exclude",
+      "evidence_fields": [],
+      "locator": "search_runs.json#/runs/0/candidates/2",
+      "matched_facets": [],
+      "origin": "declared_rule",
+      "rationale": "Required facet(s) absent from declared searchable text: MATERIAL, STABILITY"
+    },
+    {
+      "criterion_ids": [
+        "ABSTRACT_REQUIRED_FOR_INCLUSION"
+      ],
+      "decision": "review",
+      "evidence_fields": [
+        "title"
+      ],
+      "locator": "search_runs.json#/runs/0/candidates/3",
+      "matched_facets": [
+        {
+          "facet_id": "MATERIAL",
+          "terms": [
+            "perovskite"
+          ]
+        },
+        {
+          "facet_id": "STABILITY",
+          "terms": [
+            "moisture stability"
+          ]
+        }
+      ],
+      "origin": "conservative_fallback",
+      "rationale": "Title/keyword facets matched, but this case requires abstract evidence for inclusion."
+    },
+    {
+      "criterion_ids": [
+        "MATERIAL",
+        "STABILITY"
+      ],
+      "decision": "include",
+      "evidence_fields": [
+        "title"
+      ],
+      "locator": "search_runs.json#/runs/1/candidates/0",
+      "matched_facets": [
+        {
+          "facet_id": "MATERIAL",
+          "terms": [
+            "perovskite"
+          ]
+        },
+        {
+          "facet_id": "STABILITY",
+          "terms": [
+            "moisture stability"
+          ]
+        }
+      ],
+      "origin": "declared_rule",
+      "rationale": "All required declared facets matched in retained source text.",
+      "review_action": "exact_duplicate_linked_not_double_counted"
+    }
+  ],
+  "sources": [
+    {
+      "path": "search_runs.json",
+      "run_count": 3,
+      "sha256": "e8cf57bb5e44a99d5dd14f86efa05104125845c4f84897580b8e2a2318325370",
+      "status": "read"
+    },
+    {
+      "path": "previous_snapshot.json",
+      "role": "previous_snapshot",
+      "sha256": "162a02dd8d0325ecca788583d09560945a96abc7669b1aedfc7f9ac470cff6e3",
+      "status": "read"
+    }
+  ],
+  "status": "partial",
+  "uncertainty": [
+    "Run europepmc-citations (EuropePMC) was timeout; its result set is not claimed complete.",
+    "Known-item probe known-seed-1 was not found; inspect query/source coverage without claiming global absence.",
+    "Expected source EuropePMC has no successful retained run.",
+    "Expected query family citation_expansion has no successful retained run.",
+    "Some records require relevance review because metadata or scope evidence is insufficient."
+  ],
+  "window": {
+    "end": "2026-12-16T00:00:00Z",
+    "start": "2026-12-08T00:00:00Z"
+  }
+}

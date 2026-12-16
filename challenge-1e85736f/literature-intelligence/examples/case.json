@@ -1,0 +1,39 @@
+{
+  "case_id": "synthetic-quality-001",
+  "research_question": "Which synthetic studies address both perovskite materials and moisture stability?",
+  "window": {
+    "start": "2026-12-08T00:00:00Z",
+    "end": "2026-12-16T00:00:00Z"
+  },
+  "scope": {
+    "facets": [
+      {"id": "MATERIAL", "label": "perovskite material", "terms": ["perovskite"], "required": true},
+      {"id": "STABILITY", "label": "moisture stability", "terms": ["moisture stability", "humidity"], "required": true}
+    ],
+    "exclude_terms": ["editorial only"],
+    "abstract_required_for_exclusion": true,
+    "abstract_required_for_inclusion": true,
+    "expected_sources": ["Crossref", "EuropePMC"],
+    "query_families": ["material_stability", "citation_expansion"]
+  },
+  "search_runs": ["search_runs.json"],
+  "previous_snapshot": "previous_snapshot.json",
+  "known_items": [
+    {"id": "known-seed-1", "doi": "10.1000/SYNTH.KNOWN", "title": "Known Synthetic Seed"}
+  ],
+  "output_contract": {
+    "required": [
+      "case_id",
+      "candidates",
+      "included",
+      "excluded",
+      "screening_log",
+      "coverage",
+      "omissions",
+      "sources",
+      "status",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}
