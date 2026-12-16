@@ -10,6 +10,6 @@ HTML 支持字段过滤、精确/分词/CJK bigram、透明同义词扩展、sni
 
 # 好效果
 
-只报告本地**合成示例/非官方案例**的实际验收，不声称官方分或基础 Agent 对照增益。示例含 7 份可抽取文本记录、1 个纯文本伪 PDF 失败占位、6 个真实运行问题，覆盖中英文、CJK bigram、randomized/randomised 显式扩展、完全重复、v1/v2 声明版本、注入探针、零命中和 PDF partial。
+只报告本地**合成示例/非官方案例**的实际验收，不声称官方分或基础 Agent 对照增益。示例含 7 份可抽取文本记录、6 个真实运行问题，覆盖中英文、CJK bigram、randomized/randomised 显式扩展、完全重复、v1/v2 声明版本、注入探针和零命中；bundle 不含 PDF，PDF 失败分支由测试在临时目录动态创建。
 
-当次 build 实际运行 6 题，其中 `q-zero` 零可见命中并保留 tried_forms/broadening；颜色、分配方法、中文颜色与显式开启的旧版人数问题均返回相应合成文档。定稿由 Agent 根据实际 snippet 写 4 个 supported、2 个 unanswered；扫描问题虽有普通 `annotation` 单词误命中，仍诚实未答。scan.pdf 默认跳过，最终 overall 为 partial。测试另检查 HTML 无外部资源与转义、伪造证据引用非零、显式 PDF 失败、动态合同、源哈希不变和重复运行稳定；生成的页面还经本机 Chrome 真实渲染并目检，查询控件、屏蔽提示、来源哈希和 snippet 均正常显示。上述数字仅是本地合成运行结果，不是官方案例效果。
+当次 build 实际运行 6 题，其中 `q-zero` 零可见命中并保留 tried_forms/broadening；颜色、分配方法、中文颜色与显式开启的旧版人数问题均返回相应合成文档。定稿由 Agent 根据实际 snippet 写 4 个 supported、2 个 unanswered；扫描问题虽有普通 `annotation` 单词误命中，仍诚实未答。两个未答问题使最终 overall 保持 partial。测试另检查 HTML 无外部资源与转义、伪造证据引用非零、显式 PDF 失败、动态合同、源哈希不变和重复运行稳定；生成的页面还经本机 Chrome 真实渲染并目检，查询控件、屏蔽提示、来源哈希和 snippet 均正常显示。上述数字仅是本地合成运行结果，不是官方案例效果。

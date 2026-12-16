@@ -203,9 +203,17 @@ def main() -> int:
         run(["python3", str(script), "finalize", "--case-file", str(examples / "case.json"), "--answers", str(examples / "agent_answers.json"), "--output-dir", str(tampered)], expected=2)
         passed("finalize rejects index hash tampering")
 
+        # Keep the submitted bundle free of PDF-named artifacts. Create the
+        # invalid PDF only in this disposable copy to exercise honest failure.
+        pdf_examples = temp / "pdf-examples"
+        shutil.copytree(examples, pdf_examples)
+        (pdf_examples / "materials" / "scan.pdf").write_text(
+            "Synthetic invalid PDF placeholder; no extracted handwriting is claimed.\n",
+            encoding="utf-8",
+        )
         pdf_run = temp / "pdf-failure-run"
         pdf_work = temp / "pdf-failure-work"
-        run(["python3", str(script), "build", "--input-dir", str(examples), "--materials-dir", str(examples / "materials"), "--case-file", str(examples / "case.json"), "--output-dir", str(pdf_run), "--work-dir", str(pdf_work), "--pdf-mode", "pdftotext", "--pdftotext", "/definitely/missing/pdftotext"])
+        run(["python3", str(script), "build", "--input-dir", str(pdf_examples), "--materials-dir", str(pdf_examples / "materials"), "--case-file", str(pdf_examples / "case.json"), "--output-dir", str(pdf_run), "--work-dir", str(pdf_work), "--pdf-mode", "pdftotext", "--pdftotext", "/definitely/missing/pdftotext"])
         pdf_report = load(pdf_run / "search_report.json")
         assert any(row["path"] == "scan.pdf" and row["reason"] == "extraction_failed" for row in pdf_report["failures"])
         assert pdf_report["partial"] is True

@@ -1,6 +1,6 @@
 # 合成示例（非官方案例）
 
-本目录只验证离线检索工程，不含官方题目答案或真实科研结论。`scan.pdf` 是为了保持提交包纯文本而放置的**无效 PDF 文本占位**，默认被跳过；显式 `pdftotext` 验收应记录失败，不能声称已提取扫描手写内容。
+本目录只验证离线检索工程，不含官方题目答案、真实科研结论或任何 PDF 文件。PDF 失败分支由 `tests/run_tests.py` 在临时目录复制合成输入后动态创建无效 `scan.pdf`；显式 `pdftotext` 验收应记录失败，不能声称已提取扫描手写内容。
 
 ```bash
 OUT_DIR=/path/to/output WORK_DIR=/path/to/work bash examples/run_example.sh
