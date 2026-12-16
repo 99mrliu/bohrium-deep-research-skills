@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:synthesis-renderer:semantic-record:1.0.0",
+  "title": "synthesis-renderer agent semantic record",
+  "description": "Agent reads the actual PDFs/tickets and fills this record. The renderer validates and presents it; it never extracts sources or pools values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "generated_by",
+    "quantitative_synthesis",
+    "documents",
+    "comparability",
+    "relations",
+    "uncertainty",
+    "review_queue",
+    "change_records"
+  ],
+  "properties": {
+    "case_id": { "type": "string", "minLength": 1 },
+    "generated_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent", "semantic_record_version", "source_access"],
+      "properties": {
+        "agent": { "type": "string", "minLength": 1 },
+        "semantic_record_version": { "const": "1.0.0" },
+        "source_access": {
+          "type": "string",
+          "enum": ["actual_files_read", "partial_file_access", "not_read"]
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "quantitative_synthesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason"],
+      "properties": {
+        "status": { "const": "not_performed" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/document" }
+    },
+    "comparability": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/comparability" }
+    },
+    "relations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relation" }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "review_queue": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/reviewItem" }
+    },
+    "change_records": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/change" }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_document_id", "paragraph_id", "quote", "locator"],
+      "properties": {
+        "source_document_id": { "type": "string", "minLength": 1 },
+        "paragraph_id": { "type": "string", "minLength": 1 },
+        "quote": { "type": "string", "minLength": 1 },
+        "locator": { "type": "string", "minLength": 1 }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "value", "source_document_id", "paragraph_id", "quote", "locator"],
+      "properties": {
+        "status": { "enum": ["reported", "not_reported", "unclear"] },
+        "value": { "type": ["string", "null"] },
+        "source_document_id": { "type": "string", "minLength": 1 },
+        "paragraph_id": { "type": "string", "minLength": 1 },
+        "quote": { "type": "string", "minLength": 1 },
+        "locator": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "reported" } } },
+          "then": { "properties": { "value": { "type": "string", "minLength": 1 } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "not_reported" } } },
+          "then": { "properties": { "value": { "const": null } } }
+        }
+      ]
+    },
+    "fieldCells": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/cell" }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document_id", "title", "fields"],
+      "properties": {
+        "document_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "research_object",
+            "data_source",
+            "method",
+            "conditions",
+            "metrics",
+            "conclusions",
+            "limitations"
+          ],
+          "properties": {
+            "research_object": { "$ref": "#/$defs/fieldCells" },
+            "data_source": { "$ref": "#/$defs/fieldCells" },
+            "method": { "$ref": "#/$defs/fieldCells" },
+            "conditions": { "$ref": "#/$defs/fieldCells" },
+            "metrics": { "$ref": "#/$defs/fieldCells" },
+            "conclusions": { "$ref": "#/$defs/fieldCells" },
+            "limitations": { "$ref": "#/$defs/fieldCells" }
+          }
+        }
+      }
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "rationale", "evidence"],
+      "properties": {
+        "status": { "enum": ["comparable", "not_comparable", "unclear"] },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/citation" }
+        }
+      }
+    },
+    "comparability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["comparison_id", "document_ids", "dimensions", "overall", "explanation"],
+      "properties": {
+        "comparison_id": { "type": "string", "minLength": 1 },
+        "document_ids": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["task", "metric", "units", "material", "pollutant", "budget"],
+          "properties": {
+            "task": { "$ref": "#/$defs/dimension" },
+            "metric": { "$ref": "#/$defs/dimension" },
+            "units": { "$ref": "#/$defs/dimension" },
+            "material": { "$ref": "#/$defs/dimension" },
+            "pollutant": { "$ref": "#/$defs/dimension" },
+            "budget": { "$ref": "#/$defs/dimension" }
+          }
+        },
+        "overall": {
+          "enum": ["comparable", "partially_comparable", "noncomparable", "insufficient_evidence"]
+        },
+        "explanation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "conditionDifference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "explanation", "evidence"],
+      "properties": {
+        "dimension": {
+          "enum": ["task", "metric", "units", "material", "pollutant", "budget", "other"]
+        },
+        "explanation": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/citation" }
+        }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation_id",
+        "document_ids",
+        "topic",
+        "relationship",
+        "rationale",
+        "evidence",
+        "condition_differences"
+      ],
+      "properties": {
+        "relation_id": { "type": "string", "minLength": 1 },
+        "document_ids": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "topic": { "type": "string", "minLength": 1 },
+        "relationship": {
+          "enum": ["consistent", "partially_consistent", "conflict", "noncomparable", "insufficient_evidence"]
+        },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/citation" }
+        },
+        "condition_differences": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/conditionDifference" }
+        }
+      }
+    },
+    "reviewItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "category", "severity", "status", "message", "related_ids"],
+      "properties": {
+        "item_id": { "type": "string", "minLength": 1 },
+        "category": {
+          "enum": ["missing_evidence", "unclear", "conflict", "noncomparable", "validation", "other"]
+        },
+        "severity": { "enum": ["info", "warning", "critical"] },
+        "status": { "enum": ["open", "resolved", "accepted"] },
+        "message": { "type": "string", "minLength": 1 },
+        "related_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "detail"],
+      "properties": {
+        "action": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string", "minLength": 1 },
+        "renderer": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    }
+  }
+}

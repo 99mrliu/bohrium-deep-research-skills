@@ -1,0 +1,463 @@
+{
+  "case_id": "synthetic-renderer-demo-001",
+  "status": "success",
+  "sources": [
+    {
+      "document_id": "DOC-A",
+      "title": "SYNTHETIC A — B700 biochar for methylene blue adsorption",
+      "path": "papers/paper-a.md"
+    },
+    {
+      "document_id": "DOC-B",
+      "title": "SYNTHETIC B — Concentration response of B700 biochar",
+      "path": "papers/paper-b.md"
+    },
+    {
+      "document_id": "DOC-C",
+      "title": "SYNTHETIC C — B700 biochar for rhodamine B adsorption",
+      "path": "papers/paper-c.md"
+    }
+  ],
+  "uncertainty": [
+    "DOC-A 与 DOC-B 的 pH、搅拌和原料批次同时不同；条件差异只是冲突复核线索，不是已证明的因果解释。",
+    "DOC-C 仅有一条件观察，不能与 DOC-B 的初始浓度趋势对齐。",
+    "DOC-C.limitations: not_reported；Paper C，Limitations，p05-para01；该短note唯一局限性段，未声明具体限制"
+  ],
+  "change_records": [
+    {
+      "action": "read_actual_sources",
+      "detail": "逐篇读取三篇 SYNTHETIC Markdown，采用标题中的 paragraph_id 并复制原文短引文。"
+    },
+    {
+      "action": "semantic_alignment",
+      "detail": "保留 DOC-A/DOC-B 趋势冲突与 DOC-C 不同污染物边界；未计算跨论文汇总值。"
+    },
+    {
+      "action": "render",
+      "renderer": "synthesis-renderer",
+      "version": "1.0.0",
+      "detail": "仅渲染 Agent 语义记录；未进行自动池化或定量合并。"
+    }
+  ],
+  "html": "comparison.html",
+  "matrix": "comparison-matrix.md",
+  "review": "review-queue.md",
+  "evidence": "evidence-index.json",
+  "comparability": [
+    {
+      "comparison_id": "COMP-A-B",
+      "document_ids": [
+        "DOC-A",
+        "DOC-B"
+      ],
+      "dimensions": {
+        "task": {
+          "status": "comparable",
+          "rationale": "两者均为 B700 对 methylene blue 的批次吸附及 50→100 mg/L 浓度响应。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p01-para01",
+              "quote": "This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.",
+              "locator": "Paper A，Abstract"
+            },
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p01-para01",
+              "quote": "This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.",
+              "locator": "Paper B，Abstract"
+            }
+          ]
+        },
+        "metric": {
+          "status": "comparable",
+          "rationale": "均使用 100 × (C0 − Ct) / C0 的去除效率。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.",
+              "locator": "Paper A，Metric"
+            },
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.",
+              "locator": "Paper B，Metric"
+            }
+          ]
+        },
+        "units": {
+          "status": "comparable",
+          "rationale": "去除效率均以 percent 报告；未做额外换算。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.",
+              "locator": "Paper A，Metric"
+            },
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.",
+              "locator": "Paper B，Metric"
+            }
+          ]
+        },
+        "material": {
+          "status": "comparable",
+          "rationale": "均为 700 °C 松木生物炭 B700，但批次不同；材料名义可比不等于批次完全相同。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p02-para01",
+              "quote": "B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.",
+              "locator": "Paper A，Materials and data"
+            },
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p02-para01",
+              "quote": "The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.",
+              "locator": "Paper B，Materials and data"
+            }
+          ]
+        },
+        "pollutant": {
+          "status": "comparable",
+          "rationale": "两篇目标污染物均为 methylene blue。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p01-para01",
+              "quote": "This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.",
+              "locator": "Paper A，Abstract"
+            },
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p01-para01",
+              "quote": "This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.",
+              "locator": "Paper B，Abstract"
+            }
+          ]
+        },
+        "budget": {
+          "status": "comparable",
+          "rationale": "剂量 1 g/L 与接触 120 min 相同；pH/搅拌差异另在条件解释中保留。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p03-para01",
+              "quote": "The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.",
+              "locator": "Paper A，Conditions"
+            },
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p03-para01",
+              "quote": "The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.",
+              "locator": "Paper B，Conditions"
+            }
+          ]
+        }
+      },
+      "overall": "partially_comparable",
+      "explanation": "任务、指标、单位、名义材料、污染物和剂量/时长可比，但 pH 与搅拌不同且未独立变化，故浓度趋势可对照而不能合并为单一数值。"
+    },
+    {
+      "comparison_id": "COMP-A-C",
+      "document_ids": [
+        "DOC-A",
+        "DOC-C"
+      ],
+      "dimensions": {
+        "task": {
+          "status": "comparable",
+          "rationale": "均为 B700 的批次吸附去除任务。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p01-para01",
+              "quote": "This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.",
+              "locator": "Paper A，Abstract"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p01-para01",
+              "quote": "This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.",
+              "locator": "Paper C，Abstract"
+            }
+          ]
+        },
+        "metric": {
+          "status": "comparable",
+          "rationale": "两者定义相同的去除效率公式。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.",
+              "locator": "Paper A，Metric"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.",
+              "locator": "Paper C，Metric"
+            }
+          ]
+        },
+        "units": {
+          "status": "comparable",
+          "rationale": "单位均为 percent。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.",
+              "locator": "Paper A，Metric"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.",
+              "locator": "Paper C，Metric"
+            }
+          ]
+        },
+        "material": {
+          "status": "comparable",
+          "rationale": "均为 700 °C B700 松木生物炭，但具体批次标识不同。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p02-para01",
+              "quote": "B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.",
+              "locator": "Paper A，Materials and data"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p02-para01",
+              "quote": "The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.",
+              "locator": "Paper C，Materials and data"
+            }
+          ]
+        },
+        "pollutant": {
+          "status": "not_comparable",
+          "rationale": "methylene blue 与 rhodamine B 是不同目标污染物，去除率不可直接比较或池化。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p01-para01",
+              "quote": "This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.",
+              "locator": "Paper A，Abstract"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p01-para01",
+              "quote": "This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.",
+              "locator": "Paper C，Abstract"
+            }
+          ]
+        },
+        "budget": {
+          "status": "comparable",
+          "rationale": "名义剂量 1 g/L、接触 120 min 相同，但不能抵消污染物差异。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p03-para01",
+              "quote": "The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.",
+              "locator": "Paper A，Conditions"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p03-para01",
+              "quote": "The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.",
+              "locator": "Paper C，Conditions"
+            }
+          ]
+        }
+      },
+      "overall": "noncomparable",
+      "explanation": "虽然公式、单位、材料和预算名义一致，目标污染物不同且 DOC-C 明确未做跨污染物比较，因此整体定量不可比。"
+    },
+    {
+      "comparison_id": "COMP-B-C",
+      "document_ids": [
+        "DOC-B",
+        "DOC-C"
+      ],
+      "dimensions": {
+        "task": {
+          "status": "comparable",
+          "rationale": "均为 B700 批次吸附去除，但 DOC-B 侧重浓度响应。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p01-para01",
+              "quote": "This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.",
+              "locator": "Paper B，Abstract"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p01-para01",
+              "quote": "This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.",
+              "locator": "Paper C，Abstract"
+            }
+          ]
+        },
+        "metric": {
+          "status": "comparable",
+          "rationale": "两者均为同一去除效率公式。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.",
+              "locator": "Paper B，Metric"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.",
+              "locator": "Paper C，Metric"
+            }
+          ]
+        },
+        "units": {
+          "status": "comparable",
+          "rationale": "单位均为 percent。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.",
+              "locator": "Paper B，Metric"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p03-para02",
+              "quote": "Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.",
+              "locator": "Paper C，Metric"
+            }
+          ]
+        },
+        "material": {
+          "status": "comparable",
+          "rationale": "均为 700 °C B700 松木生物炭，批次不同仍予保留。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p02-para01",
+              "quote": "The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.",
+              "locator": "Paper B，Materials and data"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p02-para01",
+              "quote": "The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.",
+              "locator": "Paper C，Materials and data"
+            }
+          ]
+        },
+        "pollutant": {
+          "status": "not_comparable",
+          "rationale": "methylene blue 与 rhodamine B 不同，不能跨污染物排序。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p01-para01",
+              "quote": "This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.",
+              "locator": "Paper B，Abstract"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p01-para01",
+              "quote": "This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.",
+              "locator": "Paper C，Abstract"
+            }
+          ]
+        },
+        "budget": {
+          "status": "comparable",
+          "rationale": "剂量与接触时长相称；pH 和搅拌不同，且污染物不同仍主导总体不可比。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p03-para01",
+              "quote": "The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.",
+              "locator": "Paper B，Conditions"
+            },
+            {
+              "source_document_id": "DOC-C",
+              "paragraph_id": "p03-para01",
+              "quote": "The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.",
+              "locator": "Paper C，Conditions"
+            }
+          ]
+        }
+      },
+      "overall": "noncomparable",
+      "explanation": "目标污染物不同，同时 pH/搅拌条件不同；不存在 DOC-C 的浓度趋势，因此不作跨污染物或趋势定量综合。"
+    }
+  ],
+  "conflicts": [
+    {
+      "relation_id": "REL-A-B-TREND",
+      "document_ids": [
+        "DOC-A",
+        "DOC-B"
+      ],
+      "topic": "初始 methylene blue 浓度 50→100 mg/L 时去除效率的方向",
+      "relationship": "conflict",
+      "rationale": "DOC-A 报告下降而 DOC-B 报告上升。两篇 pH 和搅拌同时不同，且 DOC-B 明确无法独立归因，故保留冲突而不判定哪篇错误。",
+      "evidence": [
+        {
+          "source_document_id": "DOC-A",
+          "paragraph_id": "p04-para01",
+          "quote": "In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm.",
+          "locator": "Paper A，Conclusion"
+        },
+        {
+          "source_document_id": "DOC-B",
+          "paragraph_id": "p04-para01",
+          "quote": "Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.",
+          "locator": "Paper B，Conclusion"
+        }
+      ],
+      "condition_differences": [
+        {
+          "dimension": "other",
+          "explanation": "pH 7 对 pH 10、150 rpm 对 400 rpm 是已报告的伴随条件差异；材料没有证明它们造成方向冲突，只支持将其列为复核解释边界。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-A",
+              "paragraph_id": "p03-para01",
+              "quote": "The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.",
+              "locator": "Paper A，Conditions"
+            },
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p03-para01",
+              "quote": "The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.",
+              "locator": "Paper B，Conditions"
+            }
+          ]
+        },
+        {
+          "dimension": "other",
+          "explanation": "DOC-B 的作者明确指出 pH 与搅拌未独立变化，因此不能把趋势归因于其中任一单因素。",
+          "evidence": [
+            {
+              "source_document_id": "DOC-B",
+              "paragraph_id": "p05-para01",
+              "quote": "The authors note that pH and agitation were not varied independently, preventing attribution of the concentration response to either condition alone.",
+              "locator": "Paper B，Limitations"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

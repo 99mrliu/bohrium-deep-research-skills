@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>synthetic-renderer-demo-001 · 多文档证据比较</title>
+<style>
+:root{--ink:#15263b;--muted:#5c6b7d;--paper:#f5f7fa;--card:#fff;--line:#dbe3ec;--navy:#102a43;--blue:#176b87;--teal:#0d7c72;--amber:#9a5b00;--red:#a53434;--shadow:0 10px 30px rgba(16,42,67,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue);text-underline-offset:3px}a:hover{color:var(--navy)}[hidden]{display:none!important}.skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px;z-index:9}.skip:focus{left:10px}.hero{background:linear-gradient(130deg,#102a43,#174f63);color:#fff;padding:48px max(24px,calc((100vw - 1440px)/2)) 38px}.hero-inner{max-width:1440px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:#9ed8df}.hero h1{font-size:clamp(27px,4vw,43px);line-height:1.2;margin:9px 0 13px;max-width:960px}.hero p{max-width:900px;color:#e2edf3;margin:0}.case{margin-top:20px;font:13px ui-monospace,SFMono-Regular,Consolas,monospace;color:#c8e6eb;overflow-wrap:anywhere;word-break:break-word}.wrap{max-width:1440px;margin:auto;padding:0 24px 60px}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:-1px;padding:22px 0}.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}.metric strong{display:block;font-size:25px;line-height:1.2}.metric span{font-size:12px;color:var(--muted)}nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 20px}nav.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;text-decoration:none;font-size:13px}.notice{border-left:4px solid var(--blue);background:#eaf4f7;border-radius:0 10px 10px 0;padding:13px 17px;margin:14px 0 24px}.notice.error{border-color:var(--red);background:#fff0f0}.toolbar{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.96);backdrop-filter:blur(8px);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:24px}.filters{display:none;gap:10px;align-items:center;flex-wrap:wrap}.js .filters{display:flex}.search{flex:1 1 280px;position:relative}.search input{width:100%;border:1px solid #b9c8d5;border-radius:9px;background:#fff;color:var(--ink);padding:10px 13px;font:inherit}.filter-buttons{display:flex;gap:6px}.filter-buttons button{cursor:pointer;border:1px solid #b9c8d5;border-radius:8px;background:#fff;color:var(--ink);padding:9px 13px;font:inherit}.filter-buttons button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}.result-count{font-size:13px;color:var(--muted);min-width:110px}section{margin:36px 0}h2{font-size:23px;line-height:1.3;margin:0 0 7px}h3{line-height:1.4}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}.section-head p{margin:0;color:var(--muted)}.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow)}table{border-collapse:separate;border-spacing:0;width:100%;min-width:800px}th,td{text-align:left;vertical-align:top;padding:14px;border-bottom:1px solid var(--line);min-width:240px}th{background:#edf2f6;font-size:13px;color:var(--navy)}th:first-child{position:sticky;left:0;z-index:2;min-width:140px;width:140px;background:#e7eef3}td:first-child{font-weight:700;background:#f5f8fa;position:sticky;left:0;z-index:1;min-width:140px;width:140px}tr:last-child td,tr:last-child th{border-bottom:0}details>summary{cursor:pointer}details>summary:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e99b32;outline-offset:3px}.cell-detail>summary{display:flex;gap:7px;align-items:flex-start;list-style-position:outside}.cell-detail>summary::marker{color:var(--blue)}.cell-detail[open]>summary{margin-bottom:10px}.status{flex:0 0 auto;display:inline-block;border-radius:5px;padding:1px 6px;font-size:11px;font-weight:700;background:#e7eef3;color:var(--navy)}.status-reported,.status-comparable,.status-consistent{background:#e0f2ed;color:#096158}.status-not_reported,.status-unclear,.status-insufficient_evidence{background:#fff0d8;color:#855000}.status-conflict,.status-noncomparable,.status-not_comparable{background:#fde7e7;color:#922f2f}.status-partially_consistent,.status-partially_comparable{background:#e7edfa;color:#35518d}.cell-evidence,.evidence-body{background:#f7f9fb;border-radius:8px;padding:11px;margin-top:8px;font-size:13px}blockquote{border-left:3px solid #91aabd;margin:7px 0;padding:4px 0 4px 12px;color:#34495e;white-space:pre-wrap;overflow-wrap:anywhere}.locator,.path{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.evidence-link{display:inline-block;font-size:12px;margin:3px 4px 0 0}.review-flag{font-size:11px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);overflow-wrap:anywhere}.card h3{margin:4px 0 10px}.card-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.pair{font-size:12px;color:var(--muted)}.dimension-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.dimension{border:1px solid var(--line);border-radius:8px;padding:9px}.dimension strong{display:block;font-size:12px}.dimension p{margin:5px 0;font-size:12px;color:var(--muted)}.condition{background:#fff8e9;border-radius:8px;padding:10px;margin:8px 0}.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.source-card h3{margin:0}.tag{display:inline-block;background:#edf2f6;border-radius:5px;padding:2px 7px;margin:0 4px 4px 0;font-size:11px}.queue{list-style:none;padding:0;margin:0;display:grid;gap:10px}.queue li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:9px;padding:13px 16px}.queue li.critical{border-left-color:var(--red)}.queue p{margin:5px 0}.evidence-list{display:grid;gap:9px}.evidence-list .evidence-detail{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 15px}.evidence-detail>summary{font-weight:600}.evidence-body dl{margin:8px 0}.evidence-body dl div{display:grid;grid-template-columns:75px 1fr;gap:8px}.evidence-body dt{font-weight:700}.evidence-body dd{margin:0;overflow-wrap:anywhere}.empty{padding:18px;background:#fff;border:1px dashed #b9c8d5;border-radius:9px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:42px;padding-top:20px;color:var(--muted);font-size:12px}.noscript{margin:8px 0;color:var(--muted)}
+@media(max-width:1000px){.metrics{grid-template-columns:repeat(3,1fr)}.source-grid{grid-template-columns:1fr 1fr}}@media(max-width:720px){.hero{padding:32px 20px}.wrap{padding:0 14px 40px}.metrics{grid-template-columns:repeat(2,1fr);gap:8px}.metric:last-child{grid-column:1/-1}.grid,.source-grid,.dimension-list{grid-template-columns:1fr}.section-head{display:block}.toolbar{position:static}.result-count{width:100%}th,td{min-width:210px;padding:11px}.card{padding:14px}}
+@media print{body{background:#fff;font-size:11px}.hero{background:#fff;color:#000;padding:10px 0}.hero p,.case,.eyebrow{color:#333}.toolbar,nav.toc,.skip{display:none!important}.wrap{max-width:none;padding:0}.card,.metric,.table-scroll{box-shadow:none;break-inside:avoid}.metrics{grid-template-columns:repeat(5,1fr)}details>.cell-evidence,details>.evidence-body{display:block}section{break-inside:auto}.table-scroll{overflow:visible}table{min-width:0;font-size:9px}th,td{min-width:0;padding:6px}th:first-child,td:first-child{position:static}a{color:#000}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<a class="skip" href="#main">跳到主内容</a>
+<header class="hero"><div class="hero-inner"><div class="eyebrow">Offline evidence workspace</div><h1>多文档比较 · 证据复核台</h1>
+<p>将 Agent 已阅读并填写的语义记录转换为可搜索、可筛选、可逐格展开的证据视图。本页不执行来源抽取、数值归一、自动池化或新定量结论。</p><div class="case">CASE / synthetic-renderer-demo-001 · RENDERER / 1.0.0</div></div></header>
+<main class="wrap" id="main"><div class="metrics" aria-label="结果概览">
+<div class="metric"><strong>3</strong><span>声明来源</span></div><div class="metric"><strong>72</strong><span>证据记录</span></div>
+<div class="metric"><strong>3</strong><span>论文对六维比较</span></div><div class="metric"><strong>1</strong><span>结论冲突</span></div>
+<div class="metric"><strong>3</strong><span>待复核项</span></div></div>
+<div class="notice"><strong>运行状态：成功</strong><br>success 表示语义记录结构与引用校验通过，不代表科学结论已获独立证实。未报告、不可比和证据不足均保留，不转成 0 或事实。</div>
+<nav class="toc" aria-label="页内导航"><a href="#matrix">共同字段矩阵</a><a href="#comparability">六维可比性</a><a href="#relations">结论关系</a><a href="#sources">来源清单</a><a href="#review">复核队列</a><a href="#evidence">证据索引</a></nav>
+<div class="toolbar"><div class="filters" aria-label="搜索与筛选"><label class="search"><span class="skip">搜索全部内容</span><input id="search" type="search" placeholder="搜索论文、字段、引文、段落或结论…" autocomplete="off"></label>
+<div class="filter-buttons" role="group" aria-label="内容筛选"><button type="button" data-filter="all" aria-pressed="true">全量</button><button type="button" data-filter="conflict" aria-pressed="false">冲突</button><button type="button" data-filter="review" aria-pressed="false">待复核</button></div><span class="result-count" id="result-count" role="status" aria-live="polite"></span></div><noscript><p class="noscript">当前未启用 JavaScript：全部内容仍可阅读，证据可通过原生“展开”控件查看；搜索与筛选不是阅读前提。</p></noscript></div>
+<section id="matrix" aria-labelledby="matrix-title"><div class="section-head"><div><h2 id="matrix-title">共同字段矩阵</h2><p>七字段逐格保留状态与来源；点击单元格展开原文。</p></div></div><div class="table-scroll"><table><thead><tr><th scope="col">共同字段</th>
+<th scope="col">SYNTHETIC A — B700 biochar for methylene blue adsorption<br><span class="mono">DOC-A</span></th>
+<th scope="col">SYNTHETIC B — Concentration response of B700 biochar<br><span class="mono">DOC-B</span></th>
+<th scope="col">SYNTHETIC C — B700 biochar for rhodamine B adsorption<br><span class="mono">DOC-C</span></th>
+</tr></thead><tbody>
+<tr class="filterable" data-kind="matrix" data-review="false" data-search="研究对象 B700 生物炭对水溶液中 methylene blue 的批次吸附去除。 This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments. B700 生物炭对 methylene blue 的批次吸附及初始浓度响应。 This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response. B700 生物炭对水中 rhodamine B 的批次吸附去除。 This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments."><td>研究对象</td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>B700 生物炭对水溶液中 methylene blue 的批次吸附去除。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-A · p01-para01<br>Paper A，Abstract，p01-para01</p>
+<a class="evidence-link" href="#E0001">E0001</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>B700 生物炭对 methylene blue 的批次吸附及初始浓度响应。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote><p class="locator mono">DOC-B · p01-para01<br>Paper B，Abstract，p01-para01</p>
+<a class="evidence-link" href="#E0008">E0008</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>B700 生物炭对水中 rhodamine B 的批次吸附去除。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-C · p01-para01<br>Paper C，Abstract，p01-para01</p>
+<a class="evidence-link" href="#E0015">E0015</a></div></details></td>
+</tr>
+<tr class="filterable" data-kind="matrix" data-review="false" data-search="数据来源 同一合成松木锯末批次，700 °C 热解；作者三次重复测量。 B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors. 另一合成松木锯末批次，700 °C 制备；作者三次重复批次测量。 The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors. 合成松木锯末批次 C，700 °C 热解；作者三次重复测量。 The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors."><td>数据来源</td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>同一合成松木锯末批次，700 °C 热解；作者三次重复测量。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.</blockquote><p class="locator mono">DOC-A · p02-para01<br>Paper A，Materials and data，p02-para01</p>
+<a class="evidence-link" href="#E0002">E0002</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>另一合成松木锯末批次，700 °C 制备；作者三次重复批次测量。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.</blockquote><p class="locator mono">DOC-B · p02-para01<br>Paper B，Materials and data，p02-para01</p>
+<a class="evidence-link" href="#E0009">E0009</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>合成松木锯末批次 C，700 °C 热解；作者三次重复测量。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.</blockquote><p class="locator mono">DOC-C · p02-para01<br>Paper C，Materials and data，p02-para01</p>
+<a class="evidence-link" href="#E0016">E0016</a></div></details></td>
+</tr>
+<tr class="filterable" data-kind="matrix" data-review="false" data-search="方法 批次吸附实验，比较 50 与 100 mg/L 初始浓度系列。 In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm. 批次水溶液吸附，50 与 100 mg/L 初始浓度系列。 The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm. rhodamine B 批次吸附实验；未与 methylene blue 做直接比较。 The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue."><td>方法</td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>批次吸附实验，比较 50 与 100 mg/L 初始浓度系列。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm.</blockquote><p class="locator mono">DOC-A · p04-para01<br>Paper A，Conclusion，p04-para01；方法范围由 Abstract 批次实验共同限定</p>
+<a class="evidence-link" href="#E0003">E0003</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>批次水溶液吸附，50 与 100 mg/L 初始浓度系列。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.</blockquote><p class="locator mono">DOC-B · p03-para01<br>Paper B，Conditions，p03-para01；方法范围由 Abstract 批次实验共同限定</p>
+<a class="evidence-link" href="#E0010">E0010</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>rhodamine B 批次吸附实验；未与 methylene blue 做直接比较。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.</blockquote><p class="locator mono">DOC-C · p04-para01<br>Paper C，Conclusion，p04-para01；Abstract 限定批次实验</p>
+<a class="evidence-link" href="#E0017">E0017</a></div></details></td>
+</tr>
+<tr class="filterable" data-kind="matrix" data-review="false" data-search="实验条件 50 mg/L；1 g/L；120 min；pH 7；150 rpm。 The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm. 50/100 mg/L；1 g/L；120 min；pH 10；400 rpm。 The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm. 50 mg/L rhodamine B；1 g/L；120 min；pH 7；150 rpm。 The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm."><td>实验条件</td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>50 mg/L；1 g/L；120 min；pH 7；150 rpm。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote><p class="locator mono">DOC-A · p03-para01<br>Paper A，Conditions，p03-para01</p>
+<a class="evidence-link" href="#E0004">E0004</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>50/100 mg/L；1 g/L；120 min；pH 10；400 rpm。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.</blockquote><p class="locator mono">DOC-B · p03-para01<br>Paper B，Conditions，p03-para01</p>
+<a class="evidence-link" href="#E0011">E0011</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>50 mg/L rhodamine B；1 g/L；120 min；pH 7；150 rpm。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote><p class="locator mono">DOC-C · p03-para01<br>Paper C，Conditions，p03-para01</p>
+<a class="evidence-link" href="#E0018">E0018</a></div></details></td>
+</tr>
+<tr class="filterable" data-kind="matrix" data-review="false" data-search="评价指标 Removal efficiency = 100 × (C0 − Ct) / C0，单位 %；50 mg/L 基线为 92%。 Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L. Removal efficiency = 100 × (C0 − Ct) / C0，单位 %；50/100 mg/L 分别为 70%/76%。 Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L. Removal efficiency = 100 × (C0 − Ct) / C0，单位 %；rhodamine B 为 84%。 Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%."><td>评价指标</td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>Removal efficiency = 100 × (C0 − Ct) / C0，单位 %；50 mg/L 基线为 92%。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote><p class="locator mono">DOC-A · p03-para02<br>Paper A，Metric，p03-para02</p>
+<a class="evidence-link" href="#E0005">E0005</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>Removal efficiency = 100 × (C0 − Ct) / C0，单位 %；50/100 mg/L 分别为 70%/76%。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote><p class="locator mono">DOC-B · p03-para02<br>Paper B，Metric，p03-para02</p>
+<a class="evidence-link" href="#E0012">E0012</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>Removal efficiency = 100 × (C0 − Ct) / C0，单位 %；rhodamine B 为 84%。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.</blockquote><p class="locator mono">DOC-C · p03-para02<br>Paper C，Metric，p03-para02</p>
+<a class="evidence-link" href="#E0019">E0019</a></div></details></td>
+</tr>
+<tr class="filterable" data-kind="matrix" data-review="false" data-search="主要结论 在 pH 7、150 rpm 下，初始浓度 50→100 mg/L 时去除率 92%→81%，方向为下降。 In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm. 在 pH 10、400 rpm 下，初始浓度 50→100 mg/L 时去除率 70%→76%，方向为上升。 Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%. B700 在所述批次条件下去除 rhodamine B；原文未与 methylene blue 比较。 The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue."><td>主要结论</td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>在 pH 7、150 rpm 下，初始浓度 50→100 mg/L 时去除率 92%→81%，方向为下降。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm.</blockquote><p class="locator mono">DOC-A · p04-para01<br>Paper A，Conclusion，p04-para01</p>
+<a class="evidence-link" href="#E0006">E0006</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>在 pH 10、400 rpm 下，初始浓度 50→100 mg/L 时去除率 70%→76%，方向为上升。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.</blockquote><p class="locator mono">DOC-B · p04-para01<br>Paper B，Conclusion，p04-para01</p>
+<a class="evidence-link" href="#E0013">E0013</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>B700 在所述批次条件下去除 rhodamine B；原文未与 methylene blue 比较。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.</blockquote><p class="locator mono">DOC-C · p04-para01<br>Paper C，Conclusion，p04-para01</p>
+<a class="evidence-link" href="#E0020">E0020</a></div></details></td>
+</tr>
+<tr class="filterable" data-kind="matrix" data-review="true" data-search="局限性 仅一个生物炭批次和一个初始 pH，外推受限。 The authors state that only one biochar batch and one initial solution pH were examined, so generalization to other materials and waters is limited. pH 与搅拌未独立变化，不能把浓度响应单独归因于任一条件。 The authors note that pH and agitation were not varied independently, preventing attribution of the concentration response to either condition alone.  Limitations: no limitations are stated in this note."><td>局限性</td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>仅一个生物炭批次和一个初始 pH，外推受限。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>The authors state that only one biochar batch and one initial solution pH were examined, so generalization to other materials and waters is limited.</blockquote><p class="locator mono">DOC-A · p05-para01<br>Paper A，Limitations，p05-para01</p>
+<a class="evidence-link" href="#E0007">E0007</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-reported">已报告</span><span>pH 与搅拌未独立变化，不能把浓度响应单独归因于任一条件。</span></summary>
+<div class="cell-evidence"><p class="review-flag">Agent 已填写；请抽查原文</p>
+<blockquote>The authors note that pH and agitation were not varied independently, preventing attribution of the concentration response to either condition alone.</blockquote><p class="locator mono">DOC-B · p05-para01<br>Paper B，Limitations，p05-para01</p>
+<a class="evidence-link" href="#E0014">E0014</a></div></details></td>
+<td><details class="cell-detail">
+<summary><span class="status status-not_reported">未报告</span><span>未报告</span></summary>
+<div class="cell-evidence"><p class="review-flag">需复核缺失/含糊状态</p>
+<blockquote>Limitations: no limitations are stated in this note.</blockquote><p class="locator mono">DOC-C · p05-para01<br>Paper C，Limitations，p05-para01；该短note唯一局限性段，未声明具体限制</p>
+<a class="evidence-link" href="#E0021">E0021</a></div></details></td>
+</tr>
+</tbody></table></div></section>
+<section id="comparability" aria-labelledby="comp-title"><div class="section-head"><div><h2 id="comp-title">六维可比性</h2><p>逐论文对检查 task / metric / units / material / pollutant / budget。</p></div></div><div class="grid">
+<article class="card filterable" data-kind="comparability" data-review="false" data-search="{&quot;comparison_id&quot;: &quot;COMP-A-B&quot;, &quot;document_ids&quot;: [&quot;DOC-A&quot;, &quot;DOC-B&quot;], &quot;dimensions&quot;: {&quot;task&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;两者均为 B700 对 methylene blue 的批次吸附及 50→100 mg/L 浓度响应。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}, {&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.&quot;, &quot;locator&quot;: &quot;Paper B，Abstract&quot;}]}, &quot;metric&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;均使用 100 × (C0 − Ct) / C0 的去除效率。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.&quot;, &quot;locator&quot;: &quot;Paper A，Metric&quot;}, {&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.&quot;, &quot;locator&quot;: &quot;Paper B，Metric&quot;}]}, &quot;units&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;去除效率均以 percent 报告；未做额外换算。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.&quot;, &quot;locator&quot;: &quot;Paper A，Metric&quot;}, {&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.&quot;, &quot;locator&quot;: &quot;Paper B，Metric&quot;}]}, &quot;material&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;均为 700 °C 松木生物炭 B700，但批次不同；材料名义可比不等于批次完全相同。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.&quot;, &quot;locator&quot;: &quot;Paper A，Materials and data&quot;}, {&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.&quot;, &quot;locator&quot;: &quot;Paper B，Materials and data&quot;}]}, &quot;pollutant&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;两篇目标污染物均为 methylene blue。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}, {&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.&quot;, &quot;locator&quot;: &quot;Paper B，Abstract&quot;}]}, &quot;budget&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;剂量 1 g/L 与接触 120 min 相同；pH/搅拌差异另在条件解释中保留。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper A，Conditions&quot;}, {&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.&quot;, &quot;locator&quot;: &quot;Paper B，Conditions&quot;}]}}, &quot;overall&quot;: &quot;partially_comparable&quot;, &quot;explanation&quot;: &quot;任务、指标、单位、名义材料、污染物和剂量/时长可比，但 pH 与搅拌不同且未独立变化，故浓度趋势可对照而不能合并为单一数值。&quot;}"><div class="card-top"><div><div class="pair mono">COMP-A-B</div><h3>DOC-A ↔ DOC-B</h3></div><span class="status status-partially_comparable">部分可比</span></div><p>任务、指标、单位、名义材料、污染物和剂量/时长可比，但 pH 与搅拌不同且未独立变化，故浓度趋势可对照而不能合并为单一数值。</p><div class="dimension-list">
+<div class="dimension"><strong>任务 <span class="status status-comparable">可比</span></strong><p>两者均为 B700 对 methylene blue 的批次吸附及 50→100 mg/L 浓度响应。</p><details><summary>判断证据</summary>
+<blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-A · p01-para01<br>Paper A，Abstract</p>
+<blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote><p class="locator mono">DOC-B · p01-para01<br>Paper B，Abstract</p>
+</details></div>
+<div class="dimension"><strong>指标口径 <span class="status status-comparable">可比</span></strong><p>均使用 100 × (C0 − Ct) / C0 的去除效率。</p><details><summary>判断证据</summary>
+<blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote><p class="locator mono">DOC-A · p03-para02<br>Paper A，Metric</p>
+<blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote><p class="locator mono">DOC-B · p03-para02<br>Paper B，Metric</p>
+</details></div>
+<div class="dimension"><strong>单位 <span class="status status-comparable">可比</span></strong><p>去除效率均以 percent 报告；未做额外换算。</p><details><summary>判断证据</summary>
+<blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote><p class="locator mono">DOC-A · p03-para02<br>Paper A，Metric</p>
+<blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote><p class="locator mono">DOC-B · p03-para02<br>Paper B，Metric</p>
+</details></div>
+<div class="dimension"><strong>材料 <span class="status status-comparable">可比</span></strong><p>均为 700 °C 松木生物炭 B700，但批次不同；材料名义可比不等于批次完全相同。</p><details><summary>判断证据</summary>
+<blockquote>B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.</blockquote><p class="locator mono">DOC-A · p02-para01<br>Paper A，Materials and data</p>
+<blockquote>The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.</blockquote><p class="locator mono">DOC-B · p02-para01<br>Paper B，Materials and data</p>
+</details></div>
+<div class="dimension"><strong>污染物 <span class="status status-comparable">可比</span></strong><p>两篇目标污染物均为 methylene blue。</p><details><summary>判断证据</summary>
+<blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-A · p01-para01<br>Paper A，Abstract</p>
+<blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote><p class="locator mono">DOC-B · p01-para01<br>Paper B，Abstract</p>
+</details></div>
+<div class="dimension"><strong>预算/剂量/时长 <span class="status status-comparable">可比</span></strong><p>剂量 1 g/L 与接触 120 min 相同；pH/搅拌差异另在条件解释中保留。</p><details><summary>判断证据</summary>
+<blockquote>The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote><p class="locator mono">DOC-A · p03-para01<br>Paper A，Conditions</p>
+<blockquote>The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.</blockquote><p class="locator mono">DOC-B · p03-para01<br>Paper B，Conditions</p>
+</details></div>
+</div></article>
+<article class="card filterable" data-kind="comparability" data-review="false" data-search="{&quot;comparison_id&quot;: &quot;COMP-A-C&quot;, &quot;document_ids&quot;: [&quot;DOC-A&quot;, &quot;DOC-C&quot;], &quot;dimensions&quot;: {&quot;task&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;均为 B700 的批次吸附去除任务。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}]}, &quot;metric&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;两者定义相同的去除效率公式。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.&quot;, &quot;locator&quot;: &quot;Paper A，Metric&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.&quot;, &quot;locator&quot;: &quot;Paper C，Metric&quot;}]}, &quot;units&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;单位均为 percent。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.&quot;, &quot;locator&quot;: &quot;Paper A，Metric&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.&quot;, &quot;locator&quot;: &quot;Paper C，Metric&quot;}]}, &quot;material&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;均为 700 °C B700 松木生物炭，但具体批次标识不同。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.&quot;, &quot;locator&quot;: &quot;Paper A，Materials and data&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.&quot;, &quot;locator&quot;: &quot;Paper C，Materials and data&quot;}]}, &quot;pollutant&quot;: {&quot;status&quot;: &quot;not_comparable&quot;, &quot;rationale&quot;: &quot;methylene blue 与 rhodamine B 是不同目标污染物，去除率不可直接比较或池化。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}]}, &quot;budget&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;名义剂量 1 g/L、接触 120 min 相同，但不能抵消污染物差异。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper A，Conditions&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper C，Conditions&quot;}]}}, &quot;overall&quot;: &quot;noncomparable&quot;, &quot;explanation&quot;: &quot;虽然公式、单位、材料和预算名义一致，目标污染物不同且 DOC-C 明确未做跨污染物比较，因此整体定量不可比。&quot;}"><div class="card-top"><div><div class="pair mono">COMP-A-C</div><h3>DOC-A ↔ DOC-C</h3></div><span class="status status-noncomparable">不可比</span></div><p>虽然公式、单位、材料和预算名义一致，目标污染物不同且 DOC-C 明确未做跨污染物比较，因此整体定量不可比。</p><div class="dimension-list">
+<div class="dimension"><strong>任务 <span class="status status-comparable">可比</span></strong><p>均为 B700 的批次吸附去除任务。</p><details><summary>判断证据</summary>
+<blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-A · p01-para01<br>Paper A，Abstract</p>
+<blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-C · p01-para01<br>Paper C，Abstract</p>
+</details></div>
+<div class="dimension"><strong>指标口径 <span class="status status-comparable">可比</span></strong><p>两者定义相同的去除效率公式。</p><details><summary>判断证据</summary>
+<blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote><p class="locator mono">DOC-A · p03-para02<br>Paper A，Metric</p>
+<blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.</blockquote><p class="locator mono">DOC-C · p03-para02<br>Paper C，Metric</p>
+</details></div>
+<div class="dimension"><strong>单位 <span class="status status-comparable">可比</span></strong><p>单位均为 percent。</p><details><summary>判断证据</summary>
+<blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote><p class="locator mono">DOC-A · p03-para02<br>Paper A，Metric</p>
+<blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.</blockquote><p class="locator mono">DOC-C · p03-para02<br>Paper C，Metric</p>
+</details></div>
+<div class="dimension"><strong>材料 <span class="status status-comparable">可比</span></strong><p>均为 700 °C B700 松木生物炭，但具体批次标识不同。</p><details><summary>判断证据</summary>
+<blockquote>B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.</blockquote><p class="locator mono">DOC-A · p02-para01<br>Paper A，Materials and data</p>
+<blockquote>The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.</blockquote><p class="locator mono">DOC-C · p02-para01<br>Paper C，Materials and data</p>
+</details></div>
+<div class="dimension"><strong>污染物 <span class="status status-not_comparable">不可比</span></strong><p>methylene blue 与 rhodamine B 是不同目标污染物，去除率不可直接比较或池化。</p><details><summary>判断证据</summary>
+<blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-A · p01-para01<br>Paper A，Abstract</p>
+<blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-C · p01-para01<br>Paper C，Abstract</p>
+</details></div>
+<div class="dimension"><strong>预算/剂量/时长 <span class="status status-comparable">可比</span></strong><p>名义剂量 1 g/L、接触 120 min 相同，但不能抵消污染物差异。</p><details><summary>判断证据</summary>
+<blockquote>The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote><p class="locator mono">DOC-A · p03-para01<br>Paper A，Conditions</p>
+<blockquote>The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote><p class="locator mono">DOC-C · p03-para01<br>Paper C，Conditions</p>
+</details></div>
+</div></article>
+<article class="card filterable" data-kind="comparability" data-review="false" data-search="{&quot;comparison_id&quot;: &quot;COMP-B-C&quot;, &quot;document_ids&quot;: [&quot;DOC-B&quot;, &quot;DOC-C&quot;], &quot;dimensions&quot;: {&quot;task&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;均为 B700 批次吸附去除，但 DOC-B 侧重浓度响应。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.&quot;, &quot;locator&quot;: &quot;Paper B，Abstract&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}]}, &quot;metric&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;两者均为同一去除效率公式。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.&quot;, &quot;locator&quot;: &quot;Paper B，Metric&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.&quot;, &quot;locator&quot;: &quot;Paper C，Metric&quot;}]}, &quot;units&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;单位均为 percent。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.&quot;, &quot;locator&quot;: &quot;Paper B，Metric&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.&quot;, &quot;locator&quot;: &quot;Paper C，Metric&quot;}]}, &quot;material&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;均为 700 °C B700 松木生物炭，批次不同仍予保留。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.&quot;, &quot;locator&quot;: &quot;Paper B，Materials and data&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.&quot;, &quot;locator&quot;: &quot;Paper C，Materials and data&quot;}]}, &quot;pollutant&quot;: {&quot;status&quot;: &quot;not_comparable&quot;, &quot;rationale&quot;: &quot;methylene blue 与 rhodamine B 不同，不能跨污染物排序。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.&quot;, &quot;locator&quot;: &quot;Paper B，Abstract&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}]}, &quot;budget&quot;: {&quot;status&quot;: &quot;comparable&quot;, &quot;rationale&quot;: &quot;剂量与接触时长相称；pH 和搅拌不同，且污染物不同仍主导总体不可比。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.&quot;, &quot;locator&quot;: &quot;Paper B，Conditions&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper C，Conditions&quot;}]}}, &quot;overall&quot;: &quot;noncomparable&quot;, &quot;explanation&quot;: &quot;目标污染物不同，同时 pH/搅拌条件不同；不存在 DOC-C 的浓度趋势，因此不作跨污染物或趋势定量综合。&quot;}"><div class="card-top"><div><div class="pair mono">COMP-B-C</div><h3>DOC-B ↔ DOC-C</h3></div><span class="status status-noncomparable">不可比</span></div><p>目标污染物不同，同时 pH/搅拌条件不同；不存在 DOC-C 的浓度趋势，因此不作跨污染物或趋势定量综合。</p><div class="dimension-list">
+<div class="dimension"><strong>任务 <span class="status status-comparable">可比</span></strong><p>均为 B700 批次吸附去除，但 DOC-B 侧重浓度响应。</p><details><summary>判断证据</summary>
+<blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote><p class="locator mono">DOC-B · p01-para01<br>Paper B，Abstract</p>
+<blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-C · p01-para01<br>Paper C，Abstract</p>
+</details></div>
+<div class="dimension"><strong>指标口径 <span class="status status-comparable">可比</span></strong><p>两者均为同一去除效率公式。</p><details><summary>判断证据</summary>
+<blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote><p class="locator mono">DOC-B · p03-para02<br>Paper B，Metric</p>
+<blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.</blockquote><p class="locator mono">DOC-C · p03-para02<br>Paper C，Metric</p>
+</details></div>
+<div class="dimension"><strong>单位 <span class="status status-comparable">可比</span></strong><p>单位均为 percent。</p><details><summary>判断证据</summary>
+<blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote><p class="locator mono">DOC-B · p03-para02<br>Paper B，Metric</p>
+<blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.</blockquote><p class="locator mono">DOC-C · p03-para02<br>Paper C，Metric</p>
+</details></div>
+<div class="dimension"><strong>材料 <span class="status status-comparable">可比</span></strong><p>均为 700 °C B700 松木生物炭，批次不同仍予保留。</p><details><summary>判断证据</summary>
+<blockquote>The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.</blockquote><p class="locator mono">DOC-B · p02-para01<br>Paper B，Materials and data</p>
+<blockquote>The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.</blockquote><p class="locator mono">DOC-C · p02-para01<br>Paper C，Materials and data</p>
+</details></div>
+<div class="dimension"><strong>污染物 <span class="status status-not_comparable">不可比</span></strong><p>methylene blue 与 rhodamine B 不同，不能跨污染物排序。</p><details><summary>判断证据</summary>
+<blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote><p class="locator mono">DOC-B · p01-para01<br>Paper B，Abstract</p>
+<blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-C · p01-para01<br>Paper C，Abstract</p>
+</details></div>
+<div class="dimension"><strong>预算/剂量/时长 <span class="status status-comparable">可比</span></strong><p>剂量与接触时长相称；pH 和搅拌不同，且污染物不同仍主导总体不可比。</p><details><summary>判断证据</summary>
+<blockquote>The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.</blockquote><p class="locator mono">DOC-B · p03-para01<br>Paper B，Conditions</p>
+<blockquote>The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote><p class="locator mono">DOC-C · p03-para01<br>Paper C，Conditions</p>
+</details></div>
+</div></article>
+</div><p class="empty" data-empty hidden>当前筛选下没有可比性卡片。</p></section>
+<section id="relations" aria-labelledby="relation-title"><div class="section-head"><div><h2 id="relation-title">结论关系卡</h2><p>一致、部分一致、冲突、不可比与证据不足均由 Agent 填写并附证据。</p></div></div><div class="grid">
+<article class="card filterable" data-kind="relation" data-conflict="false" data-review="false" data-search="{&quot;relation_id&quot;: &quot;REL-A-B-EFFECT&quot;, &quot;document_ids&quot;: [&quot;DOC-A&quot;, &quot;DOC-B&quot;], &quot;topic&quot;: &quot;B700 在各自条件下对 methylene blue 的去除表现&quot;, &quot;relationship&quot;: &quot;consistent&quot;, &quot;rationale&quot;: &quot;两篇均报告非零去除效率，但具体数值只在各自条件下成立，不据此计算平均效果。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.&quot;, &quot;locator&quot;: &quot;Paper A，Metric&quot;}, {&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.&quot;, &quot;locator&quot;: &quot;Paper B，Metric&quot;}], &quot;condition_differences&quot;: []}"><div class="card-top"><div><div class="pair mono">REL-A-B-EFFECT</div><h3>B700 在各自条件下对 methylene blue 的去除表现</h3></div><span class="status status-consistent">一致</span></div><p class="pair">DOC-A ↔ DOC-B</p><p>两篇均报告非零去除效率，但具体数值只在各自条件下成立，不据此计算平均效果。</p><details><summary>关系证据</summary>
+<blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote><p class="locator mono">DOC-A · p03-para02<br>Paper A，Metric</p>
+<blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote><p class="locator mono">DOC-B · p03-para02<br>Paper B，Metric</p>
+</details>
+</article>
+<article class="card filterable" data-kind="relation" data-conflict="true" data-review="true" data-search="{&quot;relation_id&quot;: &quot;REL-A-B-TREND&quot;, &quot;document_ids&quot;: [&quot;DOC-A&quot;, &quot;DOC-B&quot;], &quot;topic&quot;: &quot;初始 methylene blue 浓度 50→100 mg/L 时去除效率的方向&quot;, &quot;relationship&quot;: &quot;conflict&quot;, &quot;rationale&quot;: &quot;DOC-A 报告下降而 DOC-B 报告上升。两篇 pH 和搅拌同时不同，且 DOC-B 明确无法独立归因，故保留冲突而不判定哪篇错误。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper A，Conclusion&quot;}, {&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.&quot;, &quot;locator&quot;: &quot;Paper B，Conclusion&quot;}], &quot;condition_differences&quot;: [{&quot;dimension&quot;: &quot;other&quot;, &quot;explanation&quot;: &quot;pH 7 对 pH 10、150 rpm 对 400 rpm 是已报告的伴随条件差异；材料没有证明它们造成方向冲突，只支持将其列为复核解释边界。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper A，Conditions&quot;}, {&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.&quot;, &quot;locator&quot;: &quot;Paper B，Conditions&quot;}]}, {&quot;dimension&quot;: &quot;other&quot;, &quot;explanation&quot;: &quot;DOC-B 的作者明确指出 pH 与搅拌未独立变化，因此不能把趋势归因于其中任一单因素。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p05-para01&quot;, &quot;quote&quot;: &quot;The authors note that pH and agitation were not varied independently, preventing attribution of the concentration response to either condition alone.&quot;, &quot;locator&quot;: &quot;Paper B，Limitations&quot;}]}]}"><div class="card-top"><div><div class="pair mono">REL-A-B-TREND</div><h3>初始 methylene blue 浓度 50→100 mg/L 时去除效率的方向</h3></div><span class="status status-conflict">冲突</span></div><p class="pair">DOC-A ↔ DOC-B</p><p>DOC-A 报告下降而 DOC-B 报告上升。两篇 pH 和搅拌同时不同，且 DOC-B 明确无法独立归因，故保留冲突而不判定哪篇错误。</p><details><summary>关系证据</summary>
+<blockquote>In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm.</blockquote><p class="locator mono">DOC-A · p04-para01<br>Paper A，Conclusion</p>
+<blockquote>Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.</blockquote><p class="locator mono">DOC-B · p04-para01<br>Paper B，Conclusion</p>
+</details>
+<h4>条件差异解释</h4>
+<div class="condition"><strong>other</strong><p>pH 7 对 pH 10、150 rpm 对 400 rpm 是已报告的伴随条件差异；材料没有证明它们造成方向冲突，只支持将其列为复核解释边界。</p><details><summary>差异证据</summary>
+<blockquote>The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote><p class="locator mono">DOC-A · p03-para01<br>Paper A，Conditions</p>
+<blockquote>The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.</blockquote><p class="locator mono">DOC-B · p03-para01<br>Paper B，Conditions</p>
+</details></div>
+<div class="condition"><strong>other</strong><p>DOC-B 的作者明确指出 pH 与搅拌未独立变化，因此不能把趋势归因于其中任一单因素。</p><details><summary>差异证据</summary>
+<blockquote>The authors note that pH and agitation were not varied independently, preventing attribution of the concentration response to either condition alone.</blockquote><p class="locator mono">DOC-B · p05-para01<br>Paper B，Limitations</p>
+</details></div>
+</article>
+<article class="card filterable" data-kind="relation" data-conflict="false" data-review="false" data-search="{&quot;relation_id&quot;: &quot;REL-A-C&quot;, &quot;document_ids&quot;: [&quot;DOC-A&quot;, &quot;DOC-C&quot;], &quot;topic&quot;: &quot;B700 去除效率的跨论文结论关系&quot;, &quot;relationship&quot;: &quot;noncomparable&quot;, &quot;rationale&quot;: &quot;目标污染物不同，DOC-C 还明确未与 methylene blue 比较；保留 92% 与 84% 各自语境，不判断高低或求均值。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.&quot;, &quot;locator&quot;: &quot;Paper C，Conclusion&quot;}], &quot;condition_differences&quot;: [{&quot;dimension&quot;: &quot;pollutant&quot;, &quot;explanation&quot;: &quot;methylene blue 与 rhodamine B 不同，即使公式和单位一致也不能直接比较去除数值。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}]}]}"><div class="card-top"><div><div class="pair mono">REL-A-C</div><h3>B700 去除效率的跨论文结论关系</h3></div><span class="status status-noncomparable">不可比</span></div><p class="pair">DOC-A ↔ DOC-C</p><p>目标污染物不同，DOC-C 还明确未与 methylene blue 比较；保留 92% 与 84% 各自语境，不判断高低或求均值。</p><details><summary>关系证据</summary>
+<blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-A · p01-para01<br>Paper A，Abstract</p>
+<blockquote>The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.</blockquote><p class="locator mono">DOC-C · p04-para01<br>Paper C，Conclusion</p>
+</details>
+<h4>条件差异解释</h4>
+<div class="condition"><strong>污染物</strong><p>methylene blue 与 rhodamine B 不同，即使公式和单位一致也不能直接比较去除数值。</p><details><summary>差异证据</summary>
+<blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-A · p01-para01<br>Paper A，Abstract</p>
+<blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-C · p01-para01<br>Paper C，Abstract</p>
+</details></div>
+</article>
+<article class="card filterable" data-kind="relation" data-conflict="false" data-review="false" data-search="{&quot;relation_id&quot;: &quot;REL-B-C&quot;, &quot;document_ids&quot;: [&quot;DOC-B&quot;, &quot;DOC-C&quot;], &quot;topic&quot;: &quot;初始浓度趋势及去除效率的跨论文关系&quot;, &quot;relationship&quot;: &quot;noncomparable&quot;, &quot;rationale&quot;: &quot;DOC-B 研究 methylene blue 浓度趋势，DOC-C 仅报告 rhodamine B 单条件去除，缺少共同趋势和污染物基础。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.&quot;, &quot;locator&quot;: &quot;Paper B，Conclusion&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.&quot;, &quot;locator&quot;: &quot;Paper C，Conclusion&quot;}], &quot;condition_differences&quot;: [{&quot;dimension&quot;: &quot;pollutant&quot;, &quot;explanation&quot;: &quot;不同污染物且实验问题不同，不能用一方趋势解释另一方。&quot;, &quot;evidence&quot;: [{&quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.&quot;, &quot;locator&quot;: &quot;Paper B，Abstract&quot;}, {&quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}]}]}"><div class="card-top"><div><div class="pair mono">REL-B-C</div><h3>初始浓度趋势及去除效率的跨论文关系</h3></div><span class="status status-noncomparable">不可比</span></div><p class="pair">DOC-B ↔ DOC-C</p><p>DOC-B 研究 methylene blue 浓度趋势，DOC-C 仅报告 rhodamine B 单条件去除，缺少共同趋势和污染物基础。</p><details><summary>关系证据</summary>
+<blockquote>Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.</blockquote><p class="locator mono">DOC-B · p04-para01<br>Paper B，Conclusion</p>
+<blockquote>The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.</blockquote><p class="locator mono">DOC-C · p04-para01<br>Paper C，Conclusion</p>
+</details>
+<h4>条件差异解释</h4>
+<div class="condition"><strong>污染物</strong><p>不同污染物且实验问题不同，不能用一方趋势解释另一方。</p><details><summary>差异证据</summary>
+<blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote><p class="locator mono">DOC-B · p01-para01<br>Paper B，Abstract</p>
+<blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote><p class="locator mono">DOC-C · p01-para01<br>Paper C，Abstract</p>
+</details></div>
+</article>
+</div><p class="empty" data-empty hidden>当前筛选下没有结论关系卡。</p></section>
+<section id="sources" aria-labelledby="sources-title"><h2 id="sources-title">来源清单</h2><p>仅列实际工单声明与语义覆盖，不从文件名推断论文内容。</p><div class="source-grid"><article class="source-card filterable" data-kind="source" data-search="DOC-A SYNTHETIC A — B700 biochar for methylene blue adsorption papers/paper-a.md">
+<h3>SYNTHETIC A — B700 biochar for methylene blue adsorption</h3><p class="mono">DOC-A</p>
+<p><span class="tag">7 个语义单元格</span><span class="tag">已覆盖</span></p>
+<p class="path">papers/paper-a.md</p></article>
+<article class="source-card filterable" data-kind="source" data-search="DOC-B SYNTHETIC B — Concentration response of B700 biochar papers/paper-b.md">
+<h3>SYNTHETIC B — Concentration response of B700 biochar</h3><p class="mono">DOC-B</p>
+<p><span class="tag">7 个语义单元格</span><span class="tag">已覆盖</span></p>
+<p class="path">papers/paper-b.md</p></article>
+<article class="source-card filterable" data-kind="source" data-search="DOC-C SYNTHETIC C — B700 biochar for rhodamine B adsorption papers/paper-c.md">
+<h3>SYNTHETIC C — B700 biochar for rhodamine B adsorption</h3><p class="mono">DOC-C</p>
+<p><span class="tag">7 个语义单元格</span><span class="tag">已覆盖</span></p>
+<p class="path">papers/paper-c.md</p></article></div><p class="empty" data-empty hidden>当前筛选下没有来源。</p></section>
+<section id="review" aria-labelledby="review-title"><div class="section-head"><div><h2 id="review-title">复核队列</h2><p>优先处理验证错误、冲突、不清楚与未报告；未报告不等于论文缺陷。</p></div><span class="tag">3 项开放</span></div><ul class="queue">
+<li class="filterable " data-kind="review" data-review="true" data-search="人工复核 REL-A-B-TREND 的两侧趋势引文，确认 pH/搅拌未被过度归因为冲突原因。 REVIEW-SYNTHETIC-CONFLICT"><strong>REVIEW-SYNTHETIC-CONFLICT</strong> <span class="tag">conflict</span><span class="tag">open</span><p>人工复核 REL-A-B-TREND 的两侧趋势引文，确认 pH/搅拌未被过度归因为冲突原因。</p><p class="pair mono">REL-A-B-TREND, DOC-A, DOC-B</p></li>
+<li class="filterable " data-kind="review" data-review="true" data-search="DOC-C 的 局限性 为 未报告；按段落定位人工确认检索范围。 AUTO-CELL-3-limitations-1"><strong>AUTO-CELL-3-limitations-1</strong> <span class="tag">missing_evidence</span><span class="tag">open</span><p>DOC-C 的 局限性 为 未报告；按段落定位人工确认检索范围。</p><p class="pair mono">DOC-C, limitations</p></li>
+<li class="filterable " data-kind="review" data-review="true" data-search="REL-A-B-TREND：冲突，复核条件差异与两侧引文。 AUTO-REL-2"><strong>AUTO-REL-2</strong> <span class="tag">conflict</span><span class="tag">open</span><p>REL-A-B-TREND：冲突，复核条件差异与两侧引文。</p><p class="pair mono">DOC-A, DOC-B</p></li>
+</ul><p class="empty" data-empty hidden>当前筛选下没有复核项。</p></section>
+<section id="evidence" aria-labelledby="evidence-title"><div class="section-head"><div><h2 id="evidence-title">完整证据索引</h2><p>72 条记录；相同原文在不同判断语境中分别保留，避免丢失审计路径。</p></div></div><div class="evidence-list">
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0001&quot;, &quot;context&quot;: &quot;DOC-A / 研究对象&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;research_object&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;B700 生物炭对水溶液中 methylene blue 的批次吸附去除。&quot;, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract，p01-para01&quot;}" id="E0001">
+<summary>DOC-A / 研究对象 · DOC-A / p01-para01 <span class="mono">E0001</span></summary>
+<div class="evidence-body"><blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Abstract，p01-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-A / 研究对象</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0002&quot;, &quot;context&quot;: &quot;DOC-A / 数据来源&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;data_source&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;同一合成松木锯末批次，700 °C 热解；作者三次重复测量。&quot;, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.&quot;, &quot;locator&quot;: &quot;Paper A，Materials and data，p02-para01&quot;}" id="E0002">
+<summary>DOC-A / 数据来源 · DOC-A / p02-para01 <span class="mono">E0002</span></summary>
+<div class="evidence-body"><blockquote>B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p02-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Materials and data，p02-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-A / 数据来源</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0003&quot;, &quot;context&quot;: &quot;DOC-A / 方法&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;method&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;批次吸附实验，比较 50 与 100 mg/L 初始浓度系列。&quot;, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper A，Conclusion，p04-para01；方法范围由 Abstract 批次实验共同限定&quot;}" id="E0003">
+<summary>DOC-A / 方法 · DOC-A / p04-para01 <span class="mono">E0003</span></summary>
+<div class="evidence-body"><blockquote>In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p04-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Conclusion，p04-para01；方法范围由 Abstract 批次实验共同限定</dd></div>
+<div><dt>语境</dt><dd>DOC-A / 方法</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0004&quot;, &quot;context&quot;: &quot;DOC-A / 实验条件&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;conditions&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;50 mg/L；1 g/L；120 min；pH 7；150 rpm。&quot;, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper A，Conditions，p03-para01&quot;}" id="E0004">
+<summary>DOC-A / 实验条件 · DOC-A / p03-para01 <span class="mono">E0004</span></summary>
+<div class="evidence-body"><blockquote>The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Conditions，p03-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-A / 实验条件</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0005&quot;, &quot;context&quot;: &quot;DOC-A / 评价指标&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;metrics&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;Removal efficiency = 100 × (C0 − Ct) / C0，单位 %；50 mg/L 基线为 92%。&quot;, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.&quot;, &quot;locator&quot;: &quot;Paper A，Metric，p03-para02&quot;}" id="E0005">
+<summary>DOC-A / 评价指标 · DOC-A / p03-para02 <span class="mono">E0005</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper A，Metric，p03-para02</dd></div>
+<div><dt>语境</dt><dd>DOC-A / 评价指标</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0006&quot;, &quot;context&quot;: &quot;DOC-A / 主要结论&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;conclusions&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;在 pH 7、150 rpm 下，初始浓度 50→100 mg/L 时去除率 92%→81%，方向为下降。&quot;, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper A，Conclusion，p04-para01&quot;}" id="E0006">
+<summary>DOC-A / 主要结论 · DOC-A / p04-para01 <span class="mono">E0006</span></summary>
+<div class="evidence-body"><blockquote>In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p04-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Conclusion，p04-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-A / 主要结论</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0007&quot;, &quot;context&quot;: &quot;DOC-A / 局限性&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;limitations&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;仅一个生物炭批次和一个初始 pH，外推受限。&quot;, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p05-para01&quot;, &quot;quote&quot;: &quot;The authors state that only one biochar batch and one initial solution pH were examined, so generalization to other materials and waters is limited.&quot;, &quot;locator&quot;: &quot;Paper A，Limitations，p05-para01&quot;}" id="E0007">
+<summary>DOC-A / 局限性 · DOC-A / p05-para01 <span class="mono">E0007</span></summary>
+<div class="evidence-body"><blockquote>The authors state that only one biochar batch and one initial solution pH were examined, so generalization to other materials and waters is limited.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p05-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Limitations，p05-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-A / 局限性</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0008&quot;, &quot;context&quot;: &quot;DOC-B / 研究对象&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;research_object&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;B700 生物炭对 methylene blue 的批次吸附及初始浓度响应。&quot;, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.&quot;, &quot;locator&quot;: &quot;Paper B，Abstract，p01-para01&quot;}" id="E0008">
+<summary>DOC-B / 研究对象 · DOC-B / p01-para01 <span class="mono">E0008</span></summary>
+<div class="evidence-body"><blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Abstract，p01-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-B / 研究对象</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0009&quot;, &quot;context&quot;: &quot;DOC-B / 数据来源&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;data_source&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;另一合成松木锯末批次，700 °C 制备；作者三次重复批次测量。&quot;, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.&quot;, &quot;locator&quot;: &quot;Paper B，Materials and data，p02-para01&quot;}" id="E0009">
+<summary>DOC-B / 数据来源 · DOC-B / p02-para01 <span class="mono">E0009</span></summary>
+<div class="evidence-body"><blockquote>The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p02-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Materials and data，p02-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-B / 数据来源</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0010&quot;, &quot;context&quot;: &quot;DOC-B / 方法&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;method&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;批次水溶液吸附，50 与 100 mg/L 初始浓度系列。&quot;, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.&quot;, &quot;locator&quot;: &quot;Paper B，Conditions，p03-para01；方法范围由 Abstract 批次实验共同限定&quot;}" id="E0010">
+<summary>DOC-B / 方法 · DOC-B / p03-para01 <span class="mono">E0010</span></summary>
+<div class="evidence-body"><blockquote>The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Conditions，p03-para01；方法范围由 Abstract 批次实验共同限定</dd></div>
+<div><dt>语境</dt><dd>DOC-B / 方法</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0011&quot;, &quot;context&quot;: &quot;DOC-B / 实验条件&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;conditions&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;50/100 mg/L；1 g/L；120 min；pH 10；400 rpm。&quot;, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.&quot;, &quot;locator&quot;: &quot;Paper B，Conditions，p03-para01&quot;}" id="E0011">
+<summary>DOC-B / 实验条件 · DOC-B / p03-para01 <span class="mono">E0011</span></summary>
+<div class="evidence-body"><blockquote>The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Conditions，p03-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-B / 实验条件</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0012&quot;, &quot;context&quot;: &quot;DOC-B / 评价指标&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;metrics&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;Removal efficiency = 100 × (C0 − Ct) / C0，单位 %；50/100 mg/L 分别为 70%/76%。&quot;, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.&quot;, &quot;locator&quot;: &quot;Paper B，Metric，p03-para02&quot;}" id="E0012">
+<summary>DOC-B / 评价指标 · DOC-B / p03-para02 <span class="mono">E0012</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper B，Metric，p03-para02</dd></div>
+<div><dt>语境</dt><dd>DOC-B / 评价指标</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0013&quot;, &quot;context&quot;: &quot;DOC-B / 主要结论&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;conclusions&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;在 pH 10、400 rpm 下，初始浓度 50→100 mg/L 时去除率 70%→76%，方向为上升。&quot;, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.&quot;, &quot;locator&quot;: &quot;Paper B，Conclusion，p04-para01&quot;}" id="E0013">
+<summary>DOC-B / 主要结论 · DOC-B / p04-para01 <span class="mono">E0013</span></summary>
+<div class="evidence-body"><blockquote>Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p04-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Conclusion，p04-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-B / 主要结论</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0014&quot;, &quot;context&quot;: &quot;DOC-B / 局限性&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;limitations&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;pH 与搅拌未独立变化，不能把浓度响应单独归因于任一条件。&quot;, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p05-para01&quot;, &quot;quote&quot;: &quot;The authors note that pH and agitation were not varied independently, preventing attribution of the concentration response to either condition alone.&quot;, &quot;locator&quot;: &quot;Paper B，Limitations，p05-para01&quot;}" id="E0014">
+<summary>DOC-B / 局限性 · DOC-B / p05-para01 <span class="mono">E0014</span></summary>
+<div class="evidence-body"><blockquote>The authors note that pH and agitation were not varied independently, preventing attribution of the concentration response to either condition alone.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p05-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Limitations，p05-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-B / 局限性</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0015&quot;, &quot;context&quot;: &quot;DOC-C / 研究对象&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;research_object&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;B700 生物炭对水中 rhodamine B 的批次吸附去除。&quot;, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract，p01-para01&quot;}" id="E0015">
+<summary>DOC-C / 研究对象 · DOC-C / p01-para01 <span class="mono">E0015</span></summary>
+<div class="evidence-body"><blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Abstract，p01-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-C / 研究对象</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0016&quot;, &quot;context&quot;: &quot;DOC-C / 数据来源&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;data_source&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;合成松木锯末批次 C，700 °C 热解；作者三次重复测量。&quot;, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.&quot;, &quot;locator&quot;: &quot;Paper C，Materials and data，p02-para01&quot;}" id="E0016">
+<summary>DOC-C / 数据来源 · DOC-C / p02-para01 <span class="mono">E0016</span></summary>
+<div class="evidence-body"><blockquote>The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p02-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Materials and data，p02-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-C / 数据来源</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0017&quot;, &quot;context&quot;: &quot;DOC-C / 方法&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;method&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;rhodamine B 批次吸附实验；未与 methylene blue 做直接比较。&quot;, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.&quot;, &quot;locator&quot;: &quot;Paper C，Conclusion，p04-para01；Abstract 限定批次实验&quot;}" id="E0017">
+<summary>DOC-C / 方法 · DOC-C / p04-para01 <span class="mono">E0017</span></summary>
+<div class="evidence-body"><blockquote>The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p04-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Conclusion，p04-para01；Abstract 限定批次实验</dd></div>
+<div><dt>语境</dt><dd>DOC-C / 方法</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0018&quot;, &quot;context&quot;: &quot;DOC-C / 实验条件&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;conditions&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;50 mg/L rhodamine B；1 g/L；120 min；pH 7；150 rpm。&quot;, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper C，Conditions，p03-para01&quot;}" id="E0018">
+<summary>DOC-C / 实验条件 · DOC-C / p03-para01 <span class="mono">E0018</span></summary>
+<div class="evidence-body"><blockquote>The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Conditions，p03-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-C / 实验条件</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0019&quot;, &quot;context&quot;: &quot;DOC-C / 评价指标&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;metrics&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;Removal efficiency = 100 × (C0 − Ct) / C0，单位 %；rhodamine B 为 84%。&quot;, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.&quot;, &quot;locator&quot;: &quot;Paper C，Metric，p03-para02&quot;}" id="E0019">
+<summary>DOC-C / 评价指标 · DOC-C / p03-para02 <span class="mono">E0019</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper C，Metric，p03-para02</dd></div>
+<div><dt>语境</dt><dd>DOC-C / 评价指标</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0020&quot;, &quot;context&quot;: &quot;DOC-C / 主要结论&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;conclusions&quot;, &quot;status&quot;: &quot;reported&quot;, &quot;value&quot;: &quot;B700 在所述批次条件下去除 rhodamine B；原文未与 methylene blue 比较。&quot;, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.&quot;, &quot;locator&quot;: &quot;Paper C，Conclusion，p04-para01&quot;}" id="E0020">
+<summary>DOC-C / 主要结论 · DOC-C / p04-para01 <span class="mono">E0020</span></summary>
+<div class="evidence-body"><blockquote>The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p04-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Conclusion，p04-para01</dd></div>
+<div><dt>语境</dt><dd>DOC-C / 主要结论</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0021&quot;, &quot;context&quot;: &quot;DOC-C / 局限性&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;limitations&quot;, &quot;status&quot;: &quot;not_reported&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p05-para01&quot;, &quot;quote&quot;: &quot;Limitations: no limitations are stated in this note.&quot;, &quot;locator&quot;: &quot;Paper C，Limitations，p05-para01；该短note唯一局限性段，未声明具体限制&quot;}" id="E0021">
+<summary>DOC-C / 局限性 · DOC-C / p05-para01 <span class="mono">E0021</span></summary>
+<div class="evidence-body"><blockquote>Limitations: no limitations are stated in this note.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p05-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Limitations，p05-para01；该短note唯一局限性段，未声明具体限制</dd></div>
+<div><dt>语境</dt><dd>DOC-C / 局限性</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0022&quot;, &quot;context&quot;: &quot;COMP-A-B / 任务&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}" id="E0022">
+<summary>COMP-A-B / 任务 · DOC-A / p01-para01 <span class="mono">E0022</span></summary>
+<div class="evidence-body"><blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 任务</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0023&quot;, &quot;context&quot;: &quot;COMP-A-B / 任务&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.&quot;, &quot;locator&quot;: &quot;Paper B，Abstract&quot;}" id="E0023">
+<summary>COMP-A-B / 任务 · DOC-B / p01-para01 <span class="mono">E0023</span></summary>
+<div class="evidence-body"><blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 任务</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0024&quot;, &quot;context&quot;: &quot;COMP-A-B / 指标口径&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.&quot;, &quot;locator&quot;: &quot;Paper A，Metric&quot;}" id="E0024">
+<summary>COMP-A-B / 指标口径 · DOC-A / p03-para02 <span class="mono">E0024</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper A，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 指标口径</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0025&quot;, &quot;context&quot;: &quot;COMP-A-B / 指标口径&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.&quot;, &quot;locator&quot;: &quot;Paper B，Metric&quot;}" id="E0025">
+<summary>COMP-A-B / 指标口径 · DOC-B / p03-para02 <span class="mono">E0025</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper B，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 指标口径</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0026&quot;, &quot;context&quot;: &quot;COMP-A-B / 单位&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.&quot;, &quot;locator&quot;: &quot;Paper A，Metric&quot;}" id="E0026">
+<summary>COMP-A-B / 单位 · DOC-A / p03-para02 <span class="mono">E0026</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper A，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 单位</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0027&quot;, &quot;context&quot;: &quot;COMP-A-B / 单位&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.&quot;, &quot;locator&quot;: &quot;Paper B，Metric&quot;}" id="E0027">
+<summary>COMP-A-B / 单位 · DOC-B / p03-para02 <span class="mono">E0027</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper B，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 单位</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0028&quot;, &quot;context&quot;: &quot;COMP-A-B / 材料&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.&quot;, &quot;locator&quot;: &quot;Paper A，Materials and data&quot;}" id="E0028">
+<summary>COMP-A-B / 材料 · DOC-A / p02-para01 <span class="mono">E0028</span></summary>
+<div class="evidence-body"><blockquote>B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p02-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Materials and data</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 材料</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0029&quot;, &quot;context&quot;: &quot;COMP-A-B / 材料&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.&quot;, &quot;locator&quot;: &quot;Paper B，Materials and data&quot;}" id="E0029">
+<summary>COMP-A-B / 材料 · DOC-B / p02-para01 <span class="mono">E0029</span></summary>
+<div class="evidence-body"><blockquote>The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p02-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Materials and data</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 材料</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0030&quot;, &quot;context&quot;: &quot;COMP-A-B / 污染物&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}" id="E0030">
+<summary>COMP-A-B / 污染物 · DOC-A / p01-para01 <span class="mono">E0030</span></summary>
+<div class="evidence-body"><blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 污染物</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0031&quot;, &quot;context&quot;: &quot;COMP-A-B / 污染物&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.&quot;, &quot;locator&quot;: &quot;Paper B，Abstract&quot;}" id="E0031">
+<summary>COMP-A-B / 污染物 · DOC-B / p01-para01 <span class="mono">E0031</span></summary>
+<div class="evidence-body"><blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 污染物</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0032&quot;, &quot;context&quot;: &quot;COMP-A-B / 预算/剂量/时长&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper A，Conditions&quot;}" id="E0032">
+<summary>COMP-A-B / 预算/剂量/时长 · DOC-A / p03-para01 <span class="mono">E0032</span></summary>
+<div class="evidence-body"><blockquote>The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Conditions</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 预算/剂量/时长</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0033&quot;, &quot;context&quot;: &quot;COMP-A-B / 预算/剂量/时长&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.&quot;, &quot;locator&quot;: &quot;Paper B，Conditions&quot;}" id="E0033">
+<summary>COMP-A-B / 预算/剂量/时长 · DOC-B / p03-para01 <span class="mono">E0033</span></summary>
+<div class="evidence-body"><blockquote>The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Conditions</dd></div>
+<div><dt>语境</dt><dd>COMP-A-B / 预算/剂量/时长</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0034&quot;, &quot;context&quot;: &quot;COMP-A-C / 任务&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}" id="E0034">
+<summary>COMP-A-C / 任务 · DOC-A / p01-para01 <span class="mono">E0034</span></summary>
+<div class="evidence-body"><blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 任务</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0035&quot;, &quot;context&quot;: &quot;COMP-A-C / 任务&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}" id="E0035">
+<summary>COMP-A-C / 任务 · DOC-C / p01-para01 <span class="mono">E0035</span></summary>
+<div class="evidence-body"><blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 任务</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0036&quot;, &quot;context&quot;: &quot;COMP-A-C / 指标口径&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.&quot;, &quot;locator&quot;: &quot;Paper A，Metric&quot;}" id="E0036">
+<summary>COMP-A-C / 指标口径 · DOC-A / p03-para02 <span class="mono">E0036</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper A，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 指标口径</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0037&quot;, &quot;context&quot;: &quot;COMP-A-C / 指标口径&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.&quot;, &quot;locator&quot;: &quot;Paper C，Metric&quot;}" id="E0037">
+<summary>COMP-A-C / 指标口径 · DOC-C / p03-para02 <span class="mono">E0037</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper C，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 指标口径</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0038&quot;, &quot;context&quot;: &quot;COMP-A-C / 单位&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.&quot;, &quot;locator&quot;: &quot;Paper A，Metric&quot;}" id="E0038">
+<summary>COMP-A-C / 单位 · DOC-A / p03-para02 <span class="mono">E0038</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper A，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 单位</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0039&quot;, &quot;context&quot;: &quot;COMP-A-C / 单位&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.&quot;, &quot;locator&quot;: &quot;Paper C，Metric&quot;}" id="E0039">
+<summary>COMP-A-C / 单位 · DOC-C / p03-para02 <span class="mono">E0039</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper C，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 单位</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0040&quot;, &quot;context&quot;: &quot;COMP-A-C / 材料&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.&quot;, &quot;locator&quot;: &quot;Paper A，Materials and data&quot;}" id="E0040">
+<summary>COMP-A-C / 材料 · DOC-A / p02-para01 <span class="mono">E0040</span></summary>
+<div class="evidence-body"><blockquote>B700 biochar was prepared from the same synthetic pine sawdust batch by pyrolysis at 700 °C, and all measurements were generated in triplicate by the authors.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p02-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Materials and data</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 材料</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0041&quot;, &quot;context&quot;: &quot;COMP-A-C / 材料&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.&quot;, &quot;locator&quot;: &quot;Paper C，Materials and data&quot;}" id="E0041">
+<summary>COMP-A-C / 材料 · DOC-C / p02-para01 <span class="mono">E0041</span></summary>
+<div class="evidence-body"><blockquote>The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p02-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Materials and data</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 材料</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0042&quot;, &quot;context&quot;: &quot;COMP-A-C / 污染物&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}" id="E0042">
+<summary>COMP-A-C / 污染物 · DOC-A / p01-para01 <span class="mono">E0042</span></summary>
+<div class="evidence-body"><blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 污染物</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0043&quot;, &quot;context&quot;: &quot;COMP-A-C / 污染物&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}" id="E0043">
+<summary>COMP-A-C / 污染物 · DOC-C / p01-para01 <span class="mono">E0043</span></summary>
+<div class="evidence-body"><blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 污染物</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0044&quot;, &quot;context&quot;: &quot;COMP-A-C / 预算/剂量/时长&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper A，Conditions&quot;}" id="E0044">
+<summary>COMP-A-C / 预算/剂量/时长 · DOC-A / p03-para01 <span class="mono">E0044</span></summary>
+<div class="evidence-body"><blockquote>The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Conditions</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 预算/剂量/时长</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0045&quot;, &quot;context&quot;: &quot;COMP-A-C / 预算/剂量/时长&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper C，Conditions&quot;}" id="E0045">
+<summary>COMP-A-C / 预算/剂量/时长 · DOC-C / p03-para01 <span class="mono">E0045</span></summary>
+<div class="evidence-body"><blockquote>The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Conditions</dd></div>
+<div><dt>语境</dt><dd>COMP-A-C / 预算/剂量/时长</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0046&quot;, &quot;context&quot;: &quot;COMP-B-C / 任务&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.&quot;, &quot;locator&quot;: &quot;Paper B，Abstract&quot;}" id="E0046">
+<summary>COMP-B-C / 任务 · DOC-B / p01-para01 <span class="mono">E0046</span></summary>
+<div class="evidence-body"><blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 任务</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0047&quot;, &quot;context&quot;: &quot;COMP-B-C / 任务&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}" id="E0047">
+<summary>COMP-B-C / 任务 · DOC-C / p01-para01 <span class="mono">E0047</span></summary>
+<div class="evidence-body"><blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 任务</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0048&quot;, &quot;context&quot;: &quot;COMP-B-C / 指标口径&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.&quot;, &quot;locator&quot;: &quot;Paper B，Metric&quot;}" id="E0048">
+<summary>COMP-B-C / 指标口径 · DOC-B / p03-para02 <span class="mono">E0048</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper B，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 指标口径</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0049&quot;, &quot;context&quot;: &quot;COMP-B-C / 指标口径&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.&quot;, &quot;locator&quot;: &quot;Paper C，Metric&quot;}" id="E0049">
+<summary>COMP-B-C / 指标口径 · DOC-C / p03-para02 <span class="mono">E0049</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper C，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 指标口径</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0050&quot;, &quot;context&quot;: &quot;COMP-B-C / 单位&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.&quot;, &quot;locator&quot;: &quot;Paper B，Metric&quot;}" id="E0050">
+<summary>COMP-B-C / 单位 · DOC-B / p03-para02 <span class="mono">E0050</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper B，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 单位</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0051&quot;, &quot;context&quot;: &quot;COMP-B-C / 单位&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.&quot;, &quot;locator&quot;: &quot;Paper C，Metric&quot;}" id="E0051">
+<summary>COMP-B-C / 单位 · DOC-C / p03-para02 <span class="mono">E0051</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and expressed in percent; rhodamine B removal efficiency was 84%.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper C，Metric</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 单位</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0052&quot;, &quot;context&quot;: &quot;COMP-B-C / 材料&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.&quot;, &quot;locator&quot;: &quot;Paper B，Materials and data&quot;}" id="E0052">
+<summary>COMP-B-C / 材料 · DOC-B / p02-para01 <span class="mono">E0052</span></summary>
+<div class="evidence-body"><blockquote>The B700 biochar was produced from a separate synthetic pine sawdust batch at 700 °C, and triplicate batch measurements were recorded by the authors.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p02-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Materials and data</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 材料</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0053&quot;, &quot;context&quot;: &quot;COMP-B-C / 材料&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p02-para01&quot;, &quot;quote&quot;: &quot;The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.&quot;, &quot;locator&quot;: &quot;Paper C，Materials and data&quot;}" id="E0053">
+<summary>COMP-B-C / 材料 · DOC-C / p02-para01 <span class="mono">E0053</span></summary>
+<div class="evidence-body"><blockquote>The B700 biochar came from the synthetic pine sawdust batch described as batch C and was pyrolyzed at 700 °C; triplicate measurements were recorded by the authors.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p02-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Materials and data</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 材料</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0054&quot;, &quot;context&quot;: &quot;COMP-B-C / 污染物&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.&quot;, &quot;locator&quot;: &quot;Paper B，Abstract&quot;}" id="E0054">
+<summary>COMP-B-C / 污染物 · DOC-B / p01-para01 <span class="mono">E0054</span></summary>
+<div class="evidence-body"><blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 污染物</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0055&quot;, &quot;context&quot;: &quot;COMP-B-C / 污染物&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}" id="E0055">
+<summary>COMP-B-C / 污染物 · DOC-C / p01-para01 <span class="mono">E0055</span></summary>
+<div class="evidence-body"><blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Abstract</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 污染物</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0056&quot;, &quot;context&quot;: &quot;COMP-B-C / 预算/剂量/时长&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.&quot;, &quot;locator&quot;: &quot;Paper B，Conditions&quot;}" id="E0056">
+<summary>COMP-B-C / 预算/剂量/时长 · DOC-B / p03-para01 <span class="mono">E0056</span></summary>
+<div class="evidence-body"><blockquote>The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Conditions</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 预算/剂量/时长</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0057&quot;, &quot;context&quot;: &quot;COMP-B-C / 预算/剂量/时长&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper C，Conditions&quot;}" id="E0057">
+<summary>COMP-B-C / 预算/剂量/时长 · DOC-C / p03-para01 <span class="mono">E0057</span></summary>
+<div class="evidence-body"><blockquote>The test used an initial rhodamine B concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Conditions</dd></div>
+<div><dt>语境</dt><dd>COMP-B-C / 预算/剂量/时长</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0058&quot;, &quot;context&quot;: &quot;REL-A-B-EFFECT / 关系证据&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.&quot;, &quot;locator&quot;: &quot;Paper A，Metric&quot;}" id="E0058">
+<summary>REL-A-B-EFFECT / 关系证据 · DOC-A / p03-para02 <span class="mono">E0058</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was calculated as 100 × (C0 − Ct) / C0 and reported in percent; the baseline removal efficiency was 92% at 50 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper A，Metric</dd></div>
+<div><dt>语境</dt><dd>REL-A-B-EFFECT / 关系证据</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0059&quot;, &quot;context&quot;: &quot;REL-A-B-EFFECT / 关系证据&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para02&quot;, &quot;quote&quot;: &quot;Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.&quot;, &quot;locator&quot;: &quot;Paper B，Metric&quot;}" id="E0059">
+<summary>REL-A-B-EFFECT / 关系证据 · DOC-B / p03-para02 <span class="mono">E0059</span></summary>
+<div class="evidence-body"><blockquote>Removal efficiency was defined as 100 × (C0 − Ct) / C0 in percent; observed efficiencies were 70% at 50 mg/L and 76% at 100 mg/L.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para02</dd></div>
+<div><dt>定位</dt><dd>Paper B，Metric</dd></div>
+<div><dt>语境</dt><dd>REL-A-B-EFFECT / 关系证据</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0060&quot;, &quot;context&quot;: &quot;REL-A-B-TREND / 关系证据&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper A，Conclusion&quot;}" id="E0060">
+<summary>REL-A-B-TREND / 关系证据 · DOC-A / p04-para01 <span class="mono">E0060</span></summary>
+<div class="evidence-body"><blockquote>In the concentration series, increasing the initial methylene blue concentration from 50 to 100 mg/L decreased removal efficiency from 92% to 81% under pH 7 and 150 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p04-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Conclusion</dd></div>
+<div><dt>语境</dt><dd>REL-A-B-TREND / 关系证据</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0061&quot;, &quot;context&quot;: &quot;REL-A-B-TREND / 关系证据&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.&quot;, &quot;locator&quot;: &quot;Paper B，Conclusion&quot;}" id="E0061">
+<summary>REL-A-B-TREND / 关系证据 · DOC-B / p04-para01 <span class="mono">E0061</span></summary>
+<div class="evidence-body"><blockquote>Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p04-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Conclusion</dd></div>
+<div><dt>语境</dt><dd>REL-A-B-TREND / 关系证据</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0062&quot;, &quot;context&quot;: &quot;REL-A-B-TREND / 条件差异&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.&quot;, &quot;locator&quot;: &quot;Paper A，Conditions&quot;}" id="E0062">
+<summary>REL-A-B-TREND / 条件差异 · DOC-A / p03-para01 <span class="mono">E0062</span></summary>
+<div class="evidence-body"><blockquote>The baseline adsorption test used an initial methylene blue concentration of 50 mg/L, a biochar dose of 1 g/L, 120 min contact time, pH 7, and agitation at 150 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Conditions</dd></div>
+<div><dt>语境</dt><dd>REL-A-B-TREND / 条件差异</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0063&quot;, &quot;context&quot;: &quot;REL-A-B-TREND / 条件差异&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p03-para01&quot;, &quot;quote&quot;: &quot;The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.&quot;, &quot;locator&quot;: &quot;Paper B，Conditions&quot;}" id="E0063">
+<summary>REL-A-B-TREND / 条件差异 · DOC-B / p03-para01 <span class="mono">E0063</span></summary>
+<div class="evidence-body"><blockquote>The concentration series used 50 and 100 mg/L methylene blue, a biochar dose of 1 g/L, 120 min contact time, pH 10, and agitation at 400 rpm.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p03-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Conditions</dd></div>
+<div><dt>语境</dt><dd>REL-A-B-TREND / 条件差异</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0064&quot;, &quot;context&quot;: &quot;REL-A-B-TREND / 条件差异&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p05-para01&quot;, &quot;quote&quot;: &quot;The authors note that pH and agitation were not varied independently, preventing attribution of the concentration response to either condition alone.&quot;, &quot;locator&quot;: &quot;Paper B，Limitations&quot;}" id="E0064">
+<summary>REL-A-B-TREND / 条件差异 · DOC-B / p05-para01 <span class="mono">E0064</span></summary>
+<div class="evidence-body"><blockquote>The authors note that pH and agitation were not varied independently, preventing attribution of the concentration response to either condition alone.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p05-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Limitations</dd></div>
+<div><dt>语境</dt><dd>REL-A-B-TREND / 条件差异</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0065&quot;, &quot;context&quot;: &quot;REL-A-C / 关系证据&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}" id="E0065">
+<summary>REL-A-C / 关系证据 · DOC-A / p01-para01 <span class="mono">E0065</span></summary>
+<div class="evidence-body"><blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Abstract</dd></div>
+<div><dt>语境</dt><dd>REL-A-C / 关系证据</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0066&quot;, &quot;context&quot;: &quot;REL-A-C / 关系证据&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.&quot;, &quot;locator&quot;: &quot;Paper C，Conclusion&quot;}" id="E0066">
+<summary>REL-A-C / 关系证据 · DOC-C / p04-para01 <span class="mono">E0066</span></summary>
+<div class="evidence-body"><blockquote>The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p04-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Conclusion</dd></div>
+<div><dt>语境</dt><dd>REL-A-C / 关系证据</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0067&quot;, &quot;context&quot;: &quot;REL-A-C / 条件差异&quot;, &quot;document_id&quot;: &quot;DOC-A&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-A&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper A，Abstract&quot;}" id="E0067">
+<summary>REL-A-C / 条件差异 · DOC-A / p01-para01 <span class="mono">E0067</span></summary>
+<div class="evidence-body"><blockquote>This study investigates methylene blue removal from aqueous solution by B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-A</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper A，Abstract</dd></div>
+<div><dt>语境</dt><dd>REL-A-C / 条件差异</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0068&quot;, &quot;context&quot;: &quot;REL-A-C / 条件差异&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}" id="E0068">
+<summary>REL-A-C / 条件差异 · DOC-C / p01-para01 <span class="mono">E0068</span></summary>
+<div class="evidence-body"><blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Abstract</dd></div>
+<div><dt>语境</dt><dd>REL-A-C / 条件差异</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0069&quot;, &quot;context&quot;: &quot;REL-B-C / 关系证据&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.&quot;, &quot;locator&quot;: &quot;Paper B，Conclusion&quot;}" id="E0069">
+<summary>REL-B-C / 关系证据 · DOC-B / p04-para01 <span class="mono">E0069</span></summary>
+<div class="evidence-body"><blockquote>Under pH 10 and 400 rpm, increasing the initial methylene blue concentration from 50 to 100 mg/L increased removal efficiency from 70% to 76%.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p04-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Conclusion</dd></div>
+<div><dt>语境</dt><dd>REL-B-C / 关系证据</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0070&quot;, &quot;context&quot;: &quot;REL-B-C / 关系证据&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p04-para01&quot;, &quot;quote&quot;: &quot;The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.&quot;, &quot;locator&quot;: &quot;Paper C，Conclusion&quot;}" id="E0070">
+<summary>REL-B-C / 关系证据 · DOC-C / p04-para01 <span class="mono">E0070</span></summary>
+<div class="evidence-body"><blockquote>The authors conclude that B700 biochar removed rhodamine B under the stated batch condition, without comparing that removal to methylene blue.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p04-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Conclusion</dd></div>
+<div><dt>语境</dt><dd>REL-B-C / 关系证据</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0071&quot;, &quot;context&quot;: &quot;REL-B-C / 条件差异&quot;, &quot;document_id&quot;: &quot;DOC-B&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-B&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.&quot;, &quot;locator&quot;: &quot;Paper B，Abstract&quot;}" id="E0071">
+<summary>REL-B-C / 条件差异 · DOC-B / p01-para01 <span class="mono">E0071</span></summary>
+<div class="evidence-body"><blockquote>This study examines methylene blue adsorption onto B700 biochar in batch aqueous experiments, with emphasis on the initial concentration response.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-B</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper B，Abstract</dd></div>
+<div><dt>语境</dt><dd>REL-B-C / 条件差异</dd></div></dl></div></details>
+<details class="evidence-detail filterable" data-kind="evidence" data-search="{&quot;evidence_id&quot;: &quot;E0072&quot;, &quot;context&quot;: &quot;REL-B-C / 条件差异&quot;, &quot;document_id&quot;: &quot;DOC-C&quot;, &quot;field&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;, &quot;value&quot;: null, &quot;source_document_id&quot;: &quot;DOC-C&quot;, &quot;paragraph_id&quot;: &quot;p01-para01&quot;, &quot;quote&quot;: &quot;This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.&quot;, &quot;locator&quot;: &quot;Paper C，Abstract&quot;}" id="E0072">
+<summary>REL-B-C / 条件差异 · DOC-C / p01-para01 <span class="mono">E0072</span></summary>
+<div class="evidence-body"><blockquote>This study evaluates rhodamine B removal from water using B700 biochar in batch adsorption experiments.</blockquote>
+<dl><div><dt>来源</dt><dd class="mono">DOC-C</dd></div>
+<div><dt>段落</dt><dd class="mono">p01-para01</dd></div>
+<div><dt>定位</dt><dd>Paper C，Abstract</dd></div>
+<div><dt>语境</dt><dd>REL-B-C / 条件差异</dd></div></dl></div></details>
+</div><p class="empty" data-empty hidden>当前筛选下没有证据。</p></section>
+<footer><p>由 synthesis-renderer 1.0.0 本地生成。无网络请求、外部字体、CDN 或第三方依赖。语义责任属于填写 synthesis.json 的 Agent；渲染器只验证结构与呈现记录。</p><p>配套文件：comparison-matrix.md · review-queue.md · evidence-index.json · result.json</p></footer></main>
+<script>
+(function(){'use strict';document.documentElement.classList.add('js');
+var search=document.getElementById('search'),buttons=Array.prototype.slice.call(document.querySelectorAll('[data-filter]')),items=Array.prototype.slice.call(document.querySelectorAll('.filterable')),count=document.getElementById('result-count'),mode='all';
+function apply(){var q=search.value.trim().toLocaleLowerCase(),visible=0;items.forEach(function(el){var hay=(el.getAttribute('data-search')||el.textContent).toLocaleLowerCase(),modeOK=mode==='all'||(mode==='conflict'&&el.getAttribute('data-conflict')==='true')||(mode==='review'&&el.getAttribute('data-review')==='true'),queryOK=!q||hay.indexOf(q)!==-1,show=modeOK&&queryOK;el.hidden=!show;if(show){visible+=1;}});document.querySelectorAll('[data-empty]').forEach(function(el){var section=el.closest('section'),any=section.querySelector('.filterable:not([hidden])');el.hidden=!!any;});count.textContent=visible+' / '+items.length+' 项可见';}
+buttons.forEach(function(button){button.addEventListener('click',function(){mode=button.getAttribute('data-filter');buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});apply();});});search.addEventListener('input',apply);apply();})();
+</script></body></html>
