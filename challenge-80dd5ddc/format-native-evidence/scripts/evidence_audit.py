@@ -107,6 +107,17 @@ def as_list(value):
     return [copy.deepcopy(value)]
 
 
+def has_gap_content(value):
+    """Require meaningful gap content, not merely a non-empty container."""
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, list):
+        return any(has_gap_content(item) for item in value)
+    if isinstance(value, dict):
+        return any(has_gap_content(item) for item in value.values())
+    return False
+
+
 def skeleton(case, reason):
     fields, contract_issues = contract_fields(case.get("output_contract"))
     result = {field: None for field in fields}
@@ -216,11 +227,19 @@ def audit_draft(index, draft, index_sha256=None):
             )
             continue
         answer_status = answer.get("status", answer.get("answer_status"))
+        if citations and answer_status in NO_EVIDENCE_STATUSES:
+            issues.append(
+                issue(
+                    "conflicting_answer_status",
+                    "a no-evidence answer cannot simultaneously contain citations",
+                    answer_index=answer_index,
+                )
+            )
         if not citations and answer_status in NO_EVIDENCE_STATUSES:
             gap = answer.get("evidence_gap")
             missing = gap.get("missing") if isinstance(gap, dict) else answer.get("missing")
             searched = gap.get("searched") if isinstance(gap, dict) else answer.get("searched", answer.get("searches"))
-            if not ((isinstance(missing, str) and missing.strip()) or (isinstance(missing, list) and missing)):
+            if not has_gap_content(missing):
                 issues.append(
                     issue(
                         "missing_evidence_explanation",
@@ -228,7 +247,7 @@ def audit_draft(index, draft, index_sha256=None):
                         answer_index=answer_index,
                     )
                 )
-            if not ((isinstance(searched, str) and searched.strip()) or (isinstance(searched, list) and searched)):
+            if not has_gap_content(searched):
                 issues.append(
                     issue(
                         "missing_search_scope",
@@ -299,6 +318,13 @@ def audit_draft(index, draft, index_sha256=None):
             check["locator"] = copy.deepcopy(unit.get("locator"))
             if not isinstance(quote, str) or quote == "":
                 check["errors"].append(issue("quote_missing", "quote must be a non-empty exact substring"))
+            elif quote.strip() == "":
+                check["errors"].append(
+                    issue(
+                        "quote_blank",
+                        "quote contains only whitespace and is not independently reviewable evidence",
+                    )
+                )
             else:
                 check["quote_exact"] = quote in unit.get("text", "")
                 if not check["quote_exact"]:

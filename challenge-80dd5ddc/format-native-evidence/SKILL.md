@@ -127,7 +127,11 @@ python3 /skills/weekly-skill/scripts/evidence_search.py \
   --output /app/work/search-filtered.json
 ```
 
-每个命中都带 `locator` 和原始 `text`。`status: empty`、`results: []` 是诚实结果，不是命令错误；换一个由资料内容支持的查询词，仍为空则说明缺什么。不得把词法得分当作置信度、语义相似度或正确答案概率。
+每个命中都带 `locator` 和原始 `text`。除正文外，检索还会检查显式原生字段：JSON/JSONL Pointer 与字段名、CSV/TSV 表头、XLSX 工作表/单元格地址、Markdown 标题上下文。因此可用 `administrative_note` 找到 `/administrative_note` 的值，也可用 `B2` 找到该 XLSX 单元格；字段命中不代表查询词一定出现在可引用 `text` 中。
+
+每项搜索的 `tried_forms` 明列原词、大小写折叠、空白归一化和词法 token；`scope` 记录过滤范围，`score_components` 与 `match.matched_fields` 解释排序和字段命中。没有同义词扩展、嵌入或语义推断，原始命令和过滤参数保持不变。检索的空白/大小写归一化**不放宽引文审计**。
+
+`status: empty`、`results: []` 是诚实结果，不是命令错误；换一个由资料内容支持的查询词，仍为空则说明缺什么。不得把词法得分当作置信度、语义相似度或正确答案概率。完整字段定义见 `references/search_and_verification.md`。
 
 ### 步骤 D：组织草稿并保留案例合同字段
 
@@ -174,7 +178,7 @@ python3 /skills/weekly-skill/scripts/evidence_audit.py audit \
 ```
 
 - 返回 0：`pass`，所有证据型答案的引文检查通过；合规的 no-evidence 回答也可通过，并在 `summary.abstained_answers` 计数。
-- 返回 1：`fail`，存在未知 evidence ID、quote 不匹配、locator 不匹配、缺引文、来源不可读或 SHA-256 已变化。
+- 返回 1：`fail`，存在未知 evidence ID、quote 不匹配、纯空白 quote、locator 不匹配、缺引文、来源不可读或 SHA-256 已变化。
 - 返回 2：参数、索引/草稿读取或报告写入等致命错误。
 
 `stale_evidence` 表示当前源文件哈希不同于索引哈希。此时不要继续引用旧单元：重新索引，复制新 evidence ID/原文/定位，再审计。若原文件已不存在或变成符号链接，明确报告无法复核。
@@ -261,3 +265,29 @@ sh /skills/weekly-skill/examples/run_example.sh /app/work/format-native-evidence
 ```
 
 演示根已有非空内容且无安全标记时，生成器会拒绝覆盖。详见 `examples/minimal_example.md` 和 `references/answer_contract.md`。
+
+### 一键正负例验证
+
+除最小示例外，可用同一入口验证多格式正例、字段检索、无命中、缺证、引文篡改、纯空白/大小写/空白边界、陈旧哈希恢复、单文件失败隔离和 PDF 可用性：
+
+```bash
+python3 /skills/weekly-skill/scripts/selfcheck.py \
+  --root /app/work/format-native-evidence-selfcheck
+```
+
+本地在 Skill 根目录运行时可写：
+
+```bash
+python3 scripts/selfcheck.py --root /tmp/format-native-evidence-selfcheck
+```
+
+自检只使用运行时生成的 SYNTHETIC 数据；真实最小 DOCX/XLSX 由 OOXML ZIP 生成，PDF 仅在已有 `pdftotext` 时验证正例，否则验证 `tool_unavailable` 并写入限制。非空目标根没有 `.format-native-evidence-selfcheck` 安全标记时拒绝覆盖。
+
+返回 0 表示所有预期退出码和断言符合，1 表示至少一项失败，2 表示安全参数或初始化失败。目标根保留：
+
+- `verification_summary.json`：逐用例实际/预期退出码、产物存在性/SHA-256、覆盖格式矩阵、关键指标、逐用例与总耗时、限制；
+- `logs/verification.log`：汇总日志；
+- `logs/*.log`：每条真实命令的完整标准输出/错误和内部断言详情；
+- `case/`、`failure-case/`、`pdf-case/`：可继续检查的 SYNTHETIC 输入、索引、草稿、审计和结果。
+
+摘要是机械回归证据，不是官方案例结果、语义正确性证明或分数承诺。字段说明见 `references/search_and_verification.md`。

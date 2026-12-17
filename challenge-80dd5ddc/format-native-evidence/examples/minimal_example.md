@@ -70,3 +70,13 @@ python3 scripts/native_index.py \
 ```
 
 若本机没有 `pdftotext`，此最小示例不受影响，因为示例不伪造 PDF 成功结果。PDF 的 `tool_unavailable`、`no_text` 和 `tool_error` 行为见原生定位文档。
+
+## 更完整的正负例自检
+
+最小示例之外，可运行 `scripts/selfcheck.py` 一次验证更多格式、字段感知检索、引文边界、陈旧哈希恢复和失败隔离：
+
+```bash
+python3 scripts/selfcheck.py --root /tmp/format-native-evidence-selfcheck
+```
+
+自检保留 `verification_summary.json` 与逐用例真实日志；摘要字段和覆盖矩阵定义见 `references/search_and_verification.md`。它不是正式案例运行，也不产生官方分数。

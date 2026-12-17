@@ -81,7 +81,7 @@
 ### 引文级检查
 
 - `evidence_id_missing` / `evidence_id_unknown` / `evidence_id_ambiguous`；
-- `quote_missing` / `quote_mismatch`；
+- `quote_missing` / `quote_blank` / `quote_mismatch`；
 - `locator_mismatch`、`path_mismatch`、`sha256_mismatch`；
 - `source_unavailable`：当前文件无法读取或安全定位；
 - `stale_evidence`：当前整文件 SHA-256 与索引不同。
@@ -91,7 +91,7 @@
 ### 结构级检查
 
 - 证据型 answer 必须有非空 `citations` 列表；citation 必须是对象；
-- 缺证 answer 可设 `status: "no_evidence"`（或 `insufficient_evidence`/`unanswerable`/`abstained`）和 `citations: []`，但必须有 `evidence_gap.missing` 与 `evidence_gap.searched`，分别说明缺什么和已查范围；缺任一项报 `missing_evidence_explanation` 或 `missing_search_scope`；
+- 缺证 answer 可设 `status: "no_evidence"`（或 `insufficient_evidence`/`unanswerable`/`abstained`）和 `citations: []`，但必须有 `evidence_gap.missing` 与 `evidence_gap.searched`，分别说明缺什么和已查范围；字符串必须有非空白内容，列表/对象至少要有一个有意义的内容项，空字符串数组不算检索范围。缺任一项报 `missing_evidence_explanation` 或 `missing_search_scope`；缺证状态却同时带引文报 `conflicting_answer_status`；
 - answers/citations 若出现必须是列表；
 - 合规缺证回答计入 `summary.abstained_answers`，可审计通过且不要求伪造来源；完全没有证据型或缺证型可审计内容时为 `nothing_to_audit`。
 
