@@ -7,6 +7,7 @@ From the bundle root:
 ```bash
 python3 examples/run_example.py --output /tmp/slide-render-synthetic
 python3 examples/run_failure_test.py --output /tmp/slide-render-synthetic-overflow
+python3 scripts/selfcheck.py --output /tmp/slide-render-selfcheck
 ```
 
 `generate_synthetic.py` deterministically defines a two-page synthetic source PDF, a custom PPTX with named layouts/layout artwork/an existing slide-layout relationship, a PNG bar figure, a mixed string/object output contract, and a three-slide spec. The runner executes `prepare.py`, copies the spec into the caller's work directory to represent Agent authoring, and executes `finish.py`. It writes only under the caller-specified output and refuses bundle-internal output.
@@ -14,3 +15,5 @@ python3 examples/run_failure_test.py --output /tmp/slide-render-synthetic-overfl
 The failure test injects 48 long paragraphs into a real inherited body placeholder, enables autofit down to 12 pt, and expects the finish command to return nonzero. It verifies both a measured `overflow: true` element and a partial/failed result. Its own zero exit means the defect was detected correctly.
 
 Inspect `result.json`, `template_audit.json`, `layout_report.json`, `render_audit.json`, `contact_sheet.png`, and `diagnostics/` in each caller-owned output. Generated Office/PDF/PNG files are runtime artifacts and must not be copied into the text-only submission bundle.
+
+The selfcheck adds missing-evidence and numeric-claim mismatch negative cases, a same-directory 3-to-2-page rerun, and a default-blank-template control. Read `verification_summary.json` for actual exit codes, artifact checks, timings and environment, `logs/` for unedited process output, and `baseline_comparison.json` for the narrowly scoped synthetic comparison. No generated verification output belongs in the reusable bundle.

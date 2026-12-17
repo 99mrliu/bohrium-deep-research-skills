@@ -88,8 +88,10 @@ class FontResolver:
         if key not in self.cache:
             try:
                 self.cache[key] = ImageFont.truetype(record["path"], pixels) if record.get("path") else ImageFont.load_default()
-            except OSError:
+            except OSError as exc:
                 self.cache[key] = ImageFont.load_default()
+                record["status"] = "pillow_default_metrics"
+                record["limitation"] = f"Font file could not be loaded; Pillow default metrics were used: {type(exc).__name__}: {exc}"
         return self.cache[key]
 
 

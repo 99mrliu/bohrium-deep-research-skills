@@ -27,7 +27,7 @@ The Agent writes `/app/work/deck_spec.json` **after** `prepare.py`, using actual
 
 ## Slide fields
 
-- `id`: stable page key used in `evidence_map`.
+- `id`: stable, unique page key used in `evidence_map`. Duplicate slide ids fail before building rather than overwriting one another's evidence.
 - `layout`: exact layout name from `template_audit.json`; alternatively `layout_index` in flattened master/layout order.
 - `title`: uses a real title/center-title placeholder if present, otherwise a fixed top safe-box text shape.
 - `body`: newline-separated text. `bullets` is an array converted to `• ` prefixed editable lines.
@@ -62,6 +62,8 @@ The Agent writes `/app/work/deck_spec.json` **after** `prepare.py`, using actual
 
 `box_norm` may replace `box_in` with fractions of slide width/height. `placeholder: <idx>` uses an actual placeholder on the newly created slide. Unsupported shapes and missing images are errors. Image boxes are containers: the placed image is centered and scaled by `min(container_width/source_width, container_height/source_height)` without distortion or crop.
 
+Element ids (`title`, `body`, and explicit shape ids) must be unique within a slide. Duplicate ids are layout errors and do not suppress collision checks. If a layout name occurs on multiple masters, selection fails as ambiguous; use flattened `layout_index` to make the master choice explicit.
+
 ## Geometry behavior
 
 - Text is measured using Pillow `ImageFont` and discovered font files at 96 dpi, with deterministic word wrapping and character splitting for long/CJK tokens.
@@ -69,6 +71,12 @@ The Agent writes `/app/work/deck_spec.json` **after** `prepare.py`, using actual
 - Unapproved content-box intersections are errors. Inherited decorative layout artwork is not counted as content collision.
 - Every element is checked against the slide and safe box. PDF glyph boxes are checked again after export: matched spec text outside its fixed content box is an error; safe-box glyph outliers are inspection warnings because glyph bounds can differ from nominal Office boxes.
 - No automatic continuation is implemented. To continue content, author another slide explicitly and verify its evidence and geometry.
+
+## Evidence verification fields
+
+Every slide must have at least one exact, whitespace-normalized quote match to reach `success`. A source/page locator without a quote produces `quote_verification: locator_only_no_quote`, `evidence_status: partial`, and a nonzero finish status.
+
+Visible title/body/bullet/explicit-text numeric tokens are also compared with tokens in that slide's exactly verified quotes. Each `evidence_map[slide_id].numeric_claims[]` entry records `raw`, `normalized`, and `supported_by_verified_quote`. Decimal/scientific notation and `%`/`percent` are normalized conservatively. This detects a claim such as `3 equal bars` when the verified quote contains only `two equal bars`; it does not compare number words or prove scientific/semantic consistency.
 
 ## Result contract mapping
 

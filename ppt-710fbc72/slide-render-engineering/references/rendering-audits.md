@@ -12,6 +12,8 @@ LibreOffice is found on `PATH` as `soffice` or `libreoffice`, with platform-stan
 
 `pdftoppm` is discovered on `PATH` and renders the exported PDF into per-slide PNGs. If it is unavailable, PyMuPDF can produce explicitly labeled fallback PNGs; the independent raster diff is then unavailable. No renderer is auto-installed and no PDF/PNG success is inferred from PPTX existence.
 
+Before each export, old Poppler `page-*.png` and delivered `slides/slide-*.png` files are removed. Old per-slide diagnostics and diff images are likewise removed before auditing. Page parity therefore describes the current run rather than a mixture of current and stale files.
+
 ## Measured checks
 
 1. **Parity:** PPTX slide count = PDF page count = PNG page count.

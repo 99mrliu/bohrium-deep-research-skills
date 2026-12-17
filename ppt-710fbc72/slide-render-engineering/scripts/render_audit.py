@@ -79,6 +79,10 @@ def contact_sheet(pngs: list[Path], path: Path) -> None:
 
 def audit_render(pptx_path: Path, pdf_path: Path, pngs: list[Path], layout_report: dict[str, Any],
                  output: Path, png_method: str) -> dict[str, Any]:
+    for directory, pattern in ((output / "diagnostics", "slide-*.json"), (output / "diffs", "slide-*-diff.png")):
+        if directory.is_dir():
+            for stale in directory.glob(pattern):
+                stale.unlink()
     prs = Presentation(str(pptx_path))
     document = pymupdf.open(str(pdf_path))
     slide_size = [prs.slide_width / 914400, prs.slide_height / 914400]

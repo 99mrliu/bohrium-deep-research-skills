@@ -143,6 +143,15 @@ def build_deck(template: Path, spec: dict[str, Any], spec_path: Path, input_root
         import common
         common.write_json(report_path, report)
         raise ValueError(report["errors"][0])
+    slide_ids = [str(slide.get("id", f"slide-{index:02d}")) for index, slide in enumerate(slide_specs, start=1)]
+    duplicate_slide_ids = sorted({slide_id for slide_id in slide_ids if slide_ids.count(slide_id) > 1})
+    if duplicate_slide_ids:
+        report["errors"].append(f"Slide ids must be unique for evidence mapping; duplicates: {duplicate_slide_ids}")
+        report["status"] = "error"
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        import common
+        common.write_json(report_path, report)
+        raise ValueError(report["errors"][0])
 
     for spec_index, slide_spec in enumerate(slide_specs, start=1):
         slide_number = retained_count + spec_index
@@ -244,6 +253,12 @@ def build_deck(template: Path, spec: dict[str, Any], spec_path: Path, input_root
                 report["errors"].append(message)
 
         # Validate automatic placeholder boxes and pairwise content intersections.
+        element_ids = [element["id"] for element, _, _ in planned]
+        duplicate_element_ids = sorted({element_id for element_id in element_ids if element_ids.count(element_id) > 1})
+        if duplicate_element_ids:
+            message = f"Slide {slide_number}: element ids must be unique; duplicates: {duplicate_element_ids}"
+            slide_report["errors"].append(message)
+            report["errors"].append(message)
         for element, _, _ in planned:
             if not box_inside(element["box_in"], [0, 0, *slide_size]):
                 message = f"Slide {slide_number} {element['id']}: inherited/automatic box outside slide"
@@ -255,8 +270,6 @@ def build_deck(template: Path, spec: dict[str, Any], spec_path: Path, input_root
                 report["errors"].append(message)
         for left_index, (left, _, _) in enumerate(planned):
             for right, _, _ in planned[left_index + 1:]:
-                if left["id"] == right["id"]:
-                    continue
                 area = intersection_area(left["box_in"], right["box_in"])
                 if area > 0.002:
                     message = f"Slide {slide_number}: unapproved content overlap {left['id']} / {right['id']} ({area:.4f} sq in)"

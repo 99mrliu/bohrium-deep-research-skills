@@ -126,6 +126,8 @@ def select_layout(prs: Presentation, slide_spec: dict[str, Any]) -> tuple[Any | 
         matches = [layout for layout in layouts if layout.name == name]
         if not matches:
             return None, f"Unknown layout {name!r}; available: {[layout.name for layout in layouts]}"
+        if len(matches) > 1:
+            return None, f"Ambiguous layout name {name!r} occurs on {len(matches)} layouts; use flattened layout_index instead"
         return matches[0], None
     if not layouts:
         return None, "Template has no slide layouts"

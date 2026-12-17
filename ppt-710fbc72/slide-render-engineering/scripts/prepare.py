@@ -39,6 +39,7 @@ def resolve_input(raw: str | None, input_root: Path) -> Path | None:
         for candidate in ([path] if path.is_absolute() else [input_root / path, input_root / "materials" / path]):
             if candidate.is_file():
                 return candidate.resolve()
+        raise FileNotFoundError(f"Declared PPTX template was not found: {raw}")
     templates = sorted(path for path in input_root.rglob("*.pptx") if path.is_file())
     return templates[0].resolve() if templates else None
 

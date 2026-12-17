@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 import json
 import os
 from pathlib import Path
@@ -13,12 +14,44 @@ import sys
 import traceback
 from typing import Any
 
-from common import (artifact, fill_dynamic_fields, initial_result, office_tool, pdftoppm_tool,
-                    read_json, rel, run_command, unique_artifacts, write_json)
+from common import (artifact, empty_for_type, fill_dynamic_fields, initial_result, office_tool, output_fields,
+                    pdftoppm_tool, read_json, rel, run_command, unique_artifacts, write_json)
 
 
 def compact(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
+
+
+NUMBER_TOKEN = re.compile(
+    r"(?<![\w.])[-+]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d+)?(?:\s*(?:%|percent))?(?![\w.])",
+    re.IGNORECASE,
+)
+
+
+def numeric_tokens(text: str) -> list[dict[str, str]]:
+    """Return normalized numeric tokens; this is a consistency check, not semantic fact checking."""
+    records = []
+    for match in NUMBER_TOKEN.finditer(text):
+        raw = match.group(0)
+        has_percent = bool(re.search(r"(?:%|percent)\s*$", raw, re.IGNORECASE))
+        number = re.sub(r"(?:%|percent)\s*$", "", raw, flags=re.IGNORECASE).strip()
+        try:
+            normalized = format(Decimal(number).normalize(), "f")
+        except InvalidOperation:
+            normalized = number.lower()
+        records.append({"raw": raw, "normalized": normalized + ("%" if has_percent else "")})
+    return records
+
+
+def slide_visible_text(slide: dict[str, Any]) -> str:
+    values = [slide.get("title"), slide.get("body")]
+    bullets = slide.get("bullets")
+    if slide.get("body") is None and isinstance(bullets, list):
+        values.extend(bullets)
+    for shape in slide.get("shapes", []):
+        if isinstance(shape, dict) and shape.get("kind", "text") == "text":
+            values.append(shape.get("text"))
+    return "\n".join(str(value) for value in values if value is not None)
 
 
 def verify_evidence(spec: dict[str, Any], work: Path) -> tuple[dict[str, Any], list[str]]:
@@ -46,14 +79,28 @@ def verify_evidence(spec: dict[str, Any], work: Path) -> tuple[dict[str, Any], l
                 item["quote_verification"] = "locator_only_no_quote"
             if str(item["quote_verification"]).startswith("not_verified"):
                 uncertainties.append(f"{slide_id}: evidence quote could not be verified: {source} page {reference.get('page')}")
+            elif item["quote_verification"] == "locator_only_no_quote":
+                uncertainties.append(f"{slide_id}: evidence locator has no exact quote and is not independently verified: {source} page {reference.get('page')}")
             records.append(item)
-        evidence_map[slide_id] = {"slide_number": number, "references": records, "notes": slide.get("notes", "")}
+        verified_quotes = [str(record.get("quote", "")) for record in records if record.get("quote_verification") == "exact_whitespace_normalized_match"]
+        verified_numbers = {token["normalized"] for quote in verified_quotes for token in numeric_tokens(quote)}
+        claims = []
+        for token in numeric_tokens(slide_visible_text(slide)):
+            supported = token["normalized"] in verified_numbers
+            claims.append({**token, "supported_by_verified_quote": supported})
+            if not supported:
+                uncertainties.append(f"{slide_id}: numeric claim {token['raw']!r} is absent from all exactly verified evidence quotes")
+        evidence_status = "verified" if records and all(record.get("quote_verification") == "exact_whitespace_normalized_match" for record in records) and all(claim["supported_by_verified_quote"] for claim in claims) else "partial"
+        evidence_map[slide_id] = {"slide_number": number, "references": records, "numeric_claims": claims, "evidence_status": evidence_status, "notes": slide.get("notes", "")}
         if not records:
             uncertainties.append(f"{slide_id}: no source evidence references supplied")
     return evidence_map, uncertainties
 
 
 def export_pdf(pptx: Path, work: Path, output: Path, commands: list[dict[str, Any]]) -> tuple[Path | None, str | None]:
+    destination = output / "presentation.pdf"
+    if destination.exists():
+        destination.unlink()
     tool = office_tool()
     if not tool:
         return None, "LibreOffice/soffice was not discovered; no PDF was fabricated. Install it externally and rerun finish."
@@ -61,13 +108,14 @@ def export_pdf(pptx: Path, work: Path, output: Path, commands: list[dict[str, An
     profile = work / "libreoffice-profile"
     export_dir.mkdir(parents=True, exist_ok=True)
     profile.mkdir(parents=True, exist_ok=True)
+    produced = export_dir / (pptx.stem + ".pdf")
+    if produced.exists():
+        produced.unlink()
     command = [tool, "--headless", f"-env:UserInstallation={profile.resolve().as_uri()}", "--convert-to", "pdf", "--outdir", str(export_dir), str(pptx)]
     record = run_command(command, timeout=240)
     commands.append(record)
-    produced = export_dir / (pptx.stem + ".pdf")
     if record["returncode"] != 0 or not produced.is_file() or produced.stat().st_size == 0:
         return None, f"LibreOffice PDF export failed; see render_commands.json: {record['stderr'][-1000:]}"
-    destination = output / "presentation.pdf"
     shutil.copy2(produced, destination)
     return destination, None
 
@@ -75,11 +123,15 @@ def export_pdf(pptx: Path, work: Path, output: Path, commands: list[dict[str, An
 def export_pngs(pdf: Path, work: Path, output: Path, dpi: int, commands: list[dict[str, Any]]) -> tuple[list[Path], str, str | None]:
     slides_dir = output / "slides"
     slides_dir.mkdir(parents=True, exist_ok=True)
+    for stale in slides_dir.glob("slide-*.png"):
+        stale.unlink()
     tool = pdftoppm_tool()
     pngs: list[Path] = []
     if tool:
         prefix = work / "poppler-pages" / "page"
         prefix.parent.mkdir(parents=True, exist_ok=True)
+        for stale in prefix.parent.glob("page-*.png"):
+            stale.unlink()
         record = run_command([tool, "-png", "-r", str(dpi), str(pdf), str(prefix)], timeout=240)
         commands.append(record)
         if record["returncode"] == 0:
@@ -120,9 +172,23 @@ def main() -> int:
     for key, value in fresh.items():
         result.setdefault(key, value)
     result.update({"status": "partial", "summary": "Build/export started; audits are not complete."})
+    result["artifacts"] = []
+    result["evidence_map"] = {}
+    result["uncertainty"] = ["Build/export is in progress; prior-run artifact values have been reset."]
+    for field in output_fields(case):
+        result[field["name"]] = empty_for_type(field.get("type"))
     result.setdefault("change_log", []).append({"event": "finish_started", "utc": datetime.now(timezone.utc).isoformat()})
     write_json(output / "result.json", result)
     commands: list[dict[str, Any]] = []
+    built_this_run = False
+    for relative_path in ("render_audit.json", "contact_sheet.png", "render_commands.json", "layout_report.json"):
+        stale = output / relative_path
+        if stale.is_file():
+            stale.unlink()
+    for directory, pattern in ((output / "diagnostics", "slide-*.json"), (output / "diffs", "slide-*-diff.png")):
+        if directory.is_dir():
+            for stale in directory.glob(pattern):
+                stale.unlink()
     try:
         spec_path = work / "deck_spec.json"
         spec = read_json(spec_path)
@@ -135,6 +201,7 @@ def main() -> int:
             raise ValueError("No PPTX template available")
         pptx_path = output / "presentation.pptx"
         layout_report = build_deck(template, spec, spec_path, input_root, pptx_path, output / "layout_report.json")
+        built_this_run = pptx_path.is_file()
         evidence_map, evidence_uncertainty = verify_evidence(spec, work)
         actual_pages = {slide["id"]: slide["slide_number"] for slide in layout_report.get("slides", []) if "spec_index" in slide}
         for slide_id, mapping in evidence_map.items():
@@ -151,6 +218,7 @@ def main() -> int:
         result["artifacts"].append(artifact(output / "template_audit.json", output, "template_and_relationship_audit"))
         if not generated_audit.get("all_existing_relationships_match", False):
             layout_report.setdefault("errors", []).append("Saved deck has slide-layout relationship mismatch")
+            layout_report["status"] = "error"
             write_json(output / "layout_report.json", layout_report)
         result["artifacts"].append(artifact(output / "layout_report.json", output, "layout_audit"))
 
@@ -209,7 +277,7 @@ def main() -> int:
         print(json.dumps({"status": status, "summary": summary, "result": str(output / "result.json")}, ensure_ascii=False))
         return 0 if status == "success" else 2
     except Exception as exc:
-        result["status"] = "failed" if not (output / "presentation.pptx").exists() else "partial"
+        result["status"] = "partial" if built_this_run else "failed"
         result["summary"] = f"Finish failed: {type(exc).__name__}: {exc}"
         result.setdefault("uncertainty", []).append(result["summary"])
         result.setdefault("change_log", []).append({"event": "finish_failed", "traceback": traceback.format_exc()[-12000:]})
