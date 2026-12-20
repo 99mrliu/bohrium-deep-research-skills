@@ -127,6 +127,12 @@ def norm_term(text):
     return norm_text(text).casefold().replace("–", "-").replace("—", "-")
 
 
+def norm_doi(value):
+    doi = norm_text(value).casefold()
+    doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", doi)
+    return doi.rstrip(" .")
+
+
 def source_path(source, input_dir):
     for key in ("card", "source_card", "path"):
         value = source.get(key)
@@ -179,7 +185,7 @@ def validate(case, sources, curation, input_dir):
 
     doi_groups = {}
     for source in sources:
-        doi = norm_term(source.get("doi", ""))
+        doi = norm_doi(source.get("doi", ""))
         if doi:
             doi_groups.setdefault(doi, []).append(source)
     for doi, group in doi_groups.items():
@@ -264,7 +270,26 @@ def validate(case, sources, curation, input_dir):
         for tid in evidence_term_ids(item):
             if tid not in term_ids and not any(p.get("related_term_id") == tid for p in curation.get("pending", [])):
                 warnings.append({"code": "evidence_for_pending_or_unknown_term", "evidence_id": item.get("evidence_id"), "term_id": tid})
-    return {"errors": errors, "warnings": warnings, "demotions": demotions}
+
+    requests = case.get("change_requests", [])
+    request_path = case.get("change_requests_path")
+    if request_path:
+        resolved = Path(input_dir) / request_path
+        request_data = load_json(resolved)
+        requests = request_data.get("requests", []) if isinstance(request_data, dict) else request_data
+    elif (Path(input_dir) / "change-requests.json").is_file():
+        request_data = load_json(Path(input_dir) / "change-requests.json")
+        requests = request_data.get("requests", []) if isinstance(request_data, dict) else request_data
+    expected_requests = [r.get("request_id") for r in requests if isinstance(r, dict) and r.get("request_id")]
+    covered_requests = [c.get("request_id") for c in curation.get("changes", []) if c.get("request_id")]
+    missing_requests = sorted(set(expected_requests) - set(covered_requests))
+    extra_requests = sorted(set(covered_requests) - set(expected_requests))
+    if missing_requests:
+        errors.append({"code": "uncovered_change_requests", "request_ids": missing_requests})
+    if extra_requests:
+        errors.append({"code": "unrequested_change_records", "request_ids": extra_requests})
+    coverage = {"expected": len(expected_requests), "covered": len(set(expected_requests) & set(covered_requests)), "missing": missing_requests, "extra": extra_requests}
+    return {"errors": errors, "warnings": warnings, "demotions": demotions, "change_request_coverage": coverage}
 
 
 def demote_unsupported(curation, demotions):
@@ -330,7 +355,7 @@ def finalize(input_dir, work, output):
         evidence_out.append(enriched)
     case_id = case.get("case_id", case.get("id", "unknown"))
     incomplete = bool(curation.get("incomplete", False))
-    status = "partial" if incomplete else "complete"
+    status = "partial" if incomplete or report["errors"] else "complete"
     output.mkdir(parents=True, exist_ok=True)
     payloads = {
         "terms": {"schema_version": "terms/1.0", "case_id": case_id, "terms": terms},
@@ -343,12 +368,14 @@ def finalize(input_dir, work, output):
         atomic_json(output / (name + ".json"), value)
     validation = {
         "case_id": case_id,
+        "status": status,
         "collected_input": len(curation.get("terms", [])),
         "collected_output": len(terms),
         "pending_output": len(pending),
         "demoted": sorted(report["demotions"]),
         "initial_errors": report["errors"],
         "warnings": report["warnings"],
+        "change_request_coverage": report["change_request_coverage"],
         "remaining_collected_errors": 0,
         "quote_rule": "Unicode NFKC and whitespace-normalized verbatim substring in the declared local source card",
         "structural_pass_not_semantic_certification": True
@@ -381,6 +408,9 @@ def finalize(input_dir, work, output):
         "- 本次仅使用声明的离线材料；`collected` 是整理者收录状态，不代表独立评审通过。\n"
         "- `validation.json` 证明结构和引文子串检查，不替代概念层面的学术复核。\n"
     )
+    coverage = report["change_request_coverage"]
+    if coverage["expected"]:
+        summary += f"- 变更请求覆盖 {coverage['covered']}/{coverage['expected']}；缺失：{coverage['missing']}。\n"
     if curation.get("partial_notes"):
         summary += "- 未完成：" + str(curation["partial_notes"]) + "\n"
     atomic_text(output / "summary.md", summary)
@@ -425,7 +455,7 @@ def main():
             print(json.dumps({"errors": len(report["errors"]), "warnings": len(report["warnings"])}, ensure_ascii=False))
             return 1 if report["errors"] else 0
         validation = finalize(args.input, args.work, args.output)
-        print(json.dumps({"status": "complete", "terms": validation["collected_output"], "pending": validation["pending_output"], "demoted": len(validation["demoted"])}, ensure_ascii=False))
+        print(json.dumps({"status": validation["status"], "terms": validation["collected_output"], "pending": validation["pending_output"], "demoted": len(validation["demoted"])}, ensure_ascii=False))
         return 0
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         print("error: " + str(exc), file=sys.stderr)

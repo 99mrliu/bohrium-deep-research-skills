@@ -42,7 +42,7 @@
 
 `pending` 每项至少含 `candidate_id`、中英文（未知可空）、`reason`、`missing_evidence`、`status="pending"`；维护场景用 `related_term_id` 连接旧条目。
 
-`changes` 每项至少含 `change_id`、`term_id`、`action`、`before`、`after`、`reason`、`evidence_ids`。新增条目的 before 为 null；合并在 reason 中明确 merged_from 与 target。
+`changes` 每项至少含 `change_id`、`term_id`、`action`、`before`、`after`、`reason`、`evidence_ids`。新增条目的 before 为 null；合并在 reason 中明确 merged_from 与 target。维护输入的每个 `request_id` 至少由一条 change 覆盖，validation 记录 expected/covered/missing/extra；无变化核验也必须有 before/after，不得省略请求。
 
 ## result.json
 

@@ -1,0 +1,278 @@
+{
+  "schema_version": "term-evidence-curation/1.0",
+  "case_id": "PUBLIC-POROUS-MAINTENANCE-002",
+  "sources": [
+    {
+      "source_id": "SRC-TAN-2012",
+      "title": "Surface area and pore size characteristics of nanoporous gold subjected to thermal, mechanical, or surface modification studied using gas adsorption isotherms, cyclic voltammetry, thermogravimetric analysis, and scanning electron microscopy",
+      "doi": "10.1039/c2jm16633j",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3399672/",
+      "version": "publisher full text as exposed by PMC, accessed 2026-12-20",
+      "material_type": "short_verbatim_excerpt_card",
+      "card": "../../public-task/input/source-cards/tan2012.md",
+      "sha256": "2839cef369b84f4fc4f4702ab59bf124ecf2c8a3e76b34c42660e19dc7b9326e",
+      "reading_status": "partially_read",
+      "reading_scope": "Abstract; Introduction; Experimental surface-analysis paragraph; Results and Discussion isotherm, hysteresis and BJH-limitation paragraphs"
+    },
+    {
+      "source_id": "SRC-LIU-2021",
+      "title": "Effect of Pore Size Distribution and Amination on Adsorption Capacities of Polymeric Adsorbents",
+      "doi": "10.3390/molecules26175267",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8433879/",
+      "version": "publisher full text as exposed by PMC, accessed 2026-12-20",
+      "material_type": "short_verbatim_excerpt_card",
+      "card": "../../public-task/input/source-cards/liu2021.md",
+      "sha256": "e3849b0956406186c13e35148e41fd256d3efb1cbfc5069aeae5ada5a5c5a427",
+      "reading_status": "partially_read",
+      "reading_scope": "Abstract; Materials and Methods characterization paragraph; Results and Discussion pore-size and isotherm paragraphs; Conclusions"
+    },
+    {
+      "source_id": "SRC-LIU-2021-DOI-ENTRY",
+      "title": "Effect of Pore Size Distribution and Amination on Adsorption Capacities of Polymeric Adsorbents",
+      "doi": "https://doi.org/10.3390/molecules26175267",
+      "url": "https://doi.org/10.3390/molecules26175267",
+      "canonical_source_id": "SRC-LIU-2021",
+      "version": "same-work DOI entry",
+      "material_type": "alternate_entry_not_counted_as_independent_source",
+      "reading_status": "unread",
+      "reading_scope": "Not separately read; canonical excerpt card remains the evidence source"
+    }
+  ],
+  "terms": [
+    {
+      "term_id": "T-BET-SURFACE",
+      "zh": "BET 比表面积",
+      "en": "BET surface area",
+      "subfield": "气体物理吸附",
+      "definition": "将 Brunauer–Emmett–Teller（BET）模型用于气体吸附等温线拟合而得到的材料比表面积，常记作 S_BET。",
+      "usage_boundary": "这是模型依赖的表面积估计，不等同于几何表面积或 Langmuir 模型结果；报告时应同时给出吸附质、温度和拟合条件。",
+      "aliases": ["Brunauer–Emmett–Teller surface area", "SBET", "BET 表面积"],
+      "evidence_ids": ["E-BET-01"],
+      "status": "collected",
+      "review_status": "not_independently_reviewed"
+    },
+    {
+      "term_id": "T-BJH-PSD",
+      "zh": "BJH 孔径分布",
+      "en": "Barrett–Joyner–Halenda (BJH) pore size distribution",
+      "subfield": "等温线分析",
+      "definition": "用 Barrett–Joyner–Halenda 方法分析吸附或脱附分支而得到的孔体积—孔径分布。",
+      "usage_boundary": "结果可能受孔网络与孔堵塞效应影响，吸附分支和脱附分支所得分布不可不加说明地互换。",
+      "aliases": ["BJH pore size distribution", "Barrett-Joyner-Halenda pore size distribution", "BJH 法孔径分布"],
+      "evidence_ids": ["E-BJH-01", "E-BJH-02"],
+      "status": "collected",
+      "review_status": "not_independently_reviewed"
+    },
+    {
+      "term_id": "T-MICROPORE",
+      "zh": "微孔",
+      "en": "micropore",
+      "subfield": "孔径分类",
+      "definition": "在该分类语境中，孔径小于 2 nm 的孔。",
+      "usage_boundary": "来源原文使用 pore diameters，因此本表采用“孔径”而非“孔宽”口径；该类别不单独指定孔形、材料来源或吸附机制。",
+      "aliases": ["micropores"],
+      "evidence_ids": ["E-PORE-CLASS-01"],
+      "status": "collected",
+      "review_status": "not_independently_reviewed"
+    },
+    {
+      "term_id": "T-MESOPORE",
+      "zh": "介孔",
+      "en": "mesopore",
+      "subfield": "孔径分类",
+      "definition": "在该分类语境中，孔径为 2–50 nm 的孔。",
+      "usage_boundary": "来源原文使用 pore diameters，因此本表采用“孔径”而非“孔宽”口径；介孔不是某种特定材料或等温线类型，“中孔”继续作为已归并的词形变体。",
+      "aliases": ["中孔", "mesopores"],
+      "evidence_ids": ["E-PORE-CLASS-01"],
+      "status": "collected",
+      "review_status": "not_independently_reviewed"
+    },
+    {
+      "term_id": "T-MACROPORE",
+      "zh": "大孔",
+      "en": "macropore",
+      "subfield": "孔径分类",
+      "definition": "在该分类语境中，孔径大于 50 nm 的孔。",
+      "usage_boundary": "来源原文使用 pore diameters，因此本表采用“孔径”而非“孔宽”口径；对特定吸附体系的贡献不能推广为所有材料中的固定作用。",
+      "aliases": ["macropores"],
+      "evidence_ids": ["E-PORE-CLASS-01"],
+      "status": "collected",
+      "review_status": "not_independently_reviewed"
+    },
+    {
+      "term_id": "T-MONOLAYER-CAPACITY",
+      "zh": "单层容量",
+      "en": "monolayer capacity",
+      "subfield": "等温线分析",
+      "definition": "吸附剂形成单分子层所对应的吸附容量；所引语境将等温线明显膝点用作其度量并进一步估算表面积。",
+      "usage_boundary": "不等同于高压下孔完全填充的饱和吸附量；膝点解释依赖等温线形状和模型。",
+      "aliases": ["monolayer adsorption capacity", "单层吸附容量"],
+      "evidence_ids": ["E-MONOLAYER-01"],
+      "status": "collected",
+      "review_status": "not_independently_reviewed"
+    },
+    {
+      "term_id": "T-CAPILLARY-CONDENSATION",
+      "zh": "毛细凝聚",
+      "en": "capillary condensation",
+      "subfield": "气体物理吸附",
+      "definition": "孔内吸附质在低于本体饱和蒸气压的相对压力下发生凝聚并填充孔的过程。",
+      "usage_boundary": "用于解释特定等温线的陡升时需结合孔径与分支语境，不能把任何吸附量增加都归因于毛细凝聚。",
+      "aliases": ["毛细冷凝"],
+      "evidence_ids": ["E-CAPILLARY-01"],
+      "status": "collected",
+      "review_status": "not_independently_reviewed"
+    },
+    {
+      "term_id": "T-HYSTERESIS-LOOP",
+      "zh": "吸附—脱附回滞环",
+      "en": "adsorption hysteresis loop",
+      "subfield": "等温线分析",
+      "definition": "吸附分支与脱附分支不重合而在等温线上形成的回滞区域。",
+      "usage_boundary": "H1 是回滞环的一种分类而非通用同义词；判定类型需要分支形状与相对压力区间，不能只凭存在回滞。",
+      "aliases": ["hysteresis loop", "吸附回滞环"],
+      "evidence_ids": ["E-HYSTERESIS-01"],
+      "status": "collected",
+      "review_status": "not_independently_reviewed"
+    },
+    {
+      "term_id": "T-MICROPORE-VOLUME",
+      "zh": "微孔体积",
+      "en": "micropore volume",
+      "subfield": "等温线分析",
+      "definition": "本研究语境中由 t-plot 法确定的微孔体积，记作 Vmicro。",
+      "usage_boundary": "这是方法依赖的微孔体积输出量，不等同于总孔容或介孔体积；当前摘录未提供 t-plot 的作图构造与模型假设，相关方法条目仍待补证。",
+      "aliases": ["micropore volume (Vmicro)", "微孔孔容", "Vmicro"],
+      "evidence_ids": ["E-MICROPORE-VOLUME-01"],
+      "status": "collected",
+      "review_status": "not_independently_reviewed"
+    }
+  ],
+  "pending": [
+    {
+      "candidate_id": "P-TPLT-01",
+      "related_term_id": "T-TPLT-METHOD",
+      "zh": "t-plot 法",
+      "en": "t-plot method",
+      "subfield": "等温线分析",
+      "reason": "definition_not_established: 当前引文只说明该研究用 t-plot 法求微孔体积和微孔面积，没有定义厚度曲线、作图构造、模型假设或适用边界。",
+      "missing_evidence": ["权威方法定义", "统计厚度曲线选择", "适用孔径范围与失败条件"],
+      "evidence_ids": ["E-TPLT-01"],
+      "status": "pending"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E-BET-01",
+      "term_id": "T-BET-SURFACE",
+      "source_id": "SRC-TAN-2012",
+      "quote": "Surface areas of np-Au materials are commonly reported as BET surface areas, SBET, obtained by applying the Brunauer, Emmett, and Teller (BET) theory to analyze nitrogen adsorption/desorption isotherms measured at 77 K. To determine surface area, the experimental isotherm must be fit using a model, most prevalently that developed by Brunauer, Emmett, and Teller.",
+      "locator": "Introduction, paragraph 2",
+      "reading_scope": "Publicly readable Introduction excerpt in local source card"
+    },
+    {
+      "evidence_id": "E-BJH-01",
+      "term_id": "T-BJH-PSD",
+      "source_id": "SRC-TAN-2012",
+      "quote": "The pore volume versus diameter distribution was calculated by analyzing both the adsorption and desorption branches of the isotherm using the Barrett-Joyner-Halenda method.",
+      "locator": "Experimental section, surface analysis paragraph",
+      "reading_scope": "Publicly readable Experimental section excerpt in local source card"
+    },
+    {
+      "evidence_id": "E-BJH-02",
+      "term_id": "T-BJH-PSD",
+      "source_id": "SRC-TAN-2012",
+      "quote": "A consequence of these effects is that the calculated pore size distributions can differ drastically depending on whether they are obtained by analysis of the adsorption branch or desorption branch of the isotherm.",
+      "locator": "Results and discussion, BJH limitations paragraph",
+      "reading_scope": "Publicly readable Results and discussion excerpt in local source card"
+    },
+    {
+      "evidence_id": "E-PORE-CLASS-01",
+      "term_ids": ["T-MICROPORE", "T-MESOPORE", "T-MACROPORE"],
+      "source_id": "SRC-LIU-2021",
+      "quote": "Macropores, mesopores and micropores are typically categorized by pore diameters greater than 50 nm, 2–50 nm, and less than 2 nm, respectively.",
+      "locator": "Results and Discussion, pore-size and adsorption paragraph",
+      "reading_scope": "Publicly readable Results and Discussion excerpt in local source card"
+    },
+    {
+      "evidence_id": "E-MONOLAYER-01",
+      "term_id": "T-MONOLAYER-CAPACITY",
+      "source_id": "SRC-TAN-2012",
+      "quote": "In theory, the sharp “knee” point of the isotherm provides a measure of the monolayer capacity, from which the surface area of the adsorbent can be calculated.",
+      "locator": "Results and discussion, isotherm paragraph",
+      "reading_scope": "Publicly readable Results and discussion excerpt in local source card"
+    },
+    {
+      "evidence_id": "E-CAPILLARY-01",
+      "term_id": "T-CAPILLARY-CONDENSATION",
+      "source_id": "SRC-TAN-2012",
+      "quote": "The steep increase in the isotherm slope at high Ps/Po above 0.95, can be explained as due to capillary condensation within the pores followed by saturation as the pores become filled with liquid.",
+      "locator": "Results and discussion, isotherm paragraph",
+      "reading_scope": "Publicly readable Results and discussion excerpt in local source card"
+    },
+    {
+      "evidence_id": "E-HYSTERESIS-01",
+      "term_id": "T-HYSTERESIS-LOOP",
+      "source_id": "SRC-TAN-2012",
+      "quote": "The hysteresis loops observed in the isotherms of Fig. 2 resemble those classified as being of the H1 type. Such hysteresis behavior appears in the steep region of the isotherm, 0.94 < Ps/Po < 1, of the true equilibrium, where the ascending and descending branches resemble two parallel lines, separated from each other evenly, as seen in Fig. 2.",
+      "locator": "Results and discussion, hysteresis paragraph",
+      "reading_scope": "Publicly readable Results and discussion excerpt in local source card"
+    },
+    {
+      "evidence_id": "E-MICROPORE-VOLUME-01",
+      "term_id": "T-MICROPORE-VOLUME",
+      "source_id": "SRC-LIU-2021",
+      "quote": "The micropore volume (Vmicro) and the micropore area (Smicro) were determined by the t-plot method.",
+      "locator": "Materials and Methods, characterization paragraph",
+      "reading_scope": "Publicly readable Materials and Methods excerpt in the canonical local source card"
+    },
+    {
+      "evidence_id": "E-TPLT-01",
+      "term_id": "T-TPLT-METHOD",
+      "source_id": "SRC-LIU-2021",
+      "quote": "The micropore volume (Vmicro) and the micropore area (Smicro) were determined by the t-plot method.",
+      "locator": "Materials and Methods, characterization paragraph",
+      "reading_scope": "Publicly readable Materials and Methods excerpt in local source card"
+    }
+  ],
+  "changes": [
+    {"change_id": "CH-NEW-BET", "term_id": "T-BET-SURFACE", "action": "new", "before": null, "after": {"zh": "BET 比表面积", "en": "BET surface area", "status": "collected"}, "reason": "New concept supported by model-use context.", "evidence_ids": ["E-BET-01"]},
+    {"change_id": "CH-NEW-BJH", "term_id": "T-BJH-PSD", "action": "new", "before": null, "after": {"zh": "BJH 孔径分布", "en": "Barrett–Joyner–Halenda (BJH) pore size distribution", "status": "collected"}, "reason": "Method output and branch limitation supported by two excerpts.", "evidence_ids": ["E-BJH-01", "E-BJH-02"]},
+    {"change_id": "CH-NEW-MICRO", "term_id": "T-MICROPORE", "action": "new", "before": null, "after": {"zh": "微孔", "en": "micropore", "status": "collected"}, "reason": "Explicit pore-size classification.", "evidence_ids": ["E-PORE-CLASS-01"]},
+    {"change_id": "CH-NEW-MESO", "term_id": "T-MESOPORE", "action": "new", "before": null, "after": {"zh": "介孔", "en": "mesopore", "status": "collected"}, "reason": "Explicit pore-size classification; 中孔 retained as alias.", "evidence_ids": ["E-PORE-CLASS-01"]},
+    {"change_id": "CH-NEW-MACRO", "term_id": "T-MACROPORE", "action": "new", "before": null, "after": {"zh": "大孔", "en": "macropore", "status": "collected"}, "reason": "Explicit pore-size classification.", "evidence_ids": ["E-PORE-CLASS-01"]},
+    {"change_id": "CH-NEW-MONOLAYER", "term_id": "T-MONOLAYER-CAPACITY", "action": "new", "before": null, "after": {"zh": "单层容量", "en": "monolayer capacity", "status": "collected"}, "reason": "Isotherm-knee interpretation supports the concept.", "evidence_ids": ["E-MONOLAYER-01"]},
+    {"change_id": "CH-NEW-CAPILLARY", "term_id": "T-CAPILLARY-CONDENSATION", "action": "new", "before": null, "after": {"zh": "毛细凝聚", "en": "capillary condensation", "status": "collected"}, "reason": "Pore-filling context supports the concept and boundary.", "evidence_ids": ["E-CAPILLARY-01"]},
+    {"change_id": "CH-NEW-HYSTERESIS", "term_id": "T-HYSTERESIS-LOOP", "action": "new", "before": null, "after": {"zh": "吸附—脱附回滞环", "en": "adsorption hysteresis loop", "status": "collected"}, "reason": "Branch separation and H1 subtype are distinguished.", "evidence_ids": ["E-HYSTERESIS-01"]},
+    {"change_id": "CH-MR-01", "request_id": "MR-01", "term_id": "T-BET-SURFACE", "action": "verified_no_change", "before": {"concept": "BET model-derived surface-area output"}, "after": {"concept": "BET model-derived surface-area output"}, "reason": "旧表已将 BET 比表面积定义为模型拟合输出，未与 BET 方法混用。", "evidence_ids": ["E-BET-01"]},
+    {"change_id": "CH-MR-02", "request_id": "MR-02", "term_id": "T-MICROPORE-VOLUME", "action": "new", "before": null, "after": {"zh": "微孔体积", "en": "micropore volume", "status": "collected"}, "reason": "已读方法段明确给出 micropore volume、Vmicro 与研究中的 t-plot 测定关系；方法构造仍留在独立待补证项。", "evidence_ids": ["E-MICROPORE-VOLUME-01"]},
+    {"change_id": "CH-MR-03", "request_id": "MR-03", "term_id": "T-MESOPORE", "action": "verified_no_change", "before": {"aliases": ["中孔", "mesopores"]}, "after": {"aliases": ["中孔", "mesopores"]}, "reason": "“中孔”已在原条目 aliases 中，未新建重复术语。", "evidence_ids": ["E-PORE-CLASS-01"]},
+    {"change_id": "CH-MR-04", "request_id": "MR-04", "term_id": "SRC-LIU-2021", "action": "source_deduplicated", "before": {"entries": ["PMC entry", "DOI entry"]}, "after": {"canonical_source_id": "SRC-LIU-2021", "alternate_entry": "SRC-LIU-2021-DOI-ENTRY"}, "reason": "规范化 DOI 相同，第二入口只保留 canonical_source_id 关系，不作为第二篇论文或新增证据。", "evidence_ids": []},
+    {"change_id": "CH-MR-05-MICRO", "request_id": "MR-05", "term_id": "T-MICROPORE", "action": "update", "before": {"usage_boundary": "这是按孔径划分的类别，不单独指定孔形、材料来源或吸附机制；不同孔形下应说明尺寸口径。"}, "after": {"usage_boundary": "来源原文使用 pore diameters，因此本表采用“孔径”而非“孔宽”口径；该类别不单独指定孔形、材料来源或吸附机制。"}, "reason": "明确来源的尺寸口径，避免 width/diameter 混用。", "evidence_ids": ["E-PORE-CLASS-01"]},
+    {"change_id": "CH-MR-05-MESO", "request_id": "MR-05", "term_id": "T-MESOPORE", "action": "update", "before": {"usage_boundary": "介孔是尺寸类别，不是某种特定材料或等温线类型；中文别名“中孔”作为词形变体保留。"}, "after": {"usage_boundary": "来源原文使用 pore diameters，因此本表采用“孔径”而非“孔宽”口径；介孔不是某种特定材料或等温线类型，“中孔”继续作为已归并的词形变体。"}, "reason": "明确来源的尺寸口径并保留已合并别名。", "evidence_ids": ["E-PORE-CLASS-01"]},
+    {"change_id": "CH-MR-05-MACRO", "request_id": "MR-05", "term_id": "T-MACROPORE", "action": "update", "before": {"usage_boundary": "大孔与介孔、微孔按尺寸相区分；对特定吸附体系的贡献不能被推广为所有材料中的固定作用。"}, "after": {"usage_boundary": "来源原文使用 pore diameters，因此本表采用“孔径”而非“孔宽”口径；对特定吸附体系的贡献不能推广为所有材料中的固定作用。"}, "reason": "明确来源的尺寸口径，未改变 50 nm 分类界限。", "evidence_ids": ["E-PORE-CLASS-01"]},
+    {"change_id": "CH-MR-06", "request_id": "MR-06", "term_id": "T-HYSTERESIS-LOOP", "action": "verified_no_change", "before": {"en": "adsorption hysteresis loop", "boundary": "H1 is a subtype"}, "after": {"en": "adsorption hysteresis loop", "boundary": "H1 is a subtype"}, "reason": "旧表已收录通用吸附—脱附回滞环并明确 H1 子类，未重复新增。", "evidence_ids": ["E-HYSTERESIS-01"]},
+    {"change_id": "CH-MR-07", "request_id": "MR-07", "term_id": "T-TPLT-METHOD", "action": "limitation_recorded", "before": {"status": "pending", "full_text_read": false}, "after": {"status": "pending", "full_text_read": false}, "reason": "短摘录未给出 t-plot 构造、厚度曲线和模型假设；保留待补证，不因未读全文删除候选或补造定义。", "evidence_ids": ["E-TPLT-01"]}
+  ],
+  "contract": {
+    "terms": "terms.json",
+    "pending": "pending.json",
+    "sources": "sources.json",
+    "evidence": "evidence.json",
+    "changes": "changes.json",
+    "run_log": "run-log.json",
+    "summary": "summary.md",
+    "validation": "validation.json",
+    "uncertainties": ["中文表达由本次英文语境整理，未用中文原始文献独立核名。", "证据范围限于两张本地短摘录卡；未据此推断未读全文内容。"],
+    "official_cases_run": false
+  },
+  "incomplete": false,
+  "partial_notes": "",
+  "execution": {
+    "network": "offline",
+    "semantic_review": "agent",
+    "external_search_performed": false,
+    "official_c01_c03_run": false,
+    "official_dataset_limitation": "Wenyon dataset download was unavailable in the preparation environment; this is a frozen self-provided public task, not an official-case replay."
+  }
+}

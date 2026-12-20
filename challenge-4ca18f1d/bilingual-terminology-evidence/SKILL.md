@@ -36,7 +36,7 @@ python3 SKILL_DIR/scripts/evidence_library.py finalize \
   --input /input --work /app/work --output /app/output
 ```
 
-`check` 发现收录门槛错误时退出 1；用法、IO 或 JSON 错误退出 2。`finalize` 将未过门槛的正式候选自动移入待补证表并追加变更记录，保留原始 `curation.json` 供审计。不得为追求零错误而删除失败记录。
+`check` 发现收录门槛或变更请求覆盖错误时退出 1；用法、IO 或 JSON 错误退出 2。`finalize` 将未过门槛的正式候选自动移入待补证表并追加变更记录，存在原始门禁错误时结果标为 partial，保留原始 `curation.json` 供审计。不得为追求零错误而删除失败记录。
 
 ## 语义工作流
 
@@ -75,7 +75,10 @@ python3 SKILL_DIR/scripts/evidence_library.py finalize \
 ## 示例
 
 - `examples/synthetic/`：**合成示例**，含重复来源、别名合并和错误引文自动降级；不是实际文献成果。
-- `public-task/`：实际离线公开建表任务，使用两篇真实论文的短摘录；`input/input.json` 是冻结输入，`work/curation.json` 保留原始语义整理，`output/` 是脚本真实生成结果。它是在主办方数据集不可取得时建立的自备任务，不冒充官方 C01–C03 复跑。
+- `public-task/`：实际离线公开建表任务，使用两篇真实论文的短摘录；`input/input.json` 是冻结输入，`work/curation.json` 保留原始语义整理，`output/` 是脚本真实生成结果。
+- `maintenance-task/`：对前述真实表执行 7 项维护请求，新增微孔体积、核验无变化项、规范 DOI 入口并明确孔径口径；输出覆盖矩阵为 7/7。
+
+两者都是在主办方数据集不可取得时建立的自备任务，不冒充官方 C01–C03 复跑。
 
 本地重跑公开任务：
 
