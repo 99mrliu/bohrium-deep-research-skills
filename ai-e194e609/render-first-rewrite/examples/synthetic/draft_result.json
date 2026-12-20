@@ -1,0 +1,86 @@
+{
+  "case_id": "synthetic-render-first-rewrite",
+  "result": {
+    "notice": "合成示例替换稿；不是真实科研结论。",
+    "rewrites": [
+      {
+        "target_id": "E01",
+        "replacement": "E01 本研究纳入 42 例患者，其中 18 例接受干预[1]。干预后睡眠质量指标有所改善，但样本量较小，尚需扩大样本并延长随访以验证其临床价值。",
+        "fidelity_checklist": {
+          "numbers_preserved": true,
+          "required_numbers": [
+            "42",
+            "18"
+          ],
+          "citations_preserved": true,
+          "required_citations": [
+            "[1]"
+          ],
+          "research_status_preserved": true,
+          "research_status_note": "仍是小样本干预观察；删除‘证明普遍临床价值’的过度推断，未把结果升级为确证。",
+          "core_meaning_preserved": true,
+          "ai_repetition_reduced": true,
+          "manual_semantic_review_required": true
+        }
+      },
+      {
+        "target_id": "E02",
+        "replacement": "E02 截至 2024 年，3 项随机对照试验报告了主要结局[2-4]。这些研究提供了初步证据，但研究设计与结局测量存在差异，尚不能据此断言该干预一致优于标准治疗。",
+        "fidelity_checklist": {
+          "numbers_preserved": true,
+          "required_numbers": [
+            "2024",
+            "3"
+          ],
+          "citations_preserved": true,
+          "required_citations": [
+            "[2-4]"
+          ],
+          "research_status_preserved": true,
+          "research_status_note": "仍仅报告已有随机对照试验及其局限；未新增试验或把初步证据改写为定论。",
+          "core_meaning_preserved": true,
+          "ai_repetition_reduced": true,
+          "manual_semantic_review_required": true
+        }
+      },
+      {
+        "target_id": "E03",
+        "replacement": "E03 本研究尚处于预实验阶段，共完成 12 次测量，初步观察到炎症指标下降[5]。该结果仅用于提示后续研究方向，仍需在正式研究中重复验证。",
+        "fidelity_checklist": {
+          "numbers_preserved": true,
+          "required_numbers": [
+            "12"
+          ],
+          "citations_preserved": true,
+          "required_citations": [
+            "[5]"
+          ],
+          "research_status_preserved": true,
+          "research_status_note": "明确保留‘预实验’和‘初步观察’，结论仍待正式研究验证。",
+          "core_meaning_preserved": true,
+          "ai_repetition_reduced": true,
+          "manual_semantic_review_required": true
+        }
+      }
+    ]
+  },
+  "evidence": {
+    "source_material": "case.json（合成示例）",
+    "input_sha256": null,
+    "generation": {
+      "model": "未调用生成模型；替换稿为人工编写的确定性合成示例",
+      "random_settings": {
+        "seed": null,
+        "temperature": null,
+        "top_p": null,
+        "note": "无模型采样；脚本不调用随机数"
+      }
+    },
+    "fidelity_basis": "逐段对照合成原文检查数字、引文、研究状态和重复表达；仍要求人工语义复核。"
+  },
+  "status": "partial",
+  "uncertainties": [
+    "合成示例只验证确定性 DOCX 定位、替换与结构不变性，不证明真实稿件的语义保真。",
+    "未覆盖复杂域、文本框、修订、内容控件或锁定段的真实 Word 样本。"
+  ]
+}

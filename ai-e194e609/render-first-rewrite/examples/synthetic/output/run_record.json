@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "notice": "合成示例运行记录；未使用真实患者、论文或临床数据。",
+  "case_id": "synthetic-render-first-rewrite",
+  "status": "success",
+  "commands": [
+    {
+      "label": "extract three yellow numbered targets",
+      "command": [
+        "python3",
+        "scripts/docx_rewriter.py",
+        "extract",
+        "--input-docx",
+        "<temporary-directory>/synthetic_input.docx",
+        "--output",
+        "<temporary-directory>/extraction.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "apply complete synthetic draft",
+      "command": [
+        "python3",
+        "scripts/docx_rewriter.py",
+        "apply",
+        "--input-docx",
+        "<temporary-directory>/synthetic_input.docx",
+        "--draft-result",
+        "./examples/synthetic/draft_result.json",
+        "--output-dir",
+        "<temporary-directory>/success"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "independent roundtrip audit",
+      "command": [
+        "python3",
+        "scripts/docx_rewriter.py",
+        "audit",
+        "--input-docx",
+        "<temporary-directory>/synthetic_input.docx",
+        "--revised-docx",
+        "<temporary-directory>/success/revised.docx",
+        "--draft-result",
+        "./examples/synthetic/draft_result.json",
+        "--output",
+        "<temporary-directory>/independent_audit.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "meaningful failure: missing E02 must be partial and nonzero",
+      "command": [
+        "python3",
+        "scripts/docx_rewriter.py",
+        "apply",
+        "--input-docx",
+        "<temporary-directory>/synthetic_input.docx",
+        "--draft-result",
+        "<temporary-directory>/missing_E02_result.json",
+        "--output-dir",
+        "<temporary-directory>/failure"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "stdout": "",
+      "stderr": "target set mismatch; missing=['E02'] extra=[]\n"
+    }
+  ],
+  "checks": {
+    "extracted_target_ids": [
+      "E01",
+      "E02",
+      "E03"
+    ],
+    "paragraph_count": 7,
+    "non_target_paragraphs_audited": 4,
+    "all_success_audit_checks_true": true,
+    "independent_audit_identical": true,
+    "missing_E02_exit_nonzero": true,
+    "missing_E02_wrote_partial": true,
+    "missing_E02_produced_no_revised_docx": true,
+    "input_sha256": "7c9f225428cccad6c2e28a8dc3bcc63cf66e1fd99a84d7b012a2320804355bf2",
+    "revised_sha256": "3cd9edfc6894c3afb456e268acd0d8dc565a181c3daaf8ee787384d50e9559b6"
+  },
+  "limitations": [
+    "仅覆盖简单主文档段落、多 run、编号未高亮和高亮未编号的非目标段。",
+    "未用真实 Word 样本验证复杂域、文本框、修订、内容控件或锁定段。",
+    "确定性 XML 审计不等于语义保真，替换稿仍须人工核对。"
+  ],
+  "reproducibility": {
+    "python": "Python 3 standard library only",
+    "bytecode": "PYTHONDONTWRITEBYTECODE=1",
+    "docx_zip_timestamp": "1980-01-01T00:00:00",
+    "temporary_docx_retained": false
+  }
+}

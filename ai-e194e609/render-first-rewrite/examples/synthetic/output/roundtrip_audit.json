@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "status": "success",
+  "case_id": "synthetic-render-first-rewrite",
+  "input_docx": "synthetic_input.docx",
+  "revised_docx": "revised.docx",
+  "input_sha256": "7c9f225428cccad6c2e28a8dc3bcc63cf66e1fd99a84d7b012a2320804355bf2",
+  "revised_sha256": "3cd9edfc6894c3afb456e268acd0d8dc565a181c3daaf8ee787384d50e9559b6",
+  "checks": {
+    "target_set_exact": true,
+    "paragraph_count_unchanged": true,
+    "all_non_target_paragraphs_canonical_xml_unchanged": true,
+    "package_entry_list_unchanged": true,
+    "all_entries_except_document_xml_bytes_unchanged": true,
+    "all_target_replacements_readback_match": true
+  },
+  "targets": [
+    {
+      "target_id": "E01",
+      "paragraph_index": 1,
+      "expected_replacement": "E01 本研究纳入 42 例患者，其中 18 例接受干预[1]。干预后睡眠质量指标有所改善，但样本量较小，尚需扩大样本并延长随访以验证其临床价值。",
+      "readback_text": "E01 本研究纳入 42 例患者，其中 18 例接受干预[1]。干预后睡眠质量指标有所改善，但样本量较小，尚需扩大样本并延长随访以验证其临床价值。",
+      "replacement_readback_matches": true
+    },
+    {
+      "target_id": "E02",
+      "paragraph_index": 3,
+      "expected_replacement": "E02 截至 2024 年，3 项随机对照试验报告了主要结局[2-4]。这些研究提供了初步证据，但研究设计与结局测量存在差异，尚不能据此断言该干预一致优于标准治疗。",
+      "readback_text": "E02 截至 2024 年，3 项随机对照试验报告了主要结局[2-4]。这些研究提供了初步证据，但研究设计与结局测量存在差异，尚不能据此断言该干预一致优于标准治疗。",
+      "replacement_readback_matches": true
+    },
+    {
+      "target_id": "E03",
+      "paragraph_index": 4,
+      "expected_replacement": "E03 本研究尚处于预实验阶段，共完成 12 次测量，初步观察到炎症指标下降[5]。该结果仅用于提示后续研究方向，仍需在正式研究中重复验证。",
+      "readback_text": "E03 本研究尚处于预实验阶段，共完成 12 次测量，初步观察到炎症指标下降[5]。该结果仅用于提示后续研究方向，仍需在正式研究中重复验证。",
+      "replacement_readback_matches": true
+    }
+  ],
+  "non_target_paragraphs": [
+    {
+      "paragraph_index": 0,
+      "canonical_xml_unchanged": true
+    },
+    {
+      "paragraph_index": 2,
+      "canonical_xml_unchanged": true
+    },
+    {
+      "paragraph_index": 5,
+      "canonical_xml_unchanged": true
+    },
+    {
+      "paragraph_index": 6,
+      "canonical_xml_unchanged": true
+    }
+  ],
+  "package_entries_except_document_xml": [
+    {
+      "entry": "[Content_Types].xml",
+      "sha256_before": "1b44fb7f4841a78ee360385f49a68fc11d7e0e003f94d9dbeef39d98614a99fb",
+      "sha256_after": "1b44fb7f4841a78ee360385f49a68fc11d7e0e003f94d9dbeef39d98614a99fb",
+      "bytes_unchanged": true
+    },
+    {
+      "entry": "_rels/.rels",
+      "sha256_before": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285",
+      "sha256_after": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285",
+      "bytes_unchanged": true
+    }
+  ],
+  "scope_note": "These checks prove deterministic XML/package/text invariance only; they do not prove semantic fidelity.",
+  "errors": []
+}
