@@ -103,6 +103,35 @@ def main():
         if variant_run.returncode != 0:
             print("equivalent citation/percent spacing variant was rejected", file=sys.stderr)
             return 2
+        mismatch = json.loads(json.dumps(draft))
+        mismatch["result"]["rewrites"][0]["original"] += " mismatch"
+        (temp / "mismatch.json").write_text(json.dumps(mismatch, ensure_ascii=False), encoding="utf-8")
+        mismatch_command = [
+            sys.executable, "scripts/audit_result.py", "--case", "examples/synthetic/output/case.json",
+            "--draft", str(temp / "mismatch.json"), "--output", str(temp / "mismatch_result.json"),
+            "--report", str(temp / "mismatch_audit.json"),
+        ]
+        mismatch_run = run(mismatch_command)
+        if mismatch_run.returncode != 2:
+            print("mismatched original text was not rejected", file=sys.stderr)
+            return 2
+        c01_fixture = json.loads(json.dumps(fixture))
+        c01_fixture["case_id"] = "C01"
+        c01_fixture.pop("allow_unchanged", None)
+        (temp / "input.json").write_text(json.dumps(c01_fixture, ensure_ascii=False), encoding="utf-8")
+        c01_command = [
+            sys.executable, "scripts/intake_docx.py", "--input-dir", str(temp),
+            "--output", str(temp / "c01_case.json"),
+        ]
+        c01_run = run(c01_command)
+        if c01_run.returncode != 0:
+            print("C01 intake fixture failed", file=sys.stderr)
+            return 2
+        with open(temp / "c01_case.json", encoding="utf-8") as handle:
+            c01_case = json.load(handle)
+        if c01_case["allow_unchanged"] != ["E01"]:
+            print("C01 E01 retention exception was not applied", file=sys.stderr)
+            return 2
         broken = json.loads(json.dumps(draft))
         broken["result"]["rewrites"] = broken["result"]["rewrites"][:1]
         (temp / "broken.json").write_text(json.dumps(broken, ensure_ascii=False), encoding="utf-8")
@@ -137,6 +166,8 @@ def main():
             {"argv": ["python3 scripts/intake_docx.py --input-dir <temporary directory containing synthetic.docx and input.json> --output examples/synthetic/output/case.json"], "exit_code": intake.returncode},
             {"argv": ["python3 scripts/audit_result.py --case examples/synthetic/output/case.json --draft examples/synthetic/draft_result.json --output examples/synthetic/output/result.json --report examples/synthetic/output/audit.json"], "exit_code": audit_run.returncode},
             {"argv": ["<same auditor>", "--draft <equivalent author-year punctuation and percent-spacing variant>"], "exit_code": variant_run.returncode},
+            {"argv": ["<same auditor>", "--draft <temporary draft with mismatched E01 original>"], "exit_code": mismatch_run.returncode},
+            {"argv": ["<same intake>", "--input-dir <temporary C01 input without allow_unchanged>"], "exit_code": c01_run.returncode},
             {"argv": ["<same auditor>", "--draft <temporary draft missing E02-E03>"], "exit_code": failure.returncode},
         ],
         "observed": {
@@ -148,6 +179,8 @@ def main():
             "success_findings": len(audit["findings"]),
             "success_targets": audit["target_count"]["actual"],
             "equivalent_surface_variant_exit_code": variant_run.returncode,
+            "mismatched_original_exit_code": mismatch_run.returncode,
+            "c01_allow_unchanged": c01_case["allow_unchanged"],
             "missing_target_status": failure_result["status"],
             "missing_target_exit_code": failure.returncode,
         },

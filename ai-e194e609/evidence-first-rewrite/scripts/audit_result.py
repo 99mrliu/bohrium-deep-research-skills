@@ -120,6 +120,8 @@ def main():
             local.append({"type": "empty_replacement"})
             replacement = ""
         original = originals[target_id]
+        if rewrite.get("original") != original:
+            local.append({"type": "original_text_missing_or_mismatched"})
         if replacement == original and target_id not in allow_unchanged:
             local.append({"type": "unchanged_without_authorization"})
         missing_numbers = counter_diff(numbers(original), numbers(replacement))
