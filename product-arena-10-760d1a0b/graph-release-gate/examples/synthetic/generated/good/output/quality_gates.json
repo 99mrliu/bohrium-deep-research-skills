@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "contract_fields",
+      "passed": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "id": "nonempty_baseline_and_incoming",
+      "passed": true,
+      "details": {
+        "baseline_nodes": 3,
+        "incoming_nodes": 3
+      }
+    },
+    {
+      "id": "dual_source_separation",
+      "passed": true,
+      "details": {
+        "baseline_sources": [
+          "SYN-PAPER-A"
+        ],
+        "incoming_sources": [
+          "SYN-PAPER-B"
+        ],
+        "rule": "Baseline and incoming need nonempty, disjoint evidence sources with at least two source_ids overall."
+      }
+    },
+    {
+      "id": "evidence_complete_exact",
+      "passed": true,
+      "details": {
+        "problems": []
+      }
+    },
+    {
+      "id": "dangling_edges",
+      "passed": true,
+      "details": {
+        "shape_problems": [],
+        "release_dangling": []
+      }
+    },
+    {
+      "id": "all_incoming_nodes_dispositioned",
+      "passed": true,
+      "details": {
+        "incoming": [
+          "I_METHOD_CALORX",
+          "I_PROPERTY_DUCTILITY",
+          "I_SAMPLE_ABX"
+        ],
+        "decisions": [
+          "I_METHOD_CALORX",
+          "I_PROPERTY_DUCTILITY",
+          "I_SAMPLE_ABX"
+        ],
+        "merge_problems": []
+      }
+    },
+    {
+      "id": "stable_ids",
+      "passed": true,
+      "details": {
+        "missing_baseline_nodes": [],
+        "missing_baseline_edges": [],
+        "allocation": "SHA-256 namespaced deterministic IDs; baseline IDs never renumbered"
+      }
+    },
+    {
+      "id": "at_least_3_actual_queries",
+      "passed": true,
+      "details": {
+        "executed": 4,
+        "errors": {}
+      }
+    },
+    {
+      "id": "conflicts_not_lost",
+      "passed": true,
+      "details": {
+        "coexisting_conflict_records": 1,
+        "release_edges": 4,
+        "missing_declared_conflicts": []
+      }
+    },
+    {
+      "id": "regression_preserved",
+      "passed": true,
+      "details": {
+        "regression_queries": [
+          "Q1_FIND_CALORX",
+          "Q2_NEIGHBORS_CALORX",
+          "Q3_PATH_SAMPLE_PROPERTY",
+          "Q4_NEW_SAMPLE_EVIDENCE"
+        ],
+        "not_preserved": []
+      }
+    },
+    {
+      "id": "no_unresolved_deferrals",
+      "passed": true,
+      "details": {
+        "deferred": [],
+        "rule": "A deferred node/edge is an explicit incomplete release and cannot be reported complete."
+      }
+    },
+    {
+      "id": "no_runtime_errors",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    }
+  ],
+  "notice": "SYNTHETIC / 合成示例；不是正式案例、正式答案或科学结论。"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "notice": "SYNTHETIC / 合成事务，非正式答案",
+  "decisions": [
+    {
+      "incoming_node_id": "I_METHOD_CALORX",
+      "action": "merge",
+      "target_id": "B_METHOD_CALORX",
+      "rationale": "Both papers explicitly bind the distinctive protocol identifier CX-9 to CalorX; this is identifier evidence, not a label-only merge.",
+      "evidence": [
+        {"source_id": "SYN-PAPER-A", "paragraph_id": "A-P1", "quote": "CalorX (CX-9) is the shared protocol identifier"},
+        {"source_id": "SYN-PAPER-B", "paragraph_id": "B-P1", "quote": "identifies protocol CX-9 as CalorX"}
+      ]
+    },
+    {
+      "incoming_node_id": "I_PROPERTY_DUCTILITY",
+      "action": "merge",
+      "target_id": "B_PROPERTY_DUCTILITY",
+      "rationale": "Both relation statements use the same generic measured property ductility; experimental assertions remain on separate conditioned edges.",
+      "evidence": [
+        {"source_id": "SYN-PAPER-A", "paragraph_id": "A-P2", "quote": "increased ductility"},
+        {"source_id": "SYN-PAPER-B", "paragraph_id": "B-P2", "quote": "left ductility unchanged"}
+      ]
+    },
+    {
+      "incoming_node_id": "I_SAMPLE_ABX",
+      "action": "keep_distinct",
+      "target_id": null,
+      "rationale": "The shared label ABX names different physical specimens: A-17 versus B-04, so the incoming sample must receive a new stable ID.",
+      "evidence": [
+        {"source_id": "SYN-PAPER-A", "paragraph_id": "A-P3", "quote": "Physical sample ABX, specimen A-17"},
+        {"source_id": "SYN-PAPER-B", "paragraph_id": "B-P3", "quote": "different physical sample named ABX, specimen B-04"}
+      ]
+    }
+  ]
+}

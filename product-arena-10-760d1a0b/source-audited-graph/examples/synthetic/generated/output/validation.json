@@ -1,0 +1,44 @@
+{
+  "schema_version": "source-audited-graph.validation.v1",
+  "status": "complete",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "query_empty",
+      "owner": "q-empty-not-asserted",
+      "message": "No node label, alias, or id matched the find query; this is unknown, not a negated scientific claim."
+    }
+  ],
+  "checks": [
+    {
+      "id": "source_count",
+      "status": "pass",
+      "value": 2
+    },
+    {
+      "id": "paragraphs",
+      "status": "pass",
+      "value": 9
+    },
+    {
+      "id": "queries",
+      "status": "pass",
+      "value": 5
+    },
+    {
+      "id": "evidence_and_graph",
+      "status": "pass"
+    }
+  ],
+  "counts": {
+    "sources": 2,
+    "paragraphs": 9,
+    "nodes": 8,
+    "edges": 5,
+    "alignment_decisions": 2,
+    "conflicts": 1,
+    "queries": 5,
+    "nonempty_queries": 4
+  },
+  "exit_policy": "0 only when complete; 2 when any validation error is present; artifacts are retained in both cases"
+}

@@ -1,0 +1,300 @@
+{
+  "schema_version": "source-audited-graph.graph.v1",
+  "case_id": "SYNTHETIC-DUAL-001",
+  "status": "complete",
+  "nodes": [
+    {
+      "id": "n-l7",
+      "label": "Luma-7 / L7",
+      "type": "material",
+      "aliases": [
+        "Luma-7",
+        "L7",
+        "SSQ-42"
+      ],
+      "evidence": [
+        {
+          "source_id": "synth-a",
+          "paragraph_id": "a-p02",
+          "quote": "Luma-7 is the silsesquioxane additive formula SSQ-42.",
+          "evidence_mode": "author_result"
+        },
+        {
+          "source_id": "synth-b",
+          "paragraph_id": "b-p01",
+          "quote": "the same silsesquioxane additive formula SSQ-42 called Luma-7",
+          "evidence_mode": "author_result"
+        }
+      ]
+    },
+    {
+      "id": "n-haze",
+      "label": "Haze",
+      "type": "metric",
+      "aliases": [],
+      "evidence": [
+        {
+          "source_id": "synth-a",
+          "paragraph_id": "a-p02",
+          "quote": "reduced haze from 18% to 7% at 25 °C",
+          "evidence_mode": "author_result"
+        }
+      ]
+    },
+    {
+      "id": "n-modulus-26",
+      "label": "Flexural modulus 2.6 GPa",
+      "type": "result_value",
+      "aliases": [],
+      "evidence": [
+        {
+          "source_id": "synth-b",
+          "paragraph_id": "b-p02",
+          "quote": "increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+          "evidence_mode": "author_result"
+        }
+      ]
+    },
+    {
+      "id": "n-modulus-24",
+      "label": "Flexural modulus 2.4 GPa (repeat)",
+      "type": "result_value",
+      "aliases": [],
+      "evidence": [
+        {
+          "source_id": "synth-b",
+          "paragraph_id": "b-p04",
+          "quote": "gave 2.4 GPa rather than 2.6 GPa",
+          "evidence_mode": "author_result"
+        }
+      ]
+    },
+    {
+      "id": "n-orion-scope",
+      "label": "Orion (optical microscope)",
+      "type": "instrument",
+      "aliases": [
+        "Orion"
+      ],
+      "evidence": [
+        {
+          "source_id": "synth-a",
+          "paragraph_id": "a-p03",
+          "quote": "Orion denotes our optical microscope",
+          "evidence_mode": "author_result"
+        }
+      ]
+    },
+    {
+      "id": "n-orion-cell",
+      "label": "Orion (mouse cell line)",
+      "type": "cell_line",
+      "aliases": [
+        "Orion"
+      ],
+      "evidence": [
+        {
+          "source_id": "synth-b",
+          "paragraph_id": "b-p03",
+          "quote": "Orion denotes a synthetic mouse cell line",
+          "evidence_mode": "author_result"
+        }
+      ]
+    },
+    {
+      "id": "n-dispersion",
+      "label": "Improved SSQ-42 dispersion",
+      "type": "interpreted_mechanism",
+      "aliases": [],
+      "evidence": [
+        {
+          "source_id": "synth-a",
+          "paragraph_id": "a-p04",
+          "quote": "improved SSQ-42 dispersion limited scattering",
+          "evidence_mode": "author_interpretation"
+        }
+      ]
+    },
+    {
+      "id": "n-mica",
+      "label": "Mica screen",
+      "type": "material_prior_work",
+      "aliases": [],
+      "evidence": [
+        {
+          "source_id": "synth-a",
+          "paragraph_id": "a-p05",
+          "quote": "Mica screen reduced haze in a different resin",
+          "evidence_mode": "reported_prior_work"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-l7-haze",
+      "source": "n-l7",
+      "target": "n-haze",
+      "type": "reduces",
+      "direction": "directed",
+      "conditions": [
+        "Aster resin",
+        "2% by mass",
+        "25 °C",
+        "haze 18% to 7%"
+      ],
+      "claim_type": "direct_fact",
+      "evidence_mode": "author_result",
+      "evidence": [
+        {
+          "source_id": "synth-a",
+          "paragraph_id": "a-p02",
+          "quote": "adding 2% Luma-7 by mass reduced haze from 18% to 7% at 25 °C",
+          "evidence_mode": "author_result"
+        }
+      ]
+    },
+    {
+      "id": "e-l7-modulus-26",
+      "source": "n-l7",
+      "target": "n-modulus-26",
+      "type": "increases_to",
+      "direction": "directed",
+      "conditions": [
+        "Boreal resin",
+        "1% by mass",
+        "40 °C",
+        "from 2.1 GPa"
+      ],
+      "claim_type": "direct_fact",
+      "evidence_mode": "author_result",
+      "evidence": [
+        {
+          "source_id": "synth-b",
+          "paragraph_id": "b-p02",
+          "quote": "adding 1% L7 by mass increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+          "evidence_mode": "author_result"
+        }
+      ]
+    },
+    {
+      "id": "e-l7-modulus-24",
+      "source": "n-l7",
+      "target": "n-modulus-24",
+      "type": "repeat_measurement_gives",
+      "direction": "directed",
+      "conditions": [
+        "Boreal resin",
+        "1% loading",
+        "40 °C",
+        "unresolved repeat"
+      ],
+      "claim_type": "direct_fact",
+      "evidence_mode": "author_result",
+      "evidence": [
+        {
+          "source_id": "synth-b",
+          "paragraph_id": "b-p04",
+          "quote": "A repeat Boreal measurement under the same stated 1% loading and 40 °C conditions gave 2.4 GPa rather than 2.6 GPa",
+          "evidence_mode": "author_result"
+        }
+      ]
+    },
+    {
+      "id": "e-haze-dispersion",
+      "source": "n-haze",
+      "target": "n-dispersion",
+      "type": "interpreted_as_explained_by",
+      "direction": "directed",
+      "conditions": [
+        "Authors' interpretation only",
+        "No dispersion measurement was performed"
+      ],
+      "claim_type": "interpretation",
+      "evidence_mode": "author_interpretation",
+      "evidence": [
+        {
+          "source_id": "synth-a",
+          "paragraph_id": "a-p04",
+          "quote": "We interpret the haze reduction as evidence that improved SSQ-42 dispersion limited scattering, although no dispersion measurement was performed.",
+          "evidence_mode": "author_interpretation"
+        }
+      ]
+    },
+    {
+      "id": "e-mica-haze",
+      "source": "n-mica",
+      "target": "n-haze",
+      "type": "reported_to_reduce",
+      "direction": "directed",
+      "conditions": [
+        "Different resin in prior work",
+        "Not the current Aster experiment"
+      ],
+      "claim_type": "prior_work",
+      "evidence_mode": "reported_prior_work",
+      "attribution": "Chen and colleagues",
+      "evidence": [
+        {
+          "source_id": "synth-a",
+          "paragraph_id": "a-p05",
+          "quote": "Chen and colleagues previously reported that Mica screen reduced haze in a different resin",
+          "evidence_mode": "reported_prior_work"
+        }
+      ]
+    }
+  ],
+  "alignment_decisions": [
+    {
+      "id": "align-l7",
+      "decision": "merge",
+      "canonical_node_id": "n-l7",
+      "candidate_labels": [
+        "Luma-7",
+        "L7"
+      ],
+      "rationale": "Both independent synthetic papers explicitly identify the same SSQ-42 formula; only the concept is merged, never samples, conditions, or results.",
+      "evidence": [
+        {
+          "source_id": "synth-a",
+          "paragraph_id": "a-p02",
+          "quote": "Luma-7 is the silsesquioxane additive formula SSQ-42.",
+          "evidence_mode": "author_result"
+        },
+        {
+          "source_id": "synth-b",
+          "paragraph_id": "b-p01",
+          "quote": "the same silsesquioxane additive formula SSQ-42 called Luma-7",
+          "evidence_mode": "author_result"
+        }
+      ]
+    },
+    {
+      "id": "align-orion",
+      "decision": "keep_distinct",
+      "node_ids": [
+        "n-orion-scope",
+        "n-orion-cell"
+      ],
+      "rationale": "The shared label Orion denotes an optical microscope in synth-a and a mouse cell line in synth-b; type and explicit definitions conflict."
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "conflict-modulus",
+      "kind": "value",
+      "item_ids": [
+        "e-l7-modulus-26",
+        "e-l7-modulus-24"
+      ],
+      "description": "Boreal repeat reports 2.4 GPa rather than 2.6 GPa under the same stated conditions; both edges remain.",
+      "status": "retained",
+      "resolution_reason": "Unresolved by the synthetic source."
+    }
+  ],
+  "uncertainty": [
+    "SYNTHETIC example only; no external scientific claim is made.",
+    "No PDF page numbers, images, supplements, or underlying measurements are available.",
+    "Merging Luma-7/L7 does not merge the Aster and Boreal experiments or their conditions."
+  ]
+}

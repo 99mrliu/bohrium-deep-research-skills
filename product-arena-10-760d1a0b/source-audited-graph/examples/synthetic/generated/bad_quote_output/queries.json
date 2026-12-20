@@ -1,0 +1,892 @@
+{
+  "schema_version": "source-audited-graph.queries.v1",
+  "case_id": "SYNTHETIC-DUAL-001",
+  "status": "partial",
+  "results": [
+    {
+      "id": "q-find-l7",
+      "mode": "find",
+      "query": {
+        "id": "q-find-l7",
+        "mode": "find",
+        "q": "L7"
+      },
+      "status": "hit",
+      "matches": [
+        "n-l7"
+      ],
+      "subgraph": {
+        "nodes": [
+          {
+            "id": "n-l7",
+            "label": "Luma-7 / L7",
+            "type": "material",
+            "aliases": [
+              "Luma-7",
+              "L7",
+              "SSQ-42"
+            ],
+            "evidence": [
+              {
+                "source_id": "synth-a",
+                "paragraph_id": "a-p02",
+                "quote": "THIS BAD QUOTE IS NOT IN THE CITED PARAGRAPH",
+                "evidence_mode": "author_result"
+              },
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p01",
+                "quote": "the same silsesquioxane additive formula SSQ-42 called Luma-7",
+                "evidence_mode": "author_result"
+              }
+            ]
+          },
+          {
+            "id": "n-haze",
+            "label": "Haze",
+            "type": "metric",
+            "aliases": [],
+            "evidence": [
+              {
+                "source_id": "synth-a",
+                "paragraph_id": "a-p02",
+                "quote": "reduced haze from 18% to 7% at 25 °C",
+                "evidence_mode": "author_result"
+              }
+            ]
+          },
+          {
+            "id": "n-modulus-26",
+            "label": "Flexural modulus 2.6 GPa",
+            "type": "result_value",
+            "aliases": [],
+            "evidence": [
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p02",
+                "quote": "increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+                "evidence_mode": "author_result"
+              }
+            ]
+          },
+          {
+            "id": "n-modulus-24",
+            "label": "Flexural modulus 2.4 GPa (repeat)",
+            "type": "result_value",
+            "aliases": [],
+            "evidence": [
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p04",
+                "quote": "gave 2.4 GPa rather than 2.6 GPa",
+                "evidence_mode": "author_result"
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "e-l7-haze",
+            "source": "n-l7",
+            "target": "n-haze",
+            "type": "reduces",
+            "direction": "directed",
+            "conditions": [
+              "Aster resin",
+              "2% by mass",
+              "25 °C",
+              "haze 18% to 7%"
+            ],
+            "claim_type": "direct_fact",
+            "evidence_mode": "author_result",
+            "evidence": [
+              {
+                "source_id": "synth-a",
+                "paragraph_id": "a-p02",
+                "quote": "adding 2% Luma-7 by mass reduced haze from 18% to 7% at 25 °C",
+                "evidence_mode": "author_result"
+              }
+            ]
+          },
+          {
+            "id": "e-l7-modulus-26",
+            "source": "n-l7",
+            "target": "n-modulus-26",
+            "type": "increases_to",
+            "direction": "directed",
+            "conditions": [
+              "Boreal resin",
+              "1% by mass",
+              "40 °C",
+              "from 2.1 GPa"
+            ],
+            "claim_type": "direct_fact",
+            "evidence_mode": "author_result",
+            "evidence": [
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p02",
+                "quote": "adding 1% L7 by mass increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+                "evidence_mode": "author_result"
+              }
+            ]
+          },
+          {
+            "id": "e-l7-modulus-24",
+            "source": "n-l7",
+            "target": "n-modulus-24",
+            "type": "repeat_measurement_gives",
+            "direction": "directed",
+            "conditions": [
+              "Boreal resin",
+              "1% loading",
+              "40 °C",
+              "unresolved repeat"
+            ],
+            "claim_type": "direct_fact",
+            "evidence_mode": "author_result",
+            "evidence": [
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p04",
+                "quote": "A repeat Boreal measurement under the same stated 1% loading and 40 °C conditions gave 2.4 GPa rather than 2.6 GPa",
+                "evidence_mode": "author_result"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "owner_kind": "node",
+          "owner_id": "n-l7",
+          "source_id": "synth-a",
+          "paragraph_id": "a-p02",
+          "quote": "THIS BAD QUOTE IS NOT IN THE CITED PARAGRAPH",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.aster.001",
+            "title": "SYNTHETIC: Luma-7 in Aster Resin",
+            "authors": [
+              "Synthetic Author A"
+            ]
+          }
+        },
+        {
+          "owner_kind": "node",
+          "owner_id": "n-l7",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p01",
+          "quote": "the same silsesquioxane additive formula SSQ-42 called Luma-7",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        },
+        {
+          "owner_kind": "node",
+          "owner_id": "n-haze",
+          "source_id": "synth-a",
+          "paragraph_id": "a-p02",
+          "quote": "reduced haze from 18% to 7% at 25 °C",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.aster.001",
+            "title": "SYNTHETIC: Luma-7 in Aster Resin",
+            "authors": [
+              "Synthetic Author A"
+            ]
+          }
+        },
+        {
+          "owner_kind": "node",
+          "owner_id": "n-modulus-26",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p02",
+          "quote": "increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        },
+        {
+          "owner_kind": "node",
+          "owner_id": "n-modulus-24",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p04",
+          "quote": "gave 2.4 GPa rather than 2.6 GPa",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        },
+        {
+          "owner_kind": "edge",
+          "owner_id": "e-l7-haze",
+          "source_id": "synth-a",
+          "paragraph_id": "a-p02",
+          "quote": "adding 2% Luma-7 by mass reduced haze from 18% to 7% at 25 °C",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.aster.001",
+            "title": "SYNTHETIC: Luma-7 in Aster Resin",
+            "authors": [
+              "Synthetic Author A"
+            ]
+          }
+        },
+        {
+          "owner_kind": "edge",
+          "owner_id": "e-l7-modulus-26",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p02",
+          "quote": "adding 1% L7 by mass increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        },
+        {
+          "owner_kind": "edge",
+          "owner_id": "e-l7-modulus-24",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p04",
+          "quote": "A repeat Boreal measurement under the same stated 1% loading and 40 °C conditions gave 2.4 GPa rather than 2.6 GPa",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        }
+      ],
+      "unknowns": [],
+      "explanation": "Executed against the finalized graph; evidence is bound to exact JATS paragraph quotes."
+    },
+    {
+      "id": "q-neighbors-l7",
+      "mode": "neighbors",
+      "query": {
+        "id": "q-neighbors-l7",
+        "mode": "neighbors",
+        "node_id": "n-l7",
+        "depth": 1,
+        "direction": "out"
+      },
+      "status": "hit",
+      "matches": [
+        "n-l7"
+      ],
+      "subgraph": {
+        "nodes": [
+          {
+            "id": "n-l7",
+            "label": "Luma-7 / L7",
+            "type": "material",
+            "aliases": [
+              "Luma-7",
+              "L7",
+              "SSQ-42"
+            ],
+            "evidence": [
+              {
+                "source_id": "synth-a",
+                "paragraph_id": "a-p02",
+                "quote": "THIS BAD QUOTE IS NOT IN THE CITED PARAGRAPH",
+                "evidence_mode": "author_result"
+              },
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p01",
+                "quote": "the same silsesquioxane additive formula SSQ-42 called Luma-7",
+                "evidence_mode": "author_result"
+              }
+            ]
+          },
+          {
+            "id": "n-modulus-26",
+            "label": "Flexural modulus 2.6 GPa",
+            "type": "result_value",
+            "aliases": [],
+            "evidence": [
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p02",
+                "quote": "increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+                "evidence_mode": "author_result"
+              }
+            ]
+          },
+          {
+            "id": "n-haze",
+            "label": "Haze",
+            "type": "metric",
+            "aliases": [],
+            "evidence": [
+              {
+                "source_id": "synth-a",
+                "paragraph_id": "a-p02",
+                "quote": "reduced haze from 18% to 7% at 25 °C",
+                "evidence_mode": "author_result"
+              }
+            ]
+          },
+          {
+            "id": "n-modulus-24",
+            "label": "Flexural modulus 2.4 GPa (repeat)",
+            "type": "result_value",
+            "aliases": [],
+            "evidence": [
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p04",
+                "quote": "gave 2.4 GPa rather than 2.6 GPa",
+                "evidence_mode": "author_result"
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "e-l7-haze",
+            "source": "n-l7",
+            "target": "n-haze",
+            "type": "reduces",
+            "direction": "directed",
+            "conditions": [
+              "Aster resin",
+              "2% by mass",
+              "25 °C",
+              "haze 18% to 7%"
+            ],
+            "claim_type": "direct_fact",
+            "evidence_mode": "author_result",
+            "evidence": [
+              {
+                "source_id": "synth-a",
+                "paragraph_id": "a-p02",
+                "quote": "adding 2% Luma-7 by mass reduced haze from 18% to 7% at 25 °C",
+                "evidence_mode": "author_result"
+              }
+            ]
+          },
+          {
+            "id": "e-l7-modulus-26",
+            "source": "n-l7",
+            "target": "n-modulus-26",
+            "type": "increases_to",
+            "direction": "directed",
+            "conditions": [
+              "Boreal resin",
+              "1% by mass",
+              "40 °C",
+              "from 2.1 GPa"
+            ],
+            "claim_type": "direct_fact",
+            "evidence_mode": "author_result",
+            "evidence": [
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p02",
+                "quote": "adding 1% L7 by mass increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+                "evidence_mode": "author_result"
+              }
+            ]
+          },
+          {
+            "id": "e-l7-modulus-24",
+            "source": "n-l7",
+            "target": "n-modulus-24",
+            "type": "repeat_measurement_gives",
+            "direction": "directed",
+            "conditions": [
+              "Boreal resin",
+              "1% loading",
+              "40 °C",
+              "unresolved repeat"
+            ],
+            "claim_type": "direct_fact",
+            "evidence_mode": "author_result",
+            "evidence": [
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p04",
+                "quote": "A repeat Boreal measurement under the same stated 1% loading and 40 °C conditions gave 2.4 GPa rather than 2.6 GPa",
+                "evidence_mode": "author_result"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "owner_kind": "node",
+          "owner_id": "n-l7",
+          "source_id": "synth-a",
+          "paragraph_id": "a-p02",
+          "quote": "THIS BAD QUOTE IS NOT IN THE CITED PARAGRAPH",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.aster.001",
+            "title": "SYNTHETIC: Luma-7 in Aster Resin",
+            "authors": [
+              "Synthetic Author A"
+            ]
+          }
+        },
+        {
+          "owner_kind": "node",
+          "owner_id": "n-l7",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p01",
+          "quote": "the same silsesquioxane additive formula SSQ-42 called Luma-7",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        },
+        {
+          "owner_kind": "node",
+          "owner_id": "n-modulus-26",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p02",
+          "quote": "increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        },
+        {
+          "owner_kind": "node",
+          "owner_id": "n-haze",
+          "source_id": "synth-a",
+          "paragraph_id": "a-p02",
+          "quote": "reduced haze from 18% to 7% at 25 °C",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.aster.001",
+            "title": "SYNTHETIC: Luma-7 in Aster Resin",
+            "authors": [
+              "Synthetic Author A"
+            ]
+          }
+        },
+        {
+          "owner_kind": "node",
+          "owner_id": "n-modulus-24",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p04",
+          "quote": "gave 2.4 GPa rather than 2.6 GPa",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        },
+        {
+          "owner_kind": "edge",
+          "owner_id": "e-l7-haze",
+          "source_id": "synth-a",
+          "paragraph_id": "a-p02",
+          "quote": "adding 2% Luma-7 by mass reduced haze from 18% to 7% at 25 °C",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.aster.001",
+            "title": "SYNTHETIC: Luma-7 in Aster Resin",
+            "authors": [
+              "Synthetic Author A"
+            ]
+          }
+        },
+        {
+          "owner_kind": "edge",
+          "owner_id": "e-l7-modulus-26",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p02",
+          "quote": "adding 1% L7 by mass increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        },
+        {
+          "owner_kind": "edge",
+          "owner_id": "e-l7-modulus-24",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p04",
+          "quote": "A repeat Boreal measurement under the same stated 1% loading and 40 °C conditions gave 2.4 GPa rather than 2.6 GPa",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        }
+      ],
+      "unknowns": [],
+      "explanation": "Executed against the finalized graph; evidence is bound to exact JATS paragraph quotes."
+    },
+    {
+      "id": "q-path-haze-dispersion",
+      "mode": "path",
+      "query": {
+        "id": "q-path-haze-dispersion",
+        "mode": "path",
+        "from": "n-haze",
+        "to": "n-dispersion",
+        "respect_direction": true
+      },
+      "status": "hit",
+      "matches": [
+        "n-haze",
+        "n-dispersion"
+      ],
+      "subgraph": {
+        "nodes": [
+          {
+            "id": "n-haze",
+            "label": "Haze",
+            "type": "metric",
+            "aliases": [],
+            "evidence": [
+              {
+                "source_id": "synth-a",
+                "paragraph_id": "a-p02",
+                "quote": "reduced haze from 18% to 7% at 25 °C",
+                "evidence_mode": "author_result"
+              }
+            ]
+          },
+          {
+            "id": "n-dispersion",
+            "label": "Improved SSQ-42 dispersion",
+            "type": "interpreted_mechanism",
+            "aliases": [],
+            "evidence": [
+              {
+                "source_id": "synth-a",
+                "paragraph_id": "a-p04",
+                "quote": "improved SSQ-42 dispersion limited scattering",
+                "evidence_mode": "author_interpretation"
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "e-haze-dispersion",
+            "source": "n-haze",
+            "target": "n-dispersion",
+            "type": "interpreted_as_explained_by",
+            "direction": "directed",
+            "conditions": [
+              "Authors' interpretation only",
+              "No dispersion measurement was performed"
+            ],
+            "claim_type": "interpretation",
+            "evidence_mode": "author_interpretation",
+            "evidence": [
+              {
+                "source_id": "synth-a",
+                "paragraph_id": "a-p04",
+                "quote": "We interpret the haze reduction as evidence that improved SSQ-42 dispersion limited scattering, although no dispersion measurement was performed.",
+                "evidence_mode": "author_interpretation"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "owner_kind": "node",
+          "owner_id": "n-haze",
+          "source_id": "synth-a",
+          "paragraph_id": "a-p02",
+          "quote": "reduced haze from 18% to 7% at 25 °C",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.aster.001",
+            "title": "SYNTHETIC: Luma-7 in Aster Resin",
+            "authors": [
+              "Synthetic Author A"
+            ]
+          }
+        },
+        {
+          "owner_kind": "node",
+          "owner_id": "n-dispersion",
+          "source_id": "synth-a",
+          "paragraph_id": "a-p04",
+          "quote": "improved SSQ-42 dispersion limited scattering",
+          "evidence_mode": "author_interpretation",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.aster.001",
+            "title": "SYNTHETIC: Luma-7 in Aster Resin",
+            "authors": [
+              "Synthetic Author A"
+            ]
+          }
+        },
+        {
+          "owner_kind": "edge",
+          "owner_id": "e-haze-dispersion",
+          "source_id": "synth-a",
+          "paragraph_id": "a-p04",
+          "quote": "We interpret the haze reduction as evidence that improved SSQ-42 dispersion limited scattering, although no dispersion measurement was performed.",
+          "evidence_mode": "author_interpretation",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.aster.001",
+            "title": "SYNTHETIC: Luma-7 in Aster Resin",
+            "authors": [
+              "Synthetic Author A"
+            ]
+          }
+        }
+      ],
+      "unknowns": [],
+      "explanation": "One shortest directed path (or undirected path when respect_direction=false)."
+    },
+    {
+      "id": "q-evidence-boreal",
+      "mode": "evidence",
+      "query": {
+        "id": "q-evidence-boreal",
+        "mode": "evidence",
+        "source_id": "synth-b",
+        "paragraph_id": "b-p02"
+      },
+      "status": "hit",
+      "matches": [
+        "n-modulus-26"
+      ],
+      "subgraph": {
+        "nodes": [
+          {
+            "id": "n-modulus-26",
+            "label": "Flexural modulus 2.6 GPa",
+            "type": "result_value",
+            "aliases": [],
+            "evidence": [
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p02",
+                "quote": "increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+                "evidence_mode": "author_result"
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "e-l7-modulus-26",
+            "source": "n-l7",
+            "target": "n-modulus-26",
+            "type": "increases_to",
+            "direction": "directed",
+            "conditions": [
+              "Boreal resin",
+              "1% by mass",
+              "40 °C",
+              "from 2.1 GPa"
+            ],
+            "claim_type": "direct_fact",
+            "evidence_mode": "author_result",
+            "evidence": [
+              {
+                "source_id": "synth-b",
+                "paragraph_id": "b-p02",
+                "quote": "adding 1% L7 by mass increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+                "evidence_mode": "author_result"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "owner_kind": "node",
+          "owner_id": "n-modulus-26",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p02",
+          "quote": "increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        },
+        {
+          "owner_kind": "edge",
+          "owner_id": "e-l7-modulus-26",
+          "source_id": "synth-b",
+          "paragraph_id": "b-p02",
+          "quote": "adding 1% L7 by mass increased flexural modulus from 2.1 GPa to 2.6 GPa at 40 °C",
+          "evidence_mode": "author_result",
+          "locator": {
+            "kind": "jats_paragraph",
+            "pdf_page": null
+          },
+          "source": {
+            "doi": "10.0000/synthetic.boreal.002",
+            "title": "SYNTHETIC: L7 in Boreal Resin",
+            "authors": [
+              "Synthetic Author B",
+              "Synthetic Author C"
+            ]
+          }
+        }
+      ],
+      "unknowns": [],
+      "explanation": "Executed against the finalized graph; evidence is bound to exact JATS paragraph quotes."
+    },
+    {
+      "id": "q-empty-not-asserted",
+      "mode": "find",
+      "query": {
+        "id": "q-empty-not-asserted",
+        "mode": "find",
+        "q": "unreported quantum alloy"
+      },
+      "status": "empty",
+      "matches": [],
+      "subgraph": {
+        "nodes": [],
+        "edges": []
+      },
+      "evidence": [],
+      "unknowns": [
+        "No node label, alias, or id matched the find query; this is unknown, not a negated scientific claim."
+      ],
+      "explanation": "No node label, alias, or id matched the find query; this is unknown, not a negated scientific claim."
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+[
+  {
+    "sequence": "C0001",
+    "operation": "merge",
+    "target_id": "I_METHOD_CALORX",
+    "before": {
+      "id": "B_METHOD_CALORX",
+      "label": "CalorX",
+      "type": "method",
+      "aliases": [
+        "CX-9"
+      ],
+      "evidence": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P1",
+          "quote": "CalorX (CX-9) is the shared protocol identifier"
+        }
+      ],
+      "source_attributes": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P1",
+          "attributes": {
+            "protocol_id": "CX-9"
+          }
+        }
+      ]
+    },
+    "after": {
+      "id": "B_METHOD_CALORX",
+      "label": "CalorX",
+      "type": "method",
+      "aliases": [
+        "CX-9"
+      ],
+      "evidence": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P1",
+          "quote": "CalorX (CX-9) is the shared protocol identifier"
+        },
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P1",
+          "quote": "identifies protocol CX-9 as CalorX"
+        }
+      ],
+      "source_attributes": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P1",
+          "attributes": {
+            "protocol_id": "CX-9"
+          }
+        },
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P1",
+          "attributes": {
+            "protocol_id": "CX-9"
+          }
+        }
+      ],
+      "merge_history": [
+        "I_METHOD_CALORX"
+      ]
+    },
+    "rationale": "Both papers explicitly bind the distinctive protocol identifier CX-9 to CalorX; this is identifier evidence, not a label-only merge.",
+    "evidence": [
+      {
+        "source_id": "SYN-PAPER-A",
+        "paragraph_id": "A-P1",
+        "quote": "CalorX (CX-9) is the shared protocol identifier"
+      },
+      {
+        "source_id": "SYN-PAPER-B",
+        "paragraph_id": "B-P1",
+        "quote": "identifies protocol CX-9 as CalorX"
+      }
+    ]
+  },
+  {
+    "sequence": "C0002",
+    "operation": "merge",
+    "target_id": "I_PROPERTY_DUCTILITY",
+    "before": {
+      "id": "B_PROPERTY_DUCTILITY",
+      "label": "ductility",
+      "type": "property",
+      "aliases": [],
+      "evidence": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P2",
+          "quote": "increased ductility in the synthetic baseline experiment"
+        }
+      ],
+      "source_attributes": []
+    },
+    "after": {
+      "id": "B_PROPERTY_DUCTILITY",
+      "label": "ductility",
+      "type": "property",
+      "aliases": [],
+      "evidence": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P2",
+          "quote": "increased ductility in the synthetic baseline experiment"
+        },
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P2",
+          "quote": "left ductility unchanged"
+        }
+      ],
+      "source_attributes": [],
+      "merge_history": [
+        "I_PROPERTY_DUCTILITY"
+      ]
+    },
+    "rationale": "Both relation statements use the same generic measured property ductility; experimental assertions remain on separate conditioned edges.",
+    "evidence": [
+      {
+        "source_id": "SYN-PAPER-A",
+        "paragraph_id": "A-P2",
+        "quote": "increased ductility"
+      },
+      {
+        "source_id": "SYN-PAPER-B",
+        "paragraph_id": "B-P2",
+        "quote": "left ductility unchanged"
+      }
+    ]
+  },
+  {
+    "sequence": "C0003",
+    "operation": "reject_merge",
+    "target_id": "I_SAMPLE_ABX",
+    "before": {
+      "id": "B_SAMPLE_ABX",
+      "label": "ABX",
+      "type": "material_sample",
+      "aliases": [],
+      "evidence": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P3",
+          "quote": "Physical sample ABX, specimen A-17"
+        }
+      ],
+      "source_attributes": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P3",
+          "attributes": {
+            "sample_id": "A-17",
+            "conditions": "300 K"
+          }
+        }
+      ]
+    },
+    "after": null,
+    "rationale": "invalid merge evidence: evidence must be a non-empty array",
+    "evidence": []
+  },
+  {
+    "sequence": "C0004",
+    "operation": "add_edge",
+    "target_id": "N_9552EDB2877F0420",
+    "before": null,
+    "after": {
+      "id": "N_9552EDB2877F0420",
+      "source": "B_METHOD_CALORX",
+      "target": "B_PROPERTY_DUCTILITY",
+      "type": "reports_effect",
+      "conditions": "CX-9 protocol at 300 K; synthetic secondary experiment",
+      "assertion": {
+        "effect": "unchanged"
+      },
+      "conflicts_with": [
+        "B_EDGE_EFFECT"
+      ],
+      "conflict_rationale": "The two synthetic reports assert increased versus unchanged ductility; both conditioned source-specific claims must survive.",
+      "evidence": [
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P2",
+          "quote": "At 300 K, CalorX left ductility unchanged"
+        }
+      ],
+      "source_attributes": [
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P2",
+          "attributes": {
+            "experiment": "secondary"
+          }
+        }
+      ],
+      "origin_incoming_id": "I_EDGE_EFFECT"
+    },
+    "rationale": "Preserve the incoming directed, conditioned assertion as a separate source-specific edge.",
+    "evidence": [
+      {
+        "source_id": "SYN-PAPER-B",
+        "paragraph_id": "B-P2",
+        "quote": "At 300 K, CalorX left ductility unchanged"
+      }
+    ]
+  },
+  {
+    "sequence": "C0005",
+    "operation": "defer_edge",
+    "target_id": "I_EDGE_SAMPLE_TREATMENT",
+    "before": {
+      "id": "I_EDGE_SAMPLE_TREATMENT",
+      "source": "I_SAMPLE_ABX",
+      "target": "I_METHOD_CALORX",
+      "type": "treated_with",
+      "conditions": "specimen B-04 at 300 K",
+      "assertion": {
+        "treatment": "CalorX"
+      },
+      "evidence": [
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P3",
+          "quote": "specimen B-04, received CalorX at 300 K"
+        }
+      ],
+      "source_attributes": [
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P3",
+          "attributes": {
+            "sample_id": "B-04"
+          }
+        }
+      ]
+    },
+    "after": null,
+    "rationale": "An endpoint was deferred or its merge was rejected; no dangling edge was emitted.",
+    "evidence": []
+  },
+  {
+    "sequence": "C0006",
+    "operation": "record_conflict",
+    "target_id": "CONFLICT_4FDD5876CEB8483D",
+    "before": {
+      "id": "B_EDGE_EFFECT",
+      "source": "B_METHOD_CALORX",
+      "target": "B_PROPERTY_DUCTILITY",
+      "type": "reports_effect",
+      "conditions": "CX-9 protocol at 300 K; synthetic baseline experiment",
+      "assertion": {
+        "effect": "increased"
+      },
+      "evidence": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P2",
+          "quote": "At 300 K, CalorX increased ductility"
+        }
+      ],
+      "source_attributes": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P2",
+          "attributes": {
+            "experiment": "baseline"
+          }
+        }
+      ]
+    },
+    "after": {
+      "coexisting_edges": [
+        "B_EDGE_EFFECT",
+        "N_9552EDB2877F0420"
+      ],
+      "record": {
+        "id": "CONFLICT_4FDD5876CEB8483D",
+        "edge_a": "B_EDGE_EFFECT",
+        "edge_b": "N_9552EDB2877F0420",
+        "status": "coexisting_unresolved",
+        "rationale": "The two synthetic reports assert increased versus unchanged ductility; both conditioned source-specific claims must survive.",
+        "evidence": [
+          {
+            "source_id": "SYN-PAPER-A",
+            "paragraph_id": "A-P2",
+            "quote": "At 300 K, CalorX increased ductility"
+          },
+          {
+            "source_id": "SYN-PAPER-B",
+            "paragraph_id": "B-P2",
+            "quote": "At 300 K, CalorX left ductility unchanged"
+          }
+        ]
+      }
+    },
+    "rationale": "The two synthetic reports assert increased versus unchanged ductility; both conditioned source-specific claims must survive.",
+    "evidence": [
+      {
+        "source_id": "SYN-PAPER-A",
+        "paragraph_id": "A-P2",
+        "quote": "At 300 K, CalorX increased ductility"
+      },
+      {
+        "source_id": "SYN-PAPER-B",
+        "paragraph_id": "B-P2",
+        "quote": "At 300 K, CalorX left ductility unchanged"
+      }
+    ]
+  }
+]
