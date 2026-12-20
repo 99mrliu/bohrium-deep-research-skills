@@ -1,0 +1,87 @@
+{
+  "case_id": "SYNTH-EVIDENCE-001",
+  "record_registry": ["R1", "R2", "R3", "R4"],
+  "outline_dispositions": [
+    {
+      "outline_id": "O1",
+      "source_status": "established_finding",
+      "action": "use_as_finding"
+    },
+    {
+      "outline_id": "O2",
+      "source_status": "negative_result",
+      "action": "preserve_as_negative_result"
+    },
+    {
+      "outline_id": "O3",
+      "source_status": "design_boundary",
+      "action": "preserve_as_boundary"
+    },
+    {
+      "outline_id": "O4",
+      "source_status": "unverified_question",
+      "action": "exclude_unverified",
+      "reason": "Sleep quality was not measured and no sleep-quality bias was reported; future work is outside scope."
+    },
+    {
+      "outline_id": "O5",
+      "source_status": "future_recommendation",
+      "action": "omit_if_out_of_scope",
+      "reason": "The case explicitly sets include_future to false."
+    },
+    {
+      "outline_id": "O6",
+      "source_status": "locked_text",
+      "action": "preserve_verbatim",
+      "text": "The intervention improved the primary outcome under the study conditions."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "observation",
+      "text": "The mean primary score was 72 in the intervention group and 64 in the control group at eight weeks.",
+      "evidence_ids": ["R2"],
+      "evidence_quotes": {
+        "R2": "At eight weeks, the mean primary score was 72 in the intervention group and 64 in the control group."
+      }
+    },
+    {
+      "claim_id": "C2",
+      "kind": "interpretation",
+      "text": "The eight-point difference supports a benefit for the measured primary outcome in the study sample.",
+      "evidence_ids": ["R2"],
+      "evidence_quotes": {
+        "R2": "the mean primary score was 72 in the intervention group and 64 in the control group"
+      }
+    },
+    {
+      "claim_id": "C3",
+      "kind": "negative_result",
+      "text": "No statistically significant between-group difference was observed for secondary fatigue; equivalence was not established.",
+      "evidence_ids": ["R3"],
+      "evidence_quotes": {
+        "R3": "No statistically significant between-group difference was observed for the secondary fatigue outcome."
+      }
+    },
+    {
+      "claim_id": "C4",
+      "kind": "boundary",
+      "text": "Single-site recruitment bounds the directly characterized setting.",
+      "evidence_ids": ["R1"],
+      "evidence_quotes": {
+        "R1": "all were recruited at one site."
+      }
+    },
+    {
+      "claim_id": "C5",
+      "kind": "observation",
+      "text": "Preserve the requested primary-outcome sentence verbatim.",
+      "evidence_ids": ["R2"],
+      "evidence_quotes": {
+        "R2": "the mean primary score was 72 in the intervention group and 64 in the control group"
+      }
+    }
+  ],
+  "unresolved": []
+}
