@@ -1,0 +1,169 @@
+{
+  "case_id": "SYNTHETIC-EC02B694-001",
+  "synthetic": true,
+  "planning_only": true,
+  "scientific_claims": [
+    {
+      "id": "C-SCOPE",
+      "claim": "本合成响应数值是 scenario fixture，不是实测，未来响应仍 unknown。",
+      "status": "supported",
+      "evidence": [{"source_path": "source.txt", "section": "Section S1. Scope", "line": 3, "quote": "本合成材料仅用于审计演示；以下所有响应数值均为合成 scenario fixture，不是实测，任何未来响应均 unknown。"}]
+    },
+    {
+      "id": "C-RESPONSES",
+      "claim": "来源明确列出 S-A/S-B/S-C/S-R 的合成 response 值；只可重算 supplied-scenario 取舍。",
+      "status": "supported",
+      "evidence": [{"source_path": "source.txt", "section": "Section S2. Synthetic response ledger", "line": 5, "quote": "SYNTHETIC RESPONSE LEDGER — source_reported fixture values, not measurements: S-A yield=78 % impurity=4 %; S-B yield=92 % impurity=3 %; S-C yield=95 % impurity=2 %; S-R yield=82 % impurity=6 %."}]
+    },
+    {
+      "id": "C-PRICE",
+      "claim": "本例价格仅为合成 prospective price，设备 booking 未确认。",
+      "status": "supported",
+      "evidence": [{"source_path": "source.txt", "section": "Section S3. Planning convention", "line": 7, "quote": "所有价格均为组织者给定的 prospective price，不是供应商报价；设备 booking 未确认，学习计划必须在测量前由专家确认。"}]
+    },
+    {
+      "id": "H-RESPONSE",
+      "claim": "温度、时间和模式与未来实测响应的关系未知。",
+      "status": "unknown",
+      "evidence": []
+    }
+  ],
+  "hypotheses": [
+    {"id": "H1", "statement": "只检验 supplied-scenario 响应值、成本与时间的机器取舍；不检验科学效应或 next point 响应。", "basis_claim_ids": ["C-SCOPE", "C-RESPONSES", "H-RESPONSE"]}
+  ],
+  "variables": [
+    {"role": "independent", "names": ["temperature", "mix_minutes", "mode"], "basis": "case.json parameter_domains"},
+    {"role": "dependent_fixture", "names": ["assay_yield", "impurity"], "status": "source_reported_synthetic_not_measured"}
+  ],
+  "controls": [
+    {"id": "blank", "description": "真实执行前须登记空白/对照；本合成运行不执行测量。", "status": "requires_confirmation"}
+  ],
+  "parameter_choices": [
+    {"name": "temperature", "value": "20.0", "unit": "degC", "allowed_range": ["20.0", "40.0"], "step": "5.0", "reason": "agent 修订采用网格端点；效用选择仅限 supplied values。"},
+    {"name": "mix_minutes", "value": "10", "unit": "min", "allowed_range": ["10", "30"], "step": "10", "reason": "agent 修订采用网格端点；next point 不做响应预测。"},
+    {"name": "mode", "value": "gentle", "unit": "category", "allowed_values": ["gentle", "standard"], "reason": "在 <35 degC 的合成蕴含约束下合法。"}
+  ],
+  "response_metrics": [
+    {
+      "metric_id": "assay_yield", "name": "assay_yield", "unit": "%",
+      "method": "仅读取合成 source ledger；真实方法须另行确认，本运行不测得。",
+      "acceptance": "target 80 %，acceptable_tolerance 1 %；仅为合成场景判定。",
+      "direction": "maximize", "target": "80", "acceptable_tolerance": "1", "dominance_tolerance": "0.5"
+    },
+    {
+      "metric_id": "impurity", "name": "impurity", "unit": "%",
+      "method": "仅读取合成 source ledger；真实方法须另行确认，本运行不测得。",
+      "acceptance": "target 5 %，acceptable_tolerance 0.5 %；仅为合成场景判定。",
+      "direction": "minimize", "target": "5", "acceptable_tolerance": "0.5", "dominance_tolerance": "0.1"
+    }
+  ],
+  "candidate_responses": {
+    "S-A": {
+      "assay_yield": {"value": "78", "unit": "%", "basis": "source_reported", "rationale": "C-RESPONSES 中 S-A fixture；不是实测。", "basis_claim_ids": ["C-RESPONSES"]},
+      "impurity": {"value": "4", "unit": "%", "basis": "source_reported", "rationale": "C-RESPONSES 中 S-A fixture；不是实测。", "basis_claim_ids": ["C-RESPONSES"]}
+    },
+    "S-B": {
+      "assay_yield": {"value": "92", "unit": "%", "basis": "source_reported", "rationale": "来源有值但候选不可行，排除 Pareto。", "basis_claim_ids": ["C-RESPONSES"]},
+      "impurity": {"value": "3", "unit": "%", "basis": "source_reported", "rationale": "来源有值但候选不可行，排除 Pareto。", "basis_claim_ids": ["C-RESPONSES"]}
+    },
+    "S-C": {
+      "assay_yield": {"value": "95", "unit": "%", "basis": "source_reported", "rationale": "来源有值但候选不可行，排除 Pareto。", "basis_claim_ids": ["C-RESPONSES"]},
+      "impurity": {"value": "2", "unit": "%", "basis": "source_reported", "rationale": "来源有值但候选不可行，排除 Pareto。", "basis_claim_ids": ["C-RESPONSES"]}
+    },
+    "S-R": {
+      "assay_yield": {"value": "82", "unit": "%", "basis": "source_reported", "rationale": "C-RESPONSES 中 revised candidate S-R fixture；不覆盖 agent 修订。", "basis_claim_ids": ["C-RESPONSES"]},
+      "impurity": {"value": "6", "unit": "%", "basis": "source_reported", "rationale": "C-RESPONSES 中 revised candidate S-R fixture；与 S-A 形成取舍。", "basis_claim_ids": ["C-RESPONSES"]}
+    }
+  },
+  "response_ranking": {
+    "requested": true,
+    "cost_dominance_tolerance": "0",
+    "time_dominance_tolerance": "0",
+    "weights": {"assay_yield": "2", "impurity": "1", "cost_weight": "1", "time_weight": "1"}
+  },
+  "steps": [
+    {"order": 1, "action": "审计所有候选的域、成本、期限、cross constraint 与来源定位。"},
+    {"order": 2, "action": "仅对 feasible 且 response-complete 的候选计算 Pareto/效用，保留 S-B/S-C 拒绝理由。"},
+    {"order": 3, "action": "对有限域做有记录的有界 maximin；next point 不含响应预测，真实执行前确认 SOP、安全与 booking。"}
+  ],
+  "resources": [
+    {"name": "SyntheticBuffer", "resource_id": "R-BUFFER", "unit_price": "10", "quantity": "5", "quantity_unit": "mL", "cost_basis": "SYNTHETIC prospective unit price；非报价"},
+    {"name": "SyntheticMixer", "equipment_id": "EQ-MIXER", "price_per_hour": "60", "quantity": "2", "quantity_unit": "hour", "cost_basis": "SYNTHETIC hourly prospective price；未预约"}
+  ],
+  "time_breakdown": [
+    {"activity": "合成准备时间", "days": "0.5"},
+    {"activity": "合成测量窗口", "days": "0.5"}
+  ],
+  "risks": [
+    {"risk": "source fixture 被误读为实测或 next 响应预测。", "mitigation": "所有 ranking 标记 supplied-only，next point 无响应字段。"},
+    {"risk": "hourly 设备价被误当试剂单价。", "mitigation": "逐项核对 equipment_id、CNY/hour 与 quantity_unit=hour。"}
+  ],
+  "exceptions": [
+    {"trigger": "任一预算、期限、域、单位或 cross-constraint 失败", "action": "拒绝对应候选/point，不通过舍入或单位混用修复。"},
+    {"trigger": "response 缺测、单位不符或 claim 未核验", "action": "unranked/partial；禁止插补。"},
+    {"trigger": "进入真实湿实验", "action": "本 Skill 停止；要求安全、伦理、设备与 booking 批准。"}
+  ],
+  "expert_confirmations": [
+    {"item": "真实测量 SOP、响应 target 与对照组成", "owner": "实验专家", "status": "required"},
+    {"item": "设备、安全、伦理与实际可用性", "owner": "实验室负责人", "status": "required"},
+    {"item": "真实供应商价格及 SyntheticMixer booking", "owner": "采购与设备管理员", "status": "required"}
+  ],
+  "uncertainties": [
+    "所有材料、响应、数字和资源均为 SYNTHETIC；source_reported fixture 不是历史物理实测。",
+    "效用仅覆盖 supplied response/cost/time；maximin 只覆盖已检查子集，不是全局优化。",
+    "next point 响应、科学成功和真实 booking 均 unknown。"
+  ],
+  "candidate_revisions": [
+    {"base_candidate_id": "S-A", "version_from": "v1", "version_to": "synthetic-r1", "change": "temperature 25->20 degC；mix_minutes 20->10 min；mode standard->gentle", "reason": "agent 给出另一合法网格点，computed best 不回写修订参数。"}
+  ],
+  "revised_plan": {
+    "synthetic": true,
+    "candidate_id": "S-R",
+    "base_candidate_id": "S-A",
+    "version": "synthetic-r1",
+    "parameters": {"temperature": "20.0", "mix_minutes": "10", "mode": "gentle"},
+    "cost_items": [
+      {"item": "SyntheticBuffer", "resource_id": "R-BUFFER", "unit_price": "10", "quantity": "5", "subtotal": "50", "quantity_unit": "mL", "unit_price_unit": "CNY/mL"},
+      {"item": "SyntheticMixer", "equipment_id": "EQ-MIXER", "unit_price": "60", "quantity": "2", "subtotal": "120", "quantity_unit": "hour", "unit_price_unit": "CNY/hour"}
+    ],
+    "total_cost": "170",
+    "est_days": "1",
+    "time_breakdown": [
+      {"activity": "合成准备时间", "days": "0.5"},
+      {"activity": "合成测量窗口", "days": "0.5"}
+    ],
+    "rationale": "满足合成机器约束，成本 170 CNY、期限 1 day；response 仅引用 C-RESPONSES fixture。",
+    "basis_claim_ids": ["C-SCOPE", "C-PRICE", "C-RESPONSES"]
+  },
+  "search_strategy": {
+    "method": "fixed_candidate_response_pareto_plus_bounded_maximin",
+    "selection": "response 阶段只对可行且完整 supplied values 排序；next 阶段按枚举顺序 capped Cartesian subset，再以 normalized L1 maximin 和 canonical 参数顺序决胜。",
+    "response_prediction": "not_performed",
+    "max_enumeration": 12,
+    "proposal_count": 1,
+    "observations": [],
+    "per_point_cost_model": {
+      "model_id": "SYNTHETIC-EXACT-PER-POINT",
+      "cost_items": [
+        {"item": "SyntheticBuffer", "resource_id": "R-BUFFER", "unit_price": "10", "quantity": "5", "subtotal": "50", "quantity_unit": "mL", "unit_price_unit": "CNY/mL"},
+        {"item": "SyntheticMixer", "equipment_id": "EQ-MIXER", "unit_price": "60", "quantity": "2", "subtotal": "120", "quantity_unit": "hour", "unit_price_unit": "CNY/hour"}
+      ],
+      "total_cost": "170",
+      "est_days": "1",
+      "time_breakdown": [{"activity": "next-point 合成窗口", "days": "1"}]
+    }
+  },
+  "stop_criteria": [
+    "三个输入候选与 agent 修订各审计一次，不完整响应不插补。",
+    "Pareto/效用只使用 supplied feasible complete values，然后停止，不声明科学最优。",
+    "搜索最多检查 12/30 个域点；无完整成本模型或累计预算期限失败则不发布 next batch。",
+    "记录 stop code/reason/basis 后停止；不执行服务硬件。"
+  ],
+  "output_fields": {
+    "audit_note": "SYNTHETIC：动态字段保留；response/Pareto/next 均为合成规划审计。"
+  },
+  "change_log": [
+    {"event": "agent_evidence_authoring", "detail": "阅读合成 source.txt，登记三条 supported fixture/source claim 及一条 unknown。"},
+    {"event": "agent_revision_authorship", "detail": "S-R 由 agent 编写；后续计算只添加 best_supplied_evaluation。"}
+  ]
+}
