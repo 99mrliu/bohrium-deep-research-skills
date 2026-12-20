@@ -1,0 +1,58 @@
+{
+  "protocol_id": "synthetic-screening-protocol",
+  "protocol_version": "1.0.0",
+  "status": "frozen",
+  "frozen_at": "2026-01-01T08:00:00Z",
+  "synthetic_notice": "合成示例 / synthetic, illustrative；条款不用于真实研究。",
+  "conflict_rule": "同时命中多条条款时选择 priority 数值最小者作为主理由；纳入与排除冲突时保留分歧并交由独立仲裁，不由脚本自动决定。",
+  "criteria": [
+    {
+      "criterion_id": "I-TA-SCOPE",
+      "stage": "TA",
+      "criterion_type": "inclusion",
+      "definition": "题录明确涉及合成人群 P、合成干预 I 与合成对照 C，并报告合成结局 O；三个要素均可从题录或摘要识别。",
+      "priority": 10,
+      "reason_code": "IN-TA-SCOPE"
+    },
+    {
+      "criterion_id": "TA-POP",
+      "stage": "TA",
+      "criterion_type": "exclusion",
+      "definition": "题录明确说明全部研究对象均不属于合成人群 P；信息不足时不得据此排除。",
+      "priority": 20,
+      "reason_code": "E-POP"
+    },
+    {
+      "criterion_id": "TA-DESIGN",
+      "stage": "TA",
+      "criterion_type": "exclusion",
+      "definition": "题录明确为无合成对照 C 的单臂描述或观点文本；若设计不明则判 unclear。",
+      "priority": 30,
+      "reason_code": "E-DESIGN"
+    },
+    {
+      "criterion_id": "I-FT-REPORT",
+      "stage": "FT",
+      "criterion_type": "inclusion",
+      "definition": "全文明确报告合成人群 P 中 I 与 C 的比较，并给出合成结局 O 的可提取结果。",
+      "priority": 10,
+      "reason_code": "IN-REPORT"
+    },
+    {
+      "criterion_id": "FT-OUTCOME",
+      "stage": "FT",
+      "criterion_type": "exclusion",
+      "definition": "全文未报告任何合成结局 O 的组间结果；仅提及 O 而无结果也适用。",
+      "priority": 20,
+      "reason_code": "E-OUTCOME"
+    },
+    {
+      "criterion_id": "FT-DESIGN",
+      "stage": "FT",
+      "criterion_type": "exclusion",
+      "definition": "全文证实设计并非 I 与 C 的比较研究，即使题录曾暗示比较设计也适用。",
+      "priority": 30,
+      "reason_code": "E-FT-DESIGN"
+    }
+  ]
+}
