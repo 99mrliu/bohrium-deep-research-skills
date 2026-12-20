@@ -1,0 +1,167 @@
+{
+  "adjudication": {
+    "contradictions": [
+      {
+        "document_path": "library/published.txt",
+        "field": "year",
+        "summary": "The source prints 2026; an administrative note asserts 2025. The conflict remains visible.",
+        "values": [
+          "2025",
+          "2026"
+        ]
+      }
+    ],
+    "errors": [],
+    "evidence": [
+      {
+        "field": "/documents/0/path",
+        "locator": "line 2",
+        "quote": "Administrative note: library/published.txt was published in 2025.",
+        "source_path": "library/admin_notes.txt",
+        "status": "administrative_assertion",
+        "value": "library/published.txt"
+      },
+      {
+        "field": "/documents/0/canonical_name",
+        "locator": "line 1",
+        "quote": "Evidence Matters",
+        "source_path": "library/published.txt",
+        "status": "observed_content",
+        "value": "Evidence Matters"
+      },
+      {
+        "field": "/documents/0/doi",
+        "locator": "line 3",
+        "quote": "DOI: 10.5555/666fefb0",
+        "source_path": "library/published.txt",
+        "status": "observed_content",
+        "value": "10.5555/666fefb0"
+      },
+      {
+        "field": "/documents/0/year",
+        "locator": "line 4",
+        "quote": "Published year: 2026",
+        "source_path": "library/published.txt",
+        "status": "observed_content",
+        "value": "2026"
+      },
+      {
+        "field": "/query_answers/q1",
+        "locator": "document",
+        "quote": "DOI: 10.5555/666fefb0",
+        "source_path": "library/published.txt",
+        "status": "observed_content",
+        "value": "10.5555/666fefb0"
+      },
+      {
+        "field": "/synthetic",
+        "locator": "line 1",
+        "quote": "Synthetic task",
+        "rationale": "The fixture task explicitly identifies itself as synthetic.",
+        "source_path": "task.md",
+        "status": "inference",
+        "value": true
+      }
+    ],
+    "observations": [
+      {
+        "document_path": "library/published.txt",
+        "field": "year",
+        "locator": "line 4",
+        "quote": "Published year: 2026",
+        "source_path": "library/published.txt",
+        "status": "observed_content",
+        "value": "2026"
+      },
+      {
+        "document_path": "library/published.txt",
+        "field": "year",
+        "locator": "line 2",
+        "quote": "Administrative note: library/published.txt was published in 2025.",
+        "source_path": "library/admin_notes.txt",
+        "status": "administrative_assertion",
+        "value": "2025"
+      },
+      {
+        "document_path": "library/published.txt",
+        "field": "doi",
+        "locator": "line 3",
+        "quote": "DOI: 10.5555/666fefb0",
+        "source_path": "library/published.txt",
+        "status": "observed_content",
+        "value": "10.5555/666fefb0"
+      }
+    ],
+    "operations": [
+      {
+        "bytes": 142,
+        "destination": "recovered/published.txt",
+        "op": "recover_file",
+        "sha256": "dc5d5686af25d832fcafe50102bfd951abc3a2c2069e989868000ba849695f95",
+        "status": "completed"
+      },
+      {
+        "bytes": 56,
+        "destination": "organized/draft-copy.txt",
+        "op": "organize_copy",
+        "sha256": "ab44bdbd8f396bd494432d5934f01805488dcfc300edf55596570053c5cfa978",
+        "status": "completed"
+      },
+      {
+        "bytes": 129,
+        "destination": "index.json",
+        "op": "write_json",
+        "sha256": "f87247335b7706394b8c93c4c0203cd2f26660a6edb93c9aa9485478b5cb6d62",
+        "status": "completed"
+      }
+    ],
+    "relations": [
+      {
+        "evidence": [
+          {
+            "locator": "line 1",
+            "quote": "Administrative note (not publisher truth): draft.txt is the preprint of published.txt.",
+            "source_path": "library/admin_notes.txt"
+          }
+        ],
+        "relation": "preprint_of",
+        "source_path": "library/draft.txt",
+        "status": "administrative_assertion",
+        "target_path": "library/published.txt"
+      },
+      {
+        "evidence": [
+          {
+            "locator": "file-metadata sha256",
+            "quote": "ab44bdbd8f396bd494432d5934f01805488dcfc300edf55596570053c5cfa978",
+            "source_path": "library/draft-copy.txt"
+          }
+        ],
+        "rationale": "The two inspected files are byte-identical; this says nothing about publication version.",
+        "relation": "duplicate_of",
+        "source_path": "library/draft-copy.txt",
+        "status": "inference",
+        "target_path": "library/draft.txt"
+      }
+    ],
+    "status": "complete",
+    "warnings": []
+  },
+  "case_id": "synthetic-666fefb0",
+  "status": "complete",
+  "partial": false,
+  "uncertainties": [],
+  "errors": [],
+  "documents": [
+    {
+      "canonical_name": "Evidence Matters",
+      "doi": "10.5555/666fefb0",
+      "path": "library/published.txt",
+      "year": "2026"
+    }
+  ],
+  "query_answers": {
+    "q1": "10.5555/666fefb0"
+  },
+  "synthetic": true
+}
