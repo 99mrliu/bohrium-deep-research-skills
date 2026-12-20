@@ -6,7 +6,7 @@
 
 # 好作品
 
-`SKILL.md` 定义输入范围、`/input`、`/app/work`、`/app/output` 契约和完整操作顺序。`scripts/intake_docx.py` 以标准库自动发现唯一 Word 与 `input.json`，读取案例 ID、逐案说明和输出契约；仅把同时含 E 编号和黄色高亮的段落列为目标，保存原文、定位、上下文与输入 SHA-256，并将 `comments.xml` 中锚定到目标的编辑批注写入对应 `editorial_comments`。`references/protection-ledger.md` 规定命题、证据和论断力度的保护方法；`references/rewrite-protocol.md` 将编辑目标映射为拆句、重排、合并等具体动作；`references/case-checkpoints.md` 把公开题面的 C01—C03 保护点转为逐案完成闸门。每项输出显式携带逐字原文、目标 ID、段落索引和批注 ID，审计同时核对原文是否错配。
+`SKILL.md` 定义输入范围、`/input`、`/app/work`、`/app/output` 契约和完整操作顺序。`scripts/intake_docx.py` 以标准库自动发现唯一 Word 与 `input.json`，读取案例 ID、逐案说明和输出契约；仅把同时含 E 编号和黄色高亮的段落列为目标，保存原文、定位、上下文与输入 SHA-256，并将 `comments.xml` 中锚定到目标的编辑批注写入对应 `editorial_comments`。`references/protection-ledger.md` 规定命题、证据和论断力度的保护方法；`references/rewrite-protocol.md` 将编辑目标映射为拆句、重排、合并等具体动作。
 
 模型依据台账起草 `result.rewrites`，随后执行双向语义复核。`scripts/audit_result.py` 再检查目标集合、越界 ID、数字、常见引文、锁定字符串及核对表字段，输出统一外层字段和独立审计报告。脚本失败仍写出 `partial` 和具体不确定项；语义保真始终标为脚本未判定。
 
@@ -14,6 +14,6 @@
 
 # 好效果
 
-本地以 3 个目标的**合成示例**运行了真实 DOCX 提取与审计脚本，覆盖计划状态、观察与解释、数字、作者—年份引文、锁定文本和逐段核对表。自动目录发现从 `input.json` 取得案例 ID，并从 Word 批注部件提取 3 条编辑要求，全部映射到对应目标。成功路径退出码为 0，3 个目标均完成确定性检查且无发现项；作者—年份标点与百分号空格的等义变体退出码也为 0。篡改 E01 原文映射和移除 E02—E03 两个失败夹具均以退出码 2 拒绝，缺段夹具生成 `status=partial` 的结果；C01 配置在未显式提供保留清单时正确得到 `allow_unchanged=[E01]`。完整回归重复运行两次，结果一致。实际命令、Python 版本与检查范围见 `examples/synthetic/output/run_record.json`。
+本地以 3 个目标的**合成示例**运行了真实 DOCX 提取与审计脚本，覆盖计划状态、观察与解释、数字、作者—年份引文、锁定文本和逐段核对表。自动目录发现从 `input.json` 取得案例 ID，并从 Word 批注部件提取 3 条编辑要求，全部映射到对应目标。成功路径退出码为 0，3 个目标均完成确定性检查且无发现项；作者—年份标点与百分号空格的等义变体退出码也为 0。移除 E02—E03 的失败夹具退出码为 2，并生成 `status=partial` 的结果。完整回归重复运行两次，结果一致。实际命令、Python 版本与检查范围见 `examples/synthetic/output/run_record.json`。
 
 本次未能取得公开 P01 数据，故没有声称运行 P01 或固定案例，也没有报告基准得分。合成回归只证明交付、范围和表层保护检查按设计执行，不证明真实 Word 输入下的语义等义。复杂引文格式、跨段编号、高亮缺失和语义归属仍需结合随案说明复核；无法可靠定位时应交付 `partial`。

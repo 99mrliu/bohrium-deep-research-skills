@@ -12,7 +12,7 @@ description: 对科研 Word 稿件中已编号且黄色高亮的句段做证据�
 - 技能安装位置：`/skills/weekly-skill`；所有资源以该目录为根解析，不依赖当前工作目录。
 - 只读输入：`/input/` 中的完整 `.docx`、`input.json`、逐案说明和可选配置。先列出目录并读取实际 `input.json`；其中案例 ID、任务说明、锁定范围和 `output_contract` 优先于下面的通用示例。完整原稿用于理解上下文；只有同时含 `E01` 一类编号和黄色高亮的段落可改。未编号段、仅编号但未高亮段、未圈定文字均只读。
 - 工作区：`/app/work/` 保存 `case.json`、命题台账和草稿，不作为最终答案。
-- 交付区：`/app/output/result.json` 必须存在，并含 `case_id`、`result`、`evidence`、`status`、`uncertainties`。`result.rewrites` 覆盖全部目标，每项含 `target_id`、逐字复制的 `original`、`replacement`、`fidelity_checklist`；`evidence` 逐段记录目标 ID、段落索引和批注 ID。可另交 `audit.json` 和 `run_record.json`。
+- 交付区：`/app/output/result.json` 必须存在，并含 `case_id`、`result`、`evidence`、`status`、`uncertainties`。`result.rewrites` 覆盖全部目标，每项含 `target_id`、`replacement`、`fidelity_checklist`。可另交 `audit.json` 和 `run_record.json`。
 - 固定案例通常有 8 个目标，公开开发案例有 9 个；始终以实际提取的目标集合为准，不补号、不猜缺失段。
 - `status` 只用 `success`、`partial`、`failed`、`unable_to_determine`。目标缺失、定位歧义或审计未决时写 `partial`，在 `uncertainties` 指明具体对象和原因；输入不可读且无法形成结果时写 `failed`。不得用完整字段外观掩盖未完成内容。
 - 只使用 Python 3 标准库。记录实际 Python、模型、 harness、随机设置和输入 SHA-256；未知项写 `not_reported`，不得编造。
@@ -44,8 +44,6 @@ python3 /skills/weekly-skill/scripts/intake_docx.py \
 
 不得为了填台账引入外部知识。原文未提供机制、数值、引文或原因时，改写也不得补出。
 
-建立台账后读取 [固定案例公开保护闸门](references/case-checkpoints.md)。C01 重点保护方案／待验证／待冻结状态与阶段顺序，E01 清楚时可按公开例外保留；C02 逐项核对性状方向、种子质量例外、零模型与解释力度；C03 用英文成稿并区分自述、互动序列、构造示例、引文归属和外推边界。这些闸门补充而非替代实际批注。
-
 ## 3. 生成真正可用的替换稿
 
 按 [改写协议](references/rewrite-protocol.md) 操作。优先使用拆句、合句、主语显化、信息重排和冗余合并，而不是近义词轮换。每段至少完成一次“编辑目标 → 具体文本变化”的因果核对：若声称删除重复，应指出合并了哪两处；若声称具体化，应指出原文中哪一事实被前置，而不是添加新事实。
@@ -63,7 +61,7 @@ python3 /skills/weekly-skill/scripts/intake_docx.py \
 
 ## 5. 写出草稿并运行审计
 
-将草稿保存为 `/app/work/draft_result.json`，结构如下；核对表各字段用一条具体短句或 `not_applicable` 及理由，不用空泛的“已保留”，也不把命题台账全文复制进输出。常规流程只做一次全量提取、一次完整草稿和一次全量审计，发现项局部修复后再审计；不为每段反复读取全文。优先保证全部目标及五个外层字段完整，避免因冗长分析或输出截断漏段。
+将草稿保存为 `/app/work/draft_result.json`，结构如下；核对表各字段应写具体内容或 `not_applicable` 及理由，不用空泛的“已保留”。
 
 ```json
 {
@@ -72,7 +70,6 @@ python3 /skills/weekly-skill/scripts/intake_docx.py \
     "rewrites": [
       {
         "target_id": "E01",
-        "original": "从 case.json 逐字复制的目标段原文",
         "replacement": "可直接替换目标段的成稿",
         "fidelity_checklist": {
           "editor_goal": "本次解决的指定表达问题",
@@ -92,7 +89,7 @@ python3 /skills/weekly-skill/scripts/intake_docx.py \
       }
     ]
   },
-  "evidence": [{"source": "case.docx", "target_id": "E01", "paragraph_index": 0, "editorial_comment_ids": ["0"], "basis": "原目标段、只读上下文与对应批注"}],
+  "evidence": [{"source": "case.docx", "locator": "E01", "basis": "原目标段及只读上下文"}],
   "status": "success",
   "uncertainties": []
 }
@@ -108,7 +105,7 @@ python3 /skills/weekly-skill/scripts/audit_result.py \
 
 如 `input.json` 的 `output_contract` 要求额外字段或更具体的证据定位，原样补齐，不用上述通用示例覆盖逐案契约。
 
-审计覆盖目标集合、越界 ID、原文逐字对应、空替换、未授权原样返回、数字、可识别引文、锁定字符串和核对表字段。作者—年份引文按首作者与年份归一化，百分号前空格不影响数值比较，避免把等义格式变化误报为缺失。退出码 `0` 表示这些确定性项目通过；`2` 表示仍有发现项，已写出结果和报告。修复所有可定位问题后重跑；无法修复时保留 `partial` 和具体 `uncertainties`，不要删报告或伪称通过。语义保真在报告中始终为 `not_determined_by_this_script`。
+审计覆盖目标集合、越界 ID、空替换、未授权原样返回、数字、可识别引文、锁定字符串和核对表字段。作者—年份引文按首作者与年份归一化，百分号前空格不影响数值比较，避免把等义格式变化误报为缺失。退出码 `0` 表示这些确定性项目通过；`2` 表示仍有发现项，已写出结果和报告。修复所有可定位问题后重跑；无法修复时保留 `partial` 和具体 `uncertainties`，不要删报告或伪称通过。语义保真在报告中始终为 `not_determined_by_this_script`。
 
 ## 6. 完成前的交付检查
 

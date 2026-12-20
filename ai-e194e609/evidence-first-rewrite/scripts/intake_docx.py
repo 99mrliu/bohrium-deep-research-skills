@@ -161,13 +161,9 @@ def main():
         diagnostics.append({"type": "duplicate_target_ids", "target_ids": sorted(set(duplicates))})
     if not targets:
         diagnostics.append({"type": "no_eligible_targets"})
-    case_id = args.case_id or config.get("case_id") or source.stem
-    allow_unchanged = config.get("allow_unchanged")
-    if allow_unchanged is None:
-        allow_unchanged = ["E01"] if case_id == "C01" else []
     case = {
-        "schema_version": "1.2",
-        "case_id": case_id,
+        "schema_version": "1.1",
+        "case_id": args.case_id or config.get("case_id") or source.stem,
         "material_label": config.get("material_label", "input DOCX"),
         "source": {
             "file": source.name,
@@ -184,7 +180,7 @@ def main():
         "genre": config.get("genre", "scientific_manuscript"),
         "author_requirements": config.get("author_requirements", []),
         "locked_strings": config.get("locked_strings", {}),
-        "allow_unchanged": allow_unchanged,
+        "allow_unchanged": config.get("allow_unchanged", []),
         "targets": targets,
         "paragraphs": paragraphs,
         "comments": list(comments.values()),
