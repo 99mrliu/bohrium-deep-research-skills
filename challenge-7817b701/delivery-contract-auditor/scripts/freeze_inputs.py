@@ -75,7 +75,7 @@ def main():
             raw = original.read_bytes()
             raw.decode("utf-8")
             digest = hashlib.sha256(raw).hexdigest()
-            snapshot_name = key + ".snapshot"
+            snapshot_name = key + ".snapshot.txt"
             snapshot = snapshots / snapshot_name
             temporary = snapshot.with_suffix(".tmp")
             temporary.write_bytes(raw)
