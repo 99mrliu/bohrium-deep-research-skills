@@ -140,18 +140,22 @@
 
 最终化只有严格审计无错误时才覆盖 partial。有警告时可成功，但警告计数进入状态；语义质量仍须 Agent 按协议负责。
 
-## 4. scaffold 的诚实 partial
+## 4. scaffold 与 audit checkpoint 的诚实 partial
 
 `scaffold --result-output /app/output/result.json` 除写出工作裁决脚手架外，还立即在正式结果路径写入五基础字段、`result.judgments` 全空 verdict、`status.state=partial` 和明确未完成原因。已提供的额外契约值也会保留；缺失值会加入不确定性。这个文件不是成功结果，不得把 null verdict 伪装成完成判断。
 
-后续 `finalize` 只有在所有候选完成中文二元裁决、严格审计无错误且额外契约值齐全时才覆盖它。失败时不得把已有 partial 改成 success。
+每批至多 4 项后，使用 `audit --allow-partial --result-output /app/output/result.json` 保存 checkpoint：当前 `judgments`（完成项与余下 null）原样进入 `result.judgments`，本次报告 summary 深拷贝到 `status.audit_summary`，外层 `status.state` 始终为 `partial`。错误和警告计数位于该 summary；若有错误，`uncertainties` 中 `UNC-AUDIT-CHECKPOINT-ERRORS` 的 `errors` 逐项给出 `code` 与 `candidate_id`，另有 `UNC-CHECKPOINT-INCOMPLETE` 标出仍未完成项。审计有错误时先写此 partial 再返回 1，不得伪报成功。
+
+`audit --result-output` 只允许与 `--allow-partial` 同用，否则返回参数使用错误 2。checkpoint 与 scaffold 一样保留已提供的额外 `output_contract` 值；缺少额外 `contract_values` 时加入 `UNC-CONTRACT-VALUES-MISSING` 及具体 paths，不静默丢字段。
+
+后续 `finalize` 只有在所有候选完成中文二元裁决、严格审计无错误且额外契约值齐全时才覆盖它。严格 audit/finalize 失败时保留最后 checkpoint；失败时不得把已有 partial 改成 success。
 
 ## 5. 审计报告与失败码
 
 审计报告含 `case_id`、`synthetic`、`run_label`、`mode`、`summary` 和 `checks`。每个检查含 `severity`、`code`、`candidate_id`、`message`。`summary` 至少含候选数、已裁决数、两类中文裁决的内部计数、错误数、警告数、覆盖率及二元完整率。
 
 - 退出码 `0`：审计通过；配合 `--allow-partial` 时也可为无错误的 partial。
-- 退出码 `1`：审计发现一项或多项错误；报告仍写出，最终化不覆盖结果。
-- 退出码 `2`：参数、I/O、JSON 解析或输入基本结构无法使用。
+- 退出码 `1`：审计发现一项或多项错误；报告仍写出，带 `--result-output` 的 checkpoint 也已先写为 partial，最终化不覆盖结果。
+- 退出码 `2`：参数使用错误（包括 audit 单独使用 `--result-output`）、I/O、JSON 解析或输入基本结构无法使用。
 
 脚本是 lint，不是语义裁判。它不会自动决定 `应保留` 或 `应修改`，也不能验证引文解释、科学事实、删除损失或最小边界是否在语义上正确。

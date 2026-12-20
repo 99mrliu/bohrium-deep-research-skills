@@ -14,7 +14,7 @@
 
 `references/io_schema.md` 固定规范化输入、partial、裁决、审计和最终结果字段。最终五基础外层字段为 `case_id`、`result`、`evidence`、`status`、`uncertainties`；主结果为 `result.judgments`，逐项含单数 `observed_feature` 和中文 verdict。最终不完整回抄输入，只保留源文件哈希、定位、候选数与审计定位等元数据。若原案 `output_contract.required_fields` 有额外路径，规范化输入携带原契约及 `contract_values`，最终化保留嵌套或顶层额外字段；缺值会报错并保留 partial。
 
-主脚本 `scripts/verdict_audit.py` 使用 Python 3 标准库，提供 `scaffold`、`audit`、`finalize`。scaffold 的 `--result-output` 同时写五基础字段齐全、全 null verdict、明确未完成的诚实 partial。审计检查候选覆盖、重复/额外 ID、中文二元 verdict、必要字段、候选锚点证据、逐字 quote、条件保护字段、改写稿迹象、锁定范围、越界声明、额外契约值和空泛理由警告。退出码 0/1/2 区分通过、审计错误和输入/I/O 失败；最终化重新严格审计，只有成功才覆盖 partial。脚本只是 lint，不能证明语义正确。
+主脚本 `scripts/verdict_audit.py` 使用 Python 3 标准库，提供 `scaffold`、`audit`、`finalize`。scaffold 的 `--result-output` 同时写五基础字段齐全、全 null verdict、明确未完成的诚实 partial。audit 也支持可选 `--result-output`，但只允许与 `--allow-partial` 同用；每批至多 4 项即可把当前完成项、余下 null、本次审计计数及具体错误 code/候选 ID 落成 checkpoint。即使审计有错误也先写 `status.state=partial` 再返回 1，严格 audit/finalize 失败时保留最后 checkpoint，不把 partial 伪报成功。审计检查候选覆盖、重复/额外 ID、中文二元 verdict、必要字段、候选锚点证据、逐字 quote、条件保护字段、改写稿迹象、锁定范围、越界声明、额外契约值和空泛理由警告。退出码 0/1/2 区分通过、审计错误和参数/输入/I/O 失败；最终化重新严格审计，只有成功才覆盖 partial。脚本只是 lint，不能证明语义正确。
 
 复用到新案例时，先读取正式输入并规范化，用 scaffold 落 partial，由 Agent 按协议完成 `judgments`，再运行严格 audit 和 finalize。`examples/` 展示完整合成流程；`tests/failure/` 验证故意缺失保护会被发现；`tests/contract_selftest.py` 验证新运行契约。全包无第三方依赖、无网络需求、无凭证。
 
@@ -23,6 +23,8 @@
 实际在 Python 3.12.14 下重跑了 11 项合成端到端样例，标签为“SYNTHETIC - 合成示例，非 P01，不用于估计分数”。样例覆盖定义、条件/否定、方法顺序、测量互证、比较、强调、因果、管理建议、伦理价值、结论边界和重复连接，其中两个候选项锁定。手工裁决为 7 个 `应保留`、4 个 `应修改`。
 
 实际结果：scaffold 成功并先落诚实 partial；partial 审计 11/11 覆盖、0 错误、状态 partial；严格审计 11/11 覆盖、中文二元完整率 100%、0 错误、0 警告；finalize 成功生成 `examples/result.json`，状态 success。契约断言确认五基础字段、`result.judgments`、全部中文 verdict、单数 `observed_feature`、无完整输入回抄、哈希/locator/候选数元数据，以及额外 `result.editorial_note` 和 `delivery_note` 的保留。另一个临时缺值测试返回 1，触发 `E_CONTRACT_VALUE_MISSING`，且 finalize 未覆盖已有 partial。
+
+本轮在 Python 3.12.14 下实际新增并通过 checkpoint 回归：4 项完成加 7 项 null 的 audit checkpoint 返回 0，`result.judgments` 与当前裁决逐项一致，外层状态为 partial，二元完整率 36.36%，额外契约字段保留；把 SYN-001 的 `deletion_loss` 置空后仍先写 partial，再返回 1，并在不确定性中给出 `E_REQUIRED_EMPTY` 与 `SYN-001`；缺少额外 `contract_values` 时 checkpoint 仍明确列出缺失 paths；单独使用 `audit --result-output` 返回使用错误 2，且不写审计或结果文件。失败的严格 audit 和 finalize 均逐字节保留最后 checkpoint。原 11 项严格审计仍为 0 错误、0 警告且报告与原夹具一致；finalize 在仅归一化临时审计路径、规范化输入路径和 Python 版本元数据后，输出与原 `examples/result.json` 完全一致。上述测试均使用临时目录并自动清理。
 
 独立失败夹具实际返回退出码 1，检出 SYN-001 的空 `deletion_loss` 和 SYN-006 的缺失 `must_preserve`，共 2 个错误；断言通过且没有覆盖正式示例输出。实际运行 `tests/mutation_selftest.py` 的 10 项检查，锁定修改、非逐字引文、替换稿、越界 ID、第三 verdict、英文 verdict、旧复数字段、缺候选、空泛理由和缺额外契约值分别触发预期错误/警告。`tests/contract_selftest.py` 的全部断言通过，临时文件已删除。命令和观察值记录在 `examples/RUN.md` 与 `examples/run_metadata.json`。
 

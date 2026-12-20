@@ -19,7 +19,7 @@ description: 对科研写作脚本候选逐项作“应保留/应修改”语境
 - `scripts/verdict_audit.py`：Python 3 标准库 lint。检查覆盖、ID、中文二元 verdict、必要字段、逐字证据、条件保护字段、改写迹象、锁定、范围及额外契约值，并警告空泛理由。它不作语义判断。
 - `examples/`：合成端到端样例，只说明格式与命令，不是 P01 或固定案例答案。
 - `tests/mutation_selftest.py`：内存负向变异检查。
-- `tests/contract_selftest.py`：最终字段、中文 verdict、无完整输入回抄、额外契约保留和 scaffold partial 断言。
+- `tests/contract_selftest.py`：最终字段、中文 verdict、无完整输入回抄、额外契约保留、scaffold/audit checkpoint partial、错误落盘、参数误用及严格输出回归断言。
 
 ## 运行契约
 
@@ -153,10 +153,23 @@ python3 -B /skills/weekly-skill/scripts/verdict_audit.py audit \
 ### 阶段 B：相反假设压力测试，反证通过后才定稿理由
 
 6. 对每项 provisional 主动假设相反 verdict：若 provisional 为 `应保留`，寻找无信息包装或候选内实质越界；若 provisional 为 `应修改`，寻找删除后可能损失的术语边界、条件、否定、方法顺序、测量互证、证据限制、结论边界或章节功能。相反假设须回到原文取证，允许反证推翻 provisional，不得为了维持初判筛选证据。
-7. 对比较、编号、强调、连接执行形式无关测试：在分析中暂时忽略或替换这些形式标记，检查实质关系缺陷是否仍成立。只在缺陷不依赖标记、风格或 AI 检测而成立时维持 `应修改`；反之若删除形式会损失真实信息或关系，则重新裁决。
+7. 对比较、编号、强调、连接执行形式无关测试：这里的“形式无关”仅指缺陷不依赖 AI 味、模板风格或触发标签，并不禁止删除后无损测试；无信息强调、重复连接等形式本身若无信息功能，删除后事实、关系和论证结构均无损，仍可据这一候选内实质问题判为 `应修改`，若删除形式会损失真实信息或关系则重新裁决。
 8. 完成反证后才把正式 `verdict` 写为严格中文 `应保留` 或 `应修改`，最后撰写 `contextual_function`、`evidence[].supports` 和处理理由，避免先写理由再为理由找证据。随后填写既有 `candidate_id`、`observed_feature`、`evidence`、`handling_direction` 及双向反证字段，字段与脚本命令均不变。
 9. `应保留` 的最终理由写明具体删除损失；`应修改` 的最终理由写明候选内形式无关缺陷，只清理什么、不可损失什么，不提供替换句。`scope_candidate_ids` 只能含当前 ID；锁定候选只能 `应保留` 且明确不作编辑。
 10. 最后复核是否误伤定义、条件、否定、方法步骤、互证、证据和结论边界，也复核是否误保留无信息包装。不确定性单列，不构成第三 verdict；不得为标签配比、案例预期或措辞偏好回改已经由证据支持的判断。
+
+每完成一批 **1—4 个候选**就保存当前 `judgments`，立即执行一次 checkpoint，避免 C03 等长任务最后一次生成长输出；不得攒到全部完成后才落盘。每批命令为：
+
+```bash
+python3 -B /skills/weekly-skill/scripts/verdict_audit.py audit \
+  --input /app/work/normalized_case.json \
+  --judgments /app/work/judgments.partial.json \
+  --output /app/work/checkpoint.audit.json \
+  --allow-partial \
+  --result-output /app/output/result.json
+```
+
+该命令把当前完成项和余下 null verdict 原样写入诚实 partial，并保存本次 `audit_summary`。即使审计检出错误，也先写 partial 再返回 1；Agent 应按报告中的具体 error code 和候选 ID 修复后重跑，不得把 checkpoint 当作成功。`--result-output` 只能与 `--allow-partial` 同用。
 
 ## 第四步：严格审计与最终化
 
@@ -173,7 +186,7 @@ python3 -B /skills/weekly-skill/scripts/verdict_audit.py finalize \
   --output /app/output/result.json
 ```
 
-`finalize` 会重新严格审计，不信任先前报告。只有无错误且原案额外 required paths 的值齐全才覆盖 partial。警告必须交由 Agent 复核，lint 通过不等于语义正确。最终 `evidence` 仅保留哈希、定位、候选数和审计定位等元数据。
+`finalize` 会重新严格审计，不信任先前报告。只有无错误且原案额外 required paths 的值齐全才覆盖 partial。严格 audit 或 finalize 失败时，最后一次 checkpoint 保留在结果路径；Agent 根据具体错误修复并重跑，不将 partial 当成功。警告必须交由 Agent 复核，lint 通过不等于语义正确。最终 `evidence` 仅保留哈希、定位、候选数和审计定位等元数据。
 
 ## 完成与异常
 

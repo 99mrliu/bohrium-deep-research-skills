@@ -806,6 +806,96 @@ def partial_result(
     return result
 
 
+def checkpoint_result(
+    case: dict[str, Any],
+    judgments: dict[str, Any],
+    report: dict[str, Any],
+    normalized_path: Path,
+    audit_path: Path,
+) -> dict[str, Any]:
+    """Persist current judgments without presenting a checkpoint as success."""
+    raw_items = judgments.get("judgments")
+    judgment_items = raw_items if isinstance(raw_items, list) else []
+    error_count = report["summary"]["error_count"]
+    warning_count = report["summary"]["warning_count"]
+    reason = "checkpoint only: current judgments and this audit summary saved; strict audit and finalize are still required"
+    if error_count:
+        reason += f"; audit reported {error_count} error(s), so this remains partial"
+    if warning_count:
+        reason += f"; {warning_count} warning(s) require human/Agent review"
+
+    uncertainties = copy.deepcopy(judgments.get("uncertainties", []))
+    if not isinstance(uncertainties, list):
+        uncertainties = []
+    unfinished_ids: list[str] = []
+    for candidate in case["candidates"]:
+        candidate_id = candidate["candidate_id"]
+        item = next(
+            (
+                raw_item
+                for raw_item in judgment_items
+                if isinstance(raw_item, dict) and raw_item.get("candidate_id") == candidate_id
+            ),
+            None,
+        )
+        if item is None or item.get("verdict") not in VERDICT_VALUES:
+            unfinished_ids.append(candidate_id)
+    binary_count = report["summary"]["keep_count"] + report["summary"]["revise_count"]
+    uncertainties.append(
+        {
+            "uncertainty_id": "UNC-CHECKPOINT-INCOMPLETE",
+            "description": (
+                f"这是 audit checkpoint：当前 {binary_count}/{len(case['candidates'])} 项已有中文二元裁决；"
+                "外层状态保持 partial，仍须完成严格 audit 和 finalize。"
+            ),
+            "candidate_ids": unfinished_ids,
+        }
+    )
+    error_checks = [check for check in report["checks"] if check["severity"] == "error"]
+    if error_checks:
+        uncertainties.append(
+            {
+                "uncertainty_id": "UNC-AUDIT-CHECKPOINT-ERRORS",
+                "description": "本次 checkpoint 审计有错误；已保存当前裁决，但不得视为成功。",
+                "candidate_ids": list(
+                    dict.fromkeys(
+                        check["candidate_id"]
+                        for check in error_checks
+                        if isinstance(check["candidate_id"], str)
+                    )
+                ),
+                "errors": [
+                    {"code": check["code"], "candidate_id": check["candidate_id"]}
+                    for check in error_checks
+                ],
+            }
+        )
+
+    result, missing = result_envelope(
+        case,
+        judgment_items,
+        normalized_path,
+        audit_path,
+        {
+            "state": "partial",
+            "reason": reason,
+            "audit_summary": copy.deepcopy(report["summary"]),
+        },
+        uncertainties,
+    )
+    if missing:
+        result["uncertainties"].append(
+            {
+                "uncertainty_id": "UNC-CONTRACT-VALUES-MISSING",
+                "description": "原 output_contract 的额外必需路径尚无 contract_values；finalize 将报错且不会覆盖本 partial。",
+                "paths": missing,
+                "candidate_ids": [],
+            }
+        )
+        result["status"]["reason"] += "; additional required contract values are missing"
+    return result
+
+
 def failure_report(case_id: str | None, message: str, mode: str) -> dict[str, Any]:
     return {
         "schema_version": SCHEMA_VERSION,
@@ -842,10 +932,24 @@ def command_scaffold(args: argparse.Namespace) -> int:
 
 
 def command_audit(args: argparse.Namespace) -> int:
-    case, source_map, candidates = validate_input(read_json(Path(args.input)))
+    if args.result_output and not args.allow_partial:
+        print("verdict_audit: audit --result-output requires --allow-partial", file=sys.stderr)
+        return 2
+    input_path = Path(args.input)
+    case, source_map, candidates = validate_input(read_json(input_path))
     judgments = read_json(Path(args.judgments))
     report = audit(case, source_map, candidates, judgments, args.allow_partial)
-    write_json(Path(args.output), report)
+    audit_path = Path(args.output)
+    write_json(audit_path, report)
+    if args.result_output:
+        result = checkpoint_result(
+            case,
+            require_dict(judgments, "judgments"),
+            report,
+            input_path,
+            audit_path,
+        )
+        write_json(Path(args.result_output), result)
     return 1 if report["summary"]["error_count"] else 0
 
 
@@ -884,6 +988,10 @@ def make_parser() -> argparse.ArgumentParser:
     audit_parser.add_argument("--judgments", required=True, help="human/Agent judgment JSON")
     audit_parser.add_argument("--output", required=True, help="audit report JSON to create")
     audit_parser.add_argument("--allow-partial", action="store_true", help="permit null verdicts for work-in-progress")
+    audit_parser.add_argument(
+        "--result-output",
+        help="with --allow-partial, also checkpoint current judgments as an honest partial result",
+    )
     audit_parser.set_defaults(handler=command_audit)
 
     finalize = subparsers.add_parser("finalize", help="strictly re-audit and write unified result JSON")
