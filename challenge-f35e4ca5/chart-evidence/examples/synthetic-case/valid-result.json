@@ -1,0 +1,259 @@
+{
+  "schema_version": "chart-evidence-result/1.0",
+  "case_id": "synthetic-evidence-001",
+  "status": "success",
+  "status_reason": "All requested supplied-material work is dispositioned; the caption-only Figure 2 is an explicit nonblocking scope gap.",
+  "output_contract": {
+    "answer_summary": {"type": "string"},
+    "element_dispositions": {"type": "array"},
+    "observations": {"type": "array"},
+    "claims": {"type": "array"},
+    "gaps": {"type": "array"}
+  },
+  "answer_summary": "SYNTHETIC: Table 1 directly reports Control mean 8.0 mg/L, SD 0.6 mg/L, n=3, and Treated mean 12.0 mg/L. Panel B's unlabeled Treated bar is estimated at 12.5 mg/L. The table mean difference is an inference of 4.0 mg/L. Figure 2 is caption-mentioned but has no supplied pixels, so its content is not determinable.",
+  "sources": [
+    {
+      "source_id": "src-0001",
+      "kind": "caption",
+      "path": "caption.txt",
+      "sha256": "9de074b67945801cebafad5d1288a67a845568ef71d9abdc4d472c37eba57772",
+      "supplied": true,
+      "mentions": [
+        {"figure_id": "Figure 1", "pixels_supplied": true},
+        {"figure_id": "Figure 2", "pixels_supplied": false}
+      ]
+    },
+    {
+      "source_id": "src-0002",
+      "kind": "case",
+      "path": "case.json",
+      "sha256": "021c5fc7a2176422903d3c0d849813d32081ab44b5d30f23141d5a353f9c7268",
+      "supplied": true
+    },
+    {
+      "source_id": "src-0003",
+      "kind": "original_figure",
+      "path": "figure.svg",
+      "sha256": "d757898e64d1e04d25e7e32fbf86f5e894c2e26a806e3fcad79b28fb3e83db0a",
+      "supplied": true,
+      "figure_id": "Figure 1"
+    },
+    {
+      "source_id": "src-0004",
+      "kind": "original_table",
+      "path": "table.csv",
+      "sha256": "a883177ffb86029b1ece47baa6ef36a03ca0932a01ba24aca2f1ff8a1db48494",
+      "supplied": true,
+      "table_id": "Table 1"
+    },
+    {
+      "source_id": "src-0005",
+      "kind": "task",
+      "path": "task.md",
+      "sha256": "15b0140fe71ac630ebeec6e89c55b3c2d6024364366dc54666b5531499f3b21b",
+      "supplied": true
+    }
+  ],
+  "required_elements": [
+    {"requirement_id": "req-figure-1", "element_type": "figure", "figure_id": "Figure 1", "source_ids": ["src-0003"], "rationale": "The task requires the complete supplied figure."},
+    {"requirement_id": "req-panel-a", "element_type": "panel", "figure_id": "Figure 1", "panel_id": "A", "source_ids": ["src-0003"], "rationale": "Panel A is visible and task-requested."},
+    {"requirement_id": "req-panel-b", "element_type": "panel", "figure_id": "Figure 1", "panel_id": "B", "source_ids": ["src-0003"], "rationale": "Panel B is visible and task-requested."},
+    {"requirement_id": "req-axis-a-y", "element_type": "axis", "figure_id": "Figure 1", "panel_id": "A", "source_ids": ["src-0003"], "rationale": "Axis label establishes response units without performing axis calibration."},
+    {"requirement_id": "req-axis-b-y", "element_type": "axis", "figure_id": "Figure 1", "panel_id": "B", "source_ids": ["src-0003"], "rationale": "Panel B unit and estimate context must be recorded."},
+    {"requirement_id": "req-legend-a", "element_type": "legend", "figure_id": "Figure 1", "source_ids": ["src-0003"], "rationale": "Legend labels must bind to series."},
+    {"requirement_id": "req-series-a-control", "element_type": "series", "figure_id": "Figure 1", "panel_id": "A", "series_id": "series-a-control", "legend_label": "Control", "source_ids": ["src-0003"], "rationale": "Control series is visible and named in the legend."},
+    {"requirement_id": "req-series-a-treated", "element_type": "series", "figure_id": "Figure 1", "panel_id": "A", "series_id": "series-a-treated", "legend_label": "Treated", "source_ids": ["src-0003"], "rationale": "Treated series is visible and named in the legend."},
+    {"requirement_id": "req-series-b-treated", "element_type": "series", "figure_id": "Figure 1", "panel_id": "B", "series_id": "series-b-treated", "legend_label": "Treated", "source_ids": ["src-0003"], "rationale": "The unlabeled bar must remain bound to panel B and its legend label."},
+    {"requirement_id": "req-series-b-control", "element_type": "series", "figure_id": "Figure 1", "panel_id": "B", "series_id": "series-b-control", "legend_label": "Control", "source_ids": ["src-0003"], "rationale": "A Control mark is not visible in panel B; absence must be explicit."},
+    {"requirement_id": "req-error-a", "element_type": "error_bar", "figure_id": "Figure 1", "panel_id": "A", "source_ids": ["src-0003", "src-0001"], "rationale": "Error-bar disposition is required even when not reported."},
+    {"requirement_id": "req-error-b", "element_type": "error_bar", "figure_id": "Figure 1", "panel_id": "B", "source_ids": ["src-0003", "src-0001"], "rationale": "Error-bar disposition is required even when not reported."},
+    {"requirement_id": "req-significance-a", "element_type": "significance", "figure_id": "Figure 1", "panel_id": "A", "source_ids": ["src-0003", "src-0001"], "rationale": "Statistical-marking disposition is required."},
+    {"requirement_id": "req-table-1", "element_type": "table", "table_id": "Table 1", "source_ids": ["src-0004"], "rationale": "Every original table is in scope."},
+    {"requirement_id": "req-cell-control-mean", "element_type": "table_cell", "table_id": "Table 1", "cell": {"row": "Control", "column": "Mean response (mg/L)"}, "source_ids": ["src-0004"], "rationale": "The task requests the Control mean."},
+    {"requirement_id": "req-cell-treated-mean", "element_type": "table_cell", "table_id": "Table 1", "cell": {"row": "Treated", "column": "Mean response (mg/L)"}, "source_ids": ["src-0004"], "rationale": "The task requests a table-mean comparison."},
+    {"requirement_id": "req-caption-1", "element_type": "caption", "source_ids": ["src-0001"], "rationale": "Caption provenance and statistical notes are in scope."},
+    {"requirement_id": "req-caption-figure-2", "element_type": "caption_mentioned_figure", "figure_id": "Figure 2", "source_ids": ["src-0001"], "rationale": "Caption-mentioned content without pixels must be an explicit gap, not constructed."}
+  ],
+  "element_dispositions": [
+    {"requirement_id": "req-figure-1", "disposition": "observed", "source_ids": ["src-0003"], "details": "One supplied two-panel SVG.", "observation_ids": []},
+    {"requirement_id": "req-panel-a", "disposition": "observed", "source_ids": ["src-0003"], "details": "Panel A label and two bars are present.", "observation_ids": []},
+    {"requirement_id": "req-panel-b", "disposition": "observed", "source_ids": ["src-0003"], "details": "Panel B label and one unlabeled-height bar are present.", "observation_ids": ["obs-panelb-treated"]},
+    {"requirement_id": "req-axis-a-y", "disposition": "observed", "source_ids": ["src-0003"], "details": "Response (mg/L) label is present; no numeric extraction from this axis is claimed.", "observation_ids": []},
+    {"requirement_id": "req-axis-b-y", "disposition": "observed", "source_ids": ["src-0003"], "details": "Response (mg/L), ticks 0 and 20 are present.", "observation_ids": ["obs-panelb-treated"]},
+    {"requirement_id": "req-legend-a", "disposition": "observed", "source_ids": ["src-0003"], "details": "Blue=Control and orange=Treated; panel B uses the orange Treated label.", "observation_ids": []},
+    {"requirement_id": "req-series-a-control", "disposition": "observed", "source_ids": ["src-0003"], "details": "Blue Control bar with printed 8.0.", "observation_ids": []},
+    {"requirement_id": "req-series-a-treated", "disposition": "observed", "source_ids": ["src-0003"], "details": "Orange Treated bar with printed 12.0.", "observation_ids": []},
+    {"requirement_id": "req-series-b-treated", "disposition": "observed", "source_ids": ["src-0003"], "details": "Orange Treated bar; numeric height is estimated rather than printed.", "observation_ids": ["obs-panelb-treated"]},
+    {"requirement_id": "req-series-b-control", "disposition": "not_visible", "source_ids": ["src-0003"], "details": "No Control bar or Control label is visible in panel B.", "observation_ids": []},
+    {"requirement_id": "req-error-a", "disposition": "not_reported", "source_ids": ["src-0001"], "details": "Caption explicitly says error bars are not reported.", "observation_ids": ["obs-caption-no-tests"]},
+    {"requirement_id": "req-error-b", "disposition": "not_reported", "source_ids": ["src-0001"], "details": "Caption explicitly says error bars are not reported.", "observation_ids": ["obs-caption-no-tests"]},
+    {"requirement_id": "req-significance-a", "disposition": "not_reported", "source_ids": ["src-0001"], "details": "Caption explicitly says significance tests are not reported.", "observation_ids": ["obs-caption-no-tests"]},
+    {"requirement_id": "req-table-1", "disposition": "observed", "source_ids": ["src-0004"], "details": "CSV has Group, Mean response, SD, and n columns with Control and Treated rows.", "observation_ids": ["obs-control-mean", "obs-control-sd", "obs-control-n", "obs-treated-mean"]},
+    {"requirement_id": "req-cell-control-mean", "disposition": "observed", "source_ids": ["src-0004"], "details": "Control / Mean response cell is 8.0.", "observation_ids": ["obs-control-mean"]},
+    {"requirement_id": "req-cell-treated-mean", "disposition": "observed", "source_ids": ["src-0004"], "details": "Treated / Mean response cell is 12.0.", "observation_ids": ["obs-treated-mean"]},
+    {"requirement_id": "req-caption-1", "disposition": "observed", "source_ids": ["src-0001"], "details": "Caption text is supplied and quoted in relevant observations.", "observation_ids": ["obs-caption-no-tests", "obs-figure2-gap"]},
+    {"requirement_id": "req-caption-figure-2", "disposition": "missing_material", "source_ids": ["src-0001"], "details": "Figure 2 is mentioned only in the caption; no pixels are supplied or constructed.", "observation_ids": ["obs-figure2-gap"]}
+  ],
+  "observations": [
+    {
+      "observation_id": "obs-control-mean",
+      "statement": "Table 1 reports the Control mean response as 8.0 mg/L.",
+      "reading": "direct",
+      "statistic": "mean",
+      "subject": {"table_id": "Table 1", "group": "Control"},
+      "source_ids": ["src-0004"],
+      "locators": [{"source_id": "src-0004", "table_id": "Table 1", "cell": {"row": "Control", "column": "Mean response (mg/L)"}}],
+      "value": {"kind": "number", "value": 8.0, "unit": "mg/L"},
+      "uncertainty_ids": [],
+      "conflict_ids": [],
+      "quality_flags": []
+    },
+    {
+      "observation_id": "obs-control-sd",
+      "statement": "Table 1 labels the Control dispersion column SD and reports 0.6 mg/L.",
+      "reading": "direct",
+      "statistic": "SD",
+      "subject": {"table_id": "Table 1", "group": "Control"},
+      "source_ids": ["src-0004"],
+      "locators": [{"source_id": "src-0004", "table_id": "Table 1", "cell": {"row": "Control", "column": "SD (mg/L)"}}],
+      "value": {"kind": "number", "value": 0.6, "unit": "mg/L"},
+      "uncertainty_ids": [],
+      "conflict_ids": [],
+      "quality_flags": []
+    },
+    {
+      "observation_id": "obs-control-n",
+      "statement": "Table 1 reports Control n=3; no statistical inference beyond the reported n is made.",
+      "reading": "direct",
+      "statistic": "n",
+      "subject": {"table_id": "Table 1", "group": "Control"},
+      "source_ids": ["src-0004"],
+      "locators": [{"source_id": "src-0004", "table_id": "Table 1", "cell": {"row": "Control", "column": "n"}}],
+      "value": {"kind": "number", "value": 3, "unit": "1"},
+      "uncertainty_ids": [],
+      "conflict_ids": [],
+      "quality_flags": []
+    },
+    {
+      "observation_id": "obs-treated-mean",
+      "statement": "Table 1 reports the Treated mean response as 12.0 mg/L.",
+      "reading": "direct",
+      "statistic": "mean",
+      "subject": {"table_id": "Table 1", "group": "Treated"},
+      "source_ids": ["src-0004"],
+      "locators": [{"source_id": "src-0004", "table_id": "Table 1", "cell": {"row": "Treated", "column": "Mean response (mg/L)"}}],
+      "value": {"kind": "number", "value": 12.0, "unit": "mg/L"},
+      "uncertainty_ids": [],
+      "conflict_ids": [],
+      "quality_flags": []
+    },
+    {
+      "observation_id": "obs-panelb-treated",
+      "statement": "The unlabeled panel B Treated bar is estimated at 12.5 mg/L from the SVG geometry, not read as an exact printed value.",
+      "reading": "estimate",
+      "statistic": "plotted_bar_height",
+      "subject": {"figure_id": "Figure 1", "panel_id": "B", "series_id": "series-b-treated", "legend_label": "Treated"},
+      "source_ids": ["src-0003"],
+      "locators": [{"source_id": "src-0003", "figure_id": "Figure 1", "panel_id": "B", "region": "orange unlabeled Treated bar between 0 and 20 mg/L ticks"}],
+      "value": {"kind": "number", "value": 12.5, "unit": "mg/L"},
+      "uncertainty_ids": ["unc-panelb-reading"],
+      "conflict_ids": [],
+      "quality_flags": ["unlabeled_value"]
+    },
+    {
+      "observation_id": "obs-caption-no-tests",
+      "statement": "The caption explicitly states that error bars and significance tests are not reported.",
+      "reading": "direct",
+      "statistic": "reporting_status",
+      "subject": {"figure_id": "Figure 1"},
+      "source_ids": ["src-0001"],
+      "locators": [{"source_id": "src-0001", "figure_id": "Figure 1", "quote": "Error bars and significance tests are not reported in this synthetic fixture."}],
+      "value": {"kind": "text", "text": "not reported"},
+      "uncertainty_ids": [],
+      "conflict_ids": [],
+      "quality_flags": []
+    },
+    {
+      "observation_id": "obs-figure2-gap",
+      "statement": "Figure 2's pathway content is not determinable because only its caption is supplied.",
+      "reading": "not_determinable",
+      "statistic": "not_applicable",
+      "subject": {"figure_id": "Figure 2"},
+      "source_ids": ["src-0001"],
+      "locators": [{"source_id": "src-0001", "figure_id": "Figure 2", "quote": "Caption-only supplementary pathway schematic; pixels are not supplied"}],
+      "value": {"kind": "not_determinable"},
+      "uncertainty_ids": ["unc-figure2-missing"],
+      "conflict_ids": [],
+      "quality_flags": ["missing_material"]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-control-summary",
+      "statement": "Control mean is 8.0 mg/L with SD 0.6 mg/L and n=3, all directly reported in Table 1.",
+      "strength": "direct",
+      "observation_ids": ["obs-control-mean", "obs-control-sd", "obs-control-n"],
+      "value": {"kind": "number", "value": 8.0, "unit": "mg/L"},
+      "uncertainty_ids": [],
+      "conflict_ids": []
+    },
+    {
+      "claim_id": "claim-panelb-estimate",
+      "statement": "Panel B Treated bar height is approximately 12.5 mg/L, with explicit visual-reading uncertainty.",
+      "strength": "estimate",
+      "observation_ids": ["obs-panelb-treated"],
+      "value": {"kind": "number", "value": 12.5, "unit": "mg/L"},
+      "uncertainty_ids": ["unc-panelb-reading"],
+      "conflict_ids": []
+    },
+    {
+      "claim_id": "claim-treated-comparison",
+      "statement": "Subtracting the two directly reported Table 1 means gives a 4.0 mg/L higher Treated mean; this arithmetic comparison is an inference, not a significance finding.",
+      "strength": "inference",
+      "observation_ids": ["obs-control-mean", "obs-treated-mean"],
+      "value": {"kind": "number", "value": 4.0, "unit": "mg/L"},
+      "uncertainty_ids": [],
+      "conflict_ids": []
+    },
+    {
+      "claim_id": "claim-figure2-not-determinable",
+      "statement": "No Figure 2 pathway claim can be made from caption-only material.",
+      "strength": "not_determinable",
+      "observation_ids": ["obs-figure2-gap"],
+      "value": {"kind": "not_determinable"},
+      "uncertainty_ids": ["unc-figure2-missing"],
+      "conflict_ids": []
+    }
+  ],
+  "uncertainties": [
+    {
+      "uncertainty_id": "unc-panelb-reading",
+      "description": "The panel B bar has no printed numeric label; 12.5 mg/L is an approximate SVG-geometry reading with about 0.2 mg/L reading granularity, not an exact observation or a digitized dataset.",
+      "observation_ids": ["obs-panelb-treated"],
+      "claim_ids": ["claim-panelb-estimate"]
+    },
+    {
+      "uncertainty_id": "unc-figure2-missing",
+      "description": "Figure 2 pixels are absent. The caption establishes only its existence and broad label, not its visual or numeric content.",
+      "observation_ids": ["obs-figure2-gap"],
+      "claim_ids": ["claim-figure2-not-determinable"]
+    }
+  ],
+  "conflicts": [],
+  "gaps": [
+    {
+      "gap_id": "gap-figure2-pixels",
+      "kind": "missing_material",
+      "description": "Caption mentions Figure 2 but supplies no pixels; it is outside the required supplied-pixel work and remains explicitly unconstructed.",
+      "source_ids": ["src-0001"],
+      "related_requirement_ids": ["req-caption-figure-2"],
+      "blocks_success": false
+    }
+  ],
+  "pending_work": [],
+  "input_errors": [],
+  "change_records": [
+    {"record_id": "change-0001", "sequence": 1, "action": "inventory_and_read", "details": "Registered all five supplied text fixtures and dispositioned every task-derived required element."},
+    {"record_id": "change-0002", "sequence": 2, "action": "claim_quality_gate", "details": "Separated direct table/caption readings, one estimate, one arithmetic inference, and one not-determinable caption-only figure; finalized without pending required work."}
+  ]
+}

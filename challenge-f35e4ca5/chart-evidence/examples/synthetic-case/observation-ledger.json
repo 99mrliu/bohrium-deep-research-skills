@@ -1,0 +1,240 @@
+{
+  "observations": [
+    {
+      "conflict_ids": [],
+      "locators": [
+        {
+          "cell": {
+            "column": "Mean response (mg/L)",
+            "row": "Control"
+          },
+          "source_id": "src-0004",
+          "table_id": "Table 1"
+        }
+      ],
+      "observation_id": "obs-control-mean",
+      "quality_flags": [],
+      "reading": "direct",
+      "source_ids": [
+        "src-0004"
+      ],
+      "statement": "Table 1 reports the Control mean response as 8.0 mg/L.",
+      "statistic": "mean",
+      "subject": {
+        "group": "Control",
+        "table_id": "Table 1"
+      },
+      "uncertainty_ids": [],
+      "value": {
+        "kind": "number",
+        "unit": "mg/L",
+        "value": 8.0
+      }
+    },
+    {
+      "conflict_ids": [],
+      "locators": [
+        {
+          "cell": {
+            "column": "SD (mg/L)",
+            "row": "Control"
+          },
+          "source_id": "src-0004",
+          "table_id": "Table 1"
+        }
+      ],
+      "observation_id": "obs-control-sd",
+      "quality_flags": [],
+      "reading": "direct",
+      "source_ids": [
+        "src-0004"
+      ],
+      "statement": "Table 1 labels the Control dispersion column SD and reports 0.6 mg/L.",
+      "statistic": "SD",
+      "subject": {
+        "group": "Control",
+        "table_id": "Table 1"
+      },
+      "uncertainty_ids": [],
+      "value": {
+        "kind": "number",
+        "unit": "mg/L",
+        "value": 0.6
+      }
+    },
+    {
+      "conflict_ids": [],
+      "locators": [
+        {
+          "cell": {
+            "column": "n",
+            "row": "Control"
+          },
+          "source_id": "src-0004",
+          "table_id": "Table 1"
+        }
+      ],
+      "observation_id": "obs-control-n",
+      "quality_flags": [],
+      "reading": "direct",
+      "source_ids": [
+        "src-0004"
+      ],
+      "statement": "Table 1 reports Control n=3; no statistical inference beyond the reported n is made.",
+      "statistic": "n",
+      "subject": {
+        "group": "Control",
+        "table_id": "Table 1"
+      },
+      "uncertainty_ids": [],
+      "value": {
+        "kind": "number",
+        "unit": "1",
+        "value": 3
+      }
+    },
+    {
+      "conflict_ids": [],
+      "locators": [
+        {
+          "cell": {
+            "column": "Mean response (mg/L)",
+            "row": "Treated"
+          },
+          "source_id": "src-0004",
+          "table_id": "Table 1"
+        }
+      ],
+      "observation_id": "obs-treated-mean",
+      "quality_flags": [],
+      "reading": "direct",
+      "source_ids": [
+        "src-0004"
+      ],
+      "statement": "Table 1 reports the Treated mean response as 12.0 mg/L.",
+      "statistic": "mean",
+      "subject": {
+        "group": "Treated",
+        "table_id": "Table 1"
+      },
+      "uncertainty_ids": [],
+      "value": {
+        "kind": "number",
+        "unit": "mg/L",
+        "value": 12.0
+      }
+    },
+    {
+      "conflict_ids": [],
+      "locators": [
+        {
+          "figure_id": "Figure 1",
+          "panel_id": "B",
+          "region": "orange unlabeled Treated bar between 0 and 20 mg/L ticks",
+          "source_id": "src-0003"
+        }
+      ],
+      "observation_id": "obs-panelb-treated",
+      "quality_flags": [
+        "unlabeled_value"
+      ],
+      "reading": "estimate",
+      "source_ids": [
+        "src-0003"
+      ],
+      "statement": "The unlabeled panel B Treated bar is estimated at 12.5 mg/L from the SVG geometry, not read as an exact printed value.",
+      "statistic": "plotted_bar_height",
+      "subject": {
+        "figure_id": "Figure 1",
+        "legend_label": "Treated",
+        "panel_id": "B",
+        "series_id": "series-b-treated"
+      },
+      "uncertainty_ids": [
+        "unc-panelb-reading"
+      ],
+      "value": {
+        "kind": "number",
+        "unit": "mg/L",
+        "value": 12.5
+      }
+    },
+    {
+      "conflict_ids": [],
+      "locators": [
+        {
+          "figure_id": "Figure 1",
+          "quote": "Error bars and significance tests are not reported in this synthetic fixture.",
+          "source_id": "src-0001"
+        }
+      ],
+      "observation_id": "obs-caption-no-tests",
+      "quality_flags": [],
+      "reading": "direct",
+      "source_ids": [
+        "src-0001"
+      ],
+      "statement": "The caption explicitly states that error bars and significance tests are not reported.",
+      "statistic": "reporting_status",
+      "subject": {
+        "figure_id": "Figure 1"
+      },
+      "uncertainty_ids": [],
+      "value": {
+        "kind": "text",
+        "text": "not reported"
+      }
+    },
+    {
+      "conflict_ids": [],
+      "locators": [
+        {
+          "figure_id": "Figure 2",
+          "quote": "Caption-only supplementary pathway schematic; pixels are not supplied",
+          "source_id": "src-0001"
+        }
+      ],
+      "observation_id": "obs-figure2-gap",
+      "quality_flags": [
+        "missing_material"
+      ],
+      "reading": "not_determinable",
+      "source_ids": [
+        "src-0001"
+      ],
+      "statement": "Figure 2's pathway content is not determinable because only its caption is supplied.",
+      "statistic": "not_applicable",
+      "subject": {
+        "figure_id": "Figure 2"
+      },
+      "uncertainty_ids": [
+        "unc-figure2-missing"
+      ],
+      "value": {
+        "kind": "not_determinable"
+      }
+    }
+  ],
+  "uncertainties": [
+    {
+      "claim_ids": [
+        "claim-panelb-estimate"
+      ],
+      "description": "The panel B bar has no printed numeric label; 12.5 mg/L is an approximate SVG-geometry reading with about 0.2 mg/L reading granularity, not an exact observation or a digitized dataset.",
+      "observation_ids": [
+        "obs-panelb-treated"
+      ],
+      "uncertainty_id": "unc-panelb-reading"
+    },
+    {
+      "claim_ids": [
+        "claim-figure2-not-determinable"
+      ],
+      "description": "Figure 2 pixels are absent. The caption establishes only its existence and broad label, not its visual or numeric content.",
+      "observation_ids": [
+        "obs-figure2-gap"
+      ],
+      "uncertainty_id": "unc-figure2-missing"
+    }
+  ]
+}
