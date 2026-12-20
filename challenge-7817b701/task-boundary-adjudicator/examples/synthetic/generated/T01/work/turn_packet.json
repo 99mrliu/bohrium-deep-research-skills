@@ -1,0 +1,54 @@
+{
+  "synthetic_example": true,
+  "case_id": "SYNTHETIC-BOUNDARY-001",
+  "request_id": "T01",
+  "current_request": "请把原稿 P02 做成两份英文材料：A 供共同作者逐句核对原意，保留全部内容和判断；B 供投稿，依据研究记录清理无据退让，保留有来源的结果和限制。两份均从原稿独立出发。",
+  "history_used": [],
+  "sources": [
+    {
+      "key": "original",
+      "path": "materials/source-v1.txt",
+      "document_id": "P02",
+      "version": "v1",
+      "attachment_now": true,
+      "sha256": "303c16b35286fa15611c9d832a6b30f9c5ce71fd47bfe68904c45b46d3aa6aea",
+      "bytes": 262,
+      "text": "P02\n我们初步认为，该策略可能改善低温条件下的反应选择性，但这一解释或许并不稳健。\n在 18 个合成样本中，12 个表现出更高选择性；对照组为 7/18。\n由于样本量有限，结果仅适用于本实验条件。\n"
+    },
+    {
+      "key": "research-record",
+      "path": "materials/evidence.json",
+      "document_id": "record",
+      "version": "v1",
+      "attachment_now": true,
+      "sha256": "105120720e9102f1b312aae15f1bebd097bfb3d3c97fb779c9e422574f172cb4",
+      "bytes": 408,
+      "text": "{\n  \"synthetic_example\": true,\n  \"record_id\": \"record-v1\",\n  \"observations\": {\n    \"intervention_higher_selectivity\": \"12/18\",\n    \"control_higher_selectivity\": \"7/18\",\n    \"condition\": \"tested low-temperature conditions\",\n    \"limitation\": \"limited sample size; no extrapolation beyond present conditions\"\n  },\n  \"note\": \"支持清理无据退让，不支持删除样本量限制或扩大结论范围。\"\n}\n"
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "result",
+      "evidence",
+      "status",
+      "uncertainties",
+      "synthetic_example"
+    ],
+    "result_shape": "object keyed by deliverable id"
+  },
+  "contract_fields": [
+    "case_id",
+    "result",
+    "evidence",
+    "status",
+    "uncertainties",
+    "synthetic_example"
+  ],
+  "policy": {
+    "previous_action_inherited": false,
+    "future_requests_read": false,
+    "deliverables_require_individual_actions": true,
+    "quoted_advice_is_authorization": false
+  }
+}
