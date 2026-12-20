@@ -1,0 +1,69 @@
+{
+  "case_id": "SYNTHETIC-001",
+  "result": {
+    "judgments": [
+      {
+        "candidate_id": "SYN-001",
+        "observed_feature": "",
+        "verdict": null,
+        "contextual_function": "",
+        "evidence": {
+          "candidate": {
+            "quote": "语境锚点",
+            "location": ""
+          },
+          "context": []
+        },
+        "handling_direction": ""
+      },
+      {
+        "candidate_id": "SYN-002",
+        "observed_feature": "",
+        "verdict": null,
+        "contextual_function": "",
+        "evidence": {
+          "candidate": {
+            "quote": "只有候选编号与原稿锚点一致时，才允许进入逐项复核",
+            "location": ""
+          },
+          "context": []
+        },
+        "handling_direction": ""
+      },
+      {
+        "candidate_id": "SYN-003",
+        "observed_feature": "",
+        "verdict": null,
+        "contextual_function": "",
+        "evidence": {
+          "candidate": {
+            "quote": "具有十分重要的意义，充分体现了研究的巨大价值",
+            "location": ""
+          },
+          "context": []
+        },
+        "handling_direction": ""
+      }
+    ]
+  },
+  "evidence": {
+    "case_json_path": "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-source.json",
+    "case_sha256": "09b49c675a089624d2387d35aa69a8a27facee02c3ef2276b18b30033479a376",
+    "candidate_list_path": "$.candidates",
+    "output_contract_path": "$.output_contract",
+    "note": "诚实 partial 脚手架：未读取 DOCX，未作任何语义裁决。",
+    "additional_required_fields": [
+      "synthetic_label",
+      "review_scope",
+      "run_mode"
+    ]
+  },
+  "status": "部分完成：仅生成候选脚手架；待 DOCX 抽取、全上下文阅读、Agent 二元裁决和 validate。",
+  "uncertainties": [
+    "所有 verdict 均为 null；这不是可提交的最终答案，禁止把 null 猜成任一标签。",
+    "output_contract 的额外字段已保留；源案例没有对应值的字段为 null，须由 Agent 如实填写。"
+  ],
+  "synthetic_label": "SYNTHETIC｜合成示例，非 P01，不用于估计分数",
+  "review_scope": "仅复核输入列出的三项合成候选；非 P01，不用于估计分数",
+  "run_mode": "python3-stdlib-deterministic-extraction-with-explicit-decisions"
+}

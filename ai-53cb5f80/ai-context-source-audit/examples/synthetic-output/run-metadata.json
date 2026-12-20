@@ -1,0 +1,83 @@
+{
+  "synthetic_label": "SYNTHETIC｜合成示例，非 P01，不用于估计分数",
+  "status": "成功：合成端到端运行与合同/逐字锚点校验通过；不用于估计分数",
+  "semantic_decisions_source": "examples/synthetic-decisions.json（显式人工预置；脚本不自动语义判定）",
+  "python_version": "3.12.14 (main, Aug 14 2026, 15:24:41) [Clang 22.1.3 ]",
+  "dependencies": "Python 3 standard library only",
+  "network_used": false,
+  "randomness": "仅临时目录名由 tempfile 生成；抽取、组装和校验无语义随机性",
+  "source_sha256": "09b49c675a089624d2387d35aa69a8a27facee02c3ef2276b18b30033479a376",
+  "decisions_sha256": "25babd04078f1827ed6f81db76f8ba1e2d0cba237ab3dee9be0259a358ace7ba",
+  "script_sha256": {
+    "docx_anchor_map.py": "8b62158a2e80ac15ed19dd5bab5e028167f06cb2e23bbac8f3ff04eff6c9b5e1",
+    "contract_guard.py": "3d3635f747e8c3b6f34b675a3fe0d56175e1ee00d968b857eaa64615b2a9f927",
+    "run_synthetic.py": "d5342c4ee90256b0dfb410b5d6380ffd0cec29fe5795de04f92196900f2c1b09"
+  },
+  "steps": [
+    {
+      "command": [
+        "/Users/liuhengshen/Library/Application Support/com.bohrium.runtime/darwin-aarch64/python-de66ff4b2cc30dc6/dependencies/python/bin/python3",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/scripts/contract_guard.py",
+        "scaffold",
+        "--case",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-source.json",
+        "--output",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-output/scaffold.json"
+      ],
+      "returncode": 0,
+      "stdout": "partial scaffold: 3 candidate(s); output=/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-output/scaffold.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Users/liuhengshen/Library/Application Support/com.bohrium.runtime/darwin-aarch64/python-de66ff4b2cc30dc6/dependencies/python/bin/python3",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/scripts/docx_anchor_map.py",
+        "--docx",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/.synthetic-tmp-s48dad70/synthetic.docx",
+        "--case",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-source.json",
+        "--context-size",
+        "1",
+        "--output",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-output/anchor-map.json"
+      ],
+      "returncode": 0,
+      "stdout": "complete: 3 candidate(s), 7 paragraph(s); output=/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-output/anchor-map.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Users/liuhengshen/Library/Application Support/com.bohrium.runtime/darwin-aarch64/python-de66ff4b2cc30dc6/dependencies/python/bin/python3",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/scripts/contract_guard.py",
+        "validate",
+        "--case",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-source.json",
+        "--result",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-output/result.json",
+        "--anchor-map",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-output/anchor-map.json",
+        "--report",
+        "/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-output/validation.json"
+      ],
+      "returncode": 0,
+      "stdout": "valid=True errors=0 report=/Users/liuhengshen/Desktop/bhr_product/5th/writing/ai-53cb5f80__ai-context-source-audit/skill/examples/synthetic-output/validation.json\n",
+      "stderr": ""
+    }
+  ],
+  "generated_docx_sha256": "f714f8947740291d0593b60a15ccc12f95c9a1a5124bd2d9ba3c76fea926e7eb",
+  "validation_valid": true,
+  "checks": {
+    "candidate_count": 3,
+    "unique_exact_candidate_matches": 3,
+    "paragraph_count_including_table": 7,
+    "table_count": 1,
+    "yellow_highlight_run_count": 3,
+    "other_highlight_run_count": 1,
+    "extra_required_fields_preserved": true
+  },
+  "result_path": "examples/synthetic-output/result.json",
+  "validation_path": "examples/synthetic-output/validation.json",
+  "temporary_docx_created": true,
+  "temporary_docx_removed_after_run": true,
+  "generated_docx_retained_in_bundle": false
+}

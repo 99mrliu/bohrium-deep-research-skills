@@ -1,0 +1,76 @@
+{
+  "synthetic_label": "SYNTHETIC｜合成示例，非 P01，不用于估计分数",
+  "decision_origin": "人工预置的合成语义裁决；run_synthetic.py 只组装，不自动判定",
+  "status": "成功：三项合成候选已按显式 decisions 组装；未声称 P01 或固定案例效果",
+  "uncertainties": [
+    "SYNTHETIC：合成示例，非 P01，不用于估计分数。",
+    "该最小例只验证锚点抽取、额外合同字段保留、人工裁决组装和校验，不覆盖真实文档的全部复杂结构。"
+  ],
+  "judgments": [
+    {
+      "candidate_id": "SYN-001",
+      "observed_feature": "候选是被‘本研究将……定义为……’明确界定的术语，形式简短但在句中承担定义关系。",
+      "verdict": "应保留",
+      "contextual_function": "给出‘语境锚点’的正式定义，使后续复核能够把候选表达与原稿段落及相邻上下文对应起来。",
+      "evidence": {
+        "candidate": {
+          "quote": "语境锚点",
+          "location": "P0002"
+        },
+        "context": [
+          {
+            "quote": "本节先界定证据单元，再说明判断所依赖的条件。",
+            "location": "P0001"
+          },
+          {
+            "quote": "本研究将语境锚点定义为能够把候选表达绑定至原稿段落及相邻上下文的证据单元。",
+            "location": "P0002"
+          }
+        ]
+      },
+      "handling_direction": "保护术语与‘能够把候选表达绑定至原稿段落及相邻上下文’之间的定义关系，不删除必要界定。"
+    },
+    {
+      "candidate_id": "SYN-002",
+      "observed_feature": "使用‘只有……才……’构成必要条件，并明确限定候选编号与原稿锚点的一致性。",
+      "verdict": "应保留",
+      "contextual_function": "限定进入逐项复核的前提，防止锚点不一致时继续处理；后句明确这些条件只限定范围而不代替语义判断。",
+      "evidence": {
+        "candidate": {
+          "quote": "只有候选编号与原稿锚点一致时，才允许进入逐项复核",
+          "location": "P0003"
+        },
+        "context": [
+          {
+            "quote": "这些条件用于限定复核范围，而不是代替语义判断。",
+            "location": "P0004"
+          }
+        ]
+      },
+      "handling_direction": "保护‘候选编号与原稿锚点一致’这一必要条件及‘才’所表达的限制，不删除或弱化适用前提。"
+    },
+    {
+      "candidate_id": "SYN-003",
+      "observed_feature": "以‘十分重要’和‘巨大价值’作强评价，但没有说明重要性或价值的具体对象、依据和范围。",
+      "verdict": "应修改",
+      "contextual_function": "仅作正面包装；相邻段已经给出限定复核范围和回查上下文的具体功能，清理这组评价不会损失定义、条件或证据边界。",
+      "evidence": {
+        "candidate": {
+          "quote": "具有十分重要的意义，充分体现了研究的巨大价值",
+          "location": "P0005"
+        },
+        "context": [
+          {
+            "quote": "这些条件用于限定复核范围，而不是代替语义判断。",
+            "location": "P0004"
+          },
+          {
+            "quote": "后续判断仍需回到候选所在句和相邻段落。",
+            "location": "P0006"
+          }
+        ]
+      },
+      "handling_direction": "只清理无具体依据的强评价包装，不牵连相邻段关于复核条件与回查上下文的实质说明；不提供改写句。"
+    }
+  ]
+}
