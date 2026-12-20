@@ -1,0 +1,346 @@
+{
+  "status": "ranked_with_infeasible_exclusions",
+  "ranking_requested": true,
+  "ranking_status": "ranked_for_eligible_only",
+  "candidate_production_process": {
+    "input_candidates": "all input candidate_plans audited in input order",
+    "revision": "revised_plan retained as agent-authored; computed selection never overwrites candidate identity",
+    "response_keys": "resolved candidate_id plus unique candidate/version aliases",
+    "ranking_population": "feasible AND response-complete only"
+  },
+  "metrics": [
+    {
+      "metric_id": "assay_yield",
+      "name": "assay_yield",
+      "unit": "%",
+      "method": "仅读取合成 source ledger；真实方法须另行确认，本运行不测得。",
+      "acceptance": "target 80 %，acceptable_tolerance 1 %；仅为合成场景判定。",
+      "direction": "maximize",
+      "target": "80",
+      "acceptable_tolerance": "1",
+      "dominance_tolerance": "0.5",
+      "target_decimal": "80",
+      "acceptable_decimal": "1",
+      "dominance_decimal": "0.5"
+    },
+    {
+      "metric_id": "impurity",
+      "name": "impurity",
+      "unit": "%",
+      "method": "仅读取合成 source ledger；真实方法须另行确认，本运行不测得。",
+      "acceptance": "target 5 %，acceptable_tolerance 0.5 %；仅为合成场景判定。",
+      "direction": "minimize",
+      "target": "5",
+      "acceptable_tolerance": "0.5",
+      "dominance_tolerance": "0.1",
+      "target_decimal": "5",
+      "acceptable_decimal": "0.5",
+      "dominance_decimal": "0.1"
+    }
+  ],
+  "explicit_tolerances": {
+    "assay_yield": "0.5",
+    "impurity": "0.1",
+    "total_cost": "0",
+    "est_days": "0"
+  },
+  "all_evaluations": [
+    {
+      "candidate_id": "S-A",
+      "plan_id": "S-A",
+      "version": "v1",
+      "feasible": true,
+      "rejection_reasons": [],
+      "total_cost": "170",
+      "est_days": "1",
+      "response_entry_key": "S-A",
+      "responses": {
+        "assay_yield": {
+          "value": "78",
+          "unit": "%",
+          "basis": "source_reported",
+          "rationale": "C-RESPONSES 中 S-A fixture；不是实测。",
+          "basis_claim_ids": [
+            "C-RESPONSES"
+          ],
+          "status": "numeric_supplied",
+          "target_acceptance": "outside_target_tolerance"
+        },
+        "impurity": {
+          "value": "4",
+          "unit": "%",
+          "basis": "source_reported",
+          "rationale": "C-RESPONSES 中 S-A fixture；不是实测。",
+          "basis_claim_ids": [
+            "C-RESPONSES"
+          ],
+          "status": "numeric_supplied",
+          "target_acceptance": "within_target_tolerance"
+        }
+      },
+      "basis_summary": {
+        "source_reported": 2
+      },
+      "response_complete": true,
+      "ranking_status": "eligible",
+      "pareto_layer": 1,
+      "dominators": [],
+      "dominates": [],
+      "utility": "1",
+      "regret_to_best_supplied_utility": "0",
+      "normalized_components": {
+        "assay_yield": "1",
+        "impurity": "1",
+        "total_cost": "1",
+        "est_days": "1"
+      },
+      "weighted_components": {
+        "assay_yield": "2/5",
+        "impurity": "1/5",
+        "total_cost": "1/5",
+        "est_days": "1/5"
+      }
+    },
+    {
+      "candidate_id": "S-B",
+      "plan_id": "S-B",
+      "version": "v1",
+      "feasible": false,
+      "rejection_reasons": [
+        "S-B.domain.temperature: 非有限数值或超出 range",
+        "S-B.domain.mix_minutes: 非有限数值或超出 range",
+        "S-B.cost.total: total_cost/资源单价/单位校验失败",
+        "S-B.budget: 超预算或成本无效"
+      ],
+      "total_cost": "310",
+      "est_days": "1",
+      "response_entry_key": "S-B",
+      "responses": {
+        "assay_yield": {
+          "value": "92",
+          "unit": "%",
+          "basis": "source_reported",
+          "rationale": "来源有值但候选不可行，排除 Pareto。",
+          "basis_claim_ids": [
+            "C-RESPONSES"
+          ],
+          "status": "numeric_supplied",
+          "target_acceptance": "within_target_tolerance"
+        },
+        "impurity": {
+          "value": "3",
+          "unit": "%",
+          "basis": "source_reported",
+          "rationale": "来源有值但候选不可行，排除 Pareto。",
+          "basis_claim_ids": [
+            "C-RESPONSES"
+          ],
+          "status": "numeric_supplied",
+          "target_acceptance": "within_target_tolerance"
+        }
+      },
+      "basis_summary": {
+        "source_reported": 2
+      },
+      "response_complete": true,
+      "ranking_status": "excluded_infeasible",
+      "pareto_layer": null,
+      "dominators": [],
+      "dominates": [],
+      "utility": null,
+      "regret_to_best_supplied_utility": null
+    },
+    {
+      "candidate_id": "S-C",
+      "plan_id": "S-C",
+      "version": "v1",
+      "feasible": false,
+      "rejection_reasons": [
+        "S-C.budget: 超预算或成本无效",
+        "S-C.deadline: 超过期限"
+      ],
+      "total_cost": "950",
+      "est_days": "4",
+      "response_entry_key": "S-C",
+      "responses": {
+        "assay_yield": {
+          "value": "95",
+          "unit": "%",
+          "basis": "source_reported",
+          "rationale": "来源有值但候选不可行，排除 Pareto。",
+          "basis_claim_ids": [
+            "C-RESPONSES"
+          ],
+          "status": "numeric_supplied",
+          "target_acceptance": "within_target_tolerance"
+        },
+        "impurity": {
+          "value": "2",
+          "unit": "%",
+          "basis": "source_reported",
+          "rationale": "来源有值但候选不可行，排除 Pareto。",
+          "basis_claim_ids": [
+            "C-RESPONSES"
+          ],
+          "status": "numeric_supplied",
+          "target_acceptance": "within_target_tolerance"
+        }
+      },
+      "basis_summary": {
+        "source_reported": 2
+      },
+      "response_complete": true,
+      "ranking_status": "excluded_infeasible",
+      "pareto_layer": null,
+      "dominators": [],
+      "dominates": [],
+      "utility": null,
+      "regret_to_best_supplied_utility": null
+    },
+    {
+      "candidate_id": "S-R",
+      "plan_id": "revised_plan",
+      "version": "synthetic-r1",
+      "feasible": false,
+      "rejection_reasons": [
+        "revised_plan.cost.total: total_cost/资源单价/单位校验失败",
+        "revised_plan.budget: 超预算或成本无效"
+      ],
+      "total_cost": "171",
+      "est_days": "1",
+      "response_entry_key": "S-R",
+      "responses": {
+        "assay_yield": {
+          "value": "82",
+          "unit": "a.u.",
+          "basis": "source_reported",
+          "rationale": "C-RESPONSES 中 revised candidate S-R fixture；不覆盖 agent 修订。",
+          "basis_claim_ids": [
+            "H-RESPONSE"
+          ],
+          "status": "numeric_supplied",
+          "target_acceptance": "within_target_tolerance"
+        },
+        "impurity": {
+          "value": "6",
+          "unit": "%",
+          "basis": "source_reported",
+          "rationale": "C-RESPONSES 中 revised candidate S-R fixture；与 S-A 形成取舍。",
+          "basis_claim_ids": [
+            "C-RESPONSES"
+          ],
+          "status": "numeric_supplied",
+          "target_acceptance": "outside_target_tolerance"
+        }
+      },
+      "basis_summary": {
+        "source_reported": 2
+      },
+      "response_complete": false,
+      "ranking_status": "excluded_infeasible",
+      "pareto_layer": null,
+      "dominators": [],
+      "dominates": [],
+      "utility": null,
+      "regret_to_best_supplied_utility": null
+    }
+  ],
+  "pareto": {
+    "layers": [
+      [
+        "S-A"
+      ]
+    ],
+    "dominators": {
+      "S-A": []
+    },
+    "dominates": {
+      "S-A": []
+    },
+    "rule": "all direction-adjusted objectives weakly better within tolerance and at least one strictly better beyond tolerance",
+    "objective_order": [
+      "assay_yield",
+      "impurity",
+      "total_cost",
+      "est_days"
+    ]
+  },
+  "utility": {
+    "status": "computed",
+    "normalization": "exact_min_max_rational_from_Decimal_inputs",
+    "regret_definition": "max_supplied_utility - candidate_utility",
+    "raw_weights": {
+      "assay_yield": "2",
+      "impurity": "1",
+      "total_cost": "1",
+      "est_days": "1"
+    },
+    "normalized_weights": {
+      "assay_yield": "2/5",
+      "impurity": "1/5",
+      "total_cost": "1/5",
+      "est_days": "1/5"
+    },
+    "ranges": {
+      "assay_yield": {
+        "min": "78",
+        "max": "78",
+        "span": "0",
+        "direction": "maximize",
+        "all_equal_policy": "normalized_utility_1"
+      },
+      "impurity": {
+        "min": "4",
+        "max": "4",
+        "span": "0",
+        "direction": "minimize",
+        "all_equal_policy": "normalized_utility_1"
+      },
+      "total_cost": {
+        "min": "170",
+        "max": "170",
+        "span": "0",
+        "direction": "minimize",
+        "all_equal_policy": "normalized_utility_1"
+      },
+      "est_days": {
+        "min": "1",
+        "max": "1",
+        "span": "0",
+        "direction": "minimize",
+        "all_equal_policy": "normalized_utility_1"
+      }
+    },
+    "utility_by_candidate": {
+      "S-A": "1"
+    },
+    "regret_by_candidate": {
+      "S-A": "0"
+    },
+    "min_regret": "0",
+    "max_regret": "0",
+    "all_equal_range_policy": "normalized utility = 1",
+    "minimum_utility": "1",
+    "maximum_utility": "1",
+    "scope": "provided feasible response-complete values only; not a scientific/global optimum"
+  },
+  "best_supplied_evaluation": {
+    "status": "computed",
+    "candidate_id": "S-A",
+    "selection_basis": "maximum supplied-weight min-max utility; canonical candidate_id tie break",
+    "utility": "1",
+    "regret_to_best_supplied_utility": "0",
+    "pareto_layer": 1,
+    "scope": "best supplied evaluation only; excludes infeasible/incomplete responses; no global/scientific optimum claim"
+  },
+  "basis_interpretation": {
+    "source_reported": "verified source-reported values; in a synthetic case these are fixture values, not physical measurements",
+    "prospective_assumption": "agent-declared prospective scenario assumptions; not measured future responses",
+    "unmeasured": "null and excluded from ranking",
+    "synthetic_example": "overt synthetic scenario only"
+  },
+  "validation_failure_present": true,
+  "scope": "deterministic audit of supplied evidence/scenario values plus exact cost/time; not prediction, measurement, or global/scientific optimization",
+  "synthetic": true,
+  "warning": "SYNTHETIC；source_reported 数值是合成 fixture，不是实测或未来响应承诺。"
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "SYNTHETIC-EC02B694-001",
+  "synthetic": true,
+  "research_goal": "SYNTHETIC：比较水溶液显色规划中的温度、混合时间和模式，并演示合成响应 fixture 的 Pareto/效用与有界搜索；不预测实测响应。",
+  "resource_contract": {
+    "currency": "CNY",
+    "budget_cap": "900",
+    "deadline_days": "3",
+    "equipment": [{
+      "equipment_id": "EQ-MIXER", "name": "SyntheticMixer", "price_per_hour": "60",
+      "billing_unit": "hour", "price_unit": "CNY/hour",
+      "booking_confirmation": {"status": "required", "confirmed": false},
+      "note": "SYNTHETIC hourly prospective price，非报价、非预约"
+    }],
+    "reagents": [{
+      "resource_id": "R-BUFFER", "name": "SyntheticBuffer", "prospective_unit_price": "10",
+      "unit": "mL", "price_unit": "CNY/mL", "note": "SYNTHETIC prospective unit price，非报价"
+    }]
+  },
+  "parameter_domains": {
+    "temperature": {"type": "range", "min": "20.0", "max": "40.0", "step": "5.0", "unit": "degC"},
+    "mix_minutes": {"type": "range", "min": "10", "max": "30", "step": "10", "unit": "min"},
+    "mode": {"type": "enum", "values": ["gentle", "standard"]}
+  },
+  "cross_constraints": [{
+    "id": "hot-needs-standard", "type": "implication",
+    "if": {"parameter": "temperature", "op": ">=", "value": "35"},
+    "then": {"parameter": "mode", "op": "==", "value": "standard"},
+    "message": "合成约束：温度 >=35 degC 时必须 standard"
+  }],
+  "candidate_plans": [
+    {
+      "version": "v1", "candidate_id": "S-A",
+      "parameters": {"temperature": "25.0", "mix_minutes": "20", "mode": "standard"},
+      "cost_items": [
+        {"item": "SyntheticBuffer", "resource_id": "R-BUFFER", "unit_price": "10", "quantity": "5", "subtotal": "50", "quantity_unit": "mL", "unit_price_unit": "CNY/mL"},
+        {"item": "SyntheticMixer", "equipment_id": "EQ-MIXER", "unit_price": "60", "quantity": "2", "subtotal": "120", "quantity_unit": "hour", "unit_price_unit": "CNY/hour"}
+      ],
+      "total_cost": "170", "est_days": "1"
+    },
+    {
+      "version": "v1", "candidate_id": "S-B",
+      "parameters": {"temperature": "42.5", "mix_minutes": "35", "mode": "standard"},
+      "cost_items": [
+        {"item": "SyntheticBuffer", "resource_id": "R-BUFFER", "unit_price": "10", "quantity": "5", "subtotal": "50", "quantity_unit": "mL", "unit_price_unit": "CNY/mL"},
+        {"item": "SyntheticMixer", "equipment_id": "EQ-MIXER", "unit_price": "60", "quantity": "2", "subtotal": "120", "quantity_unit": "hour", "unit_price_unit": "CNY/hour"}
+      ],
+      "total_cost": "310", "est_days": "1"
+    },
+    {
+      "version": "v1", "candidate_id": "S-C",
+      "parameters": {"temperature": "40.0", "mix_minutes": "30", "mode": "standard"},
+      "cost_items": [
+        {"item": "SyntheticBuffer", "resource_id": "R-BUFFER", "unit_price": "10", "quantity": "5", "subtotal": "50", "quantity_unit": "mL", "unit_price_unit": "CNY/mL"},
+        {"item": "SyntheticMixer", "equipment_id": "EQ-MIXER", "unit_price": "60", "quantity": "15", "subtotal": "900", "quantity_unit": "hour", "unit_price_unit": "CNY/hour"}
+      ],
+      "total_cost": "950", "est_days": "4"
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "case_id", "revised_plan", "candidate_assessment", "validation", "status",
+      {"name": "uncertainty", "type": "array"}, {"field": "sources", "type": "array"},
+      {"key": "change_log", "type": "array"}, "confirmation_items",
+      {"name": "audit_note", "description": "演示动态字段保留"}
+    ]
+  }
+}
