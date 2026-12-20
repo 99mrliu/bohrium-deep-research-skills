@@ -1,0 +1,1228 @@
+{
+  "case_id": "synthetic-nano-audit-001",
+  "status": "success",
+  "assertions": [
+    {
+      "assertion_id": "syn-a01",
+      "statement": "Dispersion A contained nano-platelets at 2.5 mg/mL.",
+      "subject": "nano-platelet concentration in dispersion A",
+      "predicate": "has_value",
+      "object": "2.5 mg/mL",
+      "qualifiers": {
+        "study": "synthetic screening study"
+      },
+      "required_terms": [
+        "dispersion A",
+        "2.5 mg/mL"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0002",
+          "quote": "In the synthetic screening study, dispersion A contained nano-platelets at 2.5 mg/mL in 10 mM phosphate buffer at pH 7.4.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The sentence explicitly gives the nano-platelet concentration.",
+          "minimal_rationale": "One sentence is the smallest span retaining the study context and concentration.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0002",
+            "paragraph_text_sha256": "71dae85aecb56bc63af1aeab7ef1a363925b74d57995fe0a4724afad14516419",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 121,
+            "quote_sha256": "71dae85aecb56bc63af1aeab7ef1a363925b74d57995fe0a4724afad14516419",
+            "quote_char_count": 121,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct, explicit measurement statement in the fictional material."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a02",
+      "statement": "Dispersion A used 10 mM phosphate buffer.",
+      "subject": "phosphate buffer concentration in dispersion A",
+      "predicate": "has_value",
+      "object": "10 mM",
+      "qualifiers": {},
+      "required_terms": [
+        "10 mM",
+        "phosphate buffer"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0002",
+          "quote": "dispersion A contained nano-platelets at 2.5 mg/mL in 10 mM phosphate buffer at pH 7.4",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The quoted clause explicitly specifies buffer identity and concentration.",
+          "minimal_rationale": "The clause retains dispersion A and buffer conditions without the study preamble.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0002",
+            "paragraph_text_sha256": "71dae85aecb56bc63af1aeab7ef1a363925b74d57995fe0a4724afad14516419",
+            "char_start_in_paragraph": 34,
+            "char_end_in_paragraph": 120,
+            "quote_sha256": "7b4b33d8c83c36ca2d3c8872edf9062ab9616846016830acc97918d6dabd3e19",
+            "quote_char_count": 86,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct buffer specification."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a03",
+      "statement": "Dispersion A was at pH 7.4.",
+      "subject": "pH of dispersion A",
+      "predicate": "has_value",
+      "object": "7.4",
+      "qualifiers": {
+        "matrix": "10 mM phosphate buffer"
+      },
+      "required_terms": [
+        "dispersion A",
+        "pH 7.4"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0002",
+          "quote": "dispersion A contained nano-platelets at 2.5 mg/mL in 10 mM phosphate buffer at pH 7.4",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The clause binds pH 7.4 to dispersion A.",
+          "minimal_rationale": "The clause retains both the buffer matrix and pH.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0002",
+            "paragraph_text_sha256": "71dae85aecb56bc63af1aeab7ef1a363925b74d57995fe0a4724afad14516419",
+            "char_start_in_paragraph": 34,
+            "char_end_in_paragraph": 120,
+            "quote_sha256": "7b4b33d8c83c36ca2d3c8872edf9062ab9616846016830acc97918d6dabd3e19",
+            "quote_char_count": 86,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct pH specification."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a04",
+      "statement": "The PVP addition used 0.20% w/v PVP in dispersion A.",
+      "subject": "PVP concentration added to dispersion A",
+      "predicate": "has_value",
+      "object": "0.20% w/v",
+      "qualifiers": {},
+      "required_terms": [
+        "0.20% w/v PVP",
+        "dispersion A"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0003",
+          "quote": "Adding 0.20% w/v PVP to dispersion A",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The introductory clause explicitly specifies PVP concentration and recipient dispersion.",
+          "minimal_rationale": "The clause is sufficient for concentration; the outcome is irrelevant to this assertion.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0003",
+            "paragraph_text_sha256": "9b7fc725aa4d42ce27eee1c9a481e5964e53f6c43f02929bc16e321fc5fa4f9b",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 36,
+            "quote_sha256": "c089238469f628561acdde50dd895ca2f1d3b4a0bd9d0dbd75821fcadd2d26f2",
+            "quote_char_count": 36,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct intervention concentration."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a05",
+      "statement": "Adding 0.20% w/v PVP to dispersion A decreased the median hydrodynamic diameter from 180 nm to 95 nm after 30 min.",
+      "subject": "adding 0.20% w/v PVP to dispersion A",
+      "predicate": "decreases",
+      "object": "median hydrodynamic diameter from 180 nm to 95 nm",
+      "qualifiers": {
+        "time": "after 30 min"
+      },
+      "required_terms": [
+        "PVP",
+        "180 nm",
+        "95 nm",
+        "after 30 min"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0003",
+          "quote": "Adding 0.20% w/v PVP to dispersion A decreased the median hydrodynamic diameter from 180 nm to 95 nm after 30 min.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The sentence explicitly states the intervention, direction, endpoints, and time.",
+          "minimal_rationale": "The single sentence is the complete minimal evidence unit.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0003",
+            "paragraph_text_sha256": "9b7fc725aa4d42ce27eee1c9a481e5964e53f6c43f02929bc16e321fc5fa4f9b",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 114,
+            "quote_sha256": "9b7fc725aa4d42ce27eee1c9a481e5964e53f6c43f02929bc16e321fc5fa4f9b",
+            "quote_char_count": 114,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct comparative measurement statement."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a06",
+      "statement": "Before PVP addition, the zeta potential was -12 mV.",
+      "subject": "zeta potential of dispersion A",
+      "predicate": "has_value",
+      "object": "-12 mV",
+      "qualifiers": {
+        "condition": "Before PVP addition"
+      },
+      "required_terms": [
+        "Before PVP addition",
+        "-12 mV"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0004",
+          "quote": "Before PVP addition, the zeta potential was -12 mV",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The clause explicitly reports the pre-addition value.",
+          "minimal_rationale": "The first clause alone retains condition and value.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0004",
+            "paragraph_text_sha256": "c03297e0f48ad69d2f407e1abcaad33258de2f71fd29457b4d6b45f1a77412ff",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 50,
+            "quote_sha256": "272e6a24e0dd8bd3e3bf3e40041a365dfaa677d077c97e9c3148615148bca69f",
+            "quote_char_count": 50,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct pre-intervention measurement."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a07",
+      "statement": "After PVP addition, the zeta potential was -28 mV at 25 °C.",
+      "subject": "zeta potential of dispersion A",
+      "predicate": "has_value",
+      "object": "-28 mV",
+      "qualifiers": {
+        "condition": "after PVP addition",
+        "temperature": "25 °C"
+      },
+      "required_terms": [
+        "after PVP addition",
+        "-28 mV",
+        "25 °C"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0004",
+          "quote": "after PVP addition, it was -28 mV. Both zeta potential measurements were made at 25 °C.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The adjacent sentences resolve the value and its measurement temperature.",
+          "minimal_rationale": "Both sentences are required because temperature is reported separately.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0004",
+            "paragraph_text_sha256": "c03297e0f48ad69d2f407e1abcaad33258de2f71fd29457b4d6b45f1a77412ff",
+            "char_start_in_paragraph": 52,
+            "char_end_in_paragraph": 139,
+            "quote_sha256": "32d7e429488ba00e9f5eb53ac1462b479f47bece10178cba222de820379f5c5b",
+            "quote_char_count": 87,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct value with explicit shared measurement temperature."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a08",
+      "statement": "The sonication duration was 10 min.",
+      "subject": "sonication duration",
+      "predicate": "has_value",
+      "object": "10 min",
+      "qualifiers": {},
+      "required_terms": [
+        "Sonication",
+        "10 min"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0005",
+          "quote": "Sonication for 10 min",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The phrase explicitly specifies duration.",
+          "minimal_rationale": "The short phrase is sufficient for duration alone.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0005",
+            "paragraph_text_sha256": "2557c5705127f07966a9ac07703a0c6f8a3518e4d800e1490d8d6a955e6ccde4",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 21,
+            "quote_sha256": "52a484717fd5752dea337e161d5a1941a38a43f1897993c59f39031d53e737e7",
+            "quote_char_count": 21,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct procedural duration."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a09",
+      "statement": "Sonication for 10 min decreased the median hydrodynamic diameter from 95 nm to 70 nm.",
+      "subject": "sonication for 10 min",
+      "predicate": "decreases",
+      "object": "median hydrodynamic diameter from 95 nm to 70 nm",
+      "qualifiers": {},
+      "required_terms": [
+        "10 min",
+        "95 nm",
+        "70 nm"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0005",
+          "quote": "Sonication for 10 min further decreased the median hydrodynamic diameter from 95 nm to 70 nm.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The sentence explicitly gives the direction and both diameter endpoints.",
+          "minimal_rationale": "One sentence retains procedure, direction, and values.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0005",
+            "paragraph_text_sha256": "2557c5705127f07966a9ac07703a0c6f8a3518e4d800e1490d8d6a955e6ccde4",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 93,
+            "quote_sha256": "fc63f4b3463283a900aa3e201d28f9aa350ce7d446978880eecbb321898c8037",
+            "quote_char_count": 93,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct comparative measurement statement."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a10",
+      "statement": "After sonication, the zeta potential remained approximately -28 mV.",
+      "subject": "zeta potential after sonication",
+      "predicate": "has_value",
+      "object": "approximately -28 mV",
+      "qualifiers": {
+        "condition": "after sonication"
+      },
+      "required_terms": [
+        "approximately",
+        "-28 mV",
+        "after sonication"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0005",
+          "quote": "The zeta potential remained approximately -28 mV after sonication.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The sentence explicitly retains the approximate value and post-sonication condition.",
+          "minimal_rationale": "The single sentence is sufficient and preserves the hedge.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0005",
+            "paragraph_text_sha256": "2557c5705127f07966a9ac07703a0c6f8a3518e4d800e1490d8d6a955e6ccde4",
+            "char_start_in_paragraph": 94,
+            "char_end_in_paragraph": 160,
+            "quote_sha256": "e0f2007ba541e5af4dda71858f59f78b7243ddf9a37df21d38f3b635941492ea",
+            "quote_char_count": 66,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct qualified measurement statement."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a11",
+      "statement": "The NaCl addition to the PVP dispersion used 150 mM NaCl.",
+      "subject": "NaCl concentration added to the PVP dispersion",
+      "predicate": "has_value",
+      "object": "150 mM",
+      "qualifiers": {},
+      "required_terms": [
+        "150 mM NaCl",
+        "PVP dispersion"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0006",
+          "quote": "Adding 150 mM NaCl to the PVP dispersion",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The clause explicitly specifies salt concentration and recipient dispersion.",
+          "minimal_rationale": "The clause suffices for concentration without the outcome.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0006",
+            "paragraph_text_sha256": "a8b3e5fb4ff5ab7318b63d681ee77b33d3db71d1e6cc4152dca59989b404c470",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 40,
+            "quote_sha256": "2ed3e27b674a9beba7669b77615d8292dd7c381a4ab822ab549132f2acd6c0e5",
+            "quote_char_count": 40,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct intervention concentration."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a12",
+      "statement": "Adding 150 mM NaCl to the PVP dispersion increased the median hydrodynamic diameter from 95 nm to 240 nm after 30 min.",
+      "subject": "adding 150 mM NaCl to the PVP dispersion",
+      "predicate": "increases",
+      "object": "median hydrodynamic diameter from 95 nm to 240 nm",
+      "qualifiers": {
+        "time": "after 30 min"
+      },
+      "required_terms": [
+        "150 mM NaCl",
+        "95 nm",
+        "240 nm",
+        "after 30 min"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0006",
+          "quote": "Adding 150 mM NaCl to the PVP dispersion increased the median hydrodynamic diameter from 95 nm to 240 nm after 30 min.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The sentence explicitly states intervention, direction, endpoints, and time.",
+          "minimal_rationale": "The single sentence is the complete minimal evidence unit.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0006",
+            "paragraph_text_sha256": "a8b3e5fb4ff5ab7318b63d681ee77b33d3db71d1e6cc4152dca59989b404c470",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 118,
+            "quote_sha256": "c477773a1324bc8a140197880db4ed45f567af78e8b23394c9c20064bc0ccb1b",
+            "quote_char_count": 118,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct comparative measurement statement."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a13",
+      "statement": "Salt may reduce colloidal stability under the tested conditions.",
+      "subject": "salt",
+      "predicate": "reduces",
+      "object": "colloidal stability",
+      "qualifiers": {
+        "condition": "under the tested conditions",
+        "certainty": "may"
+      },
+      "required_terms": [
+        "salt",
+        "may reduce colloidal stability",
+        "tested conditions"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0006",
+          "quote": "This result suggests that salt may reduce colloidal stability under the tested conditions.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The source explicitly states the hedged interpretation; direct here means the claim itself is stated, not that causality is proven.",
+          "minimal_rationale": "The second sentence contains the complete hedged claim and condition.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0006",
+            "paragraph_text_sha256": "a8b3e5fb4ff5ab7318b63d681ee77b33d3db71d1e6cc4152dca59989b404c470",
+            "char_start_in_paragraph": 119,
+            "char_end_in_paragraph": 209,
+            "quote_sha256": "3500294d3abe105bda4ea231705214b1d798299fc654ea9e83062ee88f286780",
+            "quote_char_count": 90,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "moderate",
+        "rationale": "The interpretation is explicit but hedged by the fictional authors."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a14",
+      "statement": "PVP may reduce sedimentation under the tested centrifugation conditions.",
+      "subject": "PVP",
+      "predicate": "reduces",
+      "object": "sedimentation",
+      "qualifiers": {
+        "condition": "under the tested centrifugation conditions",
+        "certainty": "may"
+      },
+      "required_terms": [
+        "PVP",
+        "may reduce sedimentation",
+        "tested centrifugation conditions"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0009",
+          "quote": "The synthetic authors suggest that PVP may reduce sedimentation under the tested centrifugation conditions.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The quoted sentence explicitly states the hedged sedimentation interpretation.",
+          "minimal_rationale": "The sentence alone retains PVP, the hedge, and centrifugation scope.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0009",
+            "paragraph_text_sha256": "5b033627acd4c082857c85c60805e2fa63a614b371e458930c09796766c02cd5",
+            "char_start_in_paragraph": 167,
+            "char_end_in_paragraph": 274,
+            "quote_sha256": "19dba287ae9733c12ed5f95f3393b179f2bce399e99f2583e7c6ebcc4b0e0854",
+            "quote_char_count": 107,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "moderate",
+        "rationale": "Explicit but hedged author interpretation."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a15",
+      "statement": "After 24 h, the PVP dispersion had a median hydrodynamic diameter of 95 nm.",
+      "subject": "median hydrodynamic diameter of the PVP dispersion",
+      "predicate": "has_value",
+      "object": "95 nm",
+      "qualifiers": {
+        "time": "After 24 h"
+      },
+      "required_terms": [
+        "After 24 h",
+        "PVP dispersion",
+        "95 nm"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0007",
+          "quote": "After 24 h, the PVP dispersion had a median hydrodynamic diameter of 95 nm",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The clause explicitly binds the time, dispersion, and diameter.",
+          "minimal_rationale": "The first clause is sufficient without the control measurement.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0007",
+            "paragraph_text_sha256": "a8e4e7d5719c6915ab8dddeca2d0c4bccad0897306fa62de386a33ed0c6cbb99",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 74,
+            "quote_sha256": "ce72c891539adc65a6914968db32b396325e88e3f38aaeee63d660329535c8d8",
+            "quote_char_count": 74,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct time-specific measurement."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a16",
+      "statement": "After 24 h, the dispersion without PVP had a median hydrodynamic diameter of 175 nm.",
+      "subject": "median hydrodynamic diameter of the dispersion without PVP",
+      "predicate": "has_value",
+      "object": "175 nm",
+      "qualifiers": {
+        "time": "After 24 h"
+      },
+      "required_terms": [
+        "After 24 h",
+        "without PVP",
+        "175 nm"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0007",
+          "quote": "After 24 h, the PVP dispersion had a median hydrodynamic diameter of 95 nm, whereas the dispersion without PVP had a median hydrodynamic diameter of 175 nm.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The full comparison supplies the shared time and the control value.",
+          "minimal_rationale": "The whole sentence retains the shared time anchor that the control clause alone lacks.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0007",
+            "paragraph_text_sha256": "a8e4e7d5719c6915ab8dddeca2d0c4bccad0897306fa62de386a33ed0c6cbb99",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 156,
+            "quote_sha256": "a8e4e7d5719c6915ab8dddeca2d0c4bccad0897306fa62de386a33ed0c6cbb99",
+            "quote_char_count": 156,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct time-specific control measurement."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a17",
+      "statement": "After 24 h, the PVP dispersion had a smaller median hydrodynamic diameter than the dispersion without PVP.",
+      "subject": "PVP dispersion relative to dispersion without PVP",
+      "predicate": "associated_with",
+      "object": "smaller median hydrodynamic diameter",
+      "qualifiers": {
+        "time": "After 24 h"
+      },
+      "required_terms": [
+        "PVP dispersion",
+        "without PVP",
+        "95 nm",
+        "175 nm"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0007",
+          "quote": "After 24 h, the PVP dispersion had a median hydrodynamic diameter of 95 nm, whereas the dispersion without PVP had a median hydrodynamic diameter of 175 nm.",
+          "match_mode": "exact",
+          "evidence_type": "indirect",
+          "rationale": "The two explicit values support an ordinal comparison, although the source does not literally state 'smaller'.",
+          "minimal_rationale": "Both values and the shared time are necessary for the comparison.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0007",
+            "paragraph_text_sha256": "a8e4e7d5719c6915ab8dddeca2d0c4bccad0897306fa62de386a33ed0c6cbb99",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 156,
+            "quote_sha256": "a8e4e7d5719c6915ab8dddeca2d0c4bccad0897306fa62de386a33ed0c6cbb99",
+            "quote_char_count": 156,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "inference_rationale": "Comparing 95 nm with 175 nm at the same reported time yields the ordinal relation; no statistical significance is inferred.",
+      "confidence": {
+        "level": "moderate",
+        "rationale": "Simple numerical inference without a reported uncertainty or significance test."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a18",
+      "statement": "After storage for 7 days at 4 °C, the PVP dispersion had a median hydrodynamic diameter of 98 nm.",
+      "subject": "median hydrodynamic diameter of the stored PVP dispersion",
+      "predicate": "has_value",
+      "object": "98 nm",
+      "qualifiers": {
+        "duration": "7 days",
+        "temperature": "4 °C"
+      },
+      "required_terms": [
+        "7 days",
+        "4 °C",
+        "98 nm"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0008",
+          "quote": "After storage for 7 days, the PVP dispersion had a median hydrodynamic diameter of 98 nm at 4 °C",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The clause explicitly binds storage duration, temperature, and diameter.",
+          "minimal_rationale": "The first clause retains all conditions without the second temperature condition.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0008",
+            "paragraph_text_sha256": "451b65fc63550b318b7a7337bb3e5f5b42aa2134f969b308f580fef0a929e88e",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 96,
+            "quote_sha256": "221698c9615ec41ef2d0c4632a8dd226dc00d722139282430a128b9b45377a05",
+            "quote_char_count": 96,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct condition-specific measurement."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a19",
+      "statement": "After storage for 7 days at 25 °C, the PVP dispersion had a median hydrodynamic diameter of 160 nm.",
+      "subject": "median hydrodynamic diameter of the stored PVP dispersion",
+      "predicate": "has_value",
+      "object": "160 nm",
+      "qualifiers": {
+        "duration": "7 days",
+        "temperature": "25 °C"
+      },
+      "required_terms": [
+        "7 days",
+        "25 °C",
+        "160 nm"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0008",
+          "quote": "After storage for 7 days, the PVP dispersion had a median hydrodynamic diameter of 98 nm at 4 °C and 160 nm at 25 °C.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The coordinated measurement sentence supplies the shared duration and both temperature-specific values.",
+          "minimal_rationale": "The whole sentence is needed to bind the shared storage duration to the 25 °C value.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0008",
+            "paragraph_text_sha256": "451b65fc63550b318b7a7337bb3e5f5b42aa2134f969b308f580fef0a929e88e",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 117,
+            "quote_sha256": "451b65fc63550b318b7a7337bb3e5f5b42aa2134f969b308f580fef0a929e88e",
+            "quote_char_count": 117,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct condition-specific measurement."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a20",
+      "statement": "After 7 days, storage at 4 °C was associated with a smaller median hydrodynamic diameter than storage at 25 °C for the PVP dispersion.",
+      "subject": "storage at 4 °C relative to 25 °C",
+      "predicate": "associated_with",
+      "object": "smaller median hydrodynamic diameter of the PVP dispersion",
+      "qualifiers": {
+        "duration": "7 days"
+      },
+      "required_terms": [
+        "7 days",
+        "4 °C",
+        "25 °C",
+        "98 nm",
+        "160 nm"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0008",
+          "quote": "After storage for 7 days, the PVP dispersion had a median hydrodynamic diameter of 98 nm at 4 °C and 160 nm at 25 °C.",
+          "match_mode": "exact",
+          "evidence_type": "indirect",
+          "rationale": "The two measurements support an ordinal temperature comparison without claiming significance.",
+          "minimal_rationale": "Both temperatures, values, and shared storage duration are necessary.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0008",
+            "paragraph_text_sha256": "451b65fc63550b318b7a7337bb3e5f5b42aa2134f969b308f580fef0a929e88e",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 117,
+            "quote_sha256": "451b65fc63550b318b7a7337bb3e5f5b42aa2134f969b308f580fef0a929e88e",
+            "quote_char_count": 117,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "inference_rationale": "Comparing 98 nm at 4 °C with 160 nm at 25 °C yields the stated ordinal association only.",
+      "confidence": {
+        "level": "moderate",
+        "rationale": "Numerical inference with no uncertainty or significance estimate."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a21",
+      "statement": "After centrifugation at 10,000 × g for 20 min, the PVP sample retained 1.8 mg/mL nano-platelets in the supernatant.",
+      "subject": "nano-platelet concentration in the PVP sample supernatant",
+      "predicate": "has_value",
+      "object": "1.8 mg/mL",
+      "qualifiers": {
+        "centrifugation": "10,000 × g",
+        "duration": "20 min"
+      },
+      "required_terms": [
+        "10,000 × g",
+        "20 min",
+        "PVP sample",
+        "1.8 mg/mL"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0009",
+          "quote": "After centrifugation at 10,000 × g for 20 min, the PVP sample retained 1.8 mg/mL nano-platelets in the supernatant",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The clause explicitly binds centrifugation conditions, sample, and retained concentration.",
+          "minimal_rationale": "The first main clause is sufficient without the control or interpretation.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0009",
+            "paragraph_text_sha256": "5b033627acd4c082857c85c60805e2fa63a614b371e458930c09796766c02cd5",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 114,
+            "quote_sha256": "f6b657be6aa4aafd6b887c6afc098430dadb84d9a455dd7b93e4b3781ef9de16",
+            "quote_char_count": 114,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct condition-specific concentration measurement."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    },
+    {
+      "assertion_id": "syn-a22",
+      "statement": "After centrifugation at 10,000 × g for 20 min, the sample without PVP retained 0.9 mg/mL nano-platelets in the supernatant.",
+      "subject": "nano-platelet concentration in the sample without PVP supernatant",
+      "predicate": "has_value",
+      "object": "0.9 mg/mL",
+      "qualifiers": {
+        "centrifugation": "10,000 × g",
+        "duration": "20 min"
+      },
+      "required_terms": [
+        "10,000 × g",
+        "20 min",
+        "without PVP",
+        "0.9 mg/mL"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0009",
+          "quote": "After centrifugation at 10,000 × g for 20 min, the PVP sample retained 1.8 mg/mL nano-platelets in the supernatant, whereas the sample without PVP retained 0.9 mg/mL.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "The complete comparison retains the shared centrifugation conditions and control concentration.",
+          "minimal_rationale": "The control clause alone omits the shared conditions, so the full first sentence is necessary.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0009",
+            "paragraph_text_sha256": "5b033627acd4c082857c85c60805e2fa63a614b371e458930c09796766c02cd5",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 166,
+            "quote_sha256": "4479081b7ef504019567ce7b1158f0f6191b2d89c47206160f67a8d0c65f60af",
+            "quote_char_count": 166,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Direct condition-specific control concentration."
+      },
+      "audit": {
+        "errors": [],
+        "warnings": [],
+        "evidence_status": "structurally_sufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "src-synthetic-001",
+      "relative_path": "materials/paper.txt",
+      "media_type": "text/plain",
+      "sha256": "0177f5d68d87d7def7357bf578843e21b25c67b46c1e52eddbbf96d28dd96b5d",
+      "extraction": "direct UTF-8 text read",
+      "extraction_warning": null,
+      "metadata": {
+        "title": "SYNTHETIC Nano-Platelet Dispersion Study (Fictional Material)",
+        "authors": [
+          "Synthetic Example Team"
+        ],
+        "year": 2026,
+        "version": "synthetic-v1",
+        "identifier": "synthetic:demo-001"
+      },
+      "metadata_origin": "case.json declared source record",
+      "pages": [
+        {
+          "page": 1,
+          "text_sha256": "0177f5d68d87d7def7357bf578843e21b25c67b46c1e52eddbbf96d28dd96b5d",
+          "char_count": 1610,
+          "paragraph_ids": [
+            "src-synthetic-001:p0001:q0001",
+            "src-synthetic-001:p0001:q0002",
+            "src-synthetic-001:p0001:q0003",
+            "src-synthetic-001:p0001:q0004",
+            "src-synthetic-001:p0001:q0005",
+            "src-synthetic-001:p0001:q0006",
+            "src-synthetic-001:p0001:q0007",
+            "src-synthetic-001:p0001:q0008",
+            "src-synthetic-001:p0001:q0009"
+          ]
+        }
+      ],
+      "provenance_quality": {
+        "missing_fields": [],
+        "quality": "fields_present",
+        "note": "Presence of metadata fields is not independent verification of their truth."
+      }
+    }
+  ],
+  "uncertainties": [
+    "Automated checks establish locator, literal-span, vocabulary, and retention consistency only; they do not prove semantic entailment or scientific truth.",
+    "Duplicate and conflict pairs are candidates requiring agent/manual adjudication, not automatic merge decisions."
+  ],
+  "change_records": [
+    {
+      "timestamp_utc": "2026-12-20T10:17:02+00:00",
+      "action": "initialized",
+      "details": "Wrote result.json before material extraction and semantic analysis."
+    },
+    {
+      "timestamp_utc": "2026-12-20T10:17:02+00:00",
+      "action": "materials_prepared",
+      "details": "Prepared 1 source(s); assertion extraction remains agent-authored."
+    },
+    {
+      "timestamp_utc": "2026-12-20T10:17:03+00:00",
+      "action": "assertions_audited",
+      "details": "Audited 22 agent-authored assertion(s); 22 passed structural checks."
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "audit_summary": {
+    "stage": "structural_audit_complete",
+    "schema_version": "nano-provenance-auditor/1.0",
+    "synthetic_example": true,
+    "assertion_count": 22,
+    "structurally_valid_assertion_count": 22,
+    "structural_error_count": 0,
+    "warning_count": 0,
+    "duplicate_candidate_count": 0,
+    "conflict_candidate_count": 0,
+    "semantic_verification": "not_performed",
+    "benchmark_score": null,
+    "contract_valid": true
+  },
+  "contract_validation": {
+    "valid": true,
+    "issues": [],
+    "supported_keywords": [
+      "type",
+      "required",
+      "properties",
+      "items",
+      "enum",
+      "const",
+      "default",
+      "additionalProperties",
+      "minItems",
+      "maxItems",
+      "minLength"
+    ]
+  },
+  "notes": "SYNTHETIC executable example with 22 fictional assertions; no official answers, whiteboards, or benchmark scores.",
+  "task_digest": "beb7bec1d8dc85a508f36e6f55429cbb8ee2e0317e4fcff73220af7bd6a342ba",
+  "duplicate_candidates": [],
+  "conflict_candidates": []
+}

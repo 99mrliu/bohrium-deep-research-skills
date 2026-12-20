@@ -1,0 +1,100 @@
+{
+  "synthetic": true,
+  "description": "Actual local execution report for fictional fixtures; not official evaluation and not a benchmark.",
+  "commands": [
+    {
+      "label": "prepare synthetic text case",
+      "command": [
+        "python3",
+        "-B",
+        "<SKILL_ROOT>/scripts/prepare_case.py",
+        "--input",
+        "<SKILL_ROOT>/examples/synthetic/input",
+        "--work",
+        "<SKILL_ROOT>/examples/synthetic/generated/work",
+        "--output",
+        "<SKILL_ROOT>/examples/synthetic/generated/output"
+      ],
+      "exit_code": 0,
+      "output": "{\"stage\": \"prepared\", \"sources\": 1, \"result\": \"<SKILL_ROOT>/examples/synthetic/generated/output/result.json\"}"
+    },
+    {
+      "label": "audit 22 synthetic assertions",
+      "command": [
+        "python3",
+        "-B",
+        "<SKILL_ROOT>/scripts/audit_assertions.py",
+        "--work",
+        "<SKILL_ROOT>/examples/synthetic/generated/work",
+        "--output",
+        "<SKILL_ROOT>/examples/synthetic/generated/output"
+      ],
+      "exit_code": 0,
+      "output": "{\"stage\": \"audited\", \"status\": \"success\", \"assertions\": 22, \"structurally_valid\": 22, \"errors\": 0, \"warnings\": 0, \"result\": \"<SKILL_ROOT>/examples/synthetic/generated/output/result.json\"}"
+    },
+    {
+      "label": "prepare rejection case",
+      "command": [
+        "python3",
+        "-B",
+        "<SKILL_ROOT>/scripts/prepare_case.py",
+        "--input",
+        "<SKILL_ROOT>/examples/synthetic/input",
+        "--work",
+        "<SKILL_ROOT>/examples/synthetic/generated/rejection/work",
+        "--output",
+        "<SKILL_ROOT>/examples/synthetic/generated/rejection/output"
+      ],
+      "exit_code": 0,
+      "output": "{\"stage\": \"prepared\", \"sources\": 1, \"result\": \"<SKILL_ROOT>/examples/synthetic/generated/rejection/output/result.json\"}"
+    },
+    {
+      "label": "reject altered numeric assertion",
+      "command": [
+        "python3",
+        "-B",
+        "<SKILL_ROOT>/scripts/audit_assertions.py",
+        "--work",
+        "<SKILL_ROOT>/examples/synthetic/generated/rejection/work",
+        "--output",
+        "<SKILL_ROOT>/examples/synthetic/generated/rejection/output"
+      ],
+      "exit_code": 2,
+      "output": "{\"stage\": \"audited\", \"status\": \"error\", \"assertions\": 1, \"structurally_valid\": 0, \"errors\": 2, \"warnings\": 0, \"result\": \"<SKILL_ROOT>/examples/synthetic/generated/rejection/output/result.json\"}"
+    }
+  ],
+  "checks": {
+    "main_prepare_exit_0": true,
+    "main_audit_exit_0": true,
+    "main_status_success": true,
+    "case_id_preserved": true,
+    "at_least_20_distinct_assertions": true,
+    "exactly_22_synthetic_assertions": true,
+    "dynamic_notes_preserved": true,
+    "all_evidence_spans_verified": true,
+    "no_main_structural_errors": true,
+    "contract_valid": true,
+    "semantic_proof_not_claimed": true,
+    "rejection_prepare_exit_0": true,
+    "rejection_audit_exit_2": true,
+    "rejection_status_error": true,
+    "rejection_quote_is_real_but_claim_is_not": true,
+    "rejection_numeric_mismatch_detected": true,
+    "rejection_required_term_detected": true,
+    "list_contract_fields_preserved": true,
+    "dict_contract_fields_preserved": true,
+    "json_schema_default_preserved": true,
+    "exact_mode_does_not_silent_normalize": true,
+    "explicit_whitespace_mode_verifies": true
+  },
+  "all_checks_passed": true,
+  "details": {
+    "main_assertion_count": 22,
+    "main_warning_count": 0,
+    "rejection_error_codes": [
+      "numeric_retention_failed",
+      "required_term_missing"
+    ]
+  },
+  "benchmark_score": null
+}

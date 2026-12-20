@@ -1,0 +1,30 @@
+{
+  "schema_version": "nano-provenance-auditor/1.0",
+  "synthetic": true,
+  "description": "SYNTHETIC meaningful rejection: a real quote is paired with an altered 900 nm value that the evidence does not contain.",
+  "source_metadata": {},
+  "result_overrides": {},
+  "assertions": [
+    {
+      "assertion_id": "syn-reject-numeric-001",
+      "statement": "Adding 0.20% w/v PVP to dispersion A decreased the median hydrodynamic diameter from 180 nm to 900 nm after 30 min.",
+      "subject": "adding 0.20% w/v PVP to dispersion A",
+      "predicate": "decreases",
+      "object": "median hydrodynamic diameter from 180 nm to 900 nm",
+      "qualifiers": {"time": "after 30 min"},
+      "required_terms": ["PVP", "900 nm", "after 30 min"],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0003",
+          "quote": "Adding 0.20% w/v PVP to dispersion A decreased the median hydrodynamic diameter from 180 nm to 95 nm after 30 min.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "This intentionally incorrect rationale tests whether numeric retention catches the contradiction.",
+          "minimal_rationale": "The single sentence is sufficient to reject the altered numeric claim."
+        }
+      ],
+      "confidence": {"level": "high", "rationale": "Intentionally overconfident synthetic rejection fixture."}
+    }
+  ]
+}

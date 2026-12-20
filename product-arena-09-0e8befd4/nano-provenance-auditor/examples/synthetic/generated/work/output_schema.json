@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "required": [
+    "case_id",
+    "status",
+    "assertions",
+    "sources",
+    "uncertainties",
+    "change_records",
+    "audit_summary"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "partial",
+        "error"
+      ]
+    },
+    "assertions": {
+      "type": "array"
+    },
+    "sources": {
+      "type": "array"
+    },
+    "uncertainties": {
+      "type": "array"
+    },
+    "change_records": {
+      "type": "array"
+    },
+    "warnings": {
+      "type": "array"
+    },
+    "errors": {
+      "type": "array"
+    },
+    "audit_summary": {
+      "type": "object"
+    },
+    "contract_validation": {
+      "type": "object"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": "SYNTHETIC example only; no official answer or benchmark score."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "case_id": "synthetic-nano-audit-001",
+  "synthetic": true,
+  "description": "Entirely fictional input for executable Skill testing; not an official answer.",
+  "sources": [
+    {
+      "source_id": "src-synthetic-001",
+      "path": "materials/paper.txt",
+      "title": "SYNTHETIC Nano-Platelet Dispersion Study (Fictional Material)",
+      "authors": ["Synthetic Example Team"],
+      "year": 2026,
+      "version": "synthetic-v1",
+      "identifier": "synthetic:demo-001"
+    }
+  ],
+  "output_contract": {
+    "type": "object",
+    "required": ["case_id", "status", "assertions", "sources", "uncertainties", "change_records", "audit_summary"],
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string", "enum": ["success", "partial", "error"]},
+      "assertions": {"type": "array"},
+      "sources": {"type": "array"},
+      "uncertainties": {"type": "array"},
+      "change_records": {"type": "array"},
+      "warnings": {"type": "array"},
+      "errors": {"type": "array"},
+      "audit_summary": {"type": "object"},
+      "contract_validation": {"type": "object"},
+      "notes": {"type": ["string", "null"], "default": "SYNTHETIC example only; no official answer or benchmark score."}
+    }
+  }
+}

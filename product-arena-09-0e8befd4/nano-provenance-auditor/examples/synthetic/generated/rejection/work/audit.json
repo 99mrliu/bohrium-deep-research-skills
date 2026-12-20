@@ -1,0 +1,105 @@
+{
+  "schema_version": "nano-provenance-auditor/1.0",
+  "case_id": "synthetic-nano-audit-001",
+  "status": "error",
+  "synthetic_example": true,
+  "semantic_verification": "not_performed",
+  "assertions": [
+    {
+      "assertion_id": "syn-reject-numeric-001",
+      "statement": "Adding 0.20% w/v PVP to dispersion A decreased the median hydrodynamic diameter from 180 nm to 900 nm after 30 min.",
+      "subject": "adding 0.20% w/v PVP to dispersion A",
+      "predicate": "decreases",
+      "object": "median hydrodynamic diameter from 180 nm to 900 nm",
+      "qualifiers": {
+        "time": "after 30 min"
+      },
+      "required_terms": [
+        "PVP",
+        "900 nm",
+        "after 30 min"
+      ],
+      "evidence": [
+        {
+          "source_id": "src-synthetic-001",
+          "paragraph_id": "src-synthetic-001:p0001:q0003",
+          "quote": "Adding 0.20% w/v PVP to dispersion A decreased the median hydrodynamic diameter from 180 nm to 95 nm after 30 min.",
+          "match_mode": "exact",
+          "evidence_type": "direct",
+          "rationale": "This intentionally incorrect rationale tests whether numeric retention catches the contradiction.",
+          "minimal_rationale": "The single sentence is sufficient to reject the altered numeric claim.",
+          "verification": {
+            "verified": true,
+            "match_mode": "exact",
+            "whitespace_normalized_only": false,
+            "occurrence": 1,
+            "source_id": "src-synthetic-001",
+            "page": 1,
+            "paragraph_id": "src-synthetic-001:p0001:q0003",
+            "paragraph_text_sha256": "9b7fc725aa4d42ce27eee1c9a481e5964e53f6c43f02929bc16e321fc5fa4f9b",
+            "char_start_in_paragraph": 0,
+            "char_end_in_paragraph": 114,
+            "quote_sha256": "9b7fc725aa4d42ce27eee1c9a481e5964e53f6c43f02929bc16e321fc5fa4f9b",
+            "quote_char_count": 114,
+            "scope_note": "Literal span verification only; semantic support still requires review."
+          }
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Intentionally overconfident synthetic rejection fixture."
+      },
+      "audit": {
+        "errors": [
+          {
+            "code": "required_term_missing",
+            "message": "Required evidence term '900 nm' is absent from verified quotes."
+          },
+          {
+            "code": "numeric_retention_failed",
+            "message": "Numeric value '900' from the assertion is absent from verified evidence."
+          }
+        ],
+        "warnings": [],
+        "evidence_status": "insufficient",
+        "semantic_entailment": "not_proven_by_this_audit"
+      }
+    }
+  ],
+  "duplicate_candidates": [],
+  "conflict_candidates": [],
+  "contract_validation": {
+    "valid": true,
+    "issues": [],
+    "supported_keywords": [
+      "type",
+      "required",
+      "properties",
+      "items",
+      "enum",
+      "const",
+      "default",
+      "additionalProperties",
+      "minItems",
+      "maxItems",
+      "minLength"
+    ]
+  },
+  "errors": [
+    {
+      "assertion_id": "syn-reject-numeric-001",
+      "code": "required_term_missing",
+      "message": "Required evidence term '900 nm' is absent from verified quotes."
+    },
+    {
+      "assertion_id": "syn-reject-numeric-001",
+      "code": "numeric_retention_failed",
+      "message": "Numeric value '900' from the assertion is absent from verified evidence."
+    }
+  ],
+  "warnings": [],
+  "uncertainties": [
+    "Automated checks establish locator, literal-span, vocabulary, and retention consistency only; they do not prove semantic entailment or scientific truth.",
+    "Duplicate and conflict pairs are candidates requiring agent/manual adjudication, not automatic merge decisions."
+  ]
+}
