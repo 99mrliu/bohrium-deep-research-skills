@@ -1,0 +1,91 @@
+{
+  "case_id": "C01-SYNTHETIC-AUDIT-001",
+  "change_coverage": [
+    {
+      "covered": true,
+      "request_id": "CR-SYN-001",
+      "status": "applied",
+      "target_id": "LAB-0002"
+    },
+    {
+      "covered": true,
+      "request_id": "CR-SYN-002",
+      "status": "pending",
+      "target_id": null
+    }
+  ],
+  "counts": {
+    "evidence": 1,
+    "merges": 1,
+    "pending": 1,
+    "sources": 1,
+    "terms": 1
+  },
+  "errors": [],
+  "field_diff_summary": {
+    "added": 0,
+    "changed": 1,
+    "removed": 1,
+    "unchanged": 0
+  },
+  "gate_checks": [
+    {
+      "details": "top-level input and plan shapes valid",
+      "name": "schema",
+      "status": "pass"
+    },
+    {
+      "details": "1 unique sources; DOI aliases normalized",
+      "name": "stable_source_identity_and_deduplication",
+      "status": "pass"
+    },
+    {
+      "details": "1 evidence records checked",
+      "name": "evidence_reference_integrity",
+      "status": "pass"
+    },
+    {
+      "details": "0 real-source quotations matched against supplied reading text",
+      "name": "verbatim_quote_verification",
+      "status": "pass"
+    },
+    {
+      "details": "1 terms; IDs independent of names",
+      "name": "stable_ids_and_term_schema",
+      "status": "pass"
+    },
+    {
+      "details": "2/2 request coverage entries",
+      "name": "change_request_coverage_matrix",
+      "status": "pass"
+    },
+    {
+      "details": "1 pending candidates; none promoted without evidence",
+      "name": "pending_rationalization",
+      "status": "warning"
+    },
+    {
+      "details": "C01 preconditions checked",
+      "name": "business_case_preconditions",
+      "status": "pass"
+    },
+    {
+      "details": "13 requested fields retained; 0 unsupported fields set to null",
+      "name": "output_contract_projection",
+      "status": "pass"
+    }
+  ],
+  "operation": "C01",
+  "release_id": "REL-7b5181f5dc3919b67eaf",
+  "schema_version": "1.0",
+  "status": "warning",
+  "transaction": {
+    "failed_gate_policy": "no terminology manifest is published",
+    "publish": "atomic directory rename",
+    "rollback": "previous directory restored if swap fails",
+    "staging": "same-filesystem temporary directory"
+  },
+  "warnings": [
+    "unresolved candidate retained in pending: PEND-SYN-001"
+  ]
+}

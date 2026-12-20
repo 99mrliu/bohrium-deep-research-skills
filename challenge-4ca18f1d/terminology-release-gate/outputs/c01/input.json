@@ -1,0 +1,67 @@
+{
+  "case_id": "C01-SYNTHETIC-AUDIT-001",
+  "change_requests": [
+    {
+      "instruction": "把重复的 statistical power 合并至 LAB-0001，并记录去向。",
+      "operation": "merge",
+      "request_id": "CR-SYN-001",
+      "target_id": "LAB-0002"
+    },
+    {
+      "instruction": "候选 clinical significance 没有可核实材料；如无法确认，进入 pending 而非正式表。",
+      "operation": "add",
+      "request_id": "CR-SYN-002",
+      "target_id": null
+    }
+  ],
+  "old_table": [
+    {
+      "aliases": [],
+      "definition": "旧表中的简略合成定义。",
+      "en": "power",
+      "evidence_ids": [
+        "EV-SYN-POWER"
+      ],
+      "stable_id": "LAB-0001",
+      "status": "active",
+      "subfield": "研究设计",
+      "usage_boundary": "旧表未写边界。",
+      "zh": "功效"
+    },
+    {
+      "aliases": [
+        "power"
+      ],
+      "definition": "旧表中的重复合成条目。",
+      "en": "statistical power",
+      "evidence_ids": [
+        "EV-SYN-POWER"
+      ],
+      "stable_id": "LAB-0002",
+      "status": "active",
+      "subfield": "研究设计",
+      "usage_boundary": "旧表未写边界。",
+      "zh": "统计功效"
+    }
+  ],
+  "operation": "C01",
+  "output_contract": {
+    "case_id": "真实输入案例标识",
+    "changes": "请求覆盖与字段级差异路径",
+    "errors": "失败原因列表",
+    "evidence": "逐条证据表路径",
+    "manifest": "发布清单路径",
+    "pending": "待确认条目路径",
+    "release_id": "内容寻址的发布标识",
+    "release_report": "发布门禁报告路径",
+    "release_status": "pass、warning 或 fail",
+    "sources": "来源表路径",
+    "status": "complete、partial 或 blocked",
+    "terminology": "正式术语表路径",
+    "warnings": "警告列表"
+  },
+  "provenance": "synthetic",
+  "raw_materials": [],
+  "schema_version": "1.0",
+  "title": "SYNTHETIC 最小旧表审核示例（非真实文献成果）"
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "case_id": "C01-SYNTHETIC-AUDIT-001",
+  "operation": "C01",
+  "title": "SYNTHETIC 最小旧表审核示例（非真实文献成果）",
+  "provenance": "synthetic",
+  "output_contract": {
+    "case_id": "真实输入案例标识",
+    "status": "complete、partial 或 blocked",
+    "release_status": "pass、warning 或 fail",
+    "release_id": "内容寻址的发布标识",
+    "terminology": "正式术语表路径",
+    "pending": "待确认条目路径",
+    "sources": "来源表路径",
+    "evidence": "逐条证据表路径",
+    "changes": "请求覆盖与字段级差异路径",
+    "release_report": "发布门禁报告路径",
+    "manifest": "发布清单路径",
+    "errors": "失败原因列表",
+    "warnings": "警告列表"
+  },
+  "old_table": [
+    {
+      "stable_id": "LAB-0001",
+      "zh": "功效",
+      "en": "power",
+      "subfield": "研究设计",
+      "definition": "旧表中的简略合成定义。",
+      "usage_boundary": "旧表未写边界。",
+      "aliases": [],
+      "evidence_ids": ["EV-SYN-POWER"],
+      "status": "active"
+    },
+    {
+      "stable_id": "LAB-0002",
+      "zh": "统计功效",
+      "en": "statistical power",
+      "subfield": "研究设计",
+      "definition": "旧表中的重复合成条目。",
+      "usage_boundary": "旧表未写边界。",
+      "aliases": ["power"],
+      "evidence_ids": ["EV-SYN-POWER"],
+      "status": "active"
+    }
+  ],
+  "raw_materials": [],
+  "change_requests": [
+    {
+      "request_id": "CR-SYN-001",
+      "operation": "merge",
+      "target_id": "LAB-0002",
+      "instruction": "把重复的 statistical power 合并至 LAB-0001，并记录去向。"
+    },
+    {
+      "request_id": "CR-SYN-002",
+      "operation": "add",
+      "target_id": null,
+      "instruction": "候选 clinical significance 没有可核实材料；如无法确认，进入 pending 而非正式表。"
+    }
+  ]
+}

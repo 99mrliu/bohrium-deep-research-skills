@@ -1,0 +1,120 @@
+{
+  "case_id": "C01-SYNTHETIC-AUDIT-001",
+  "field_diff": [
+    {
+      "change_type": "changed",
+      "fields": [
+        {
+          "after": "统计功效",
+          "before": "功效",
+          "field": "zh"
+        },
+        {
+          "after": "statistical power",
+          "before": "power",
+          "field": "en"
+        },
+        {
+          "after": "合成示例中用于表示设计灵敏度概念的术语。",
+          "before": "旧表中的简略合成定义。",
+          "field": "definition"
+        },
+        {
+          "after": "仅供合成流程演示，不能作为科研写作的事实来源。",
+          "before": "旧表未写边界。",
+          "field": "usage_boundary"
+        },
+        {
+          "after": [
+            "power",
+            "功效"
+          ],
+          "before": [],
+          "field": "aliases"
+        }
+      ],
+      "stable_id": "LAB-0001"
+    },
+    {
+      "change_type": "removed",
+      "fields": [
+        {
+          "after": null,
+          "before": "LAB-0002",
+          "field": "stable_id"
+        },
+        {
+          "after": null,
+          "before": "统计功效",
+          "field": "zh"
+        },
+        {
+          "after": null,
+          "before": "statistical power",
+          "field": "en"
+        },
+        {
+          "after": null,
+          "before": "研究设计",
+          "field": "subfield"
+        },
+        {
+          "after": null,
+          "before": "旧表中的重复合成条目。",
+          "field": "definition"
+        },
+        {
+          "after": null,
+          "before": "旧表未写边界。",
+          "field": "usage_boundary"
+        },
+        {
+          "after": null,
+          "before": [
+            "power"
+          ],
+          "field": "aliases"
+        },
+        {
+          "after": null,
+          "before": [
+            "EV-SYN-POWER"
+          ],
+          "field": "evidence_ids"
+        },
+        {
+          "after": null,
+          "before": "active",
+          "field": "status"
+        }
+      ],
+      "stable_id": "LAB-0002"
+    }
+  ],
+  "merges": [
+    {
+      "from": "LAB-0002",
+      "into": "LAB-0001",
+      "kind": "term",
+      "reason": "旧表重复项合并；所有后续引用应转向 LAB-0001。"
+    }
+  ],
+  "request_changes": [
+    {
+      "action": "merge",
+      "destination_id": "LAB-0001",
+      "rationale": "两条旧记录指向同一合成概念；保留 LAB-0001，LAB-0002 的去向由 merges 明确记录。",
+      "request_id": "CR-SYN-001",
+      "status": "applied",
+      "target_id": "LAB-0002"
+    },
+    {
+      "action": "pending",
+      "destination_id": null,
+      "rationale": "没有可核实证据，候选进入 PEND-SYN-001，未写入正式术语表。",
+      "request_id": "CR-SYN-002",
+      "status": "pending",
+      "target_id": null
+    }
+  ]
+}

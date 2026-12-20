@@ -1,0 +1,151 @@
+{
+  "case_id": "C03-STAT-PUBLIC-20261220",
+  "field_diff": [
+    {
+      "change_type": "changed",
+      "fields": [
+        {
+          "after": "用于描述数据与指定检验假设及模型之间的不相容程度；不是原假设为真的概率，也不表示效应大小或实际重要性。不得依据 P 值选择只报告有利分析。",
+          "before": "用于描述数据与指定检验假设及模型之间的不相容程度；不是原假设为真的概率，也不表示效应大小或实际重要性。",
+          "field": "usage_boundary"
+        }
+      ],
+      "stable_id": "STAT-0001"
+    },
+    {
+      "change_type": "unchanged",
+      "fields": [],
+      "stable_id": "STAT-0002"
+    },
+    {
+      "change_type": "unchanged",
+      "fields": [],
+      "stable_id": "STAT-0003"
+    },
+    {
+      "change_type": "unchanged",
+      "fields": [],
+      "stable_id": "STAT-0004"
+    },
+    {
+      "change_type": "unchanged",
+      "fields": [],
+      "stable_id": "STAT-0005"
+    },
+    {
+      "change_type": "changed",
+      "fields": [
+        {
+          "after": [
+            "meta analysis",
+            "荟萃分析",
+            "荟萃分析法"
+          ],
+          "before": [
+            "meta analysis",
+            "荟萃分析"
+          ],
+          "field": "aliases"
+        }
+      ],
+      "stable_id": "STAT-0006"
+    },
+    {
+      "change_type": "unchanged",
+      "fields": [],
+      "stable_id": "STAT-0007"
+    },
+    {
+      "change_type": "added",
+      "fields": [
+        {
+          "after": "STAT-0008",
+          "before": null,
+          "field": "stable_id"
+        },
+        {
+          "after": "原假设显著性检验",
+          "before": null,
+          "field": "zh"
+        },
+        {
+          "after": "null hypothesis significance testing",
+          "before": null,
+          "field": "en"
+        },
+        {
+          "after": "统计推断",
+          "before": null,
+          "field": "subfield"
+        },
+        {
+          "after": "围绕原假设构造检验统计量，并依据预设显著性规则作出拒绝或不拒绝判断的推断框架。",
+          "before": null,
+          "field": "definition"
+        },
+        {
+          "after": "NHST 是推断框架而非 P 值本身；不拒绝不等于证明原假设，统计显著也不能直接推出临床或情境重要性。",
+          "before": null,
+          "field": "usage_boundary"
+        },
+        {
+          "after": [
+            "NHST",
+            "null-hypothesis significance testing",
+            "零假设显著性检验"
+          ],
+          "before": null,
+          "field": "aliases"
+        },
+        {
+          "after": [
+            "EV-SEDGWICK-NHST",
+            "EV-SEDGWICK-SIGNIFICANCE"
+          ],
+          "before": null,
+          "field": "evidence_ids"
+        },
+        {
+          "after": "active",
+          "before": null,
+          "field": "status"
+        }
+      ],
+      "stable_id": "STAT-0008"
+    }
+  ],
+  "merges": [
+    {
+      "from": "MAT-CUMMING-DOI-ALIAS",
+      "into": "SRC-CUMMING-2013",
+      "kind": "source",
+      "reason": "DOI URL 与出版商摘要入口规范化为同一 DOI 10.1177/0956797613504966；保留一个来源记录，未重复计为两篇论文。"
+    }
+  ],
+  "request_changes": [
+    {
+      "action": "update",
+      "destination_id": null,
+      "rationale": "已在 usage_boundary 增加不得按 P 值选择有利分析的边界，stable_id 与其他字段保持连续。",
+      "request_id": "CR-001",
+      "status": "applied",
+      "target_id": "STAT-0001"
+    },
+    {
+      "action": "add",
+      "destination_id": null,
+      "rationale": "Sedgwick 摘要首句明确给出全称与 NHST 缩写，新增 STAT-0008 并关联 EV-SEDGWICK-NHST。",
+      "request_id": "CR-002",
+      "status": "applied",
+      "target_id": "STAT-0008"
+    },
+    {
+      "action": "update",
+      "destination_id": null,
+      "rationale": "仅在 STAT-0006 aliases 中增加“荟萃分析法”，未创建重复术语。",
+      "request_id": "CR-003",
+      "status": "applied",
+      "target_id": "STAT-0006"
+    }
+  ]
+}

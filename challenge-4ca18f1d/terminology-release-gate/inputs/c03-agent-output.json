@@ -1,0 +1,265 @@
+{
+  "agent_notes": [
+    "原始 Agent 输出：故意保留真实工作流中发现的两个发布阻断问题，修订版另行保存；不把此版本当作发布成果。"
+  ],
+  "case_id": "C03-STAT-PUBLIC-20261220",
+  "changes": [
+    {
+      "action": "update",
+      "destination_id": null,
+      "rationale": "已在 usage_boundary 增加不得按 P 值选择有利分析的边界，stable_id 与其他字段保持连续。",
+      "request_id": "CR-001",
+      "status": "applied",
+      "target_id": "STAT-0001"
+    },
+    {
+      "action": "add",
+      "destination_id": null,
+      "rationale": "Sedgwick 摘要首句明确给出全称与 NHST 缩写，新增 STAT-0008 并关联 EV-SEDGWICK-NHST。",
+      "request_id": "CR-002",
+      "status": "applied",
+      "target_id": "NHST"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-CUMMING-ESTIMATION",
+      "locator": "摘要第 5 句；检索记录 Abstract 中段",
+      "quote": "The new statistics refers to recommended practices, including estimation based on effect sizes, confidence intervals, and meta-analysis.",
+      "read_scope": "实际阅读 paper_search 返回的摘要全文；未阅读正文、参考文献或八步策略细节",
+      "source_id": "SRC-CUMMING-2013"
+    },
+    {
+      "evidence_id": "EV-CUMMING-NHST",
+      "locator": "摘要第 4 句；Second 引导的段落",
+      "quote": "Second, in response to renewed recognition of the severe flaws of null-hypothesis significance testing (NHST), we need to shift from reliance on NHST to estimation and other preferred techniques.",
+      "read_scope": "实际阅读 paper_search 返回的摘要全文；未阅读正文",
+      "source_id": "SRC-CUMMING-2013"
+    },
+    {
+      "evidence_id": "EV-GREENLAND-SCOPE",
+      "locator": "摘要第 1 句",
+      "quote": "Misinterpretation and abuse of statistical tests, confidence intervals, and statistical power have been decried for decades, yet remain rampant.",
+      "read_scope": "实际阅读 paper_search 返回的摘要全文；未阅读正文及 25 条误解清单",
+      "source_id": "SRC-GREENLAND-2016"
+    },
+    {
+      "evidence_id": "EV-GREENLAND-P",
+      "locator": "摘要倒数第 3 句；We emphasize 引导的句子",
+      "quote": "We emphasize how violation of often unstated analysis protocols (such as selecting analyses for presentation based on the P values they produce) can lead to small P values even if the declared test hypothesis is correct, and can lead to large P values even if that hypothesis is incorrect.",
+      "read_scope": "实际阅读 paper_search 返回的摘要全文；未阅读正文",
+      "source_id": "SRC-GREENLAND-2016"
+    },
+    {
+      "evidence_id": "EV-SEDGWICK-SIGNIFICANCE",
+      "locator": "摘要第 3 句；However 引导的句子",
+      "quote": "However, such practice is controversial since it was never intended for contextual significance to be inferred based on statistical significance.",
+      "read_scope": "实际阅读 paper_search 返回的摘要全文；未阅读正文或教学框架",
+      "source_id": "SRC-SEDGWICK-2022"
+    },
+    {
+      "evidence_id": "EV-SEDGWICK-NHST",
+      "locator": "摘要第 1 句",
+      "quote": "Null hypothesis significance testing (NHST) has become the cornerstone of decision-making in clinical and healthcare research.",
+      "read_scope": "实际阅读 paper_search 返回的摘要全文；为后续 C03 新增术语预读，未阅读正文",
+      "source_id": "SRC-SEDGWICK-2022"
+    }
+  ],
+  "merges": [
+    {
+      "from": "MAT-CUMMING-DOI-ALIAS",
+      "into": "SRC-CUMMING-2013",
+      "kind": "source",
+      "reason": "DOI URL 与出版商摘要入口规范化为同一 DOI 10.1177/0956797613504966；保留一个来源记录，未重复计为两篇论文。"
+    }
+  ],
+  "pending": [],
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "accessed_on": "2026-12-20",
+      "authors": [
+        "Geoff Cumming"
+      ],
+      "doi": "10.1177/0956797613504966",
+      "publication": "Psychological Science",
+      "record_type": "publisher abstract record returned by paper_search",
+      "source_id": "SRC-CUMMING-2013",
+      "synthetic": false,
+      "title": "The New Statistics: Why and How",
+      "url": "https://journals.sagepub.com/doi/abs/10.1177/0956797613504966",
+      "year": 2013
+    },
+    {
+      "accessed_on": "2026-12-20",
+      "authors": [
+        "Sander Greenland",
+        "Stephen J. Senn",
+        "Kenneth J. Rothman",
+        "John B. Carlin",
+        "Charles Poole",
+        "Steven N. Goodman",
+        "Douglas G. Altman"
+      ],
+      "doi": "10.1007/s10654-016-0149-3",
+      "publication": "European Journal of Epidemiology",
+      "record_type": "publisher abstract record returned by paper_search",
+      "source_id": "SRC-GREENLAND-2016",
+      "synthetic": false,
+      "title": "Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations",
+      "url": "https://link.springer.com/article/10.1007/s10654-016-0149-3",
+      "year": 2016
+    },
+    {
+      "accessed_on": "2026-12-20",
+      "authors": [
+        "Philip Sedgwick"
+      ],
+      "doi": "10.1080/09332480.2022.2123159",
+      "publication": "CHANCE",
+      "record_type": "publisher abstract record returned by paper_search",
+      "source_id": "SRC-SEDGWICK-2022",
+      "synthetic": false,
+      "title": "Trials and Tribulations of Teaching Null Hypothesis Significance Testing in the Health Sciences",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/09332480.2022.2123159",
+      "year": 2022
+    }
+  ],
+  "terms": [
+    {
+      "aliases": [
+        "p-value",
+        "P-value",
+        "p value"
+      ],
+      "definition": "在既定统计模型与原假设成立时，获得当前观测结果及更极端结果的尾部概率。",
+      "en": "P value",
+      "evidence_ids": [
+        "EV-GREENLAND-P",
+        "EV-SEDGWICK-SIGNIFICANCE"
+      ],
+      "stable_id": "STAT-0001",
+      "status": "active",
+      "subfield": "统计推断",
+      "usage_boundary": "用于描述数据与指定检验假设及模型之间的不相容程度；不是原假设为真的概率，也不表示效应大小或实际重要性。不得依据 P 值选择只报告有利分析。",
+      "zh": "P 值"
+    },
+    {
+      "aliases": [
+        "CI",
+        "confidence intervals"
+      ],
+      "definition": "按给定置信水平构造、在重复抽样意义下具有相应覆盖率的区间估计程序及其结果。",
+      "en": "confidence interval",
+      "evidence_ids": [
+        "EV-CUMMING-ESTIMATION",
+        "EV-GREENLAND-SCOPE"
+      ],
+      "stable_id": "STAT-0002",
+      "status": "active",
+      "subfield": "统计推断",
+      "usage_boundary": "报告时应连同估计方法、置信水平和模型假设解释；不能把单个已算得的频率学派区间直接说成参数落入其中的概率。",
+      "zh": "置信区间"
+    },
+    {
+      "aliases": [
+        "power",
+        "统计检验效能"
+      ],
+      "definition": "在预定设计、模型和指定备择情形下，检验拒绝原假设的概率。",
+      "en": "statistical power",
+      "evidence_ids": [
+        "EV-GREENLAND-SCOPE"
+      ],
+      "stable_id": "STAT-0003",
+      "status": "active",
+      "subfield": "研究设计",
+      "usage_boundary": "主要用于设计阶段的样本量与灵敏度论证；不应把观察后功效当作已实现效应强弱或结果可信度的替代指标。",
+      "zh": "统计功效"
+    },
+    {
+      "aliases": [
+        "effect magnitude",
+        "效应大小"
+      ],
+      "definition": "以原始或标准化尺度描述研究所关注效应的大小，必要时同时表示方向。",
+      "en": "effect size",
+      "evidence_ids": [
+        "EV-CUMMING-ESTIMATION"
+      ],
+      "stable_id": "STAT-0004",
+      "status": "active",
+      "subfield": "效应报告",
+      "usage_boundary": "应与研究问题、量纲、估计区间及实际意义共同报告；不能用 P 值代替，也不天然等同于临床或实践重要性。",
+      "zh": "效应量"
+    },
+    {
+      "aliases": [
+        "parameter estimation",
+        "参数估计"
+      ],
+      "definition": "用数据推断参数或效应的数量，通常以点估计和区间估计共同表达。",
+      "en": "estimation",
+      "evidence_ids": [
+        "EV-CUMMING-ESTIMATION",
+        "EV-CUMMING-NHST"
+      ],
+      "stable_id": "STAT-0005",
+      "status": "active",
+      "subfield": "统计推断",
+      "usage_boundary": "用于回答效应多大及其不确定性，而非只作显著或不显著的二分判断；解释仍依赖模型、设计和测量。",
+      "zh": "估计"
+    },
+    {
+      "aliases": [
+        "meta analysis",
+        "荟萃分析",
+        "荟萃分析法"
+      ],
+      "definition": "对多项研究的可比定量结果进行统计综合的方法。",
+      "en": "meta-analysis",
+      "evidence_ids": [
+        "EV-CUMMING-ESTIMATION"
+      ],
+      "stable_id": "STAT-0006",
+      "status": "active",
+      "subfield": "证据综合",
+      "usage_boundary": "不是文献清单或叙述性综述的同义词；应说明纳入标准、异质性、模型及偏倚风险。",
+      "zh": "元分析"
+    },
+    {
+      "aliases": [
+        "statistically significant",
+        "统计学显著性"
+      ],
+      "definition": "依据预设统计检验和判定规则对结果作出的统计判定位阶。",
+      "en": "statistical significance",
+      "evidence_ids": [
+        "EV-SEDGWICK-SIGNIFICANCE"
+      ],
+      "stable_id": "STAT-0007",
+      "status": "active",
+      "subfield": "报告与解释",
+      "usage_boundary": "不能据此直接推出临床、情境或实践显著性；应避免只以 p < 0.05 的亮线替代效应和不确定性报告。",
+      "zh": "统计显著性"
+    },
+    {
+      "aliases": [
+        "NHST",
+        "null-hypothesis significance testing",
+        "零假设显著性检验"
+      ],
+      "definition": "围绕原假设构造检验统计量，并依据预设显著性规则作出拒绝或不拒绝判断的推断框架。",
+      "en": "null hypothesis significance testing",
+      "evidence_ids": [
+        "EV-SEDGWICK-NHST",
+        "EV-SEDGWICK-SIGNIFICANCE"
+      ],
+      "stable_id": "NHST",
+      "status": "active",
+      "subfield": "统计推断",
+      "usage_boundary": "NHST 是推断框架而非 P 值本身；不拒绝不等于证明原假设，统计显著也不能直接推出临床或情境重要性。",
+      "zh": "原假设显著性检验"
+    }
+  ]
+}

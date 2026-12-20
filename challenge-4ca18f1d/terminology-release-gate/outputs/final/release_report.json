@@ -1,0 +1,95 @@
+{
+  "case_id": "C03-STAT-PUBLIC-20261220",
+  "change_coverage": [
+    {
+      "covered": true,
+      "request_id": "CR-001",
+      "status": "applied",
+      "target_id": "STAT-0001"
+    },
+    {
+      "covered": true,
+      "request_id": "CR-002",
+      "status": "applied",
+      "target_id": "STAT-0008"
+    },
+    {
+      "covered": true,
+      "request_id": "CR-003",
+      "status": "applied",
+      "target_id": "STAT-0006"
+    }
+  ],
+  "counts": {
+    "evidence": 6,
+    "merges": 1,
+    "pending": 0,
+    "sources": 3,
+    "terms": 8
+  },
+  "errors": [],
+  "field_diff_summary": {
+    "added": 1,
+    "changed": 2,
+    "removed": 0,
+    "unchanged": 5
+  },
+  "gate_checks": [
+    {
+      "details": "top-level input and plan shapes valid",
+      "name": "schema",
+      "status": "pass"
+    },
+    {
+      "details": "3 unique sources; DOI aliases normalized",
+      "name": "stable_source_identity_and_deduplication",
+      "status": "pass"
+    },
+    {
+      "details": "6 evidence records checked",
+      "name": "evidence_reference_integrity",
+      "status": "pass"
+    },
+    {
+      "details": "6 real-source quotations matched against supplied reading text",
+      "name": "verbatim_quote_verification",
+      "status": "pass"
+    },
+    {
+      "details": "8 terms; IDs independent of names",
+      "name": "stable_ids_and_term_schema",
+      "status": "pass"
+    },
+    {
+      "details": "3/3 request coverage entries",
+      "name": "change_request_coverage_matrix",
+      "status": "pass"
+    },
+    {
+      "details": "0 pending candidates; none promoted without evidence",
+      "name": "pending_rationalization",
+      "status": "pass"
+    },
+    {
+      "details": "C03 preconditions checked",
+      "name": "business_case_preconditions",
+      "status": "pass"
+    },
+    {
+      "details": "13 requested fields retained; 0 unsupported fields set to null",
+      "name": "output_contract_projection",
+      "status": "pass"
+    }
+  ],
+  "operation": "C03",
+  "release_id": "REL-c5272971665586fb593c",
+  "schema_version": "1.0",
+  "status": "pass",
+  "transaction": {
+    "failed_gate_policy": "no terminology manifest is published",
+    "publish": "atomic directory rename",
+    "rollback": "previous directory restored if swap fails",
+    "staging": "same-filesystem temporary directory"
+  },
+  "warnings": []
+}

@@ -1,0 +1,87 @@
+{
+  "agent_notes": [
+    "全部为 SYNTHETIC 最小示例，只测试旧表审核、合并去向与 pending；不是实际文献积累。",
+    "example.invalid 是保留的无效示例域名，不代表一次网络检索。"
+  ],
+  "case_id": "C01-SYNTHETIC-AUDIT-001",
+  "changes": [
+    {
+      "action": "merge",
+      "destination_id": "LAB-0001",
+      "rationale": "两条旧记录指向同一合成概念；保留 LAB-0001，LAB-0002 的去向由 merges 明确记录。",
+      "request_id": "CR-SYN-001",
+      "status": "applied",
+      "target_id": "LAB-0002"
+    },
+    {
+      "action": "pending",
+      "destination_id": null,
+      "rationale": "没有可核实证据，候选进入 PEND-SYN-001，未写入正式术语表。",
+      "request_id": "CR-SYN-002",
+      "status": "pending",
+      "target_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-SYN-POWER",
+      "locator": "合成 fixture 的唯一一句",
+      "quote": "Synthetic teaching note: statistical power is the design-time sensitivity concept.",
+      "read_scope": "只读取本文件内的合成短句；未检索或读取任何真实文献",
+      "source_id": "SRC-SYNTHETIC-001"
+    }
+  ],
+  "merges": [
+    {
+      "from": "LAB-0002",
+      "into": "LAB-0001",
+      "kind": "term",
+      "reason": "旧表重复项合并；所有后续引用应转向 LAB-0001。"
+    }
+  ],
+  "pending": [
+    {
+      "en": "clinical significance",
+      "needed_evidence": "需要实际阅读一段公开、可定位的专业来源，再决定是否收录。",
+      "pending_id": "PEND-SYN-001",
+      "reason": "合成案例没有真实来源或可核对上下文，无法确认译法与使用边界。",
+      "related_request_id": "CR-SYN-002",
+      "zh": "临床显著性（候选）"
+    }
+  ],
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "accessed_on": "2026-12-20",
+      "authors": [
+        "Synthetic Example Generator"
+      ],
+      "doi": "",
+      "publication": "No publication — synthetic fixture",
+      "record_type": "synthetic fixture; no literature claim",
+      "source_id": "SRC-SYNTHETIC-001",
+      "synthetic": true,
+      "title": "SYNTHETIC teaching note — not a publication",
+      "url": "https://example.invalid/synthetic-terminology",
+      "year": 2026
+    }
+  ],
+  "terms": [
+    {
+      "aliases": [
+        "power",
+        "功效"
+      ],
+      "definition": "合成示例中用于表示设计灵敏度概念的术语。",
+      "en": "statistical power",
+      "evidence_ids": [
+        "EV-SYN-POWER"
+      ],
+      "stable_id": "LAB-0001",
+      "status": "active",
+      "subfield": "研究设计",
+      "usage_boundary": "仅供合成流程演示，不能作为科研写作的事实来源。",
+      "zh": "统计功效"
+    }
+  ]
+}
