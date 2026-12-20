@@ -6,7 +6,9 @@
 
 ## 好作品
 
-入口为 `SKILL.md`；运行只需要 Python 3 标准库。官方环境中，`scripts/scaffold.py` 读取 `/input/case.json`、`task.md` 和实际材料，先在 `/app/work` 与 `/app/output` 保存诚实 `partial` 或 `input_error`，随后由 Agent 完成来源登记、任务驱动元素清单、逐项处置、观察/主张台账、不确定性与冲突记录。`scripts/validate_result.py` 校验原 `case_id`、原 `output_contract` 及其全部字段、严格 JSON、唯一 ID、来源/定位、单位/数值、主张强度、必需元素处置覆盖和完成状态，通过后才写出最终 `result.json` 与人读 `audit.md`。
+入口为 `SKILL.md`；运行只需要 Python 3 标准库。官方环境中，`scripts/scaffold.py` 读取 `/input/case.json`、`task.md` 和实际材料，先在 `/app/work` 与 `/app/output` 保存诚实 `partial` 或 `input_error`。Agent 先把每个原 `output_contract` 字段映射到具体问题与来源，确认一项就填写一项，再完成来源登记、任务驱动元素清单、逐项处置、观察/主张台账、不确定性与冲突记录；预算分配要求预留合同收尾时间，避免只有台账而没有答案。原表优先于图形估计，图像按子图放大复核，视觉估计保留刻度依据、单位、区间和区域。
+
+`scripts/validate_result.py` 校验原 `case_id`、原 `output_contract` 及其全部字段、严格 JSON、唯一 ID、来源/定位、单位/数值、主张强度、必需元素处置覆盖和完成状态，通过后才写出最终 `result.json` 与人读 `audit.md`。指定 `--material-root` 时，还会逐字回查图注引文，并回查 CSV/TSV 中可解析的直接数值单元格及表头单位；复杂单元格和非 CSV/TSV 表不被冒充为已自动验证。
 
 结构参考见 `references/result.schema.json`，人工复核见 `references/review-protocol.md`。必需元素不能通过省略来逃避检查；`not_visible`、`not_reported`、`not_applicable` 必须显式说明。估计、冲突、不可读和不可判断内容必须关联不确定性；有待办、阻塞缺口或未解决冲突时不得声明成功。结构门禁不宣称证明科学正确性。
 
@@ -17,6 +19,6 @@
 - `examples/synthetic-case/` 用文字 SVG、CSV 和 caption 构造双子图、双系列、表格统计量及仅图注提及的 Figure 2。
 - 端到端示例先生成 `partial`，再登记 5 个来源、18 项必需元素、7 条观察和 4 条主张，核验来源 SHA-256 后成功生成最终 JSON 与审计；Figure 2 缺口保持显式且未被构造。
 - 负面对照从有效结果删除 panel B 的必需 error-bar 处置，验证器以 `E_REQUIRED_DISPOSITION_MISSING` 拒绝，证明“省略”不能冒充“未报告”。
-- 27 个标准库单元/变异测试覆盖重复 JSON 键、非有限数、合同与 ID、来源和定位、单位、主张强度、不确定性、冲突、图注缺口、原表省略、畸形引用数组的无崩溃拒绝以及带待办的成功阻断。
+- 39 个标准库单元/变异测试覆盖重复 JSON 键、非有限数、合同与 ID、来源和定位、单位、主张强度、不确定性、冲突、图注缺口、原表省略、畸形引用数组的无崩溃拒绝以及带待办的成功阻断；新增错误表格数值/单位、错误图注引文、TSV/科学计数法和多种合同形态的回归检查。
 
 这些结果只证明所附合成结构测试按预期执行，不证明在真实科研案例上的准确率、效率增益或科学正确性；实际效果须由使用者在原始材料上复核。
