@@ -1,0 +1,42 @@
+{
+  "material_label": "合成示例；不是 P01，也不是固定案例输出",
+  "entrypoint": "python3 scripts/run_synthetic.py",
+  "python": "3.12.14",
+  "dependencies": "Python standard library only",
+  "model": "not used by deterministic example; an agent-authored draft is frozen in draft_result.json",
+  "random_settings": "not applicable; no stochastic computation",
+  "commands": [
+    {
+      "argv": [
+        "python3 scripts/intake_docx.py --input <temporary synthetic.docx> --case-id SYNTHETIC --config examples/synthetic/case.json --output examples/synthetic/output/case.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3 scripts/audit_result.py --case examples/synthetic/output/case.json --draft examples/synthetic/draft_result.json --output examples/synthetic/output/result.json --report examples/synthetic/output/audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "<same auditor>",
+        "--draft <temporary draft missing E02-E03>"
+      ],
+      "exit_code": 2
+    }
+  ],
+  "observed": {
+    "docx_targets_extracted": 3,
+    "read_only_context_paragraphs": 3,
+    "success_findings": 0,
+    "success_targets": 3,
+    "missing_target_status": "partial",
+    "missing_target_exit_code": 2
+  },
+  "public_material_status": "P01 was not used in this synthetic regression.",
+  "limitations": [
+    "The fixture tests DOCX intake, delivery, scope, numeric, citation, locked-string and checklist checks.",
+    "It does not establish semantic fidelity or performance on complex real Word manuscripts."
+  ]
+}

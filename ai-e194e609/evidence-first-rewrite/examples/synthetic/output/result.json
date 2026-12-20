@@ -1,0 +1,92 @@
+{
+  "case_id": "SYNTHETIC",
+  "result": {
+    "rewrites": [
+      {
+        "target_id": "E01",
+        "replacement": "本研究拟构建课堂反馈系统，设计参考已有研究(Li, 2024)。研究计划招募120名教师，目前尚未开展实证测试，后续将检验系统可行性。",
+        "fidelity_checklist": {
+          "editor_goal": "删除空泛的重要性评价，合并系统与设计信息。",
+          "facts": "保留课堂反馈系统、120名教师及可行性检验。",
+          "research_status": "拟构建、计划招募、尚未测试和后续检验均未改为已完成。",
+          "numbers_units": "120名教师保持不变。",
+          "comparisons": "not_applicable：原文无比较。",
+          "citation_attribution": "(Li, 2024)仍支持设计参考。",
+          "evidence_relation": "未把设计参考写成有效性证据。",
+          "claim_strength": "仍仅声称将检验可行性。",
+          "scope_conditions": "保留尚未开展实证测试。",
+          "locked_text": "尚未开展逐字保留。",
+          "changes": "删除重要性评价，将两句重组为设计与研究计划两句。",
+          "residual_risks": "none",
+          "status": "success"
+        },
+        "deterministic_check": {
+          "status": "pass",
+          "semantic_fidelity": "not_determined_by_this_script"
+        }
+      },
+      {
+        "target_id": "E02",
+        "replacement": "Species richness increased by 18%. Trait dispersion exceeded the null-model expectation, but seed mass did not follow this direction; this pattern may reflect environmental filtering [2].",
+        "fidelity_checklist": {
+          "editor_goal": "Remove the empty importance evaluation and repeated reporting frame.",
+          "facts": "Preserves richness, trait dispersion, null-model comparison and seed-mass exception.",
+          "research_status": "Observed results and interpretation remain distinct.",
+          "numbers_units": "18% is unchanged.",
+          "comparisons": "Trait dispersion remains higher than the null-model expectation; seed mass remains an exception.",
+          "citation_attribution": "[2] remains attached to the environmental-filtering interpretation.",
+          "evidence_relation": "The observed pattern is not converted into a demonstrated mechanism.",
+          "claim_strength": "may reflect is retained.",
+          "scope_conditions": "The seed-mass exception is explicit.",
+          "locked_text": "not_applicable",
+          "changes": "Split richness into a direct result sentence and removed the evaluation clause.",
+          "residual_risks": "none",
+          "status": "success"
+        },
+        "deterministic_check": {
+          "status": "pass",
+          "semantic_fidelity": "not_determined_by_this_script"
+        }
+      },
+      {
+        "target_id": "E03",
+        "replacement": "本文以构造示例说明语码转换；该示例并非课堂实录，不能用于推断实际互动频率。",
+        "fidelity_checklist": {
+          "editor_goal": "删除重要性套话并合并重复示例表述。",
+          "facts": "保留语码转换说明目的和非课堂实录属性。",
+          "research_status": "构造示例未改写为真实互动序列。",
+          "numbers_units": "not_applicable：原文无数字。",
+          "comparisons": "not_applicable：原文无比较。",
+          "citation_attribution": "not_applicable：原文无引文。",
+          "evidence_relation": "示例仍不能作为实际互动频率的证据。",
+          "claim_strength": "保留不能推断的否定边界。",
+          "scope_conditions": "仅限构造示例的说明功能。",
+          "locked_text": "构造示例逐字保留。",
+          "changes": "将两句合为一句，删除无信息量的重要性评价。",
+          "residual_risks": "none",
+          "status": "success"
+        },
+        "deterministic_check": {
+          "status": "pass",
+          "semantic_fidelity": "not_determined_by_this_script"
+        }
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "source": "examples/synthetic/case.json and the temporary DOCX generated from it",
+      "locator": "E01-E03",
+      "basis": "合成目标段原文及只读上下文"
+    },
+    {
+      "type": "deterministic_audit",
+      "report": "audit.json",
+      "finding_count": 0
+    }
+  ],
+  "status": "success",
+  "uncertainties": [
+    "合成示例仅用于流程回归，不代表真实稿件表现。"
+  ]
+}
