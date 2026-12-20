@@ -1,0 +1,83 @@
+{
+  "case_id": "SYNTH-REFERENCE-INTEGRITY-001",
+  "notice": "合成示例，非正式案例结果",
+  "task": "仅使用随附本地合成材料，冻结已知相关参考集并计算查询覆盖。",
+  "output_contract": {
+    "required_fields": ["case_id", "status", "coverage_after", "missed_references"],
+    "fields": {
+      "denominator": "冻结 eligible unique works 数量",
+      "repair_register": "本地补检前后与增量登记"
+    },
+    "properties": {
+      "sources": "输入来源定位",
+      "uncertainty": "限制和不确定性",
+      "change_log": "处理记录",
+      "hit_matrix": "逐参考逐查询证据矩阵路径"
+    }
+  },
+  "reference_policy": {
+    "exclude_retracted": false,
+    "exclude_fulltext_unavailable": false
+  },
+  "reference_set": [
+    {
+      "reference_id": "seed-alpha",
+      "doi": "https://doi.org/10.99999/SYNTH.ALPHA.2024",
+      "pmid": "90000001",
+      "title": "Synthetic Alpha Signaling in Controlled Cells",
+      "authors": ["Ada Synthetic", "Bo Example"],
+      "year": 2024,
+      "version": "vor",
+      "inclusion_reason": "合成专家种子清单显式标记已知相关"
+    },
+    {
+      "reference_id": "seed-beta",
+      "doi": "10.99999/synth.beta.2023",
+      "title": "Synthetic Beta Transport Under Constraint",
+      "authors": ["Bea Synthetic"],
+      "year": 2023,
+      "version": "vor",
+      "fulltext_available": false,
+      "inclusion_reason": "合成指南参考清单显式标记已知相关"
+    },
+    {
+      "reference_id": "seed-gamma",
+      "pmid": "PMID:90000003",
+      "pmcid": "PMC9000003",
+      "title": "Synthetic Gamma Replication With Provenance",
+      "authors": ["Cy Synthetic"],
+      "year": 2022,
+      "retracted": true,
+      "inclusion_reason": "合成参考图显式保留，用于测试撤稿不误删"
+    },
+    {
+      "reference_id": "seed-delta",
+      "doi": "10.99999/synth.delta.2024",
+      "title": "Synthetic Delta Transport in Cellular Models",
+      "authors": ["Di Synthetic"],
+      "year": 2024,
+      "inclusion_reason": "合成已知相关；用于测试近似候选不自动命中"
+    },
+    {
+      "reference_id": "seed-epsilon",
+      "doi": "10.99999/synth.epsilon.2021",
+      "title": "Synthetic Epsilon Recovery After Perturbation",
+      "authors": ["El Synthetic"],
+      "year": 2021,
+      "inclusion_reason": "合成已知相关；用于测试已有本地补检挽回"
+    },
+    {
+      "reference_id": "seed-zeta",
+      "doi": "10.99999/synth.zeta.2020",
+      "title": "Synthetic Zeta Variation Across Samples",
+      "authors": ["Ze Synthetic"],
+      "year": 2020,
+      "inclusion_reason": "合成已知相关；用于保留一个残余漏检"
+    }
+  ],
+  "queries": [
+    {"query_id": "q-alpha-beta-delta", "phase": "baseline", "iteration": 0, "query": "synthetic signaling transport", "source": "synthetic-crossref-local", "searched_fields": ["title", "abstract"]},
+    {"query_id": "q-gamma", "phase": "baseline", "iteration": 0, "query": "EXT_ID:90000003", "source": "synthetic-europepmc-local", "searched_fields": ["pmid"]},
+    {"query_id": "q-empty", "phase": "baseline", "iteration": 0, "query": "synthetic epsilon zeta exact phrase", "source": "synthetic-local-index", "searched_fields": ["title"]}
+  ]
+}
