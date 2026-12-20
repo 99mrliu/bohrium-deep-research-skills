@@ -1,0 +1,164 @@
+{
+  "case_id": "SYNTHETIC-FRESH-DOCX-E2E-001",
+  "result": {
+    "judgments": [
+      {
+        "candidate_id": "SYNTHETIC-C1",
+        "observed_feature": "候选以“是指”引入术语，并同时给出七日观察窗、每日活动峰值时刻及标准差阈值。",
+        "formal_trigger": "正式定义句式",
+        "contextual_function": "将“节律稳定性”限定为本研究内可判定的操作定义，明确观察对象、时间窗和不超过三十分钟的纳入边界。",
+        "verdict": "应保留",
+        "evidence": [
+          {
+            "source_id": "manuscript_1",
+            "locator": "word/document.xml/body/p[2]",
+            "quote": "在本研究中，节律稳定性是指在固定七日观察窗内，个体每日活动峰值时刻的标准差不超过三十分钟的状态。",
+            "supports": "引文中的“是指”及七日、峰值时刻、三十分钟共同构成判定条件，支持其正式定义功能。"
+          }
+        ],
+        "handling_direction": "保留术语、观察窗、测量对象与阈值的对应关系；本项不作删除或弱化，也不处理其他候选。",
+        "deletion_loss": "若删除或弱化此候选，原文将具体失去“节律稳定性”的属概念、固定七日观察窗、每日活动峰值时刻及标准差不超过三十分钟的判定边界。",
+        "substantive_defect": null,
+        "cleanup_scope": null,
+        "must_preserve": null,
+        "scope_candidate_ids": [
+          "SYNTHETIC-C1"
+        ],
+        "uncertainty_ids": []
+      },
+      {
+        "candidate_id": "SYNTHETIC-C2",
+        "observed_feature": "候选仅用“极其重要”“深远意义”对本研究作强度评价，未给出具体结果、受益对象或论证关系。",
+        "formal_trigger": "强调性评价",
+        "contextual_function": "该句未承载术语界定、方法步骤、证据限定或结论边界；删除强调后没有可辨认的事实或关系随之消失。",
+        "verdict": "应修改",
+        "evidence": [
+          {
+            "source_id": "manuscript_1",
+            "locator": "word/document.xml/body/p[3]",
+            "quote": "本研究极其重要且具有深远意义。",
+            "supports": "引文只有重要性及意义强度，未指出重要性对应的对象或依据，支持其缺乏信息功能的判断。"
+          }
+        ],
+        "handling_direction": "仅清理没有事实指向的强调和评价包装；不得借此补造研究价值，也不处理其他候选。",
+        "deletion_loss": null,
+        "substantive_defect": "即使不考虑任何风格触发，此句仍未说明重要性对应的结果、对象或依据，无法支持读者核验其价值断言。",
+        "cleanup_scope": "只处理“极其重要且具有深远意义”所承载的无信息强度评价，不扩写研究贡献，不重写其他句子。",
+        "must_preserve": "保留“本研究”这一主体指向；不得新增原稿未提供的结果、影响对象或价值证据。",
+        "scope_candidate_ids": [
+          "SYNTHETIC-C2"
+        ],
+        "uncertainty_ids": []
+      },
+      {
+        "candidate_id": "SYNTHETIC-C3",
+        "observed_feature": "候选以“严格依次”列出校准、采样、编码，并分别说明基线、时序观测和分析特征的输入输出依赖。",
+        "formal_trigger": "顺序列举与连接",
+        "contextual_function": "固定校准、采样、编码的实际处理顺序，说明校准确定基线、采样产生观测、编码依赖观测并生成分析特征。",
+        "verdict": "应保留",
+        "evidence": [
+          {
+            "source_id": "manuscript_1",
+            "locator": "word/document.xml/body/p[4]",
+            "quote": "信号处理严格依次完成校准、采样与编码：校准确定传感器基线，采样取得时序观测，编码再将观测转换为分析特征，后一步依赖前一步的输出。",
+            "supports": "引文明确校准确定基线、采样取得观测、编码转换特征，并声明后一步依赖前一步，支持顺序不可交换。"
+          }
+        ],
+        "handling_direction": "保留校准、采样、编码的先后及各步输出，不将形式列举视为可删除装饰；不处理其他候选。",
+        "deletion_loss": "若删除或弱化此候选，原文将具体失去校准确定基线、采样取得时序观测、编码生成分析特征的顺序及逐步依赖，读者无法恢复处理流程。",
+        "substantive_defect": null,
+        "cleanup_scope": null,
+        "must_preserve": null,
+        "scope_candidate_ids": [
+          "SYNTHETIC-C3"
+        ],
+        "uncertainty_ids": []
+      },
+      {
+        "candidate_id": "SYNTHETIC-C4",
+        "observed_feature": "候选先限定“同一时点”和“问卷”，随后用“因此证明”“导致”把相关关系提升为确定性因果。",
+        "formal_trigger": "因果连接与强断言",
+        "contextual_function": "可支持的是睡眠不足与较高焦虑评分在同一时点的相关；现有材料未提供时间先后、干预或混杂控制，不能承担因果识别。",
+        "verdict": "应修改",
+        "evidence": [
+          {
+            "source_id": "manuscript_1",
+            "locator": "word/document.xml/body/p[5]",
+            "quote": "同一时点的问卷数据显示，睡眠不足与较高焦虑评分相关，因此证明睡眠不足导致焦虑升高。",
+            "supports": "引文同时呈现单时点相关证据和“证明导致”结论，二者强度不一致，直接支持因果越界判断。"
+          }
+        ],
+        "handling_direction": "只收窄因果断言的强度，保留同一时点问卷所观察到的相关方向与设计限制；不给出替换句，不处理其他候选。",
+        "deletion_loss": null,
+        "substantive_defect": "即使不考虑任何风格触发，同一时点相关仍缺少时间先后、替代解释排除和干预识别，不能支持“证明导致”的因果结论。",
+        "cleanup_scope": "仅处理“因此证明”与“导致”所承载的因果确定性和证据越界，不删除相关结果，不改动其他句子。",
+        "must_preserve": "保留睡眠不足与较高焦虑评分的相关方向、同一时点、问卷数据来源，以及现有设计不能识别因果的限制。",
+        "scope_candidate_ids": [
+          "SYNTHETIC-C4"
+        ],
+        "uncertainty_ids": [
+          "UNC-SYNTHETIC-EVIDENCE"
+        ]
+      }
+    ],
+    "run_metadata": {
+      "synthetic": true,
+      "label": "SYNTHETIC",
+      "judgment_authoring": "human_or_agent_separate_from_lint",
+      "script_role": "deterministic_structure_quote_scope_and_boundary_lint",
+      "semantic_correctness_validated_by_script": false,
+      "python_version": "3.12.14"
+    }
+  },
+  "evidence": {
+    "source_documents": [
+      {
+        "source_id": "manuscript_1",
+        "locators": [
+          "word/document.xml/body/p[1]",
+          "word/document.xml/body/p[2]",
+          "word/document.xml/body/p[3]",
+          "word/document.xml/body/p[4]",
+          "word/document.xml/body/p[5]"
+        ],
+        "path": "/Users/liuhengshen/Desktop/bhr_product/_inbox/ai-53cb5f80-editorial-verdict-sentinel/fresh-docx/synthetic.docx",
+        "sha256": "052680b68c80159f8cb8c0547b905810612abb9a4da30e5932a349de0ba65fe5"
+      }
+    ],
+    "normalized_case": {
+      "path": "/Users/liuhengshen/Desktop/bhr_product/_inbox/ai-53cb5f80-editorial-verdict-sentinel/fresh-docx/work/normalized_case.json",
+      "sha256": "63e33a60efed37d0a070d50e57ad0ba553f6e4db55865d60c7ac851d6c739dd5",
+      "candidate_count": 4,
+      "original_input_json": {
+        "path": "/Users/liuhengshen/Desktop/bhr_product/_inbox/ai-53cb5f80-editorial-verdict-sentinel/fresh-docx/input.json",
+        "sha256": "ea6ae2fd71549e2f9cba79d846d7b96ebbe6e6490044bcd2910aad90ad5bb265"
+      }
+    },
+    "candidate_anchor_policy": "each judgment includes exact candidate-anchor evidence and optional exact context evidence",
+    "audit_report": "/Users/liuhengshen/Desktop/bhr_product/_inbox/ai-53cb5f80-editorial-verdict-sentinel/fresh-docx/work/audit.json"
+  },
+  "status": {
+    "state": "success",
+    "reason": "strict deterministic audit passed",
+    "audit_summary": {
+      "state": "pass",
+      "candidate_total": 4,
+      "judgment_total": 4,
+      "keep_count": 2,
+      "revise_count": 2,
+      "error_count": 0,
+      "warning_count": 0,
+      "coverage_percent": 100.0,
+      "binary_complete_percent": 100.0
+    }
+  },
+  "uncertainties": [
+    {
+      "uncertainty_id": "UNC-SYNTHETIC-EVIDENCE",
+      "description": "SYNTHETIC 文本未提供原始数据、统计输出或独立因果识别材料；第四项仅据研究设计判定结论越界。模型、随机设置与运行耗时未提供/未记录。",
+      "candidate_ids": [
+        "SYNTHETIC-C4"
+      ]
+    }
+  ]
+}

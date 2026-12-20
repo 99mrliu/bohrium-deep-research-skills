@@ -10,7 +10,7 @@
 
 入口 `SKILL.md` 给出正式 `/input/input.json + DOCX` 读取、`/app/work/normalized_case.json` 规范化、`/app/output/result.json` 先 partial 后成功覆盖的运行契约与标准命令。所有脚本命令都以规范化 JSON 为输入。XML 回退只提供段落和高亮读取底座，候选 ID、锚点、锁定与研究说明仍由 Agent 对照原输入映射，不把实现转成上游全文提取器。
 
-`references/decision_protocol.md` 定义“双向反证裁决”：先分栏形式触发与实质编辑问题，再逐类执行功能测试；每个 `应保留` 必须写具体删除损失，每个 `应修改` 必须同时写形式无关缺陷、只清理什么和不可损失什么。两者均不得默认成立，不确定性单列且不是第三 verdict。比较、编号、强调、连接、因果、管理、伦理七类协议和严重误伤闸门完整保留。
+`references/decision_protocol.md` 定义“双向反证裁决”，`references/contextual-adjudication-matrix.md` 增加公开固定案类型的语境检查。裁决明确分为两阶段：先逐项独立形成 provisional verdict 和候选内证据，再作相反假设压力测试，允许反证推翻初判，最后才写正式理由。候选外缺陷不能株连当前候选；`应保留` 不等于文字完美，`应修改` 不等于可以润色。矩阵区分具体限定与空泛含糊，并要求比较、编号、强调、连接通过形式无关测试；脚本标签与实际观察不符时记录实际特征。每个 `应保留` 必须写具体删除损失，每个 `应修改` 必须同时写候选内形式无关缺陷、只清理什么和不可损失什么。不得按标签数量配比或预设每案必有修改/保留。医学综述的因果限定与临床边界、生态学的测量互证与观察到处方、社会学的命题/伦理/理论/方法顺序/价值表述均有针对性检查；比较、编号、强调、连接、因果、管理、伦理七类协议和严重误伤闸门完整保留。
 
 `references/io_schema.md` 固定规范化输入、partial、裁决、审计和最终结果字段。最终五基础外层字段为 `case_id`、`result`、`evidence`、`status`、`uncertainties`；主结果为 `result.judgments`，逐项含单数 `observed_feature` 和中文 verdict。最终不完整回抄输入，只保留源文件哈希、定位、候选数与审计定位等元数据。若原案 `output_contract.required_fields` 有额外路径，规范化输入携带原契约及 `contract_values`，最终化保留嵌套或顶层额外字段；缺值会报错并保留 partial。
 
@@ -26,4 +26,6 @@
 
 独立失败夹具实际返回退出码 1，检出 SYN-001 的空 `deletion_loss` 和 SYN-006 的缺失 `must_preserve`，共 2 个错误；断言通过且没有覆盖正式示例输出。实际运行 `tests/mutation_selftest.py` 的 10 项检查，锁定修改、非逐字引文、替换稿、越界 ID、第三 verdict、英文 verdict、旧复数字段、缺候选、空泛理由和缺额外契约值分别触发预期错误/警告。`tests/contract_selftest.py` 的全部断言通过，临时文件已删除。命令和观察值记录在 `examples/RUN.md` 与 `examples/run_metadata.json`。
 
-限制：独立工作区未提供公共 P01 或 C01—C03 的正式输入与 DOCX，因此未运行这些案例，未做 A/B 或分数估计。正式 DOCX 的 Harness 工具/XML 回退读取指导已写入入口，但本机无 Word 文件，未对真实高亮抽取进行执行验证；段落中的文本框、修订删除内容或复杂嵌套高亮仍可能需要按实际 XML 补充映射。启发式改写/空泛检查可能误报或漏报，字段齐全和引文逐字匹配不代表裁决在科学或语义上正确，仍需 Agent 按协议复核。
+另有一次已经完成的**独立新鲜上下文真实合成 DOCX 端到端试运行**，case 为 `SYNTHETIC-FRESH-DOCX-E2E-001`，明确标记 `SYNTHETIC`、非 P01、非固定案，也不是提交时隐藏评测运行。该次运行没有读取 Skill 现成 examples；面对未知的原始 `original_text`/`feature` 字段，实际显式映射为 `text`/`formal_trigger`，再由 DOCX XML 补齐来源定位。XML 回退实际读得 5 个正文段落、4 个黄色高亮段落；scaffold、partial audit、严格 audit、finalize 和独立 verify 均退出 0。最终 4/4 覆盖、中文二元完整率 100%，2 个 `应保留`、2 个 `应修改`，严格审计 0 错误、0 警告；4 条候选锚点均从对应 DOCX XML 段落独立逐字回查通过。完整记录与最终结果已分别纳入 `examples/fresh-docx-run.md` 和 `examples/fresh-docx-result.json`，只复制文本，未纳入 DOCX 或其他二进制。这次运行早于第三版语义矩阵改进，因此只证明当时流程在新鲜合成 DOCX 上可执行，不声称验证了新增矩阵的 A/B 效果。
+
+限制：独立工作区未提供公共 P01 或 C01—C03 的正式输入与 DOCX，因此未运行这些案例，未做 A/B 或分数估计。原 11 项手工样例没有 DOCX；上述独立新鲜上下文运行已实际验证真实合成 DOCX 的 XML 高亮读取和逐字回查，但段落中的文本框、修订删除内容或复杂嵌套高亮仍可能需要按实际 XML 补充映射。启发式改写/空泛检查可能误报或漏报，字段齐全和引文逐字匹配不代表裁决在科学或语义上正确，仍需 Agent 按协议复核。

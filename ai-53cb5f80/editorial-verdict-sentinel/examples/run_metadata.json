@@ -91,9 +91,83 @@
     "failure_fixture": "tests/failure/missing_protection.json",
     "failure_audit": "tests/failure/audit.json"
   },
+  "additional_runs": [
+    {
+      "case_id": "SYNTHETIC-FRESH-DOCX-E2E-001",
+      "synthetic": true,
+      "label": "SYNTHETIC - 独立新鲜上下文真实合成 DOCX 试运行，非 P01，不用于估计分数",
+      "run_kind": "actual_end_to_end_run_with_real_docx_container_and_synthetic_text",
+      "independent_fresh_context": true,
+      "p01": false,
+      "fixed_case": false,
+      "submission_hidden_evaluation": false,
+      "third_version_semantic_ab_test": false,
+      "environment": {
+        "python_version": "3.12.14",
+        "dependencies": "Python 3 standard library only",
+        "network_used": false,
+        "docx_reading": "zipfile + ElementTree XML fallback",
+        "model_version": "未提供/未记录",
+        "random_seed": "未提供/未记录；脚本无随机过程",
+        "runtime": "未提供/未记录"
+      },
+      "input_mapping": {
+        "unknown_original_fields": [
+          "candidate_id",
+          "original_text",
+          "feature"
+        ],
+        "explicit_mappings": {
+          "original_text": "text",
+          "feature": "formal_trigger"
+        },
+        "docx_supplied_fields": [
+          "source_id",
+          "locator",
+          "quote"
+        ],
+        "candidate_ids_and_order_preserved": true,
+        "candidates_added": 0
+      },
+      "observed": {
+        "body_paragraphs": 5,
+        "yellow_highlighted_paragraphs": 4,
+        "candidate_total": 4,
+        "candidate_coverage": "4/4",
+        "coverage_percent": 100.0,
+        "binary_complete_percent": 100.0,
+        "keep_count": 2,
+        "revise_count": 2,
+        "strict_state": "pass",
+        "strict_errors": 0,
+        "strict_warnings": 0,
+        "final_status": "success",
+        "all_core_command_exit_codes": 0,
+        "candidate_anchor_quotes_verbatim_checked_against_docx_xml": "4/4",
+        "rewrite_draft_scan_hits": 0,
+        "judgments_unchanged_by_finalize": true,
+        "semantic_correctness_validated_by_script": false
+      },
+      "artifacts": {
+        "run_record": "examples/fresh-docx-run.md",
+        "final_result": "examples/fresh-docx-result.json"
+      },
+      "provenance": {
+        "original_run_record": "/Users/liuhengshen/Desktop/bhr_product/_inbox/ai-53cb5f80-editorial-verdict-sentinel/fresh-docx/work/run_record.md",
+        "original_final_result": "/Users/liuhengshen/Desktop/bhr_product/_inbox/ai-53cb5f80-editorial-verdict-sentinel/fresh-docx/output/result.json",
+        "text_copies_byte_verified": true,
+        "docx_or_other_binary_copied_into_skill": false
+      },
+      "limitations": [
+        "该运行早于第三版文档改进，不是新增矩阵的 A/B 语义效果验证。",
+        "不是公共 P01、固定案或提交时隐藏评测运行，不能据此估计分数。",
+        "记录内的外部绝对路径是运行 provenance；本 Skill 只纳入两个文本副本。"
+      ]
+    }
+  ],
   "limitations": [
     "未提供公共 P01 或固定案例的正式 input.json + DOCX，未运行这些案例，也没有估计任何比赛分数。",
-    "SKILL.md 提供 Harness 文档工具与 zipfile+xml 回退读取指导，但本机无 DOCX，未对真实 Word 高亮执行该片段。",
+    "原 11 项手工样例没有 DOCX；additional_runs 中的独立新鲜上下文运行已实际执行真实合成 DOCX 的 XML 高亮读取与逐字回查，但未覆盖文本框、修订删除或复杂嵌套高亮。",
     "lint 通过不证明语义裁决正确，科学事实和引用真实性不在脚本能力内。",
     "未执行固定案例 C01-C03，未做 A/B 评测。"
   ]

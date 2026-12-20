@@ -88,6 +88,17 @@ python3 -B tests/mutation_selftest.py
 
 10 项全部通过：锁定项改判、非逐字引文、替换稿、越界 ID、第三 verdict、英文 verdict、旧复数特征字段、缺候选、泛化理由、缺额外契约值分别触发预期错误/警告。该自检不写文件。
 
+## 追加：独立新鲜上下文的真实合成 DOCX 试运行
+
+> 这是另一次已经完成的实际端到端运行，使用真实 DOCX 容器和全新合成文本，标签为 `SYNTHETIC`，**非 P01、非固定案、非提交时隐藏评测运行，不用于估计分数**。该运行发生在本次第三版文档改进之前，不能冒充对新增矩阵语义效果的 A/B 验证。这里只纳入文本记录和最终结果，未复制 DOCX 或任何其他二进制。
+
+- 完整原记录：`fresh-docx-run.md`（即 `examples/fresh-docx-run.md`）；最终结果：`fresh-docx-result.json`（即 `examples/fresh-docx-result.json`）。二者从已完成试运行目录逐字复制并做字节一致性核验。
+- 运行使用独立新鲜上下文，只读当时 Skill 的必要资源，没有读取或复制 Skill 的现成 examples。原始候选字段不是规范字段：实际显式完成 `original_text -> text`、`feature -> formal_trigger`，并从 DOCX XML 补齐 `source_id + locator + quote`，保留原 ID 和顺序，未扩列。
+- XML 回退实际读得 **5 个正文段落、4 个黄色高亮段落**；每个候选均在唯一段落内被黄色高亮完整覆盖。scaffold、partial audit、严格 audit、finalize 和独立 verify 的实际退出码均为 0。
+- 最终候选覆盖 **4/4（100%）**，中文二元完整率 100%；**2 个 `应保留`、2 个 `应修改`**。严格审计 **0 错误、0 警告**，最终状态 `success`。
+- 四条候选锚点引文均从 `synthetic.docx` 对应 XML 段落独立逐字回查通过；保留项有具体删除损失，修改项有候选内形式无关缺陷、清理范围和不可损失信息。独立扫描无改写稿，finalize 前后 Agent 裁决内容一致。
+- 该次原始输入、工作文件和 DOCX 的准确绝对路径保留在 `fresh-docx-run.md` 与 `fresh-docx-result.json` 中；这些路径是运行 provenance，不表示相应外部文件被纳入本 Skill。脚本仍只作确定性 lint，不证明语义或科学事实正确。
+
 ## 限制
 
-本独立工作区未提供公共 P01 或 C01—C03 的正式 `/input/input.json + DOCX`，所以本次没有实际运行这些案例，也未做 A/B 评分。`SKILL.md` 已给出 Harness 文档工具优先、标准库 zipfile+xml 回退的正式读取流程，但本机没有 DOCX，回退片段未对真实 Word 文件执行验证。lint 与契约断言通过只表示可机检要求满足，不能证明 Agent 的语义判断或科学事实正确。
+未提供公共 P01 或 C01—C03 的正式 `/input/input.json + DOCX`，两次合成运行都不是这些案例，也未做 A/B 评分。原 11 项手工样例本身没有 DOCX；上述追加的新鲜上下文试运行已实际执行真实合成 DOCX 的 XML 高亮读取、严格审计与逐字回查，但文本框、修订删除内容或复杂嵌套高亮仍可能需要按实际 XML 补充映射。lint 与契约断言通过只表示可机检要求满足，不能证明 Agent 的语义判断或科学事实正确。
