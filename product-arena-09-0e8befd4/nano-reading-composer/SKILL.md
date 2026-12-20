@@ -63,7 +63,7 @@ python3 /skills/weekly-skill/scripts/nano_compose.py compose \
 `compose` checkpoints again, rejects invalid packets with nonzero exit status, and otherwise writes:
 
 - `/app/output/result.json`: preserved `case_id`, generated assertions and graph links, real source metadata, dynamic contract coverage, status, uncertainty, errors/warnings, artifacts, and deterministic `change_records`.
-- `/app/output/nanopublications.trig`: one Nanopublication per assertion; each has a head plus separate assertion, provenance, and publication-info named graphs.
+- `/app/output/nanopublications.trig.txt`: one Nanopublication per assertion; each has a head plus separate assertion, provenance, and publication-info named graphs.
 - `/app/output/nanopublications.json`: equivalent JSON-LD 1.1 named graphs.
 - `/app/output/reading.html`: self-contained UTF-8 offline view with inline CSS, skip link, assertion index, accessible headings/lists/definitions, quotes, locations, sources, confidence, and uncertainty. It has no scripts, web fonts, CDN, or external resource dependency.
 - `/app/output/checks.json`: explicit structural check outcomes and scope.

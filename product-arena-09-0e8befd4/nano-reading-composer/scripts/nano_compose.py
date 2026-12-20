@@ -42,7 +42,7 @@ LANG_RE = re.compile(r"^[A-Za-z]{1,8}(?:-[A-Za-z0-9]{1,8})*$")
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 GRAPH_RE = re.compile(r"^GRAPH\s+<([^>]+)>\s*\{$", re.MULTILINE)
 LOCATORS = ("page", "section", "paragraph", "sentence", "figure", "table", "field", "formula", "line", "fragment")
-ARTIFACT_NAMES = ("nanopublications.trig", "nanopublications.json", "reading.html")
+ARTIFACT_NAMES = ("nanopublications.trig.txt", "nanopublications.json", "reading.html")
 
 
 class PacketError(Exception):
@@ -836,7 +836,7 @@ def build_result(case, task_text, packet, records, fingerprint, output_dir):
         {"sequence": 4, "action": "export", "description": "Deterministically serialized TriG and JSON-LD and rendered self-contained offline HTML."},
     ]
     result["artifacts"] = {}
-    media = {"nanopublications.trig": "application/trig", "nanopublications.json": "application/ld+json", "reading.html": "text/html", "result.json": "application/json", "checks.json": "application/json"}
+    media = {"nanopublications.trig.txt": "application/trig", "nanopublications.json": "application/ld+json", "reading.html": "text/html", "result.json": "application/json", "checks.json": "application/json"}
     for name in ARTIFACT_NAMES:
         path = Path(output_dir) / name
         result["artifacts"][name] = {"path": name, "media_type": media[name], "sha256": sha256_file(path), "bytes": path.stat().st_size}
@@ -916,7 +916,7 @@ def run_checks(packet, predicate_map, case, task_text, source_root, output_dir):
         return {"scope": "Structural checks only; no full RDF reasoning or semantic-correctness claim.", "passed": False, "checks": checks}
     fingerprint, graphs, records = build_model(packet, predicate_map)
     expected_texts = {
-        "nanopublications.trig": serialize_trig(graphs),
+        "nanopublications.trig.txt": serialize_trig(graphs),
         "nanopublications.json": serialize_jsonld(graphs),
         "reading.html": render_html(packet, records, fingerprint, case.get("case_id")),
     }
@@ -956,7 +956,7 @@ def run_checks(packet, predicate_map, case, task_text, source_root, output_dir):
     record("nanopublication_graph_links", all_links_ok, "Every head links once to its own assertion, provenance, and publication-info graph, and each target exists.")
     record("assertion_triple_preservation", triple_ok, "Every packet subject-predicate-object value is preserved in its assertion graph; this does not judge whether the claim is scientifically correct.")
 
-    trig_text = read_text(output / "nanopublications.trig") if (output / "nanopublications.trig").is_file() else ""
+    trig_text = read_text(output / "nanopublications.trig.txt") if (output / "nanopublications.trig.txt").is_file() else ""
     trig_graph_ids = GRAPH_RE.findall(trig_text)
     record("trig_graph_labels", len(trig_graph_ids) == len(set(trig_graph_ids)) and set(trig_graph_ids) == expected_graph_ids, "TriG contains each expected named graph exactly once. This is a serialization check, not a general TriG parser or reasoner.")
 
@@ -1004,7 +1004,7 @@ def compose(args):
     validate_packet(packet, predicate_map, args.source_root)
     fingerprint, graphs, records = build_model(packet, predicate_map)
     output = Path(args.output_dir)
-    write_text(output / "nanopublications.trig", serialize_trig(graphs))
+    write_text(output / "nanopublications.trig.txt", serialize_trig(graphs))
     write_text(output / "nanopublications.json", serialize_jsonld(graphs))
     write_text(output / "reading.html", render_html(packet, records, fingerprint, case.get("case_id")))
     result = build_result(case, task_text, packet, records, fingerprint, output)
