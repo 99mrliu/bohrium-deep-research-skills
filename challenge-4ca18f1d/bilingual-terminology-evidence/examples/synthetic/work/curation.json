@@ -1,0 +1,78 @@
+{
+  "schema_version": "term-evidence-curation/1.0",
+  "case_id": "SYNTH-C03-EVIDENCE-001",
+  "terms": [
+    {
+      "term_id": "OLD-EL",
+      "zh": "电致伸缩",
+      "en": "electrostriction",
+      "subfield": "合成压电材料示例",
+      "definition": "本合成语境中，应变随电场平方变化的响应。",
+      "usage_boundary": "仅用于测试词形归并，不构成真实材料学定义。",
+      "aliases": ["电致伸缩效应", "electrostriction effect"],
+      "evidence_ids": ["SYN-E1"],
+      "status": "collected"
+    },
+    {
+      "term_id": "OLD-PM",
+      "zh": "伪迁移率",
+      "en": "pseudo-mobility",
+      "subfield": "合成压电材料示例",
+      "definition": "故意写入的无证据定义，用于触发门禁。",
+      "usage_boundary": "不得收录。",
+      "aliases": [],
+      "evidence_ids": ["SYN-E2"],
+      "status": "collected"
+    }
+  ],
+  "pending": [],
+  "evidence": [
+    {
+      "evidence_id": "SYN-E1",
+      "term_id": "OLD-EL",
+      "source_id": "SYN-SRC-A",
+      "quote": "In this synthetic example, electrostriction denotes a strain response that varies with the square of the electric field.",
+      "locator": "Synthetic section A",
+      "reading_scope": "Entire synthetic card"
+    },
+    {
+      "evidence_id": "SYN-E2",
+      "term_id": "OLD-PM",
+      "source_id": "SYN-SRC-A",
+      "quote": "Pseudo-mobility is rigorously defined in this nonexistent sentence.",
+      "locator": "Invented locator for negative test",
+      "reading_scope": "Deliberately invalid synthetic evidence"
+    }
+  ],
+  "changes": [
+    {
+      "change_id": "SYN-CH-MERGE",
+      "term_id": "OLD-EL",
+      "action": "merge",
+      "before": {"term_ids": ["OLD-EL", "OLD-EL-EFFECT"]},
+      "after": {"term_id": "OLD-EL", "aliases": ["电致伸缩效应", "electrostriction effect"]},
+      "reason": {"merged_from": "OLD-EL-EFFECT", "target": "OLD-EL", "basis": "The synthetic source explicitly equates the two forms."},
+      "evidence_ids": ["SYN-E1"]
+    }
+  ],
+  "contract": {
+    "terms": "terms.json",
+    "pending": "pending.json",
+    "sources": "sources.json",
+    "evidence": "evidence.json",
+    "changes": "changes.json",
+    "run_log": "run-log.json",
+    "summary": "summary.md",
+    "validation": "validation.json",
+    "uncertainties": ["All material is synthetic; outputs test mechanics only."],
+    "official_cases_run": false
+  },
+  "incomplete": false,
+  "partial_notes": "",
+  "execution": {
+    "network": "offline",
+    "semantic_review": "agent-authored synthetic fixture",
+    "external_search_performed": false,
+    "official_c01_c03_run": false
+  }
+}

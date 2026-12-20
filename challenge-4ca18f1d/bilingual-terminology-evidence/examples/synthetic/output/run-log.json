@@ -1,0 +1,37 @@
+{
+  "case_id": "SYNTH-C03-EVIDENCE-001",
+  "status": "complete",
+  "started_from": "input.json",
+  "network": "offline",
+  "tools": [
+    "Python 3 standard library",
+    "scripts/evidence_library.py"
+  ],
+  "execution": {
+    "network": "offline",
+    "semantic_review": "agent-authored synthetic fixture",
+    "external_search_performed": false,
+    "official_c01_c03_run": false
+  },
+  "events": [
+    {
+      "stage": "intake",
+      "result": "case and output_contract read; early partial result written"
+    },
+    {
+      "stage": "semantic_curation",
+      "result": "agent-authored curation.json preserved as raw output"
+    },
+    {
+      "stage": "evidence_gate",
+      "result": "quote, locator fields, source identity and references checked"
+    },
+    {
+      "stage": "finalize",
+      "result": "atomic JSON and summary writes completed"
+    }
+  ],
+  "unfinished": "",
+  "official_c01_c03_run": false,
+  "official_dataset_limitation": ""
+}

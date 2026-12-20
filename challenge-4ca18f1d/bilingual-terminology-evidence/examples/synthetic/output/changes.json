@@ -1,0 +1,55 @@
+{
+  "schema_version": "changes/1.0",
+  "case_id": "SYNTH-C03-EVIDENCE-001",
+  "changes": [
+    {
+      "change_id": "SYN-CH-MERGE",
+      "term_id": "OLD-EL",
+      "action": "merge",
+      "before": {
+        "term_ids": [
+          "OLD-EL",
+          "OLD-EL-EFFECT"
+        ]
+      },
+      "after": {
+        "term_id": "OLD-EL",
+        "aliases": [
+          "电致伸缩效应",
+          "electrostriction effect"
+        ]
+      },
+      "reason": {
+        "merged_from": "OLD-EL-EFFECT",
+        "target": "OLD-EL",
+        "basis": "The synthetic source explicitly equates the two forms."
+      },
+      "evidence_ids": [
+        "SYN-E1"
+      ]
+    },
+    {
+      "change_id": "AUTO-DEMOTE-OLD-PM",
+      "term_id": "OLD-PM",
+      "action": "demote_to_pending",
+      "before": {
+        "status": "collected"
+      },
+      "after": {
+        "status": "pending"
+      },
+      "reason": [
+        {
+          "code": "evidence_failed_gate",
+          "evidence_id": "SYN-E2",
+          "causes": [
+            "quote_not_at_source"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "SYN-E2"
+      ]
+    }
+  ]
+}
