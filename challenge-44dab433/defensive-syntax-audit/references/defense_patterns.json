@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "description": "Precision-first signals for agent review. A match is a diagnostic candidate, never a deletion instruction.",
+  "universal_rules": [
+    {
+      "id": "universal_quantifier_en",
+      "pattern": "\\b(?:all|every|always|never|universal(?:ly)?|invariably|without exception|in all (?:cases|settings|patients)|completely|entirely)\\b",
+      "flags": ["IGNORECASE"],
+      "risk": "全称量化可能先制造过强主张，再由下一句撤回，形成稻草人式论证。",
+      "material_check": "核对研究记录是否确实支持该范围；区分作者自己的结果与被夸大的普遍命题。"
+    },
+    {
+      "id": "universal_consensus_en",
+      "pattern": "\\b(?:it is (?:well |widely |generally )?(?:accepted|established|known) that|there is no doubt that)\\b",
+      "flags": ["IGNORECASE"],
+      "risk": "无来源的共识或确定性表述可能构成先扩大后否认。",
+      "material_check": "要求材料中存在对应共识证据；不能用原稿自身证明该共识。"
+    },
+    {
+      "id": "universal_zh",
+      "pattern": "所有|任何|无不|总是|始终|普遍适用|普遍有效|众所周知|毋庸置疑|毫无疑问|公认|完全|彻底|一切|任何情况下|所有情况",
+      "flags": [],
+      "risk": "中文全称或共识信号可能与后续否认组成冗余防御。",
+      "material_check": "核查全称范围及后续否认是否都有材料依据。"
+    }
+  ],
+  "denial_rules": [
+    {
+      "id": "denial_en",
+      "pattern": "\\b(?:not (?:always|universally|necessarily)(?: true| applicable| valid| generalizable)?|does not (?:mean|prove|establish|imply)|do not (?:mean|prove|establish|imply)|cannot be (?:generalized|extrapolated)|should not be interpreted|this is an oversimplification|exceptions? (?:exist|remain)|may not apply to all|of course not)\\b",
+      "flags": ["IGNORECASE"],
+      "risk": "对前句全称命题的撤回可能使两句都成为可压缩的防御性铺垫。",
+      "material_check": "若否认表达真实边界或真实限制，应保留实质内容而不是机械删除。"
+    },
+    {
+      "id": "denial_zh",
+      "pattern": "并非(?:总是|全部|所有|普遍)|不(?:一定|见得|尽然|意味着|代表)|存在例外|过于简化|并不适用于所有|并非如此|当然不能|不能据此|无法据此|不应(?:被)?(?:解读|理解|解释)为|不宜据此",
+      "flags": [],
+      "risk": "中文否认信号可能是在撤回前句的过强范围。",
+      "material_check": "核对否认是否承载必须保留的科学边界。"
+    }
+  ],
+  "hedge_rules": [
+    {
+      "id": "hedge_modal_en",
+      "pattern": "\\b(?:may|might|could)\\b",
+      "flags": ["IGNORECASE"],
+      "risk": "同句多个模糊限制词可能削弱信息，但单个情态词也可能是恰当校准。",
+      "material_check": "核对研究设计与结果所需的真实不确定度，不得为求简洁而删除真实限定。"
+    },
+    {
+      "id": "hedge_adverb_en",
+      "pattern": "\\b(?:possibly|potentially|probably|likely|apparently|relatively|somewhat)\\b",
+      "flags": ["IGNORECASE"],
+      "risk": "副词与其他 hedge 叠加时可能属于冗余防御。",
+      "material_check": "判断每个词是否增加不同且可证实的限定含义。"
+    },
+    {
+      "id": "hedge_epistemic_en",
+      "pattern": "\\b(?:appears? to|seems? to|tends? to|suggests? that|to some extent)\\b",
+      "flags": ["IGNORECASE"],
+      "risk": "认识性弱化与其他 hedge 共现时可能造成叠用。",
+      "material_check": "核查结果是否仅需一次准确校准，或是否应直接陈述观察结果。"
+    },
+    {
+      "id": "hedge_zh",
+      "pattern": "可能|或许|也许|似乎|一定程度上|倾向于|相对来讲|大体上",
+      "flags": [],
+      "risk": "中文 hedge 共现可能构成叠用。",
+      "material_check": "结合设计和统计结果判断哪些限定具有独立科学意义。"
+    }
+  ],
+  "speculation_rules": [
+    {
+      "id": "speculative_cause_en",
+      "pattern": "\\b(?:may|might|could)\\s+(?:be\\s+)?(?:due to|reflect|arise from|be explained by|indicate)\\b",
+      "flags": ["IGNORECASE"],
+      "risk": "因果或机制解释可能没有研究记录支持。",
+      "material_check": "寻找材料中对机制、替代解释或混杂因素的直接记录；无依据时由 Agent 决定删除或改为受支持的事实。"
+    },
+    {
+      "id": "explicit_speculation_en",
+      "pattern": "\\b(?:we\\s+(?:speculate|hypothesi[sz]e)|it is tempting to speculate)\\b",
+      "flags": ["IGNORECASE"],
+      "risk": "显式推测可能偏离讨论的证据范围。",
+      "material_check": "区分有依据的研究假设与无据疑虑；有依据的后续假设不得自动删除。"
+    },
+    {
+      "id": "speculative_cause_zh",
+      "pattern": "(?:可能|或许|也许)(?:是)?(?:由于|源于|反映|提示)|我们(?:推测|猜测)|不禁让人推测",
+      "flags": [],
+      "risk": "中文机制或原因推测可能缺乏材料支持。",
+      "material_check": "回查研究记录中的机制证据和编辑要求。"
+    }
+  ],
+  "discourse_rules": [
+    {
+      "id": "empty_meta_en",
+      "category": "empty_meta_discourse",
+      "min_occurrences": 1,
+      "pattern": "\\b(?:it (?:should|must) be noted that|it is important to note that|needless to say|it goes without saying that)\\b",
+      "flags": ["IGNORECASE"],
+      "risk": "空泛元话语可能只宣布重要性而不增加科学内容。",
+      "material_check": "先移除元话语框架进行心智预览，但仅由 Agent 判断其是否承担衔接或编辑要求。"
+    },
+    {
+      "id": "empty_meta_zh",
+      "category": "empty_meta_discourse",
+      "min_occurrences": 1,
+      "pattern": "需要指出的是|值得注意的是|不得不说的是|不言而喻",
+      "flags": [],
+      "risk": "中文元话语可能没有实质信息。",
+      "material_check": "核查该框架是否属于锁定文本或必要衔接。"
+    },
+    {
+      "id": "repeated_concession_en",
+      "category": "repetitive_concession_or_meta",
+      "min_occurrences": 2,
+      "pattern": "\\b(?:admittedly|of course|we must (?:acknowledge|admit)|it must be acknowledged that)\\b",
+      "flags": ["IGNORECASE"],
+      "risk": "同类退让在全篇反复出现时可能形成空泛防御。",
+      "material_check": "逐处检查退让后的实质限制；重复的是框架还是不可丢失的科学内容。"
+    },
+    {
+      "id": "repeated_concession_zh",
+      "category": "repetitive_concession_or_meta",
+      "min_occurrences": 2,
+      "pattern": "诚然|不可否认|必须承认|当然",
+      "flags": [],
+      "risk": "重复的中文退让框架可能冗余。",
+      "material_check": "逐处判断真实限制与空泛框架，不得批量替换。"
+    }
+  ],
+  "protection_rules": [
+    {
+      "id": "protect_nonrandomized",
+      "kind": "non_randomized_design",
+      "pattern": "\\b(?:non[- ]?randomi[sz]ed|not randomi[sz]ed|quasi[- ]experimental|observational)\\b|非随机|观察性研究|准实验",
+      "flags": ["IGNORECASE"],
+      "risk": "真实设计限制，必须保留。"
+    },
+    {
+      "id": "protect_null",
+      "kind": "null_result",
+      "pattern": "\\b(?:no|not)\\s+(?:statistically\\s+)?(?:significant\\s+)?(?:difference|differences|effect|effects|association|associations|improvement|change|changes)\\b|\\b(?:did|does)\\s+not\\s+(?:differ|improve|change|show)\\b|\\b(?:was|were|is|are)\\s+not\\s+(?:statistically\\s+)?significant\\b|\\bnull result\\b|未见(?:显著)?(?:差异|效应|关联|改善)|差异不显著|差异无统计学意义|无统计学意义|未观察到(?:显著)?(?:差异|效应|关联|改善)|阴性结果",
+      "flags": ["IGNORECASE"],
+      "risk": "阴性或无效结果，必须保留。"
+    },
+    {
+      "id": "protect_future",
+      "kind": "future_recommendation",
+      "pattern": "\\b(?:future|subsequent)\\s+(?:studies|study|research|trials?|work)\\b|\\b(?:should|ought to)\\s+be\\s+(?:tested|examined|replicated|validated|investigated)\\b|未来(?:研究|试验)|后续(?:研究|试验)|建议(?:进一步|未来)",
+      "flags": ["IGNORECASE"],
+      "risk": "真实后续研究建议，必须保留。"
+    },
+    {
+      "id": "protect_comparison",
+      "kind": "comparison",
+      "pattern": "\\bcompared\\s+(?:with|to)\\b|\\bin\\s+contrast\\s+(?:with|to)\\b|\\bversus\\b|与[^。！？\\n]{1,80}相比|相较于|相比于",
+      "flags": ["IGNORECASE"],
+      "risk": "比较结构提示比较对象必须保留。"
+    }
+  ]
+}
