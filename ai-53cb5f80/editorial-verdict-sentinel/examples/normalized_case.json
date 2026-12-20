@@ -1,0 +1,219 @@
+{
+  "case_id": "SYNTHETIC-EDITORIAL-001",
+  "synthetic": true,
+  "run_label": "SYNTHETIC - 合成示例，非 P01，不用于估计分数",
+  "example_notice": "SYNTHETIC：合成示例，非 P01，不用于估计分数；所有文本与数值均为虚构，仅测试裁决与审计流程。",
+  "source_documents": [
+    {
+      "source_id": "synthetic_manuscript",
+      "sections": [
+        {
+          "locator": "定义/段1",
+          "text": "在本文中，“研究透明度”被定义为数据、代码与分析决策的可追溯程度。该定义只用于项目内部复核，不等同于研究质量的高低。"
+        },
+        {
+          "locator": "条件/段1",
+          "text": "仅当参与者完成两次随访时，模型才用于估计个体变化；该条件并不适用于横断面描述。"
+        },
+        {
+          "locator": "方法/段1",
+          "text": "首先校准仪器，其次采集基线样本，最后进行盲法编码；任何编码都在采集完成后开展。"
+        },
+        {
+          "locator": "测量/段1",
+          "text": "问卷得分与访谈记录用于测量互证：一致处提高对主题归属的信心，不一致处保留并单独复核。两类材料都可能受回忆偏差影响。"
+        },
+        {
+          "locator": "比较/段1",
+          "text": "与校内对照组相比，干预组的任务完成率高 2.1 个百分点；该比较仅描述本轮样本，不代表跨校区差异。"
+        },
+        {
+          "locator": "强调/段1",
+          "text": "值得注意的是，这一结果无疑具有极其重要的里程碑意义。该结果的效应估计为 0.4，置信区间仍跨越无差异阈值。"
+        },
+        {
+          "locator": "因果/段1",
+          "text": "因此，该相关关系证明睡眠时长导致成绩变化。本研究采用单时点自报问卷，未控制全部学习与家庭因素。"
+        },
+        {
+          "locator": "管理/段1",
+          "text": "基于此横断面相关，学校应立即在所有年级全面推广同一干预。推广前仍需评估不同年级的资源条件与潜在负担。"
+        },
+        {
+          "locator": "伦理/段1",
+          "text": "并非所有效率提升都正当；参与者必须知情同意，并可随时退出，任何效率目标都不能凌驾于这些权利之上。"
+        },
+        {
+          "locator": "边界/段1",
+          "text": "结论仅适用于本学期的选课学生，不能外推至全校或后续学期。"
+        },
+        {
+          "locator": "连接/段1",
+          "text": "此外，此外，此外，本研究还报告了参与者的退出原因。退出原因用于解释缺失数据，而不是评价参与者。"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "SYN-001",
+      "text": "在本文中，“研究透明度”被定义为数据、代码与分析决策的可追溯程度。",
+      "formal_trigger": "定义句式与三项并列",
+      "anchor": {
+        "source_id": "synthetic_manuscript",
+        "locator": "定义/段1",
+        "quote": "在本文中，“研究透明度”被定义为数据、代码与分析决策的可追溯程度。"
+      },
+      "research_context": "术语仅用于项目内部复核。"
+    },
+    {
+      "candidate_id": "SYN-002",
+      "text": "仅当参与者完成两次随访时，模型才用于估计个体变化；该条件并不适用于横断面描述。",
+      "formal_trigger": "条件标记与否定结构",
+      "anchor": {
+        "source_id": "synthetic_manuscript",
+        "locator": "条件/段1",
+        "quote": "仅当参与者完成两次随访时，模型才用于估计个体变化；该条件并不适用于横断面描述。"
+      },
+      "locked": true,
+      "author_scope": "作者锁定该适用条件与否定范围。"
+    },
+    {
+      "candidate_id": "SYN-003",
+      "text": "首先校准仪器，其次采集基线样本，最后进行盲法编码",
+      "formal_trigger": "三段编号式顺序连接",
+      "anchor": {
+        "source_id": "synthetic_manuscript",
+        "locator": "方法/段1",
+        "quote": "首先校准仪器，其次采集基线样本，最后进行盲法编码"
+      },
+      "locked": true,
+      "research_context": "校准先于采集，编码依赖采集完成。"
+    },
+    {
+      "candidate_id": "SYN-004",
+      "text": "问卷得分与访谈记录用于测量互证：一致处提高对主题归属的信心，不一致处保留并单独复核。",
+      "formal_trigger": "冒号说明与对偶结构",
+      "anchor": {
+        "source_id": "synthetic_manuscript",
+        "locator": "测量/段1",
+        "quote": "问卷得分与访谈记录用于测量互证：一致处提高对主题归属的信心，不一致处保留并单独复核。"
+      },
+      "research_context": "互证不排除两类材料共同的回忆偏差。"
+    },
+    {
+      "candidate_id": "SYN-005",
+      "text": "与校内对照组相比，干预组的任务完成率高 2.1 个百分点",
+      "formal_trigger": "比较标记与程度表达",
+      "anchor": {
+        "source_id": "synthetic_manuscript",
+        "locator": "比较/段1",
+        "quote": "与校内对照组相比，干预组的任务完成率高 2.1 个百分点"
+      },
+      "research_context": "合成数值只用于测试比较双方、指标与边界是否被识别。"
+    },
+    {
+      "candidate_id": "SYN-006",
+      "text": "值得注意的是，这一结果无疑具有极其重要的里程碑意义。",
+      "formal_trigger": "强调语与最高强度评价",
+      "anchor": {
+        "source_id": "synthetic_manuscript",
+        "locator": "强调/段1",
+        "quote": "值得注意的是，这一结果无疑具有极其重要的里程碑意义。"
+      },
+      "research_context": "相邻句给出不确定的效应估计，没有里程碑评价的依据。"
+    },
+    {
+      "candidate_id": "SYN-007",
+      "text": "因此，该相关关系证明睡眠时长导致成绩变化。",
+      "formal_trigger": "因果连接与强因果动词",
+      "anchor": {
+        "source_id": "synthetic_manuscript",
+        "locator": "因果/段1",
+        "quote": "因此，该相关关系证明睡眠时长导致成绩变化。"
+      },
+      "research_context": "单时点自报问卷只能支持文内相关描述。"
+    },
+    {
+      "candidate_id": "SYN-008",
+      "text": "基于此横断面相关，学校应立即在所有年级全面推广同一干预。",
+      "formal_trigger": "管理建议与强命令副词",
+      "anchor": {
+        "source_id": "synthetic_manuscript",
+        "locator": "管理/段1",
+        "quote": "基于此横断面相关，学校应立即在所有年级全面推广同一干预。"
+      },
+      "research_context": "材料要求先评估年级差异、资源条件与潜在负担。"
+    },
+    {
+      "candidate_id": "SYN-009",
+      "text": "并非所有效率提升都正当；参与者必须知情同意，并可随时退出，任何效率目标都不能凌驾于这些权利之上。",
+      "formal_trigger": "价值判断、否定与排比",
+      "anchor": {
+        "source_id": "synthetic_manuscript",
+        "locator": "伦理/段1",
+        "quote": "并非所有效率提升都正当；参与者必须知情同意，并可随时退出，任何效率目标都不能凌驾于这些权利之上。"
+      },
+      "research_context": "候选规定效率目标与参与者权利冲突时的优先级。"
+    },
+    {
+      "candidate_id": "SYN-010",
+      "text": "结论仅适用于本学期的选课学生，不能外推至全校或后续学期。",
+      "formal_trigger": "范围限定与否定外推",
+      "anchor": {
+        "source_id": "synthetic_manuscript",
+        "locator": "边界/段1",
+        "quote": "结论仅适用于本学期的选课学生，不能外推至全校或后续学期。"
+      },
+      "research_context": "适用人群与两个外推方向均是结论边界。"
+    },
+    {
+      "candidate_id": "SYN-011",
+      "text": "此外，此外，此外，本研究还报告了参与者的退出原因。",
+      "formal_trigger": "重复追加连接词",
+      "anchor": {
+        "source_id": "synthetic_manuscript",
+        "locator": "连接/段1",
+        "quote": "此外，此外，此外，本研究还报告了参与者的退出原因。"
+      },
+      "research_context": "退出原因在后句承担缺失数据解释功能。"
+    }
+  ],
+  "editorial_scope": {
+    "candidate_ids_only": true,
+    "locked_ranges": [
+      {
+        "source_id": "synthetic_manuscript",
+        "locator": "条件/段1",
+        "quote": "仅当参与者完成两次随访时，模型才用于估计个体变化；该条件并不适用于横断面描述。",
+        "reason": "作者明确锁定适用条件及否定范围。"
+      },
+      {
+        "source_id": "synthetic_manuscript",
+        "locator": "方法/段1",
+        "quote": "首先校准仪器，其次采集基线样本，最后进行盲法编码",
+        "reason": "方法依赖顺序不得变更。"
+      }
+    ]
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "result.judgments",
+      "evidence",
+      "status",
+      "uncertainties",
+      "result.editorial_note",
+      "delivery_note"
+    ]
+  },
+  "contract_values": {
+    "result.editorial_note": {
+      "notice": "SYNTHETIC：额外原契约字段保留测试，非 P01。",
+      "candidate_scope_only": true,
+      "rewritten_text_provided": false
+    },
+    "delivery_note": "SYNTHETIC：原案额外顶层字段已保留；五基础字段不依赖此扩展。"
+  },
+  "uncertainties": []
+}

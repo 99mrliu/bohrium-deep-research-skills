@@ -1,0 +1,100 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC - 合成示例，非 P01，不用于估计分数",
+  "notice": "合成示例，非 P01，不用于估计分数。所有原文、候选和数值均为虚构。",
+  "judgment_authoring": "手工逐项语义裁决；脚本只做确定性 lint",
+  "semantic_correctness_validated_by_script": false,
+  "environment": {
+    "python_version": "3.12.14",
+    "dependencies": "Python 3 standard library only",
+    "network_used": false,
+    "docx_extractor_used": false,
+    "formal_docx_fixture_available": false,
+    "model_version": "不适用：示例 verdicts 为手工编写",
+    "random_seed": "不适用：脚本无随机过程"
+  },
+  "working_directory": "skill/",
+  "commands": [
+    "python3 -B scripts/verdict_audit.py scaffold --input examples/normalized_case.json --output examples/verdicts.partial.json --result-output examples/result.json",
+    "python3 -B scripts/verdict_audit.py audit --input examples/normalized_case.json --judgments examples/verdicts.partial.json --output examples/partial.audit.json --allow-partial",
+    "python3 -B scripts/verdict_audit.py audit --input examples/normalized_case.json --judgments examples/manual_verdicts.json --output examples/audit.json",
+    "python3 -B scripts/verdict_audit.py finalize --input examples/normalized_case.json --judgments examples/manual_verdicts.json --audit-output examples/audit.json --output examples/result.json",
+    "python3 -B scripts/verdict_audit.py audit --input examples/normalized_case.json --judgments tests/failure/missing_protection.json --output tests/failure/audit.json",
+    "python3 -B tests/mutation_selftest.py",
+    "python3 -B tests/contract_selftest.py"
+  ],
+  "observed": {
+    "candidate_total": 11,
+    "keep_count": 7,
+    "revise_count": 4,
+    "verdict_values": [
+      "应保留",
+      "应修改"
+    ],
+    "partial_state": "partial",
+    "partial_errors": 0,
+    "scaffold_result_output_honest_partial": true,
+    "strict_state": "pass",
+    "strict_errors": 0,
+    "strict_warnings": 0,
+    "coverage_percent": 100.0,
+    "binary_complete_percent": 100.0,
+    "final_status": "success",
+    "final_result_list": "result.judgments",
+    "base_outer_fields_present": [
+      "case_id",
+      "result",
+      "evidence",
+      "status",
+      "uncertainties"
+    ],
+    "complete_input_copied": false,
+    "additional_required_fields_preserved": [
+      "result.editorial_note",
+      "delivery_note"
+    ],
+    "missing_additional_contract_value_exit_code": 1,
+    "missing_additional_contract_value_preserves_partial": true,
+    "failure_fixture_exit_code": 1,
+    "failure_fixture_detected": [
+      "SYN-001 / E_REQUIRED_EMPTY / deletion_loss",
+      "SYN-006 / E_MISSING_FIELD / must_preserve"
+    ],
+    "mutation_selftest": {
+      "passed": 10,
+      "codes": [
+        "E_LOCKED_RANGE",
+        "E_EVIDENCE_QUOTE_MISMATCH",
+        "E_REWRITE_DRAFT",
+        "E_SCOPE",
+        "E_VERDICT_BINARY (third verdict)",
+        "E_VERDICT_BINARY (English verdict)",
+        "E_MISSING_FIELD (old observed_features field)",
+        "E_MISSING_CANDIDATE",
+        "W_GENERIC_REASON",
+        "E_CONTRACT_VALUE_MISSING"
+      ],
+      "files_written": false
+    },
+    "contract_selftest": {
+      "passed": true,
+      "temporary_files_removed": true
+    }
+  },
+  "artifacts": {
+    "input": "examples/normalized_case.json",
+    "scaffold": "examples/verdicts.partial.json",
+    "partial_audit": "examples/partial.audit.json",
+    "manual_judgments": "examples/manual_verdicts.json",
+    "strict_audit": "examples/audit.json",
+    "final_result": "examples/result.json",
+    "failure_fixture": "tests/failure/missing_protection.json",
+    "failure_audit": "tests/failure/audit.json"
+  },
+  "limitations": [
+    "未提供公共 P01 或固定案例的正式 input.json + DOCX，未运行这些案例，也没有估计任何比赛分数。",
+    "SKILL.md 提供 Harness 文档工具与 zipfile+xml 回退读取指导，但本机无 DOCX，未对真实 Word 高亮执行该片段。",
+    "lint 通过不证明语义裁决正确，科学事实和引用真实性不在脚本能力内。",
+    "未执行固定案例 C01-C03，未做 A/B 评测。"
+  ]
+}
