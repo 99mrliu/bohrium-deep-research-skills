@@ -1,0 +1,17 @@
+{
+  "case_id": "synthetic-G02-routing",
+  "synthetic": true,
+  "canvas": {"width": 900, "height": 1100, "orientation": "portrait", "margin": 64},
+  "title": "Synthetic pathway - not scientific evidence",
+  "nodes": [
+    {"id": "r", "label": "Receptor", "rank": 0, "order": 0, "group": "Input"},
+    {"id": "k", "label": "Kinase", "rank": 1, "order": 0},
+    {"id": "a", "label": "Response A", "rank": 2, "order": 0},
+    {"id": "b", "label": "Response B", "rank": 2, "order": 1}
+  ],
+  "edges": [
+    {"id": "e1", "source": "r", "target": "k", "kind": "activation"},
+    {"id": "e2", "source": "k", "target": "a", "kind": "activation"},
+    {"id": "e3", "source": "k", "target": "b", "kind": "inhibition", "label": "block"}
+  ]
+}
