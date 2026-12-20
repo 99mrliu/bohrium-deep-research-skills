@@ -4,11 +4,18 @@
   "manual_equivalent": [
     "python3 scripts/ledger.py bootstrap --input examples/input --work WORK --output examples/output",
     "cp examples/evidence_spec.json WORK/evidence_spec.json",
-    "python3 scripts/ledger.py verify --input examples/input --work WORK --output examples/output"
+    "python3 scripts/ledger.py verify --input examples/input --work WORK --output examples/output",
+    "agent reviews WORK/validation.json, response_tradeoff.json and search_trace.json; writes final_decision",
+    "python3 scripts/ledger.py verify --input examples/input --work WORK --output examples/output --final"
   ],
   "actual_runner": "scripts/run_example.py",
-  "positive_exit": 0,
-  "deterministic_rerun_exit": 0,
+  "positive_final_exit": 0,
+  "candidate_audit_exit": 0,
+  "missing_final_decision_exit": 4,
+  "mismatched_final_decision_exit": 4,
+  "premature_decision_remains_candidate_audit": true,
+  "nonexperimental_step_exit": 4,
+  "deterministic_final_rerun_exit": 0,
   "no_response_exit": 0,
   "version_alias_exit": 0,
   "duplicate_identity_exit": 4,
@@ -18,5 +25,5 @@
   "legacy_unit_inheritance_exit": 0,
   "hourly_run_unit_mismatch_exit": 4,
   "missing_spec_exit": 2,
-  "determinism": "all nine verify artifacts byte-identical on isolated rerun"
+  "determinism": "all nine verify artifacts byte-identical on isolated final-mode rerun"
 }

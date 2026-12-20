@@ -421,22 +421,28 @@ def main():
         }
         report["artifact_set"] = ARTIFACTS
         report["test_counts"] = {"bootstrap_invocations": sum(item["label"].endswith("bootstrap") for item in report["runs"]),
-                                 "verify_invocations": sum(item["label"].endswith(("verify", "complete", "remains-partial")) for item in report["runs"]),
-                                 "focused_negative_or_edge_verify_cases": 8}
+                                 "verify_invocations": sum(not item["label"].endswith("bootstrap") for item in report["runs"]),
+                                 "focused_negative_or_edge_verify_cases": 13,
+                                 "protocol_quality_cases": 2, "two_stage_decision_cases": 5}
         dump(output / "run_report.json", report)
         invocation = {
             "synthetic": True, "skill_relative_invocation": "sh examples/invoke.sh",
             "manual_equivalent": [
                 "python3 scripts/ledger.py bootstrap --input examples/input --work WORK --output examples/output",
                 "cp examples/evidence_spec.json WORK/evidence_spec.json",
-                "python3 scripts/ledger.py verify --input examples/input --work WORK --output examples/output"
+                "python3 scripts/ledger.py verify --input examples/input --work WORK --output examples/output",
+                "agent reviews WORK/validation.json, response_tradeoff.json and search_trace.json; writes final_decision",
+                "python3 scripts/ledger.py verify --input examples/input --work WORK --output examples/output --final"
             ],
-            "actual_runner": "scripts/run_example.py", "positive_exit": 0, "deterministic_rerun_exit": 0,
+            "actual_runner": "scripts/run_example.py", "positive_final_exit": 0, "candidate_audit_exit": 0,
+            "missing_final_decision_exit": 4, "mismatched_final_decision_exit": 4,
+            "premature_decision_remains_candidate_audit": True, "nonexperimental_step_exit": 4,
+            "deterministic_final_rerun_exit": 0,
             "no_response_exit": 0, "version_alias_exit": 0, "duplicate_identity_exit": 4,
             "negative_response_arithmetic_quote_exit": 4, "incomplete_response_exit": 4,
             "infeasible_next_budget_exit": 4, "legacy_unit_inheritance_exit": 0,
             "hourly_run_unit_mismatch_exit": 4, "missing_spec_exit": 2,
-            "determinism": "all nine verify artifacts byte-identical on isolated rerun"
+            "determinism": "all nine verify artifacts byte-identical on isolated final-mode rerun"
         }
         dump(output / "invocation.json", invocation)
     print("PASS: seven-category protocol quality; two-stage final decision + negative decision gates; executable/raw revised plans; legacy units; response Pareto/utility; bounded search; no-response unknown; aliases; arithmetic/quote/budget negatives; early partial; deterministic final rerun")
