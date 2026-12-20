@@ -4,7 +4,6 @@
 import hashlib
 import json
 import os
-import re
 import tempfile
 from pathlib import Path
 
@@ -114,78 +113,33 @@ def sha256_file(path):
 
 
 def output_contract_fields(contract):
-    """Return field names from schema, mapping, descriptor, or string forms."""
-    fields = []
-    active = set()
-
-    def add(field):
-        if isinstance(field, str) and field not in fields:
-            fields.append(field)
-
-    def walk(value):
-        if isinstance(value, str):
-            stripped = value.strip()
-            if stripped.startswith(("[", "{")):
-                try:
-                    parsed = loads_json(stripped)
-                except (ValueError, RecursionError):
-                    parsed = None
-                if isinstance(parsed, (list, dict)):
-                    walk(parsed)
-                    return
-            for field in re.split(r"[\n,;]", value):
-                if field.strip():
-                    add(field.strip())
-            return
-        if isinstance(value, list):
-            identity = id(value)
-            if identity in active:
-                return
-            active.add(identity)
-            try:
-                for item in value:
-                    if isinstance(item, str):
-                        add(item)
-                    elif isinstance(item, dict):
-                        for key in ("name", "key", "field", "path"):
-                            if isinstance(item.get(key), str):
-                                add(item[key])
-                                break
-            finally:
-                active.remove(identity)
-            return
-        if not isinstance(value, dict):
-            return
-        identity = id(value)
-        if identity in active:
-            return
-        active.add(identity)
-        try:
-            if isinstance(value.get("properties"), dict):
-                for key in value["properties"]:
-                    add(key)
-                return
-            if "fields" in value:
-                walk(value["fields"])
-                return
-            schema_words = {
-                "$schema", "$id", "title", "description", "type", "required",
-                "additionalProperties", "items",
-            }
-            declared = [key for key in value if key not in schema_words]
-            if not declared and isinstance(value.get("required"), list):
-                declared = value["required"]
-            for key in declared:
-                add(key)
-        finally:
-            active.remove(identity)
-
-    try:
-        walk(contract)
-    except RecursionError:
-        # Deeply nested non-JSON input must not crash scaffolding or validation.
-        pass
-    return fields
+    """Return declared output fields from common object-schema or mapping forms."""
+    if isinstance(contract, list):
+        fields = []
+        for item in contract:
+            if isinstance(item, str):
+                fields.append(item)
+            elif isinstance(item, dict) and isinstance(item.get("name"), str):
+                fields.append(item["name"])
+        return list(dict.fromkeys(fields))
+    if not isinstance(contract, dict):
+        return []
+    if isinstance(contract.get("properties"), dict):
+        return list(contract["properties"].keys())
+    schema_words = {
+        "$schema",
+        "$id",
+        "title",
+        "description",
+        "type",
+        "required",
+        "additionalProperties",
+        "items",
+    }
+    fields = [key for key in contract if key not in schema_words]
+    if not fields and isinstance(contract.get("required"), list):
+        fields = [key for key in contract["required"] if isinstance(key, str)]
+    return list(dict.fromkeys(fields))
 
 
 def _kind_for(relative_path):

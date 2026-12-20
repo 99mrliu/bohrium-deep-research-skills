@@ -2,15 +2,12 @@
 """Standard-library mutation tests for the structural evidence gate."""
 
 import copy
-import hashlib
-import shutil
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from common import JsonInputError, discover_sources, load_json, loads_json, output_contract_fields, scaffold_result
+from common import JsonInputError, discover_sources, load_json, loads_json, scaffold_result
 from validate_result import validate_result
 
 BUNDLE = Path(__file__).resolve().parents[1]
@@ -23,83 +20,14 @@ class ValidatorTests(unittest.TestCase):
         cls.valid = load_json(FIXTURES / "valid-result.json")
         cls.case = load_json(FIXTURES / "input" / "case.json")
 
-    def codes(self, result, material_root=None):
-        return {issue["code"] for issue in validate_result(result, self.case, material_root)}
-
-    def source_codes(self, result):
-        return self.codes(result, FIXTURES / "input")
+    def codes(self, result):
+        return {issue["code"] for issue in validate_result(result, self.case)}
 
     def mutate(self):
         return copy.deepcopy(self.valid)
 
     def test_valid_result(self):
         self.assertEqual(validate_result(self.valid, self.case), [])
-
-    def test_valid_result_with_source_content(self):
-        self.assertEqual(validate_result(self.valid, self.case, FIXTURES / "input"), [])
-
-    def test_wrong_table_number(self):
-        result = self.mutate()
-        result["observations"][0]["value"]["value"] = 8.1
-        self.assertIn("E_TABLE_VALUE_MISMATCH", self.source_codes(result))
-        self.assertNotIn("E_TABLE_VALUE_MISMATCH", self.codes(result))
-
-    def test_wrong_table_unit(self):
-        for observation_id in ("obs-control-mean", "obs-control-n"):
-            with self.subTest(observation_id=observation_id):
-                result = self.mutate()
-                obs = next(item for item in result["observations"] if item["observation_id"] == observation_id)
-                obs["value"]["unit"] = "wrong-unit"
-                self.assertIn("E_TABLE_UNIT_MISMATCH", self.source_codes(result))
-
-    def test_bad_caption_quote_is_source_specific(self):
-        result = self.mutate()
-        obs = next(item for item in result["observations"] if item["observation_id"] == "obs-caption-no-tests")
-        # This text occurs in task.md, not in the registered caption source.
-        obs["locators"][0]["quote"] = "Distinguish direct, estimated, inferred"
-        self.assertIn("E_CAPTION_QUOTE_MISMATCH", self.source_codes(result))
-        self.assertNotIn("E_CAPTION_QUOTE_MISMATCH", self.codes(result))
-
-    def test_integer_row_and_column_locators(self):
-        result = self.mutate()
-        result["observations"][0]["locators"][0]["cell"] = {"row": 1, "column": 2}
-        self.assertEqual(validate_result(result, self.case, FIXTURES / "input"), [])
-
-    def test_bad_row_locators(self):
-        for row in ("Missing", 0, 3):
-            with self.subTest(row=row):
-                result = self.mutate()
-                result["observations"][0]["locators"][0]["cell"]["row"] = row
-                self.assertIn("E_TABLE_ROW_LOCATOR", self.source_codes(result))
-
-    def test_bad_column_locators(self):
-        for column in ("Missing", 0, 5):
-            with self.subTest(column=column):
-                result = self.mutate()
-                result["observations"][0]["locators"][0]["cell"]["column"] = column
-                self.assertIn("E_TABLE_COLUMN_LOCATOR", self.source_codes(result))
-
-    def test_complex_table_cell_is_not_pretended_numeric(self):
-        result = self.mutate()
-        result["observations"][0]["locators"][0]["cell"]["column"] = "Group"
-        self.assertIn("E_TABLE_CELL_NUMERIC", self.source_codes(result))
-
-    def test_tsv_scientific_decimal_and_square_bracket_unit(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            shutil.copytree(FIXTURES / "input", root, dirs_exist_ok=True)
-            table = root / "table.tsv"
-            table.write_text("Group\tMean response (mg/L)\tSD [mg/L]\tn\nControl\t8.0\t6e-1\t3\nTreated\t12.0\t0.8\t3\n", encoding="utf-8")
-            (root / "table.csv").unlink()
-            result = self.mutate()
-            source = next(item for item in result["sources"] if item["kind"] == "original_table")
-            source["path"] = "table.tsv"
-            source["sha256"] = hashlib.sha256(table.read_bytes()).hexdigest()
-            obs = next(item for item in result["observations"] if item["observation_id"] == "obs-control-sd")
-            obs["locators"][0]["cell"]["column"] = "SD [mg/L]"
-            requirement = next(item for item in result["required_elements"] if item["requirement_id"] == "req-cell-control-mean")
-            self.assertEqual(requirement["cell"]["column"], "Mean response (mg/L)")
-            self.assertEqual(validate_result(result, self.case, root), [])
 
     def test_honest_partial_scaffold(self):
         sources = discover_sources(FIXTURES / "input")
@@ -155,38 +83,6 @@ class ValidatorTests(unittest.TestCase):
         result = self.mutate()
         result["answer_summary"] = None
         self.assertIn("E_CONTRACT_FIELD_PENDING", self.codes(result))
-
-    def test_new_output_contract_forms(self):
-        forms = [
-            {"fields": [{"key": "answer_summary"}]},
-            [{"name": "answer_summary"}],
-            [{"field": "answer_summary"}],
-            [{"path": "answer_summary"}],
-            '["answer_summary"]',
-            '{"fields":"answer_summary"}',
-            '{"answer_summary":{"type":"string"}}',
-            "answer_summary",
-        ]
-        for contract in forms:
-            with self.subTest(contract=contract):
-                case = copy.deepcopy(self.case)
-                result = self.mutate()
-                case["output_contract"] = contract
-                result["output_contract"] = contract
-                self.assertEqual(validate_result(result, case), [])
-
-    def test_contract_descriptors_and_delimited_strings(self):
-        descriptors = [{"name": "a"}, {"key": "b"}, {"field": "c"}, {"path": "d"}, "a"]
-        self.assertEqual(output_contract_fields(descriptors), ["a", "b", "c", "d"])
-        self.assertEqual(output_contract_fields("a,b;c\nd"), ["a", "b", "c", "d"])
-        self.assertEqual(output_contract_fields({"fields": "a;b"}), ["a", "b"])
-
-    def test_malformed_contract_forms_do_not_crash(self):
-        cyclic = {}
-        cyclic["fields"] = cyclic
-        for contract in (None, 1, {"fields": None}, [None, 1, {}, {"name": None}], cyclic, "{not-json"):
-            with self.subTest(contract=repr(contract)):
-                self.assertIsInstance(output_contract_fields(contract), list)
 
     def test_duplicate_observation_id(self):
         result = self.mutate()

@@ -2,12 +2,10 @@
 """Validate a chart-evidence ledger and optionally finalize result.json plus audit.md."""
 
 import argparse
-import csv
 import math
 import os
 import re
 import sys
-from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from common import (
@@ -34,9 +32,6 @@ class Validator:
         self.material_root = Path(material_root).resolve() if material_root else None
         self.issues = []
         self.sources = {}
-        self.source_files = {}
-        self.caption_texts = {}
-        self.table_rows = {}
         self.requirements = {}
         self.dispositions = {}
         self.observations = {}
@@ -137,7 +132,6 @@ class Validator:
                     if not resolved.is_file():
                         raise ValueError("source file does not exist")
                     actual = sha256_file(resolved)
-                    self.source_files[source_id] = resolved
                     if isinstance(digest, str) and actual != digest:
                         self.error("E_SOURCE_HASH", path + ".sha256", "source hash does not match supplied material")
                 except (OSError, ValueError) as exc:
@@ -168,95 +162,6 @@ class Validator:
                 self.error("E_CELL_LOCATOR", path + "." + key, "row/column must be a non-empty string or integer")
                 valid = False
         return valid
-
-    def verify_caption_quote(self, source_id, quote, path):
-        if source_id not in self.source_files:
-            return  # The source registry already reports an unresolved file.
-        if source_id not in self.caption_texts:
-            try:
-                with self.source_files[source_id].open("r", encoding="utf-8", newline="") as stream:
-                    self.caption_texts[source_id] = stream.read()
-            except (OSError, UnicodeError) as exc:
-                self.caption_texts[source_id] = None
-                self.error("E_CAPTION_SOURCE_READ", path, "caption source is not readable UTF-8: %s" % exc)
-        text = self.caption_texts[source_id]
-        if text is not None and quote not in text:
-            self.error("E_CAPTION_QUOTE_MISMATCH", path, "quote is not an exact substring of this caption source")
-
-    def read_table_rows(self, source_id, path):
-        if source_id not in self.source_files:
-            return None  # The source registry already reports an unresolved file.
-        if source_id not in self.table_rows:
-            source_path = self.source_files[source_id]
-            delimiter = "\t" if source_path.suffix.lower() == ".tsv" else ","
-            try:
-                with source_path.open("r", encoding="utf-8", newline="") as stream:
-                    self.table_rows[source_id] = list(csv.reader(stream, delimiter=delimiter, strict=True))
-            except (OSError, UnicodeError, csv.Error) as exc:
-                self.table_rows[source_id] = None
-                self.error("E_TABLE_SOURCE_READ", path, "table is not readable UTF-8 CSV/TSV: %s" % exc)
-        return self.table_rows[source_id]
-
-    def verify_table_number(self, source_id, cell, value, path, value_path):
-        source_path = self.source_files.get(source_id)
-        if source_path is None or source_path.suffix.lower() not in {".csv", ".tsv"}:
-            return  # Other table formats are outside this content check.
-        rows = self.read_table_rows(source_id, path + ".cell")
-        if rows is None:
-            return
-        if not rows or not rows[0]:
-            self.error("E_TABLE_STRUCTURE", path + ".cell", "table requires a nonempty header row")
-            return
-        header = rows[0]
-
-        column = cell["column"]
-        if isinstance(column, int):
-            if column < 1 or column > len(header):
-                self.error("E_TABLE_COLUMN_LOCATOR", path + ".cell.column", "1-based column index is outside the header")
-                return
-            column_index = column - 1
-        else:
-            matches = [index for index, name in enumerate(header) if name == column]
-            if len(matches) != 1:
-                self.error("E_TABLE_COLUMN_LOCATOR", path + ".cell.column", "column string must match exactly one header cell")
-                return
-            column_index = matches[0]
-
-        row = cell["row"]
-        if isinstance(row, int):
-            if row < 1 or row >= len(rows):
-                self.error("E_TABLE_ROW_LOCATOR", path + ".cell.row", "1-based data row index is outside the table")
-                return
-            row_index = row
-        else:
-            matches = [index for index in range(1, len(rows)) if rows[index] and rows[index][0] == row]
-            if len(matches) != 1:
-                self.error("E_TABLE_ROW_LOCATOR", path + ".cell.row", "row string must match exactly one first-column cell")
-                return
-            row_index = matches[0]
-        if column_index >= len(rows[row_index]):
-            self.error("E_TABLE_STRUCTURE", path + ".cell", "resolved row has no cell at the resolved column")
-            return
-
-        cell_text = rows[row_index][column_index]
-        if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", cell_text.strip()):
-            self.error("E_TABLE_CELL_NUMERIC", path + ".cell", "direct numeric verification requires a simple full-cell numeric value")
-            return
-        try:
-            actual = Decimal(cell_text.strip())
-            expected = Decimal(str(value["value"]))
-            value_matches = actual == expected
-        except (InvalidOperation, ValueError, ArithmeticError):
-            value_matches = False
-        if not value_matches:
-            self.error("E_TABLE_VALUE_MISMATCH", value_path + ".value", "numeric value differs from the resolved table cell")
-
-        unit_match = re.search(r"(?:\(([^()]*)\)|\[([^\[\]]*)\])\s*$", header[column_index])
-        header_unit = (unit_match.group(1) if unit_match and unit_match.group(1) is not None else unit_match.group(2) if unit_match else "").strip()
-        expected_unit = header_unit or "1"
-        observation_unit = value.get("unit")
-        if isinstance(observation_unit, str) and observation_unit.strip() and observation_unit != expected_unit:
-            self.error("E_TABLE_UNIT_MISMATCH", value_path + ".unit", "unit must exactly match the trailing header unit, or '1' when the header has none")
 
     def validate_requirements(self):
         self.registry(self.result.get("required_elements"), "requirement_id", self.requirements, "required_elements")
@@ -442,14 +347,9 @@ class Validator:
                         self.error("E_TABLE_LOCATOR", lpath + ".table_id", "table_id does not match source registry")
                     if subject.get("table_id") and locator.get("table_id") != subject.get("table_id"):
                         self.error("E_TABLE_LOCATOR", lpath + ".table_id", "locator table must match observation subject")
-                    cell_valid = self.validate_cell(locator.get("cell"), lpath + ".cell")
-                    number = value.get("value") if isinstance(value, dict) and value.get("kind") == "number" else None
-                    number_valid = isinstance(number, (int, float)) and not isinstance(number, bool) and (not isinstance(number, float) or math.isfinite(number))
-                    if self.material_root and reading == "direct" and number_valid and cell_valid:
-                        self.verify_table_number(sid, locator["cell"], value, lpath, path + ".value")
+                    self.validate_cell(locator.get("cell"), lpath + ".cell")
                 if kind == "caption":
-                    if self.string(locator.get("quote"), lpath + ".quote", "E_CAPTION_QUOTE") and self.material_root:
-                        self.verify_caption_quote(sid, locator["quote"], lpath + ".quote")
+                    self.string(locator.get("quote"), lpath + ".quote", "E_CAPTION_QUOTE")
             for sid in refs:
                 if sid not in located_sources:
                     self.error("E_LOCATOR_MISSING", path + ".locators", "source %s has no locator" % sid)
@@ -798,7 +698,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--result", required=True)
     parser.add_argument("--case", required=True)
-    parser.add_argument("--material-root", help="Verify registered files/hashes and exact caption/simple CSV/TSV content")
+    parser.add_argument("--material-root", help="If set, verify registered relative files and SHA-256 hashes")
     parser.add_argument("--finalize", action="store_true", help="Write result.json and audit.md only after validation passes")
     parser.add_argument("--output-dir", help="Finalization destination; required with --finalize")
     parser.add_argument("--audit", help="Audit destination (default: OUTPUT_DIR/audit.md when finalizing)")

@@ -1,6 +1,6 @@
 ---
 name: chart-evidence
-description: Answer and quality-gate evidence-complete scientific figure/table/caption tasks with panel-legend-series binding, explicit missing-material dispositions, claim-strength limits, source locators, and exact CSV/TSV/caption checks. Trigger for questions that ask what a supplied scientific figure and its tables/captions support, require complete panel or evidence coverage, or need numeric claims audited against source provenance. Do not trigger for raster curve digitization, pixel-to-axis calibration, generic image captioning, or a literature summary with no supplied figure/table evidence.
+description: Answer and quality-gate evidence-complete scientific figure/table/caption tasks with panel-legend-series binding, explicit missing-material dispositions, claim-strength limits, and source locators. Trigger for questions that ask what a supplied scientific figure and its tables/captions support, require complete panel or evidence coverage, or need numeric claims audited against figure/table/caption provenance. Do not trigger for raster curve digitization, pixel-to-axis calibration, generic image captioning, or a literature summary with no supplied figure/table evidence.
 ---
 
 # Chart Evidence
@@ -9,7 +9,7 @@ description: Answer and quality-gate evidence-complete scientific figure/table/c
 
 Use this Skill to answer **what the supplied figure, every supplied original table, and the captions actually support**. It is an evidence-inventory and claim-quality workflow, not a raster digitizer and not an axis-calibration method. It never turns an unlabeled visual height into a direct reading, fills an unreported cell, or invents pixels for a figure mentioned only in a caption.
 
-The final gate checks structure, representable consistency, and the exact source-content comparisons documented below. It cannot prove figure transcription accuracy, scientific correctness, causal interpretation, or statistical validity.
+The final gate checks structure and representable consistency. It cannot prove figure transcription accuracy, scientific correctness, causal interpretation, or statistical validity.
 
 **The requested answer has priority over ledger construction.** A complete-looking inventory with null, generic, or missing output-contract answers is a failed run. Every confirmed value or conclusion must be written promptly both to its evidence record and to the actual task field it answers. Do not postpone all substantive answers until the ledger is perfect.
 
@@ -54,9 +54,9 @@ python3 /skills/weekly-skill/scripts/scaffold.py \
 
 This creates `/app/work/result.draft.json` and an early `/app/output/result.json` with `status=partial`, source inventory, pending dispositions, and pending work. If strict JSON, the task, the case ID/contract, or the one-image input requirement fails, it records `input_error` instead of inventing content. Existing destinations are protected unless `--force` is deliberately appropriate.
 
-Read the actual `case.json`, `task.md`, image, every table, and captions. Do not infer content from a filename or domain label. Keep the draft as the working ledger. Before detailed reading, make a compact checklist mapping every original output-contract field to the exact question, source, and result shape it needs. Update each field as soon as its answer is confirmed; an observation hidden only inside `observations` does not fill a requested answer field.
+Read the actual `case.json`, `task.md`, image, every table, and captions. Do not infer content from a filename or domain label. Keep the draft as the working ledger. Before detailed reading, make a compact checklist mapping every original output-contract field to the exact question, source, and result shape it needs. Update each field as soon as its answer is confirmed; an observation hidden only inside `observations` does not fill a requested answer field. Put the requested values, labels, comparisons, or structured records directly in those fields with units and locators. Artifact paths and `audit.md` are supplements, never substitutes for the answer itself.
 
-Use the execution budget deliberately: finish inventory and early partial in about the first 10%, spend the central 65% on original tables and figure reading, and reserve about 25% for contract completion, source-content checks, and finalization. These proportions are planning guidance, not fabricated timing measurements. If time or material becomes limiting, preserve all confirmed task answers and finalize a valid `partial` rather than deleting answers or claiming completion.
+Use the execution budget deliberately: finish inventory and early partial in about the first 10%, spend the central 65% on original tables and figure reading, and reserve about 25% for contract completion, source review, and finalization. These proportions are planning guidance, not fabricated timing measurements. If time or material becomes limiting, preserve all confirmed task answers and finalize a valid `partial` rather than deleting answers or claiming completion.
 
 ### 2. Build the source registry and explicit material gaps
 
@@ -146,8 +146,6 @@ python3 /skills/weekly-skill/scripts/validate_result.py \
   --case /input/case.json --material-root /input \
   --finalize --output-dir /app/output
 ```
-
-With `--material-root`, the gate additionally reads registered captions and CSV/TSV files. Caption quotes must be exact substrings of their own source. Direct numeric observations from simple CSV/TSV cells must match the resolved row/header cell and trailing header unit exactly; row strings match the complete first-column cell, and integer rows/columns are 1-based data/column indices. See `references/review-protocol.md` for the deliberately limited comparison scope. Other figure readings and scientific interpretations still require source-facing review.
 
 Finalization writes only after validation passes, then reads the JSON back. `audit.md` summarizes sources, dispositions, values, locators, claims, uncertainties, gaps, pending work, and change records. A `success` result cannot contain pending work, blocking gaps, unresolved conflicts, pending/unreadable/conflicting required dispositions, or null contract fields. A nonblocking caption-only gap remains visible in both outputs. If a gate rejects a candidate, correct the specific evidence or locator; never delete a confirmed task answer merely to obtain a structural pass. If full validation cannot be completed within budget, deliver the confirmed answers as an honest `partial` and identify the remaining blocker.
 
