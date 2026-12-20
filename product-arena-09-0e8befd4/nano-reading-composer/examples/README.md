@@ -31,7 +31,7 @@ Inspect:
 
 - `output/result.json`: human/agent packet content plus dynamic contract coverage.
 - `output/nanopublications.trig`: linked head/assertion/provenance/publication-info graphs.
-- `output/nanopublications.jsonld`: equivalent JSON-LD named graphs.
+- `output/nanopublications.json`: equivalent JSON-LD named graphs.
 - `output/reading.html`: accessible self-contained offline reading view; open directly in a browser.
 - `output/checks.json`: machine-check outcomes and explicit non-reasoning scope.
 
