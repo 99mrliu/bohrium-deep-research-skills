@@ -2,7 +2,7 @@
 
 ## 首轮编辑提示模板
 
-优先用 `scripts/compile_edit_prompt.py` 从已校验计划自动生成完整提示。以下模板用于理解编译规则和必要的后续局部修复；不要把示例节点带入正式任务。
+将方括号替换为当前案例的真实内容；不要把示例节点带入正式任务。
 
 ```text
 Edit the supplied scientific relation diagram. Treat the attached original as the

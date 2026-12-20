@@ -8,11 +8,9 @@
 ```bash
 python3 ../scripts/validate_repair_plan.py \
   --plan synthetic_plan.json --report plan_report.json
-python3 ../scripts/compile_edit_prompt.py \
-  --plan synthetic_plan.json --out edit_prompt.txt
 ```
 
-3. 调用实际图像编辑工具，参考原图，使用完整 `edit_prompt.txt`，要求保留三个精确标签和两条关系 `Receptor → Kinase → Response`，仅修正反向边并改为竖向排列。保存真实返回图片为 `corrected.png`。不得用原图重命名冒充编辑结果。若仅宽高比不符，可用 `python3 ../scripts/fit_canvas.py --input corrected.png --output fitted.png --aspect 3:4 --report canvas_report.json` 无裁切补边，并重新目检 `fitted.png`。
+3. 调用实际图像编辑工具，参考原图，要求保留三个精确标签和两条关系 `Receptor → Kinase → Response`，仅修正反向边并改为竖向排列。保存真实返回图片为 `corrected.png`。不得用原图重命名冒充编辑结果。
 4. 打开 `corrected.png`，按 `synthetic_audit.template.json` 的字段另写 `visual_audit.json`。模板中的占位状态必须替换为实际观察；若图像模型未正确改图，就如实记失败并输出 `partial`。
 5. 将本目录的 `synthetic_case.json`、计划、审计和图片路径传给结果生成器：
 

@@ -41,16 +41,11 @@ python3 "$SKILL_DIR/scripts/validate_repair_plan.py" \
   --report /app/work/plan_report.json
 ```
 
-校验失败必须先修计划，不得带错误端点进入生图。随后机械编译完整提示，避免转述时漏掉某条边：
-
-```bash
-python3 "$SKILL_DIR/scripts/compile_edit_prompt.py" \
-  --plan /app/work/repair_plan.json --out /app/work/edit_prompt.txt
-```
+校验失败必须先修计划，不得带错误端点进入生图。
 
 ### 2. 第一次图像编辑
 
-将 `/app/work/edit_prompt.txt` 的完整内容用于一次图像编辑调用；`references/edit-and-audit.md` 说明其组织原则。提示中同时给出：
+按 `references/edit-and-audit.md` 的模板组织一次完整调用。提示中同时给出：
 
 - 原图是必须保留的视觉参考，而非关系正确性的来源；
 - 全部节点的精确文字及禁止新增文字要求；
@@ -78,19 +73,7 @@ python3 "$SKILL_DIR/scripts/compile_edit_prompt.py" \
 
 最多三轮图像编辑。若仍有失败，选择通过项最多的真实候选，标为 `partial` 并列出具体失败；不得把未通过的审计改成通过，也不得无休止消耗预算。
 
-### 5. 无裁切适配目标画布
-
-若科学内容和排版已通过、仅画布宽高比或尺寸不符，使用 `scripts/fit_canvas.py` 加边适配；它只缩放等比内容并居中补边，绝不裁切或拉伸节点。优先使用输入明确给出的精确宽高：
-
-```bash
-python3 "$SKILL_DIR/scripts/fit_canvas.py" \
-  --input /app/work/candidate_2.png --output /app/output/corrected.png \
-  --width 1200 --height 1600 --report /app/work/canvas_report.json
-```
-
-仅有宽高比时改用 `--aspect 3:4`。适配后重新打开实际 PNG 检查并更新审计；背景补边不能遮盖内容，工具强制水印等剩余偏差仍须披露。Pillow 不可用时脚本返回非零，不得声称已完成适配。
-
-### 6. 定稿与结果文件
+### 5. 定稿与结果文件
 
 将选定的实际图片复制为 `/app/output/corrected.png`（保持真实格式，必要时用实际后端转换）。把最终图片路径、最终全量审计、计划和案例交给结果生成器：
 
@@ -120,8 +103,6 @@ python3 "$SKILL_DIR/scripts/finalize_delivery.py" \
 ## 资源
 
 - `scripts/validate_repair_plan.py`：计划结构、端点、坐标和重复项校验，纯标准库。
-- `scripts/compile_edit_prompt.py`：将全部节点、边、端标、锁定项机械编译进每次编辑提示。
-- `scripts/fit_canvas.py`：Pillow 等比缩放与补边，处理精确尺寸/宽高比而不裁切内容。
 - `scripts/finalize_delivery.py`：真实图片检查、全量审计门禁、修改说明和动态结果契约。
 - `references/repair-plan.md`：计划字段与视觉审计格式。
 - `references/edit-and-audit.md`：图像编辑提示模板、复审清单和预算分配。

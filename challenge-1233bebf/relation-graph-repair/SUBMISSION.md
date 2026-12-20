@@ -6,7 +6,7 @@
 
 # 好作品
 
-`SKILL.md` 规定 `/input`、`/app/work`、`/app/output` 契约和三轮以内的编辑流程。`scripts/validate_repair_plan.py` 在生图前检查节点/边唯一性、端点存在性、坐标和原图文件；`scripts/compile_edit_prompt.py` 将全部权威节点、边、端标和锁定项机械编译进提示，减少人工转述漏项；`scripts/fit_canvas.py` 在不裁切、不拉伸内容的前提下适配精确画布；`scripts/finalize_delivery.py` 检查实际图片、审计集合、实际尾端/头端和版式断言，并依据当前案例的 `output_contract` 动态生成 `result.json`。
+`SKILL.md` 规定 `/input`、`/app/work`、`/app/output` 契约和三轮以内的编辑流程。`scripts/validate_repair_plan.py` 在生图前检查节点/边唯一性、端点存在性、坐标和原图文件；`scripts/finalize_delivery.py` 检查实际 PNG/JPEG/SVG 文件、节点与边审计集合、实际尾端/头端和版式断言，并依据当前案例的 `output_contract` 动态生成 `result.json`。
 
 `references/repair-plan.md` 定义权威计划和视觉审计格式；`references/edit-and-audit.md` 给出首轮与局部修复提示模板。每轮编辑后必须重审全部节点和边，不能继承上一轮通过结论。工具不可用、输出字段无真实值或审计未过时，结果保留为 `partial` 并写明限制。
 
@@ -14,6 +14,4 @@
 
 本地使用明确标注的合成三节点案例完成了计划校验、SVG 原图渲染、一次真实图像编辑、生成图目检和结果定稿。合成原图故意将 `Receptor → Kinase` 反向；实际返回图中三个标签均准确，两条箭头为 `Receptor → Kinase → Response`，节点与边无遮挡，竖向排列清楚。
 
-图像工具最初返回 1086 × 1510，不是精确 3:4，并强制添加底部 “Bohrium AI Generated” 水印。增强流程随后真实执行提示编译和画布适配：提示中完整出现 3 个节点与 2 条边；适配报告记录原图未缩放、左右各补 23 px，输出为 1132 × 1510。再次目检确认全部科学内容和箭头保留，宽高比为 3:4 的整数像素近似。最终生成器仍因工具水印真实写出 `partial`，没有把科学内容通过等同于全部验收通过。
-
-提交包只含文本，不包含测试图片。本地验证未使用隐藏案例；首版平台得分不作为本增强版的实测效果宣称。
+图像工具返回 1086 × 1510，不是精确 3:4，并强制添加底部 “Bohrium AI Generated” 水印。最终生成器据此真实写出 `partial`，保留上述两项限制，没有将科学内容通过等同于全部验收通过。提交包只含文本，不包含该测试图片。未使用隐藏案例，也未测得或声称任何基准分数。
