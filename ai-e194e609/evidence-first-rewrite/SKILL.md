@@ -10,7 +10,7 @@ description: 对科研 Word 稿件中已编号且黄色高亮的句段做证据�
 ## 1. 范围与运行契约
 
 - 技能安装位置：`/skills/weekly-skill`；所有资源以该目录为根解析，不依赖当前工作目录。
-- 只读输入：`/input/` 中的完整 `.docx`、逐案说明和可选配置。完整原稿用于理解上下文；只有同时含 `E01` 一类编号和黄色高亮的段落可改。未编号段、仅编号但未高亮段、未圈定文字均只读。
+- 只读输入：`/input/` 中的完整 `.docx`、`input.json`、逐案说明和可选配置。先列出目录并读取实际 `input.json`；其中案例 ID、任务说明、锁定范围和 `output_contract` 优先于下面的通用示例。完整原稿用于理解上下文；只有同时含 `E01` 一类编号和黄色高亮的段落可改。未编号段、仅编号但未高亮段、未圈定文字均只读。
 - 工作区：`/app/work/` 保存 `case.json`、命题台账和草稿，不作为最终答案。
 - 交付区：`/app/output/result.json` 必须存在，并含 `case_id`、`result`、`evidence`、`status`、`uncertainties`。`result.rewrites` 覆盖全部目标，每项含 `target_id`、`replacement`、`fidelity_checklist`。可另交 `audit.json` 和 `run_record.json`。
 - 固定案例通常有 8 个目标，公开开发案例有 9 个；始终以实际提取的目标集合为准，不补号、不猜缺失段。
@@ -23,13 +23,14 @@ description: 对科研 Word 稿件中已编号且黄色高亮的句段做证据�
 
 ```bash
 python3 /skills/weekly-skill/scripts/intake_docx.py \
-  --input /input/case.docx --case-id C01 \
-  --output /app/work/case.json
+  --input-dir /input --output /app/work/case.json
 ```
 
-如随案提供 JSON 配置，追加 `--config /input/config.json`。配置支持 `language`、`genre`、`author_requirements`、`locked_strings`、`allow_unchanged`。`locked_strings` 可为全局数组，或以 `*` 和目标 ID 为键的对象；只有题面或作者明确允许原样保留时才把 ID 加入 `allow_unchanged`。
+该命令要求 `/input` 下只有一个非临时 DOCX，并自动读取唯一的 `input.json`。存在多个候选文件时不得猜测：用 `--input /input/实际文件.docx --config /input/实际说明.json` 显式指定。只有输入说明未提供案例 ID 时才追加 `--case-id`。配置支持 `task_instruction`、`output_contract`、`language`、`genre`、`author_requirements`、`locked_strings`、`allow_unchanged`。`locked_strings` 可为全局数组，或以 `*` 和目标 ID 为键的对象；只有题面或作者明确允许原样保留时才把 ID 加入 `allow_unchanged`。
 
-脚本记录原稿 SHA-256、全部段落、目标段原文、高亮文字及定位异常。`intake_status=needs_review` 时，先核对段落索引和随案说明：编号与高亮未同时出现时不得自动扩权编辑；可将明确可定位的目标继续处理，但必须把其余目标列为未完成并交付 `partial`。不要把脚本的高亮识别当作编辑目标诊断。
+脚本记录原稿 SHA-256、全部段落、目标段原文、高亮文字及定位异常，并解析 `word/comments.xml`、`commentRangeStart` 和 `commentReference`：每条目标对应的 `editorial_comments` 是编辑要求的直接证据，优先用于确定 `editor_goal`。未锚定批注、缺失批注正文和编号／高亮异常均进入 `diagnostics`，不得静默忽略。
+
+`intake_status=needs_review` 时，先核对段落索引、批注和随案说明：编号与高亮未同时出现时不得自动扩权编辑；可将明确可定位的目标继续处理，但必须把其余目标列为未完成并交付 `partial`。不要把脚本的高亮识别当作编辑目标诊断，也不要把全文批注错误归入某一目标。
 
 ### 2.2 建立逐段命题台账
 
@@ -102,7 +103,9 @@ python3 /skills/weekly-skill/scripts/audit_result.py \
   --output /app/output/result.json --report /app/output/audit.json
 ```
 
-审计覆盖目标集合、越界 ID、空替换、未授权原样返回、数字、可识别引文、锁定字符串和核对表字段。退出码 `0` 表示这些确定性项目通过；`2` 表示仍有发现项，已写出结果和报告。修复所有可定位问题后重跑；无法修复时保留 `partial` 和具体 `uncertainties`，不要删报告或伪称通过。语义保真在报告中始终为 `not_determined_by_this_script`。
+如 `input.json` 的 `output_contract` 要求额外字段或更具体的证据定位，原样补齐，不用上述通用示例覆盖逐案契约。
+
+审计覆盖目标集合、越界 ID、空替换、未授权原样返回、数字、可识别引文、锁定字符串和核对表字段。作者—年份引文按首作者与年份归一化，百分号前空格不影响数值比较，避免把等义格式变化误报为缺失。退出码 `0` 表示这些确定性项目通过；`2` 表示仍有发现项，已写出结果和报告。修复所有可定位问题后重跑；无法修复时保留 `partial` 和具体 `uncertainties`，不要删报告或伪称通过。语义保真在报告中始终为 `not_determined_by_this_script`。
 
 ## 6. 完成前的交付检查
 

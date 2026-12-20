@@ -1,13 +1,27 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "case_id": "SYNTHETIC",
   "material_label": "合成示例；由 run_synthetic.py 临时生成 DOCX，不是 P01 或固定案例",
   "source": {
     "file": "synthetic.docx",
-    "sha256": "ff00100be4aef13be9aabcd4ef225fbe51855c8b832634ceb6a48dc68f5ffa09",
-    "main_part": "word/document.xml"
+    "sha256": "213a2b41070632c230c7bf8166ce8858c803bb78144d3e372a8fd60e84879d23",
+    "main_part": "word/document.xml",
+    "comments_part": "word/comments.xml",
+    "case_metadata_file": "input.json",
+    "case_metadata_fields": [
+      "allow_unchanged",
+      "author_requirements",
+      "case_id",
+      "genre",
+      "language",
+      "locked_strings",
+      "material_label",
+      "targets"
+    ]
   },
   "scope_rule": "Only paragraphs containing both an E-number and yellow highlighting are editable; all other paragraphs are read-only context.",
+  "task_instruction": null,
+  "output_contract": null,
   "language": "zh-CN with one English target",
   "genre": "synthetic scientific editing fixture",
   "author_requirements": [
@@ -29,21 +43,45 @@
       "paragraph_index": 0,
       "original": "E01 本研究拟构建一套课堂反馈系统，该系统具有十分重要的意义。系统计划招募120名教师，相关设计参考已有研究(Li, 2024)，目前尚未开展实证测试，未来将检验其可行性。",
       "highlighted_text": "E01 本研究拟构建一套课堂反馈系统，该系统具有十分重要的意义。系统计划招募120名教师，相关设计参考已有研究(Li, 2024)，目前尚未开展实证测试，未来将检验其可行性。",
-      "editor_goal": "Read the local editorial instruction; do not infer a goal from highlighting alone."
+      "editorial_comments": [
+        {
+          "comment_id": "0",
+          "author": "Synthetic editor",
+          "date": "2026-01-01T00:00:00Z",
+          "text": "删除空泛评价，保留方案与未开展状态。"
+        }
+      ],
+      "editor_goal": "删除空泛评价，保留方案与未开展状态。"
     },
     {
       "target_id": "E02",
       "paragraph_index": 2,
       "original": "E02 The results show an 18% increase in species richness, which is very important. Trait dispersion was higher than the null-model expectation, but seed mass did not follow this direction; this pattern may reflect environmental filtering [2].",
       "highlighted_text": "E02 The results show an 18% increase in species richness, which is very important. Trait dispersion was higher than the null-model expectation, but seed mass did not follow this direction; this pattern may reflect environmental filtering [2].",
-      "editor_goal": "Read the local editorial instruction; do not infer a goal from highlighting alone."
+      "editorial_comments": [
+        {
+          "comment_id": "1",
+          "author": "Synthetic editor",
+          "date": "2026-01-01T00:00:00Z",
+          "text": "Remove empty evaluation; preserve the exception and interpretation strength."
+        }
+      ],
+      "editor_goal": "Remove empty evaluation; preserve the exception and interpretation strength."
     },
     {
       "target_id": "E03",
       "paragraph_index": 4,
       "original": "E03 为说明语码转换，本文给出一个构造示例。该示例非常重要，并非课堂实录，不能用于推断实际互动频率。",
       "highlighted_text": "E03 为说明语码转换，本文给出一个构造示例。该示例非常重要，并非课堂实录，不能用于推断实际互动频率。",
-      "editor_goal": "Read the local editorial instruction; do not infer a goal from highlighting alone."
+      "editorial_comments": [
+        {
+          "comment_id": "2",
+          "author": "Synthetic editor",
+          "date": "2026-01-01T00:00:00Z",
+          "text": "压缩重复，保留构造示例与外推边界。"
+        }
+      ],
+      "editor_goal": "压缩重复，保留构造示例与外推边界。"
     }
   ],
   "paragraphs": [
@@ -52,42 +90,89 @@
       "text": "E01 本研究拟构建一套课堂反馈系统，该系统具有十分重要的意义。系统计划招募120名教师，相关设计参考已有研究(Li, 2024)，目前尚未开展实证测试，未来将检验其可行性。",
       "yellow_highlight": true,
       "highlighted_text": "E01 本研究拟构建一套课堂反馈系统，该系统具有十分重要的意义。系统计划招募120名教师，相关设计参考已有研究(Li, 2024)，目前尚未开展实证测试，未来将检验其可行性。",
-      "target_id": "E01"
+      "target_id": "E01",
+      "comments": [
+        {
+          "comment_id": "0",
+          "author": "Synthetic editor",
+          "date": "2026-01-01T00:00:00Z",
+          "text": "删除空泛评价，保留方案与未开展状态。"
+        }
+      ]
     },
     {
       "paragraph_index": 1,
       "text": "只读上下文，不在编辑范围。",
       "yellow_highlight": false,
       "highlighted_text": "",
-      "target_id": null
+      "target_id": null,
+      "comments": []
     },
     {
       "paragraph_index": 2,
       "text": "E02 The results show an 18% increase in species richness, which is very important. Trait dispersion was higher than the null-model expectation, but seed mass did not follow this direction; this pattern may reflect environmental filtering [2].",
       "yellow_highlight": true,
       "highlighted_text": "E02 The results show an 18% increase in species richness, which is very important. Trait dispersion was higher than the null-model expectation, but seed mass did not follow this direction; this pattern may reflect environmental filtering [2].",
-      "target_id": "E02"
+      "target_id": "E02",
+      "comments": [
+        {
+          "comment_id": "1",
+          "author": "Synthetic editor",
+          "date": "2026-01-01T00:00:00Z",
+          "text": "Remove empty evaluation; preserve the exception and interpretation strength."
+        }
+      ]
     },
     {
       "paragraph_index": 3,
       "text": "只读上下文，不在编辑范围。",
       "yellow_highlight": false,
       "highlighted_text": "",
-      "target_id": null
+      "target_id": null,
+      "comments": []
     },
     {
       "paragraph_index": 4,
       "text": "E03 为说明语码转换，本文给出一个构造示例。该示例非常重要，并非课堂实录，不能用于推断实际互动频率。",
       "yellow_highlight": true,
       "highlighted_text": "E03 为说明语码转换，本文给出一个构造示例。该示例非常重要，并非课堂实录，不能用于推断实际互动频率。",
-      "target_id": "E03"
+      "target_id": "E03",
+      "comments": [
+        {
+          "comment_id": "2",
+          "author": "Synthetic editor",
+          "date": "2026-01-01T00:00:00Z",
+          "text": "压缩重复，保留构造示例与外推边界。"
+        }
+      ]
     },
     {
       "paragraph_index": 5,
       "text": "只读上下文，不在编辑范围。",
       "yellow_highlight": false,
       "highlighted_text": "",
-      "target_id": null
+      "target_id": null,
+      "comments": []
+    }
+  ],
+  "comments": [
+    {
+      "comment_id": "0",
+      "author": "Synthetic editor",
+      "date": "2026-01-01T00:00:00Z",
+      "text": "删除空泛评价，保留方案与未开展状态。"
+    },
+    {
+      "comment_id": "1",
+      "author": "Synthetic editor",
+      "date": "2026-01-01T00:00:00Z",
+      "text": "Remove empty evaluation; preserve the exception and interpretation strength."
+    },
+    {
+      "comment_id": "2",
+      "author": "Synthetic editor",
+      "date": "2026-01-01T00:00:00Z",
+      "text": "压缩重复，保留构造示例与外推边界。"
     }
   ],
   "diagnostics": [],

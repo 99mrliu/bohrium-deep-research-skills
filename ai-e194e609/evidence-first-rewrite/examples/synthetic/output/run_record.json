@@ -8,13 +8,20 @@
   "commands": [
     {
       "argv": [
-        "python3 scripts/intake_docx.py --input <temporary synthetic.docx> --case-id SYNTHETIC --config examples/synthetic/case.json --output examples/synthetic/output/case.json"
+        "python3 scripts/intake_docx.py --input-dir <temporary directory containing synthetic.docx and input.json> --output examples/synthetic/output/case.json"
       ],
       "exit_code": 0
     },
     {
       "argv": [
         "python3 scripts/audit_result.py --case examples/synthetic/output/case.json --draft examples/synthetic/draft_result.json --output examples/synthetic/output/result.json --report examples/synthetic/output/audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "<same auditor>",
+        "--draft <equivalent author-year punctuation and percent-spacing variant>"
       ],
       "exit_code": 0
     },
@@ -28,9 +35,13 @@
   ],
   "observed": {
     "docx_targets_extracted": 3,
+    "editorial_comments_extracted": 3,
+    "targets_with_mapped_editorial_comments": 3,
+    "case_id_from_input_json": "SYNTHETIC",
     "read_only_context_paragraphs": 3,
     "success_findings": 0,
     "success_targets": 3,
+    "equivalent_surface_variant_exit_code": 0,
     "missing_target_status": "partial",
     "missing_target_exit_code": 2
   },

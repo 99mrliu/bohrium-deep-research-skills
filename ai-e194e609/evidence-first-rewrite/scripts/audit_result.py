@@ -28,13 +28,24 @@ def unique(tokens):
 
 
 def numbers(text):
-    return unique(NUMBER_RE.findall(ID_RE.sub("", text)))
+    normalized = re.sub(r"(?<=\d)\s+%", "%", ID_RE.sub("", text))
+    return unique(NUMBER_RE.findall(normalized))
+
+
+def normalize_citation(token):
+    if token.startswith("["):
+        return token
+    inner = token[1:-1].strip()
+    years = re.findall(r"(?:19|20)\d{2}[a-z]?", inner)
+    first_author = re.split(r"[,，;；]", inner, maxsplit=1)[0].strip()
+    first_author = re.sub(r"(?:19|20)\d{2}[a-z]?", "", first_author).strip(" ,，")
+    return f"{first_author}|{','.join(years)}" if years else token
 
 
 def citations(text):
     found = []
     for pattern in CITATION_RES:
-        found.extend(match.group(0) for match in pattern.finditer(text))
+        found.extend(normalize_citation(match.group(0)) for match in pattern.finditer(text))
     return unique(found)
 
 
