@@ -1,0 +1,266 @@
+{
+  "case_id": "SYNTH-RESOURCE-001",
+  "example_label": "合成示例，非正式案例结果",
+  "units": {
+    "hour": "time",
+    "sample": "count",
+    "mL": "volume",
+    "USD": "currency",
+    "degC": "temperature",
+    "pH": "acidity"
+  },
+  "contract_results": {
+    "feasibility_summary": "合成示例：A-fast-overdraw 因参数越界和样本/耗材硬缺口不可行；B-conditioned 数值约束通过，但采购与审批条件未闭环，为有条件下可行。"
+  },
+  "sources": [
+    {
+      "source": "SYNTH-SCENARIO（完全虚构）",
+      "locator": "合成示例总表第1行",
+      "quote": "本场景仅演示接口与算术，不对应真实实验室、报价或批准。"
+    }
+  ],
+  "uncertainty": [
+    "合成示例，非正式案例结果；所有设备、库存、价格、货期与审批均为虚构输入。",
+    "串行排程只是确定性贪心结果，不证明全局最优。"
+  ],
+  "change_record": [
+    {"action": "normalize", "detail": "将两个虚构方案版本独立规范化；未使用任何正式案例材料。"}
+  ],
+  "versions": [
+    {
+      "version_id": "A-fast-overdraw",
+      "version_label": "合成示例，非正式案例结果：版本A",
+      "citations": [
+        {
+          "source": "SYNTH-A 方案与资源表（虚构）",
+          "locator": "A表第1—6行",
+          "quote": "A版本设定pH=9，2组各4个样本，预留率25%，设备R1在2—4小时已预订。"
+        }
+      ],
+      "qualitative_review": {
+        "assumptions_variables": [
+          {"status": "conditional", "finding": "合成A假定pH为唯一调整变量，但9不在允许集。", "evidence": "SYNTH-A方案第1行（虚构）", "condition": "将pH改到7、7.5或8并重新审查。"}
+        ],
+        "controls": [
+          {"status": "pass", "finding": "合成A设置平行空白对照，本示例不评价其科学充分性。", "evidence": "SYNTH-A对照段（虚构）", "condition": "实际使用前仍须领域审查。"}
+        ],
+        "equipment_materials": [
+          {"status": "pass", "finding": "R1-X的合成温度规格满足40 degC要求，材料现有量满足4 mL。", "evidence": "SYNTH-A设备材料表（虚构）", "condition": "仅在该虚构输入不变时成立。"}
+        ],
+        "time_cost": [
+          {"status": "pass", "finding": "合成A成本复算为100 USD，日历排程受R1与R2预订影响。", "evidence": "SYNTH-A成本与预订表（虚构）", "condition": "不代表真实报价或预订。"}
+        ],
+        "parameter_ranges": [
+          {"status": "hard_fail", "finding": "pH=9超出有限允许集[7,7.5,8]。", "evidence": "SYNTH-A参数表（虚构）", "condition": "必须修改参数，而非忽略越界。"}
+        ],
+        "risks_anomalies": [
+          {"status": "conditional", "finding": "样本或耗材不足时不得开始虚构A方案。", "evidence": "SYNTH-A异常表（虚构）", "condition": "停止并补齐合格样本与耗材。"}
+        ],
+        "ethics_safety": [
+          {"status": "pass", "finding": "虚构场景记录SYNTH-IRB-A仅用于展示已批准输入格式。", "evidence": "SYNTH-IRB-A（虚构，不是真实批准）", "condition": "真实研究必须另获主管机构批准。"}
+        ]
+      },
+      "parameters": [
+        {
+          "name": "pH",
+          "proposed_value": "9",
+          "unit": "pH",
+          "allowed": ["7", "7.5", "8"],
+          "min": "7",
+          "max": "8",
+          "tolerance": {"value": "0.1", "unit": "pH", "source": "SYNTH-A容差表（虚构）"}
+        }
+      ],
+      "parameter_constraints": [],
+      "resources": [
+        {
+          "id": "R1",
+          "kind": "equipment",
+          "status": "on_hand",
+          "model": "R1-X",
+          "capacity": 1,
+          "availability_windows": [["0", "20"]],
+          "booked_intervals": [["2", "4"]],
+          "specifications": {"maximum_temperature": {"value": "50", "unit": "degC"}}
+        },
+        {
+          "id": "R2",
+          "kind": "equipment",
+          "status": "on_hand",
+          "model": "R2-Y",
+          "capacity": 1,
+          "availability_windows": [["0", "20"]],
+          "booked_intervals": [["8", "10"]],
+          "specifications": {}
+        }
+      ],
+      "equipment_requirements": [
+        {
+          "step_id": "prepare",
+          "resource_id": "R1",
+          "required_model": "R1-X",
+          "capability": "maximum_temperature",
+          "value": "40",
+          "unit": "degC",
+          "comparison": ">="
+        }
+      ],
+      "materials": [
+        {
+          "id": "reagent-A",
+          "demand": {"value": "4", "unit": "mL"},
+          "required_by_hours": "0",
+          "supplies": [
+            {"status": "on_hand", "value": "4", "unit": "mL"},
+            {"status": "external", "value": "0", "unit": "mL", "evidence": "SYNTH外部承诺（虚构）"},
+            {"status": "purchase", "value": "0", "unit": "mL", "lead_time_hours": "0"},
+            {"status": "unavailable", "value": "0", "unit": "mL"}
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "id": "sample-set-A",
+          "groups": 2,
+          "samples_per_group": 4,
+          "reserve_rate": "0.25",
+          "sample_unit": "sample",
+          "per_sample_usage": {"value": "2", "unit": "mL"},
+          "available_samples": {"value": "9", "unit": "sample"},
+          "available_consumable": {"value": "18", "unit": "mL"}
+        }
+      ],
+      "costs": [
+        {"id": "A-cost", "quantity": "2", "unit_price": "40", "fixed_cost": "20", "currency": "USD", "source": "SYNTH-A成本行（虚构）"}
+      ],
+      "budget": {"amount": "150", "currency": "USD"},
+      "approvals": [
+        {"id": "SYNTH-IRB-A", "status": "approved", "evidence": "完全虚构的合成批准记录，不是真实批准"}
+      ],
+      "steps": [
+        {"id": "prepare", "kind": "work", "duration_hours": "2", "predecessors": [], "release_hours": "0", "resources": [{"resource_id": "R1", "units": 1}], "evidence": "SYNTH-A步骤1（虚构）"},
+        {"id": "assay", "kind": "work", "duration_hours": "4", "predecessors": ["prepare"], "release_hours": "0", "resources": [{"resource_id": "R1", "units": 1}], "evidence": "SYNTH-A步骤2（虚构）"},
+        {"id": "analyze", "kind": "work", "duration_hours": "3", "predecessors": ["assay"], "release_hours": "0", "resources": [{"resource_id": "R2", "units": 1}], "evidence": "SYNTH-A步骤3（虚构）"}
+      ],
+      "corrections": []
+    },
+    {
+      "version_id": "B-conditioned",
+      "version_label": "合成示例，非正式案例结果：版本B",
+      "citations": [
+        {
+          "source": "SYNTH-B 方案与资源表（虚构）",
+          "locator": "B表第1—8行",
+          "quote": "B版本设定pH=7.5，采购2 mL货期5小时，伦理审批仍待定，R1在7—9小时已预订。"
+        }
+      ],
+      "qualitative_review": {
+        "assumptions_variables": [
+          {"status": "pass", "finding": "合成B将pH固定在允许值7.5，其他假设仍限于虚构场景。", "evidence": "SYNTH-B方案第1行（虚构）", "condition": "实际应用须重新核实变量与假设。"}
+        ],
+        "controls": [
+          {"status": "pass", "finding": "合成B保留与A一致的空白对照设置，仅演示版本独立记录。", "evidence": "SYNTH-B对照段（虚构）", "condition": "不把该条当作科学有效性证明。"}
+        ],
+        "equipment_materials": [
+          {"status": "conditional", "finding": "设备能力与样本数量通过，但2 mL材料须采购到货。", "evidence": "SYNTH-B设备材料表（虚构）", "condition": "到货2 mL且记录货期后方可开工。"}
+        ],
+        "time_cost": [
+          {"status": "conditional", "finding": "合成B成本复算为120 USD；采购步骤有时长但无证据，日历结果仍有条件。", "evidence": "SYNTH-B成本与步骤表（虚构）", "condition": "补齐采购记录并重跑排程。"}
+        ],
+        "parameter_ranges": [
+          {"status": "pass", "finding": "pH=7.5属于有限允许集且在7—8范围内。", "evidence": "SYNTH-B参数表（虚构）", "condition": "参数改变时重新复算。"}
+        ],
+        "risks_anomalies": [
+          {"status": "conditional", "finding": "采购未到或审批未通过时不得开始。", "evidence": "SYNTH-B异常表（虚构）", "condition": "任一条件失败则停止并升级给负责人。"}
+        ],
+        "ethics_safety": [
+          {"status": "pending", "finding": "虚构B的伦理审批为pending，不构成批准。", "evidence": "SYNTH-IRB-B待审记录（虚构）", "condition": "取得覆盖B版本的书面批准。"}
+        ]
+      },
+      "parameters": [
+        {
+          "name": "pH",
+          "proposed_value": "7.5",
+          "unit": "pH",
+          "allowed": ["7", "7.5", "8"],
+          "min": "7",
+          "max": "8",
+          "tolerance": {"value": "0.1", "unit": "pH", "source": "SYNTH-B容差表（虚构）"}
+        }
+      ],
+      "parameter_constraints": [],
+      "resources": [
+        {
+          "id": "R1",
+          "kind": "equipment",
+          "status": "on_hand",
+          "model": "R1-X",
+          "capacity": 1,
+          "availability_windows": [["0", "20"]],
+          "booked_intervals": [["7", "9"]],
+          "specifications": {"maximum_temperature": {"value": "50", "unit": "degC"}}
+        },
+        {
+          "id": "R2",
+          "kind": "equipment",
+          "status": "on_hand",
+          "model": "R2-Y",
+          "capacity": 1,
+          "availability_windows": [["0", "20"]],
+          "booked_intervals": [["13", "14"]],
+          "specifications": {}
+        }
+      ],
+      "equipment_requirements": [
+        {
+          "step_id": "prepare",
+          "resource_id": "R1",
+          "required_model": "R1-X",
+          "capability": "maximum_temperature",
+          "value": "40",
+          "unit": "degC",
+          "comparison": ">="
+        }
+      ],
+      "materials": [
+        {
+          "id": "reagent-B",
+          "demand": {"value": "6", "unit": "mL"},
+          "required_by_hours": "6",
+          "supplies": [
+            {"status": "on_hand", "value": "4", "unit": "mL"},
+            {"status": "external", "value": "0", "unit": "mL", "evidence": "SYNTH外部零量记录（虚构）"},
+            {"status": "purchase", "value": "2", "unit": "mL", "lead_time_hours": "5"},
+            {"status": "unavailable", "value": "0", "unit": "mL"}
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "id": "sample-set-B",
+          "groups": 2,
+          "samples_per_group": 4,
+          "reserve_rate": "0.25",
+          "sample_unit": "sample",
+          "per_sample_usage": {"value": "2", "unit": "mL"},
+          "available_samples": {"value": "10", "unit": "sample"},
+          "available_consumable": {"value": "22", "unit": "mL"}
+        }
+      ],
+      "costs": [
+        {"id": "B-cost", "quantity": "2", "unit_price": "50", "fixed_cost": "20", "currency": "USD", "source": "SYNTH-B成本行（虚构）"}
+      ],
+      "budget": {"amount": "150", "currency": "USD"},
+      "approvals": [
+        {"id": "SYNTH-IRB-B", "status": "pending", "evidence": "虚构待审记录", "due_hours": "5"}
+      ],
+      "steps": [
+        {"id": "procure", "kind": "procurement", "duration_hours": "5", "predecessors": [], "release_hours": "0", "resources": []},
+        {"id": "prepare", "kind": "work", "duration_hours": "2", "predecessors": ["procure"], "release_hours": "5", "resources": [{"resource_id": "R1", "units": 1}], "evidence": "SYNTH-B步骤2（虚构）"},
+        {"id": "assay", "kind": "work", "duration_hours": "4", "predecessors": ["prepare"], "release_hours": "0", "resources": [{"resource_id": "R1", "units": 1}], "evidence": "SYNTH-B步骤3（虚构）"},
+        {"id": "analyze", "kind": "work", "duration_hours": "3", "predecessors": ["assay"], "release_hours": "0", "resources": [{"resource_id": "R2", "units": 1}], "evidence": "SYNTH-B步骤4（虚构）"}
+      ],
+      "corrections": []
+    }
+  ]
+}

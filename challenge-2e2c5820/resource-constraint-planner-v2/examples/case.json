@@ -1,0 +1,24 @@
+{
+  "case_id": "SYNTH-RESOURCE-001",
+  "synthetic_example": true,
+  "example_label": "合成示例，非正式案例结果",
+  "deadline_hours": "30",
+  "compare_versions": true,
+  "comparison_priority": ["feasibility", "hard_failures", "deadline_slack", "cost", "version_id"],
+  "units": {
+    "hour": "time",
+    "sample": "count",
+    "mL": "volume",
+    "USD": "currency",
+    "degC": "temperature",
+    "pH": "acidity"
+  },
+  "output_contract": {
+    "properties": {
+      "selected_version": {"type": "string"},
+      "version_assessments": {"type": "array"},
+      "feasibility_summary": {"type": "string"}
+    },
+    "required": ["selected_version", "version_assessments", "feasibility_summary"]
+  }
+}
