@@ -1,0 +1,581 @@
+{
+  "status": "no_proposal",
+  "candidate_production_process": {
+    "fixed_candidate_stage": "all original candidates and the agent-authored revision audited once; no candidate silently replaced",
+    "response_stage": "response_tradeoff.json contains every response evaluation, Pareto tolerances/dominators/layers, utility and rejection reasons",
+    "proposal_stage": "bounded maximin over actual finite domains; no response predictor, surrogate, or scientific optimum claim"
+  },
+  "evaluations": [
+    {
+      "candidate_id": "S-A",
+      "feasible": true,
+      "rejection_reasons": []
+    },
+    {
+      "candidate_id": "S-B",
+      "feasible": false,
+      "rejection_reasons": [
+        "S-B.domain.temperature: 非有限数值或超出 range",
+        "S-B.domain.mix_minutes: 非有限数值或超出 range",
+        "S-B.cost.total: total_cost/资源单价/单位校验失败",
+        "S-B.budget: 超预算或成本无效"
+      ]
+    },
+    {
+      "candidate_id": "S-C",
+      "feasible": false,
+      "rejection_reasons": [
+        "S-C.budget: 超预算或成本无效",
+        "S-C.deadline: 超过期限"
+      ]
+    },
+    {
+      "candidate_id": "S-R",
+      "feasible": true,
+      "rejection_reasons": []
+    }
+  ],
+  "anchors": [
+    {
+      "candidate_id": "S-A",
+      "parameters": {
+        "temperature": "25.0",
+        "mix_minutes": "20",
+        "mode": "standard"
+      },
+      "role": "supplied_candidate"
+    },
+    {
+      "candidate_id": "S-B",
+      "parameters": {
+        "temperature": "42.5",
+        "mix_minutes": "35",
+        "mode": "standard"
+      },
+      "role": "supplied_candidate"
+    },
+    {
+      "candidate_id": "S-C",
+      "parameters": {
+        "temperature": "40.0",
+        "mix_minutes": "30",
+        "mode": "standard"
+      },
+      "role": "supplied_candidate"
+    },
+    {
+      "candidate_id": "S-R",
+      "parameters": {
+        "temperature": "20.0",
+        "mix_minutes": "10",
+        "mode": "gentle"
+      },
+      "role": "revised_plan"
+    }
+  ],
+  "observations": [],
+  "enumeration": {
+    "method": "canonical Cartesian product over actual finite parameter domains",
+    "parameter_order": [
+      "mix_minutes",
+      "mode",
+      "temperature"
+    ],
+    "max_enumeration": 12,
+    "total_domain_points": 30,
+    "examined": 12,
+    "complete_enumeration": false,
+    "canonical_subset_sha256": "28495a570b2d1d64353e1743dadf1f9372de1d5bc293b62b77d2975d45adcccf",
+    "subset_scope": "first examined points in canonical parameter order with enum declared order"
+  },
+  "parameter_evaluations": [
+    {
+      "evaluation_index": 1,
+      "parameters": {
+        "mix_minutes": "10",
+        "mode": "gentle",
+        "temperature": "20.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "pass",
+          "detail": "satisfied_or_antecedent_false"
+        }
+      ],
+      "min_anchor_distance": "0",
+      "rejection_reasons": [],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-R"
+      ]
+    },
+    {
+      "evaluation_index": 2,
+      "parameters": {
+        "mix_minutes": "10",
+        "mode": "gentle",
+        "temperature": "25.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "pass",
+          "detail": "satisfied_or_antecedent_false"
+        }
+      ],
+      "min_anchor_distance": "1/12",
+      "rejection_reasons": [],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-R"
+      ]
+    },
+    {
+      "evaluation_index": 3,
+      "parameters": {
+        "mix_minutes": "10",
+        "mode": "gentle",
+        "temperature": "30.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "pass",
+          "detail": "satisfied_or_antecedent_false"
+        }
+      ],
+      "min_anchor_distance": "1/6",
+      "rejection_reasons": [],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-R"
+      ]
+    },
+    {
+      "evaluation_index": 4,
+      "parameters": {
+        "mix_minutes": "10",
+        "mode": "gentle",
+        "temperature": "35.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "fail",
+          "detail": "合成约束：温度 >=35 degC 时必须 standard"
+        }
+      ],
+      "min_anchor_distance": "1/4",
+      "rejection_reasons": [
+        "cross_constraint:hot-needs-standard:合成约束：温度 >=35 degC 时必须 standard"
+      ],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-R"
+      ]
+    },
+    {
+      "evaluation_index": 5,
+      "parameters": {
+        "mix_minutes": "10",
+        "mode": "gentle",
+        "temperature": "40.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "fail",
+          "detail": "合成约束：温度 >=35 degC 时必须 standard"
+        }
+      ],
+      "min_anchor_distance": "1/3",
+      "rejection_reasons": [
+        "cross_constraint:hot-needs-standard:合成约束：温度 >=35 degC 时必须 standard"
+      ],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-R"
+      ]
+    },
+    {
+      "evaluation_index": 6,
+      "parameters": {
+        "mix_minutes": "10",
+        "mode": "standard",
+        "temperature": "20.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "pass",
+          "detail": "satisfied_or_antecedent_false"
+        }
+      ],
+      "min_anchor_distance": "1/4",
+      "rejection_reasons": [],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-A"
+      ]
+    },
+    {
+      "evaluation_index": 7,
+      "parameters": {
+        "mix_minutes": "10",
+        "mode": "standard",
+        "temperature": "25.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "pass",
+          "detail": "satisfied_or_antecedent_false"
+        }
+      ],
+      "min_anchor_distance": "1/6",
+      "rejection_reasons": [],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-A"
+      ]
+    },
+    {
+      "evaluation_index": 8,
+      "parameters": {
+        "mix_minutes": "10",
+        "mode": "standard",
+        "temperature": "30.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "pass",
+          "detail": "satisfied_or_antecedent_false"
+        }
+      ],
+      "min_anchor_distance": "1/4",
+      "rejection_reasons": [],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-A"
+      ]
+    },
+    {
+      "evaluation_index": 9,
+      "parameters": {
+        "mix_minutes": "10",
+        "mode": "standard",
+        "temperature": "35.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "pass",
+          "detail": "satisfied_or_antecedent_false"
+        }
+      ],
+      "min_anchor_distance": "1/3",
+      "rejection_reasons": [],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-A"
+      ]
+    },
+    {
+      "evaluation_index": 10,
+      "parameters": {
+        "mix_minutes": "10",
+        "mode": "standard",
+        "temperature": "40.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "pass",
+          "detail": "satisfied_or_antecedent_false"
+        }
+      ],
+      "min_anchor_distance": "1/3",
+      "rejection_reasons": [],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-C"
+      ]
+    },
+    {
+      "evaluation_index": 11,
+      "parameters": {
+        "mix_minutes": "20",
+        "mode": "gentle",
+        "temperature": "20.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "pass",
+          "detail": "satisfied_or_antecedent_false"
+        }
+      ],
+      "min_anchor_distance": "1/6",
+      "rejection_reasons": [],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-R"
+      ]
+    },
+    {
+      "evaluation_index": 12,
+      "parameters": {
+        "mix_minutes": "20",
+        "mode": "gentle",
+        "temperature": "25.0"
+      },
+      "cross_constraint_checks": [
+        {
+          "id": "hot-needs-standard",
+          "status": "pass",
+          "detail": "satisfied_or_antecedent_false"
+        }
+      ],
+      "min_anchor_distance": "1/4",
+      "rejection_reasons": [],
+      "cost_status": "unknown_missing_per_point_cost_model",
+      "closest_anchor_ids": [
+        "S-R"
+      ]
+    }
+  ],
+  "ranked_geometry_candidates": [
+    9,
+    10,
+    6,
+    8,
+    12,
+    3,
+    7,
+    11,
+    2,
+    1
+  ],
+  "proposal_count_requested": 1,
+  "next_points": [],
+  "response_model": {
+    "status": "not_used",
+    "next_point_response_prediction": "not_performed"
+  },
+  "comparison_accounting": {
+    "baseline_revised_plan_cost": "170",
+    "agent_supplied_planned_observation_cost": "0",
+    "baseline_revised_plan_days": "1",
+    "agent_supplied_planned_observation_days": "0",
+    "alternatives_added_to_spent_cost": false,
+    "spent_cost": null,
+    "spent_cost_status": "unknown_planning_only_no_execution_ledger",
+    "selected_batch_cost_if_authorized": null,
+    "selected_batch_days_if_authorized": null,
+    "cumulative_planned_path_cost": null,
+    "cumulative_planned_path_days": null,
+    "budget_cap": "900",
+    "deadline_days": "3",
+    "note": "Each rejected/alternative preview is comparison arithmetic only; no physical execution, purchase or booking occurred."
+  },
+  "stop": {
+    "code": "missing_per_point_cost_model",
+    "reason": "几何候选已记录，但不发布无成本依据的 next point",
+    "basis": "search_strategy.per_point_cost_model absent; response prediction not performed"
+  },
+  "physical_execution": "not_performed",
+  "unit_inheritance_confirmations": [],
+  "scope": "bounded planning proposal only; global optimality and future response are unknown",
+  "synthetic": true,
+  "warning": "SYNTHETIC；next points 仅为合成规划，不是实验执行、响应预测或硬件 trace。",
+  "response_tradeoff": {
+    "status": "not_requested",
+    "all_evaluations": [
+      {
+        "candidate_id": "S-A",
+        "plan_id": "S-A",
+        "version": "v1",
+        "feasible": true,
+        "rejection_reasons": [],
+        "total_cost": "170",
+        "est_days": "1",
+        "response_entry_key": null,
+        "responses": {
+          "assay_yield": {
+            "status": "missing",
+            "value": null,
+            "unit": "%",
+            "basis": "unmeasured",
+            "rationale": "未提供 response entry；不插补",
+            "basis_claim_ids": []
+          },
+          "impurity": {
+            "status": "missing",
+            "value": null,
+            "unit": "%",
+            "basis": "unmeasured",
+            "rationale": "未提供 response entry；不插补",
+            "basis_claim_ids": []
+          }
+        },
+        "basis_summary": {},
+        "response_complete": false,
+        "ranking_status": "not_requested",
+        "pareto_layer": null,
+        "dominators": [],
+        "dominates": [],
+        "utility": null,
+        "regret_to_best_supplied_utility": null
+      },
+      {
+        "candidate_id": "S-B",
+        "plan_id": "S-B",
+        "version": "v1",
+        "feasible": false,
+        "rejection_reasons": [
+          "S-B.domain.temperature: 非有限数值或超出 range",
+          "S-B.domain.mix_minutes: 非有限数值或超出 range",
+          "S-B.cost.total: total_cost/资源单价/单位校验失败",
+          "S-B.budget: 超预算或成本无效"
+        ],
+        "total_cost": "310",
+        "est_days": "1",
+        "response_entry_key": null,
+        "responses": {
+          "assay_yield": {
+            "status": "missing",
+            "value": null,
+            "unit": "%",
+            "basis": "unmeasured",
+            "rationale": "未提供 response entry；不插补",
+            "basis_claim_ids": []
+          },
+          "impurity": {
+            "status": "missing",
+            "value": null,
+            "unit": "%",
+            "basis": "unmeasured",
+            "rationale": "未提供 response entry；不插补",
+            "basis_claim_ids": []
+          }
+        },
+        "basis_summary": {},
+        "response_complete": false,
+        "ranking_status": "not_requested",
+        "pareto_layer": null,
+        "dominators": [],
+        "dominates": [],
+        "utility": null,
+        "regret_to_best_supplied_utility": null
+      },
+      {
+        "candidate_id": "S-C",
+        "plan_id": "S-C",
+        "version": "v1",
+        "feasible": false,
+        "rejection_reasons": [
+          "S-C.budget: 超预算或成本无效",
+          "S-C.deadline: 超过期限"
+        ],
+        "total_cost": "950",
+        "est_days": "4",
+        "response_entry_key": null,
+        "responses": {
+          "assay_yield": {
+            "status": "missing",
+            "value": null,
+            "unit": "%",
+            "basis": "unmeasured",
+            "rationale": "未提供 response entry；不插补",
+            "basis_claim_ids": []
+          },
+          "impurity": {
+            "status": "missing",
+            "value": null,
+            "unit": "%",
+            "basis": "unmeasured",
+            "rationale": "未提供 response entry；不插补",
+            "basis_claim_ids": []
+          }
+        },
+        "basis_summary": {},
+        "response_complete": false,
+        "ranking_status": "not_requested",
+        "pareto_layer": null,
+        "dominators": [],
+        "dominates": [],
+        "utility": null,
+        "regret_to_best_supplied_utility": null
+      },
+      {
+        "candidate_id": "S-R",
+        "plan_id": "revised_plan",
+        "version": "synthetic-r1",
+        "feasible": true,
+        "rejection_reasons": [],
+        "total_cost": "170",
+        "est_days": "1",
+        "response_entry_key": null,
+        "responses": {
+          "assay_yield": {
+            "status": "missing",
+            "value": null,
+            "unit": "%",
+            "basis": "unmeasured",
+            "rationale": "未提供 response entry；不插补",
+            "basis_claim_ids": []
+          },
+          "impurity": {
+            "status": "missing",
+            "value": null,
+            "unit": "%",
+            "basis": "unmeasured",
+            "rationale": "未提供 response entry；不插补",
+            "basis_claim_ids": []
+          }
+        },
+        "basis_summary": {},
+        "response_complete": false,
+        "ranking_status": "not_requested",
+        "pareto_layer": null,
+        "dominators": [],
+        "dominates": [],
+        "utility": null,
+        "regret_to_best_supplied_utility": null
+      }
+    ],
+    "explicit_tolerances": {
+      "assay_yield": null,
+      "impurity": null,
+      "total_cost": "0",
+      "est_days": "0"
+    },
+    "pareto": {
+      "layers": [],
+      "dominators": {},
+      "dominates": {},
+      "rule": "all direction-adjusted objectives weakly better within tolerance and at least one strictly better beyond tolerance",
+      "objective_order": [
+        "assay_yield",
+        "impurity",
+        "total_cost",
+        "est_days"
+      ]
+    },
+    "utility": {
+      "status": "not_requested",
+      "normalization": "exact_min_max_rational_from_Decimal_inputs",
+      "regret_definition": "max_supplied_utility - candidate_utility",
+      "raw_weights": {},
+      "normalized_weights": {},
+      "ranges": {},
+      "scope": "provided feasible response-complete values only; not a scientific/global optimum"
+    },
+    "best_supplied_evaluation": {
+      "status": "unavailable",
+      "reason": "没有 response-complete 可行候选，未插补响应或生成优胜者"
+    }
+  }
+}

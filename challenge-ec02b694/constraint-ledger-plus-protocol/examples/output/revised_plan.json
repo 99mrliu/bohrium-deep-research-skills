@@ -1,0 +1,58 @@
+{
+  "synthetic": true,
+  "candidate_id": "S-R",
+  "base_candidate_id": "S-A",
+  "version": "synthetic-r1",
+  "parameters": {
+    "temperature": "20.0",
+    "mix_minutes": "10",
+    "mode": "gentle"
+  },
+  "cost_items": [
+    {
+      "item": "SyntheticBuffer",
+      "resource_id": "R-BUFFER",
+      "unit_price": "10",
+      "quantity": "5",
+      "subtotal": "50",
+      "quantity_unit": "mL",
+      "unit_price_unit": "CNY/mL"
+    },
+    {
+      "item": "SyntheticMixer",
+      "equipment_id": "EQ-MIXER",
+      "unit_price": "60",
+      "quantity": "2",
+      "subtotal": "120",
+      "quantity_unit": "hour",
+      "unit_price_unit": "CNY/hour"
+    }
+  ],
+  "total_cost": "170",
+  "est_days": "1",
+  "time_breakdown": [
+    {
+      "activity": "缓冲液准备与分装",
+      "days": "0.2"
+    },
+    {
+      "activity": "空白和 S-A 基线对照",
+      "days": "0.2"
+    },
+    {
+      "activity": "S-R 参数混合",
+      "days": "0.4"
+    },
+    {
+      "activity": "响应测量与 QC",
+      "days": "0.2"
+    }
+  ],
+  "rationale": "唯一主推荐 S-R：满足合成机器约束，成本 170 CNY、期限 1 day；首次审计后 supplied utility=4/5，优于 S-A 的 3/5，response 仅引用 C-RESPONSES fixture；实际响应须按上述实验步骤和 QC 验证。",
+  "basis_claim_ids": [
+    "C-SCOPE",
+    "C-PRICE",
+    "C-RESPONSES",
+    "C-PROTOCOL"
+  ]
+}

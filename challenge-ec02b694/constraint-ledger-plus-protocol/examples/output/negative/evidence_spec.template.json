@@ -1,0 +1,118 @@
+{
+  "schema_note": "由 agent 根据实际材料填写；steps 只写实际实验操作，不写审计/Pareto/搜索。所有科学事实给出逐条证据；未知显式写 unknown/待确认。首次 verify 后阅读三份审计产物，再填写 final_decision 并 verify --final。",
+  "protocol_quality_requirements": {
+    "hypotheses": "statement + falsification",
+    "variables": "role + names",
+    "controls": "control_type + purpose + procedure + readout",
+    "steps": "step_kind=experimental_operation + order + action + purpose + resources + duration + record",
+    "response_metrics": "name + unit + method + acceptance + record + qc",
+    "resources": "name + specification + availability_status",
+    "risks": "risk + observable trigger + mitigation + residual_uncertainty",
+    "expert_confirmations": "category/item/owner/status；覆盖 safety/ethics/equipment_availability/expert"
+  },
+  "case_id": "SYNTHETIC-EC02B694-001",
+  "planning_only": true,
+  "scientific_claims": [
+    {
+      "id": "claim-001",
+      "claim": "UNKNOWN：替换为材料实际命题",
+      "status": "unknown",
+      "evidence": [
+        {
+          "source_path": "relative/path.pdf",
+          "page": 1,
+          "section": "section title",
+          "line": null,
+          "quote": "EXACT verbatim quote; otherwise mark unknown"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [],
+  "variables": [],
+  "controls": [],
+  "parameter_choices": [],
+  "response_metrics": [
+    {
+      "metric_id": "UNKNOWN",
+      "name": "UNKNOWN",
+      "unit": "UNKNOWN",
+      "method": "UNKNOWN",
+      "acceptance": "UNKNOWN",
+      "record": "UNKNOWN",
+      "qc": "UNKNOWN",
+      "direction": null,
+      "target": null,
+      "acceptable_tolerance": null,
+      "dominance_tolerance": null
+    }
+  ],
+  "candidate_responses": {},
+  "response_ranking": {
+    "requested": false,
+    "weights": {},
+    "cost_dominance_tolerance": "0",
+    "time_dominance_tolerance": "0"
+  },
+  "steps": [],
+  "resources": [],
+  "cross_constraints": [
+    {
+      "id": "hot-needs-standard",
+      "type": "implication",
+      "if": {
+        "parameter": "temperature",
+        "op": ">=",
+        "value": "35"
+      },
+      "then": {
+        "parameter": "mode",
+        "op": "==",
+        "value": "standard"
+      },
+      "message": "合成约束：温度 >=35 degC 时必须 standard"
+    }
+  ],
+  "time_breakdown": [],
+  "risks": [],
+  "exceptions": [],
+  "expert_confirmations": [],
+  "uncertainties": [],
+  "candidate_revisions": [
+    {
+      "base_candidate_id": "S-A",
+      "change": "UNKNOWN",
+      "reason": "UNKNOWN"
+    }
+  ],
+  "final_decision": {
+    "decision_status": "not_final_until_first_audit",
+    "selected_candidate_id": null,
+    "compared_candidate_ids": [],
+    "evidence_reviewed": [],
+    "rationale": "UNKNOWN"
+  },
+  "revised_plan": {
+    "base_candidate_id": "S-A",
+    "version": "agent-revision-1",
+    "parameters": {},
+    "cost_items": [],
+    "total_cost": null,
+    "est_days": null,
+    "rationale": "UNKNOWN",
+    "basis_claim_ids": []
+  },
+  "search_strategy": {
+    "method": "fixed_candidate_audit_plus_bounded_maximin",
+    "selection": "UNKNOWN",
+    "response_prediction": "not_performed",
+    "max_enumeration": 512,
+    "proposal_count": 1,
+    "per_point_cost_model": null,
+    "observations": []
+  },
+  "stop_criteria": [],
+  "output_fields": {},
+  "change_log": [],
+  "synthetic": true
+}
