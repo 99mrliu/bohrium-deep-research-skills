@@ -72,17 +72,29 @@ offsets 是 Python Unicode 字符串的 `[start, end)` 区间。分句不把段�
       ]
     }
   ],
+  "additional_changes": [
+    {
+      "before": "规则未命中、且在原稿中恰好出现一次的完整片段",
+      "after": "修订文本；删除时为空字符串",
+      "rationale": "为何此未命中片段也需要修改",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "支持该改动的逐字片段"}
+      ]
+    }
+  ],
   "uncertainties": []
 }
 ```
+
+`additional_changes` 可省略或为空数组。其 `before` 不得与任何 scan 候选区间重叠；若重叠，必须改为对应 candidate 的 decision，不能借补充通道绕过逐项审计。候选与补充改动共同生成完整正文，并共同接受锁定文本、数值及科学保护检查。
 
 要求：
 
 - scan 中每个 candidate_id 恰好出现一次，不允许未知或重复 ID；
 - 每项都有 `decision`、非空 `rationale` 和至少一条可回查的 `source+quote`；
 - `retain` 的 after 省略或等于 before；`rewrite` 的 after 非空且不同；`delete` 的 after 省略或为空；
-- 所有候选保留或没有候选时，顶层增加非空 `no_change_reason`；
-- 可选 `revised_text` 必须与按候选区间应用 after 后的全文相同，用于交叉检查；
+- 所有候选保留、没有候选且没有补充改动时，顶层增加非空 `no_change_reason`；
+- 可选 `revised_text` 必须与按候选区间及补充改动应用 after 后的全文相同，用于交叉检查；
 - `status` 为 `success` 或 `partial`。只要 uncertainties 非空就强制 partial；显式 partial 而 uncertainties 为空属于验证失败。
 
 ### evidence source 回查
@@ -119,8 +131,8 @@ python3 <SKILL>/scripts/defense_diagnostics.py finalize \
 finalize 检查：
 
 1. case、draft hash、scan 与 revision 的对应关系；
-2. 每个候选的 decision 覆盖、before/after 和不重叠修改区间；
-3. 完整正文由完整原稿加明确补丁生成，不截段、不拼接摘要；
+2. 每个候选的 decision 覆盖、before/after 和不重叠修改区间；补充改动的唯一定位、候选排斥、rationale 和证据；
+3. 完整正文由完整原稿加候选与补充改动的明确补丁生成，不截段、不拼接摘要；
 4. 每条 evidence 的 source 和 quote 可回查；
 5. case 中 `locked_text` / `locked_texts` / `locked_segments` 等字段的文本在原稿存在、修改区间不触及且修订后逐字保留；
 6. 数值与百分比多重集合不变；

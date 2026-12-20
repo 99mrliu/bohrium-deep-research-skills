@@ -55,7 +55,9 @@ python3 <SKILL>/scripts/defense_diagnostics.py scan \
 
 ## 4. 生成 revision 并验证完整正文
 
-按 `<SKILL>/references/runtime.md` 的 schema 写 `/app/work/revision.json`，必须覆盖 scan 中每个 candidate_id。`before` 逐字等于候选原文。可以附 `revised_text` 作交叉检查；若提供，它必须与按各项 after 生成的正文完全一致。全部保留或无候选时，填写非空 `no_change_reason`。
+按 `<SKILL>/references/runtime.md` 的 schema 写 `/app/work/revision.json`，必须覆盖 scan 中每个 candidate_id。`before` 逐字等于候选原文。可以附 `revised_text` 作交叉检查；若提供，它必须与按各项 after 生成的正文完全一致。全部保留、无候选且无补充改动时，填写非空 `no_change_reason`。
+
+**扫描不是召回率上限。** 对你在完整阅读中发现、但规则未命中的冗余防御，可使用顶层 `additional_changes`：每项提供 `before`、`after`、`rationale` 和 `evidence`。`before` 必须在原稿中恰好出现一次，且不得与任何 scan 候选区间重叠；重叠时仍用对应 candidate decision。补充改动与候选改动接受相同的引文、锁定文本、数值、科学保护和完整正文校验。不要为了绕过候选审计把命中区间拆成补充改动，也不要因此放弃对未命中结构的语义判断。
 
 运行：
 

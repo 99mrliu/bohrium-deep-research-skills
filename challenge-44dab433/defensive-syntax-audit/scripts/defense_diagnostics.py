@@ -617,6 +617,36 @@ def validate_revision(
         errors.append("revision.case_id 与 case.case_id 不一致")
 
     sources = source_documents(case_path, draft_path, case_text, draft_text)
+
+    def check_evidence(
+        evidence: Any, id_field: str, identifier: str, label: str
+    ) -> list[dict[str, Any]]:
+        verified_records: list[dict[str, Any]] = []
+        if not isinstance(evidence, list) or not evidence:
+            errors.append(f"{label} 必须至少提供一条 source+quote 材料依据")
+            return verified_records
+        for evidence_index, item in enumerate(evidence):
+            if not isinstance(item, dict):
+                errors.append(f"{label} evidence[{evidence_index}] 不是对象")
+                continue
+            source = item.get("source")
+            quote = item.get("quote")
+            if not isinstance(source, str) or not source or not isinstance(quote, str) or not quote:
+                errors.append(f"{label} evidence[{evidence_index}] 缺少非空 source 或 quote")
+                continue
+            normalized_source = source.replace("\\", "/")
+            source_text = sources.get(source, sources.get(normalized_source))
+            if source_text is None:
+                errors.append(f"{label} 的 evidence source 未登记或不可读：{source}")
+                continue
+            if quote not in source_text:
+                errors.append(f"{label} 的 evidence quote 无法在 source 中逐字回查：{source}")
+                continue
+            verified = {"source": source, "quote": quote, "verified": True}
+            verified_records.append(verified)
+            evidence_output.append({id_field: identifier, **verified})
+        return verified_records
+
     decisions = revision.get("decisions")
     if not isinstance(decisions, list):
         errors.append("revision.decisions 必须是数组")
@@ -679,31 +709,9 @@ def validate_revision(
             else:
                 patches.append({"candidate_id": candidate_id, "start": start, "end": end, "after": ""})
 
-        evidence = record.get("evidence")
-        verified_records: list[dict[str, Any]] = []
-        if not isinstance(evidence, list) or not evidence:
-            errors.append(f"候选 {candidate_id} 必须至少提供一条 source+quote 材料依据")
-            evidence = [] if not isinstance(evidence, list) else evidence
-        for evidence_index, item in enumerate(evidence):
-            if not isinstance(item, dict):
-                errors.append(f"候选 {candidate_id} evidence[{evidence_index}] 不是对象")
-                continue
-            source = item.get("source")
-            quote = item.get("quote")
-            if not isinstance(source, str) or not source or not isinstance(quote, str) or not quote:
-                errors.append(f"候选 {candidate_id} evidence[{evidence_index}] 缺少非空 source 或 quote")
-                continue
-            normalized_source = source.replace("\\", "/")
-            source_text = sources.get(source, sources.get(normalized_source))
-            if source_text is None:
-                errors.append(f"候选 {candidate_id} 的 evidence source 未登记或不可读：{source}")
-                continue
-            if quote not in source_text:
-                errors.append(f"候选 {candidate_id} 的 evidence quote 无法在 source 中逐字回查：{source}")
-                continue
-            verified = {"source": source, "quote": quote, "verified": True}
-            verified_records.append(verified)
-            evidence_output.append({"candidate_id": candidate_id, **verified})
+        verified_records = check_evidence(
+            record.get("evidence"), "candidate_id", candidate_id, f"候选 {candidate_id}"
+        )
         report_decisions.append(
             {
                 "candidate_id": candidate_id,
@@ -711,6 +719,66 @@ def validate_revision(
                 "rationale": rationale if isinstance(rationale, str) else "",
                 "before": before,
                 "after": before if decision == "retain" and after is None else ("" if decision == "delete" and after is None else after),
+                "evidence": verified_records,
+            }
+        )
+
+    additional_changes = revision.get("additional_changes", [])
+    if not isinstance(additional_changes, list):
+        errors.append("revision.additional_changes 必须是数组；无补充改动时省略或使用空数组")
+        additional_changes = []
+    for index, record in enumerate(additional_changes, start=1):
+        additional_id = f"A{index:04d}"
+        label = f"补充改动 {additional_id}"
+        if not isinstance(record, dict):
+            errors.append(f"additional_changes[{index - 1}] 不是对象")
+            continue
+        before = record.get("before")
+        after = record.get("after")
+        rationale = record.get("rationale")
+        if not isinstance(before, str) or not before:
+            errors.append(f"{label} 缺少非空 before")
+            continue
+        if not isinstance(after, str):
+            errors.append(f"{label} 的 after 必须是字符串；删除时为空字符串")
+            continue
+        if before == after:
+            errors.append(f"{label} 的 before/after 相同，不构成改动")
+            continue
+        if not isinstance(rationale, str) or not rationale.strip():
+            errors.append(f"{label} 缺少非空 rationale")
+        matches = occurrences(draft_text, before)
+        if len(matches) != 1:
+            errors.append(f"{label} 的 before 必须在原稿中恰好出现一次，实际为 {len(matches)} 次")
+            continue
+        start, end = matches[0]
+        overlapping_candidate = False
+        for candidate in candidate_map.values():
+            offsets = candidate.get("offsets", {})
+            candidate_start = offsets.get("start")
+            candidate_end = offsets.get("end")
+            if (
+                isinstance(candidate_start, int)
+                and isinstance(candidate_end, int)
+                and start < candidate_end
+                and end > candidate_start
+            ):
+                overlapping_candidate = True
+                break
+        if overlapping_candidate:
+            errors.append(f"{label} 与 scan 候选区间重叠；请改用对应 candidate decision")
+            continue
+        verified_records = check_evidence(
+            record.get("evidence"), "additional_change_id", additional_id, label
+        )
+        patches.append({"candidate_id": additional_id, "start": start, "end": end, "after": after})
+        report_decisions.append(
+            {
+                "candidate_id": additional_id,
+                "decision": "rewrite" if after else "delete",
+                "rationale": rationale if isinstance(rationale, str) else "",
+                "before": before,
+                "after": after,
                 "evidence": verified_records,
             }
         )
@@ -723,12 +791,12 @@ def validate_revision(
     no_change = not ordered_patches
     no_change_reason = revision.get("no_change_reason")
     if no_change and (not isinstance(no_change_reason, str) or not no_change_reason.strip()):
-        errors.append("所有候选均 retain 或没有候选时，必须提供非空 no_change_reason")
+        errors.append("所有候选均 retain、没有候选且没有补充改动时，必须提供非空 no_change_reason")
 
     revised_text = apply_patches(draft_text, ordered_patches) if ordered_patches else draft_text
     supplied_revised = revision.get("revised_text")
     if supplied_revised is not None and supplied_revised != revised_text:
-        errors.append("revision.revised_text 与按候选 after 生成的完整正文不一致")
+        errors.append("revision.revised_text 与按候选及补充改动 after 生成的完整正文不一致")
 
     locked_texts = extract_locked_text(case)
     for locked in locked_texts:
@@ -743,7 +811,7 @@ def validate_revision(
             errors.append(f"锁定文本在修订正文中缺失或出现次数减少：{locked}")
 
     if Counter(NUMBER_RE.findall(draft_text)) != Counter(NUMBER_RE.findall(revised_text)):
-        errors.append("数值或百分比的多重集合发生变化；数据必须逐字保留，不得借处置候选增删数据")
+        errors.append("数值或百分比的多重集合发生变化；数据必须逐字保留，不得借候选处置或补充改动增删数据")
 
     for sentence in scan.get("sentences", []):
         if not isinstance(sentence, dict):
@@ -863,6 +931,29 @@ def diagnostic_markdown(
                 lines.append(f"  - source：{item['source']}；quote：{item['quote']}")
         else:
             lines.append("  - 无已验证证据")
+        lines.append("")
+    supplemental = [
+        record for record in decisions
+        if isinstance(record.get("candidate_id"), str) and record["candidate_id"].startswith("A")
+    ]
+    if supplemental:
+        lines.extend(["## 未命中候选的补充改动", ""])
+    for record in supplemental:
+        lines.extend(
+            [
+                f"### {record['candidate_id']}",
+                "",
+                f"- 处置：{record.get('decision')}",
+                f"- 材料判断：{record.get('rationale')}",
+                "- before：",
+                markdown_verbatim(record.get("before", "")),
+                "- after：",
+                markdown_verbatim(record.get("after", "")),
+                "- 已回查证据：",
+            ]
+        )
+        for item in record.get("evidence", []):
+            lines.append(f"  - source：{item['source']}；quote：{item['quote']}")
         lines.append("")
     lines.extend(["## 句级 diff", "", markdown_verbatim(sentence_diff(original, revised)), ""])
     lines.extend(["## 验证失败与不确定性", ""])
