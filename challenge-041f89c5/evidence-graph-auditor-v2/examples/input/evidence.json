@@ -1,0 +1,115 @@
+{
+  "case_id": "synthetic-evidence-001",
+  "example_kind": "synthetic — not an official case or real literature",
+  "question": {
+    "object": "Synthetic Method M on Dataset D",
+    "variables": ["data split S versus split T"],
+    "comparator": "The stated baseline under the same split",
+    "outcome": "Error in the original task units",
+    "falsification_condition": "The robustness claim is falsified if Method M fails to reduce error relative to the baseline under a preregistered held-out split."
+  },
+  "search": {
+    "mode": "material_inventory",
+    "entries": [
+      {
+        "source": "Two supplied synthetic UTF-8 records",
+        "status": "executed",
+        "query": "Read study_a.txt and study_b.txt; include every supplied record",
+        "hits_observed": 2
+      }
+    ],
+    "time_window": "No publication-date restriction; this is a supplied-material inventory",
+    "languages": ["English synthetic records"],
+    "inclusion": ["Records reporting Method M, its comparator, split, or error outcome"],
+    "exclusion": ["Records without a locatable relevant passage"],
+    "deduplication": "Normalize DOI, then title and year; inspect before merging versions",
+    "stopping_rule": "Stop after both supplied records are read and all decision claims have exact passages",
+    "unsearched_sources": ["All external databases; no global novelty or complete search is claimed"]
+  },
+  "sources": [
+    {
+      "source_id": "S-A",
+      "title": "Split-dependent evaluation of Method M",
+      "year": 2026,
+      "doi": "10.0000/synthetic.a",
+      "text_file": "materials/study_a.txt",
+      "artifact_file": "materials/study_a.txt"
+    },
+    {
+      "source_id": "S-B",
+      "title": "Independent synthetic check of Method M",
+      "year": 2026,
+      "doi": "https://doi.org/10.0000/synthetic.b",
+      "text_file": "materials/study_b.txt"
+    }
+  ],
+  "passages": [
+    {
+      "passage_id": "P-A1",
+      "source_id": "S-A",
+      "quote": "Method M reduced error from 12.0 to 10.5 units on Dataset D under split S",
+      "locator": {"page": 1, "section": "Results"}
+    },
+    {
+      "passage_id": "P-A2",
+      "source_id": "S-A",
+      "quote": "The study did not test Dataset E",
+      "locator": {"page": 1, "section": "Results"}
+    },
+    {
+      "passage_id": "P-B1",
+      "source_id": "S-B",
+      "quote": "Under a different split T, Method M did not reduce error relative to the baseline",
+      "locator": {"page": 3, "section": "Results"}
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "inference",
+      "decision_areas": ["prior_work", "conflict"],
+      "text": "Method M improves performance regardless of split.",
+      "reasoning": "Study A's positive result could be overgeneralized beyond split S.",
+      "evidence": [
+        {"passage_id": "P-A1", "role": "supports"},
+        {"passage_id": "P-B1", "role": "contradicts"}
+      ],
+      "adjudication": "Study B contradicts the split-independent inference; reject that broad inference, retain both split-specific observations, and do not pool effect sizes."
+    },
+    {
+      "claim_id": "C2",
+      "kind": "inference",
+      "decision_areas": ["feasibility"],
+      "text": "Split robustness remains a necessary validation condition.",
+      "reasoning": "The contrasting outcomes under S and T imply that split choice can change the conclusion.",
+      "evidence": [
+        {"passage_id": "P-A1", "role": "supports"},
+        {"passage_id": "P-B1", "role": "supports"}
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "kind": "unknown",
+      "decision_areas": ["research_gap"],
+      "text": "Performance on Dataset E is unknown.",
+      "reason": "Dataset E was not tested by Study A; this is a candidate validation gap, not proof of a global research gap.",
+      "evidence": [
+        {"passage_id": "P-A2", "role": "context"}
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "kind": "inference",
+      "decision_areas": ["novelty"],
+      "text": "The proposed split-T robustness evaluation is covered by Study B within the supplied materials.",
+      "reasoning": "Study B already evaluates the same method under split T; the proposed increment is therefore not a new method or an uncovered evaluation in this scope.",
+      "nearest_source_id": "S-B",
+      "shared_with_nearest": "Method M, the baseline comparison, split-T evaluation, and error outcome.",
+      "residual_difference": "No method or evaluation-design residual is established in the supplied scope.",
+      "novelty_status": "covered_in_scope",
+      "evidence": [
+        {"passage_id": "P-B1", "role": "supports"}
+      ]
+    }
+  ]
+}

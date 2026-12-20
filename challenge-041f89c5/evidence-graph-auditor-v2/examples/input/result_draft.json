@@ -1,0 +1,57 @@
+{
+  "research_product": {
+    "question_definition": {
+      "object": "Synthetic Method M on Dataset D",
+      "variable": "Data split S versus T",
+      "comparator": "Same-split baseline",
+      "outcome": "Error in original units",
+      "falsifier": "No error reduction under a preregistered held-out split"
+    },
+    "synthesis": "Synthetic example: Method M reduced error under split S but not split T; no cross-split pooled effect or split-independent improvement is claimed.",
+    "conflicts": [
+      {"claim_id": "C1", "resolution": "Reject the split-independent inference and retain both split-specific observations."}
+    ],
+    "research_gap": {
+      "claim_id": "C3",
+      "candidate_gap": "Dataset E performance is untested in Study A.",
+      "boundary": "This is a candidate validation gap, not proof of a global research gap."
+    }
+  },
+  "evidence_matrix": [
+    {"claim_id": "C1", "source_ids": ["S-A", "S-B"], "passages": ["P-A1", "P-B1"], "task": "Method M versus baseline", "data": "Splits S and T", "outcome": "Error", "comparability": "Do not pool because splits differ", "conflict": "Different splits"},
+    {"claim_id": "C2", "source_ids": ["S-A", "S-B"], "passages": ["P-A1", "P-B1"], "decision": "A held-out split check is necessary"},
+    {"claim_id": "C3", "source_id": "S-A", "passages": ["P-A2"], "decision": "Dataset E remains unknown"},
+    {"claim_id": "C4", "source_id": "S-B", "passages": ["P-B1"], "decision": "Split-T evaluation is covered in scope"}
+  ],
+  "novelty_assessment": {
+    "claim_id": "C4",
+    "nearest_source_id": "S-B",
+    "shared": "Method M, baseline, split-T evaluation and error outcome",
+    "residual_difference": "No method or evaluation-design residual is established in the supplied scope",
+    "status": "covered_in_scope",
+    "boundary": "No global priority claim is made; external databases were not searched."
+  },
+  "feasibility": {
+    "claim_id": "C2",
+    "decision": "Conditionally feasible as a validation plan, not as a completed experiment.",
+    "observed_premise": "Contrasting split-specific outcomes make split robustness decision-relevant.",
+    "assumed_premise": "A preregistered held-out split and the original baseline implementation can be obtained.",
+    "minimal_test": "Run Method M and the baseline once on the held-out split with the same error definition.",
+    "failure_effect": "No error reduction falsifies the robustness claim.",
+    "stop_condition": "Stop the proposed robustness claim if data access or baseline reproduction fails; report that limitation instead."
+  },
+  "case_id": "synthetic-evidence-001",
+  "status": "success",
+  "sources": [
+    {"source_id": "S-A", "location": "materials/study_a.txt#page=1"},
+    {"source_id": "S-B", "location": "materials/study_b.txt#page=3"}
+  ],
+  "uncertainty": [
+    "All records and conclusions are synthetic and external literature was not searched.",
+    "Dataset E performance and availability of a reproducible baseline remain unresolved."
+  ],
+  "change_records": [
+    {"stage": "audit", "change": "Retained contrary split-T evidence instead of merging outcomes."},
+    {"stage": "assembly", "change": "Linked every core decision claim into the official result fields and bounded novelty to supplied materials."}
+  ]
+}
