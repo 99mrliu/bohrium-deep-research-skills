@@ -1,0 +1,23 @@
+{
+  "case_id": "PUBLIC-POROUS-MAINTENANCE-004",
+  "old_table_status": "simulated_dirty_table_for_audit",
+  "provenance": "Derived from the real 2026-12-20 public terminology table; documented defects were deliberately reintroduced for a C01/C03-style audit. Sources and review decisions are real; this is not represented as an official or accumulated user table.",
+  "terms": [
+    {"term_id": "OLD-BET", "zh": "BET 比表面积", "en": "BET surface area", "definition": "BET 模型拟合得到的比表面积。", "usage_boundary": "不等同于几何表面积或 Langmuir 模型结果。", "evidence_ids": ["E-BET-01"], "defect": "boundary_not_supported_by_linked_quote"},
+    {"term_id": "OLD-BJH", "zh": "BJH 孔径分布", "en": "BJH pore size distribution", "definition": "BJH 法得到的孔径分布。", "usage_boundary": "孔网络和孔堵塞导致分支差异。", "evidence_ids": ["E-BJH-02"], "defect": "definition_and_causal_boundary_underreferenced"},
+    {"term_id": "OLD-MICRO", "zh": "微孔", "en": "micropore", "definition": "孔径小于 2 nm 的孔。", "evidence_ids": ["E-PORE-CLASS-01"], "defect": "width_diameter_conflation"},
+    {"term_id": "OLD-MESO-A", "zh": "介孔", "en": "mesopore", "definition": "孔径 2–50 nm 的孔。", "evidence_ids": ["E-PORE-CLASS-01"], "defect": "duplicate_concept"},
+    {"term_id": "OLD-MESO-B", "zh": "中孔", "en": "mesopores", "definition": "孔径 2–50 nm 的孔。", "evidence_ids": ["E-PORE-CLASS-01"], "defect": "duplicate_concept_and_variant"},
+    {"term_id": "OLD-MACRO", "zh": "大孔", "en": "macropore", "definition": "孔径大于 50 nm 的孔。", "evidence_ids": ["E-PORE-CLASS-01"], "defect": "width_diameter_conflation"},
+    {"term_id": "OLD-MONOLAYER", "zh": "单层面积", "en": "monolayer capacity", "definition": "形成单层所对应的容量。", "evidence_ids": ["E-MONOLAYER-01"], "defect": "incorrect_zh_en_mapping"},
+    {"term_id": "OLD-CAPILLARY", "zh": "毛细凝聚", "en": "capillary condensation", "definition": "孔内吸附质低于饱和蒸气压时凝聚。", "usage_boundary": "需结合孔径与分支语境。", "evidence_ids": ["E-CAPILLARY-01"], "defect": "general_definition_inferred_from_material_specific_example"},
+    {"term_id": "OLD-PORE-VOLUME", "zh": "微孔体积", "en": "total pore volume", "definition": "由高压吸附量换算的孔体积，也就是微孔体积。", "evidence_ids": ["E-TPLT-01"], "defect": "concept_mismatch_and_false_equivalence"}
+  ],
+  "pending": [
+    {"candidate_id": "OLD-P-TPLT", "related_term_id": "T-TPLT-METHOD", "zh": "t-plot 法", "en": "t-plot method", "reason": "只有应用句，缺少方法定义。", "evidence_ids": ["E-TPLT-01"]}
+  ],
+  "sources": [
+    {"source_id": "OLD-LIU-PMC", "title": "Effect of Pore Size Distribution and Amination on Adsorption Capacities of Polymeric Adsorbents", "doi": "10.3390/molecules26175267"},
+    {"source_id": "OLD-LIU-DOI", "title": "Effect of Pore Size Distribution and Amination on Adsorption Capacities of Polymeric Adsorbents", "doi": "https://doi.org/10.3390/molecules26175267", "defect": "same_work_counted_twice"}
+  ]
+}

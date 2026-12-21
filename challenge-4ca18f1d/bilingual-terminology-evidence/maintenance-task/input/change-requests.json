@@ -1,12 +1,15 @@
 {
   "synthetic": false,
+  "old_table_status": "simulated_dirty_table_with_real_sources",
   "requests": [
-    {"request_id": "MR-01", "action": "verify", "target_id": "T-BET-SURFACE", "instruction": "核对 BET 方法与 BET 比表面积输出量是否混用；若旧表已区分则记录无变化。"},
-    {"request_id": "MR-02", "action": "add", "target_id": "T-MICROPORE-VOLUME", "instruction": "依据 Liu 等已读方法段新增微孔体积 / micropore volume，不得借此补造 t-plot 的构造定义。"},
-    {"request_id": "MR-03", "action": "verify", "target_id": "T-MESOPORE", "instruction": "核对中文变体“中孔”是否已归并，避免新建重复术语。"},
-    {"request_id": "MR-04", "action": "source_maintenance", "target_id": "SRC-LIU-2021", "instruction": "登记同一 Liu 论文的 DOI 入口为规范来源的别名，不增加独立论文数。"},
-    {"request_id": "MR-05", "action": "update", "target_id": ["T-MICROPORE", "T-MESOPORE", "T-MACROPORE"], "instruction": "核对来源使用 pore diameters，明确本表采用孔径口径，不擅自改成孔宽。"},
-    {"request_id": "MR-06", "action": "verify", "target_id": "T-HYSTERESIS-LOOP", "instruction": "回滞环已经收录时不得重复新增；确认 H1 仅为子类。"},
-    {"request_id": "MR-07", "action": "limitation", "target_id": "T-TPLT-METHOD", "instruction": "说明仅核读短摘录而非全文的影响；t-plot 继续待补证，不静默删除。"}
+    {"request_id": "MR-01", "action": "correct_and_split", "target_id": "OLD-PORE-VOLUME", "instruction": "纠正 total pore volume 与微孔体积的错误对应；分别建立总孔体积和微孔体积概念，不得静默改名后丢失原概念。"},
+    {"request_id": "MR-02", "action": "merge", "target_id": ["OLD-MESO-A", "OLD-MESO-B"], "instruction": "将介孔/mesopore 与中孔/mesopores 合并为一个稳定概念，保留重复来源关系与中文变体。"},
+    {"request_id": "MR-03", "action": "source_maintenance", "target_id": ["OLD-LIU-PMC", "OLD-LIU-DOI"], "instruction": "规范化同一论文的 PMC 与 DOI 入口，不增加独立论文数。"},
+    {"request_id": "MR-04", "action": "update", "target_id": ["T-MICROPORE", "T-MESOPORE", "T-MACROPORE"], "instruction": "依据 IUPAC pore width 定义统一为孔宽口径；具体论文使用 pore diameter 时保留其原始口径，不自动互换。"},
+    {"request_id": "MR-05", "action": "add", "target_id": "T-HYSTERESIS-LOOP", "instruction": "旧表没有回滞环，依据一般定义和 H1 类型证据实际新增，不得记为 verified_no_change。"},
+    {"request_id": "MR-06", "action": "correct_mapping", "target_id": "OLD-MONOLAYER", "instruction": "将单层面积—monolayer capacity 的错误中英对应改为有中文材料支持的单分子层饱和吸附量，同时保留单层容量作为变体。"},
+    {"request_id": "MR-07", "action": "review_new_candidate", "target_id": "T-MP-METHOD", "instruction": "新增审核 MP 法候选；只有中文摘要且未读全文，记录已读范围、定义缺口和“MP 不必然比凝聚机理方法准确、各有优点”的比较限制，加入 pending。"},
+    {"request_id": "MR-08", "action": "semantic_reaudit", "target_id": ["T-BET-SURFACE", "T-BJH-PSD", "T-CAPILLARY-CONDENSATION"], "instruction": "逐条复核定义和边界是否由引文支持；用 IUPAC 定义性原文替换材料特定例句的过度外推。"},
+    {"request_id": "MR-09", "action": "promote", "target_id": "T-TPLT-METHOD", "instruction": "原 t-plot 候选只有应用句；取得完整 IUPAC 方法段和中文 t-图法用法后重新审核，证据充分才转为正式条目。"}
   ]
 }

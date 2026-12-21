@@ -1,6 +1,6 @@
 {
   "schema_version": "changes/1.0",
-  "case_id": "PUBLIC-POROUS-EVIDENCE-001",
+  "case_id": "PUBLIC-POROUS-EVIDENCE-003",
   "changes": [
     {
       "change_id": "CH-NEW-BET",
@@ -12,9 +12,12 @@
         "en": "BET surface area",
         "status": "collected"
       },
-      "reason": "New concept supported by model-use context.",
+      "reason": "IUPAC definition and two boundary statements independently supported; Chinese usage separately checked.",
       "evidence_ids": [
-        "E-BET-01"
+        "E-BET-IUPAC-DEF",
+        "E-BET-IUPAC-DEP",
+        "E-BET-IUPAC-MICRO",
+        "E-BET-ZH"
       ]
     },
     {
@@ -27,10 +30,13 @@
         "en": "Barrett–Joyner–Halenda (BJH) pore size distribution",
         "status": "collected"
       },
-      "reason": "Method output and branch limitation supported by two excerpts.",
+      "reason": "Method definition, narrow-mesopore limitation and branch dependence have separate evidence.",
       "evidence_ids": [
         "E-BJH-01",
-        "E-BJH-02"
+        "E-BJH-02",
+        "E-BJH-IUPAC-DEF",
+        "E-BJH-IUPAC-LIMIT",
+        "E-BJH-ZH"
       ]
     },
     {
@@ -43,9 +49,10 @@
         "en": "micropore",
         "status": "collected"
       },
-      "reason": "Explicit pore-size classification.",
+      "reason": "IUPAC pore-width definition and Chinese usage checked.",
       "evidence_ids": [
-        "E-PORE-CLASS-01"
+        "E-PORE-IUPAC",
+        "E-PORE-ZH"
       ]
     },
     {
@@ -58,9 +65,10 @@
         "en": "mesopore",
         "status": "collected"
       },
-      "reason": "Explicit pore-size classification; 中孔 retained as alias.",
+      "reason": "IUPAC pore-width definition; 中孔 retained as a variant.",
       "evidence_ids": [
-        "E-PORE-CLASS-01"
+        "E-PORE-IUPAC",
+        "E-PORE-ZH"
       ]
     },
     {
@@ -73,9 +81,10 @@
         "en": "macropore",
         "status": "collected"
       },
-      "reason": "Explicit pore-size classification.",
+      "reason": "IUPAC pore-width definition and Chinese usage checked.",
       "evidence_ids": [
-        "E-PORE-CLASS-01"
+        "E-PORE-IUPAC",
+        "E-PORE-ZH"
       ]
     },
     {
@@ -84,13 +93,14 @@
       "action": "new",
       "before": null,
       "after": {
-        "zh": "单层容量",
+        "zh": "单分子层饱和吸附量",
         "en": "monolayer capacity",
         "status": "collected"
       },
-      "reason": "Isotherm-knee interpretation supports the concept.",
+      "reason": "Definition and non-close-packed boundary supported by IUPAC; Chinese name attested in a university handout.",
       "evidence_ids": [
-        "E-MONOLAYER-01"
+        "E-MONOLAYER-IUPAC",
+        "E-MONOLAYER-ZH"
       ]
     },
     {
@@ -103,9 +113,10 @@
         "en": "capillary condensation",
         "status": "collected"
       },
-      "reason": "Pore-filling context supports the concept and boundary.",
+      "reason": "General definition and micropore-filling exclusion now come from the IUPAC definition rather than a material-specific example.",
       "evidence_ids": [
-        "E-CAPILLARY-01"
+        "E-CAPILLARY-IUPAC",
+        "E-HGXB-ZH"
       ]
     },
     {
@@ -114,13 +125,49 @@
       "action": "new",
       "before": null,
       "after": {
-        "zh": "吸附—脱附回滞环",
+        "zh": "回滞环",
         "en": "adsorption hysteresis loop",
         "status": "collected"
       },
-      "reason": "Branch separation and H1 subtype are distinguished.",
+      "reason": "General definition and H1 non-uniqueness boundary supported by separate IUPAC passages.",
       "evidence_ids": [
-        "E-HYSTERESIS-01"
+        "E-HYSTERESIS-IUPAC",
+        "E-HYSTERESIS-H1",
+        "E-HGXB-ZH"
+      ]
+    },
+    {
+      "change_id": "CH-NEW-MICROVOL",
+      "term_id": "T-MICROPORE-VOLUME",
+      "action": "new",
+      "before": null,
+      "after": {
+        "zh": "微孔体积",
+        "en": "micropore volume",
+        "status": "collected"
+      },
+      "reason": "Gurvich-rule definition and failure condition supported; Chinese abstract separately attests microvolume versus total pore volume.",
+      "evidence_ids": [
+        "E-MICROVOL-IUPAC",
+        "E-MICROVOL-BOUND",
+        "E-MICROVOL-ZH"
+      ]
+    },
+    {
+      "change_id": "CH-NEW-TPLT",
+      "term_id": "T-TPLT-METHOD",
+      "action": "new",
+      "before": null,
+      "after": {
+        "zh": "t-图法",
+        "en": "t-plot method",
+        "status": "collected"
+      },
+      "reason": "The former pending item now has an actual method definition and limitation from the complete IUPAC article plus Chinese usage evidence.",
+      "evidence_ids": [
+        "E-TPLT-IUPAC",
+        "E-TPLT-ZH",
+        "E-TPLT-01"
       ]
     }
   ]
