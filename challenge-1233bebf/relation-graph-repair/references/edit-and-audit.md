@@ -7,7 +7,10 @@
 ```text
 Edit the supplied scientific relation diagram. Treat the attached original as the
 visual reference, not as the authority for connectivity. Produce a finished,
-immediately usable [portrait/landscape] image with [size or aspect ratio].
+immediately usable [portrait/landscape] image with [exact pixels or aspect ratio].
+Keep the scientific content inside that target canvas with a safe margin on every side.
+If the tool appends a signature band outside the target canvas, do not place any title,
+node, label, line, or arrowhead in that appended region.
 
 Preserve exactly these node labels and their visual identities:
 [ordered node id = exact label; fixed/movable; approximate original location]
@@ -45,14 +48,18 @@ Return the complete image, not a crop and not an annotation overlay.
 ## 审计顺序
 
 1. **文字**：逐个节点对照计划，检查拼写、大小写、上下标、希腊字母、边标签、标题和图例。
-2. **拓扑**：逐边从 source 节点边界沿线追踪至 target；记录实际尾端、头端、marker 和遮挡情况。
+2. **拓扑**：逐边从 source 节点边界沿线追踪至 target；记录实际尾端、头端、marker、完整归一化路径和遮挡情况。
 3. **集合闭合**：节点审计 id 集与边审计 id 集必须分别与计划完全一致，防止漏审和新增。
-4. **几何**：检查节点互相覆盖、边穿第三节点、箭头被裁切、交叉误接、文字出界和画布方向。
-5. **范围**：检查锁定区域是否发生非必要变化；有明显漂移时回退或局部修复。
+4. **几何**：记录实际 `image_size` 和每个节点的最终归一化 `bbox`；检查节点互相覆盖、边穿第三节点、箭头被裁切、交叉误接、文字出界、画布方向及精确尺寸。
+5. **工具附加带**：区分科学目标画布与工具在底部追加的署名带。只有确认带内没有科学内容时才记录其像素高度并调用画布脚本；不确定时不得裁切。
+6. **范围**：检查锁定区域是否发生非必要变化；有明显漂移时回退或局部修复。
+
+画布处理后必须重新执行上述全部步骤。坐标变换只免除手工重算，不免除像素复审。
 
 ## 时间与调用预算
 
 - 首次完整候选应在总预算前半段生成，随后立即保存可诚实交付的结果。
 - 至多三轮编辑；每轮只根据实际审计失败项决策。
-- 最后一轮优先修复影响拓扑的错误，其次修复科学标签，最后处理纯装饰问题。
+- 最后一轮优先修复影响拓扑的错误，其次修复科学标签，最后处理比例、附加带和可编辑交付。
 - 不把多生成几张未审计图片当作改进。可审计的一张完整图优于多个无法核对候选。
+- 可编辑 SVG 由最终审计几何自动生成，不消耗额外生图调用；原始图片仍作为复杂装饰和视觉样式的参考保留。
