@@ -1,0 +1,35 @@
+{
+  "case_id": "synthetic-G04-minimal",
+  "source_image": "source.svg",
+  "output_language": "bilingual",
+  "approved_labels": {
+    "title": "巨噬细胞活化 / Macrophage activation",
+    "control_zh": "未处理对照",
+    "control_en": "Untreated control",
+    "treatment_zh": "脂多糖刺激组",
+    "treatment_en": "Lipopolysaccharide-stimulated group",
+    "replicates": "n = 3"
+  },
+  "output_contract": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "case_id",
+      "status",
+      "corrected_svg",
+      "corrected_png",
+      "label_audit",
+      "language",
+      "limitations"
+    ],
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string", "enum": ["success", "partial", "failed"]},
+      "corrected_svg": {"type": "string"},
+      "corrected_png": {"type": "string"},
+      "label_audit": {"type": "string"},
+      "language": {"type": "string", "enum": ["zh", "en", "bilingual"]},
+      "limitations": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}

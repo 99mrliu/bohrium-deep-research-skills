@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-masked-label-001",
+  "source_image": "../../outputs/example/source.png",
+  "language_mode": "bilingual",
+  "min_font_size": 15,
+  "max_font_size": 27,
+  "min_contrast": 4.5,
+  "line_spacing": 1.12,
+  "padding": 5,
+  "label_gap": 3,
+  "protected_objects": [
+    {
+      "id": "left_protected_schematic",
+      "bbox": [65, 248, 460, 650]
+    },
+    {
+      "id": "right_protected_schematic",
+      "bbox": [540, 248, 935, 650]
+    }
+  ],
+  "labels": [
+    {
+      "id": "concentration",
+      "mask": "../../outputs/example/masks/label_1.png",
+      "bounds": [48, 73, 477, 207],
+      "text": {
+        "zh": "样本浓度（10⁻⁶ mol·L⁻¹）",
+        "en": "Sample concentration (10⁻⁶ mol·L⁻¹)"
+      },
+      "language_order": ["zh", "en"],
+      "align": "center",
+      "valign": "center",
+      "background": {
+        "strategy": "solid",
+        "color": [255, 255, 255]
+      },
+      "plate": {
+        "allow": false
+      }
+    },
+    {
+      "id": "membrane_potential",
+      "mask": "../../outputs/example/masks/label_2.png",
+      "bounds": [523, 73, 952, 217],
+      "text": {
+        "zh": "线粒体膜电位变化率",
+        "en": "Mitochondrial membrane potential change rate"
+      },
+      "language_order": ["zh", "en"],
+      "align": "center",
+      "valign": "center",
+      "background": {
+        "strategy": "solid",
+        "color": [255, 255, 255]
+      },
+      "plate": {
+        "allow": false
+      }
+    }
+  ],
+  "reconstruction_note": "Explicitly synthetic uniform white panels; no image model needed. Nontrivial real backgrounds require an actual image-edit call."
+}
