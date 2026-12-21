@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Audit a translation JSONL sheet against an immutable layout ledger.
+"""Audit a translation JSON array against an immutable layout ledger.
 
 The ledger, never the translation sheet, drives the bilingual deliverables. Bad,
 duplicated, unknown, or source-tampered records are reported and are not used as
 translation evidence. Missing translations leave explicit inspectable markers.
+Legacy JSON Lines sheets remain readable for migration, but are never generated.
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 REQUIRED_FIELDS = [
     "unit_id", "page", "bbox", "column", "kind", "source", "source_sha256",
     "translation", "status", "locator", "rationale", "notes",
@@ -44,19 +45,43 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def read_sheet(path: Path) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Read the v1.1 JSON array, with a v1.0 JSON Lines fallback.
+
+    The internal ``line`` location is a one-based array index for the current
+    format and a physical line number for the legacy fallback.
+    """
+    text = path.read_text(encoding="utf-8")
     records: List[Dict[str, Any]] = []
     parse_errors: List[Dict[str, Any]] = []
-    with path.open("r", encoding="utf-8") as handle:
-        for line_number, raw in enumerate(handle, start=1):
-            if not raw.strip():
-                continue
-            try:
-                value = json.loads(raw)
-                if not isinstance(value, dict):
-                    raise ValueError("JSONL row is not an object")
-                records.append({"line": line_number, "value": value})
-            except Exception as exc:
-                parse_errors.append({"line": line_number, "error": f"{type(exc).__name__}: {exc}"})
+    try:
+        value = json.loads(text)
+    except json.JSONDecodeError:
+        value = None
+    else:
+        if isinstance(value, list):
+            for index, entry in enumerate(value, start=1):
+                if not isinstance(entry, dict):
+                    parse_errors.append({"line": index, "error": "ValueError: JSON array entry is not an object"})
+                else:
+                    records.append({"line": index, "value": entry})
+            return records, parse_errors
+        if not isinstance(value, dict):
+            raise ValueError("Translation sheet must be a standard JSON array")
+        # A single old sheet with one compact record is also valid JSON. Let the
+        # compatibility parser below handle that object as one legacy row.
+
+    # Compatibility only: old sheets contained one JSON object per non-empty
+    # line. New extraction and example code always write a complete JSON array.
+    for line_number, raw in enumerate(text.splitlines(), start=1):
+        if not raw.strip():
+            continue
+        try:
+            entry = json.loads(raw)
+            if not isinstance(entry, dict):
+                raise ValueError("Legacy JSON Lines row is not an object")
+            records.append({"line": line_number, "value": entry})
+        except Exception as exc:
+            parse_errors.append({"line": line_number, "error": f"{type(exc).__name__}: {exc}"})
     return records, parse_errors
 
 
@@ -199,7 +224,7 @@ def audit(ledger_path: Path, sheet_path: Path, outdir: Path) -> Tuple[Dict[str, 
 
     integrity_errors: List[Dict[str, Any]] = []
     integrity_errors.extend(ledger_errors)
-    integrity_errors.extend({"code": "JSONL_PARSE_ERROR", **error} for error in parse_errors)
+    integrity_errors.extend({"code": "SHEET_PARSE_ERROR", **error} for error in parse_errors)
     integrity_errors.extend({"code": "DUPLICATE_SHEET_UNIT", "unit_id": unit_id} for unit_id in duplicate_ids)
     integrity_errors.extend({"code": "UNKNOWN_UNIT", "unit_id": unit_id} for unit_id in unknown_ids)
     if out_of_order:
@@ -346,7 +371,7 @@ def failure_outputs(outdir: Path, exc: Exception) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ledger", required=True, help="layout_units.json from extract_layout.py")
-    parser.add_argument("--sheet", required=True, help="translation_sheet.jsonl completed by the translator")
+    parser.add_argument("--sheet", required=True, help="translation_sheet.json array completed by the translator; legacy JSON Lines is accepted")
     parser.add_argument("--outdir", required=True, help="Directory for Markdown and coverage report")
     return parser
 

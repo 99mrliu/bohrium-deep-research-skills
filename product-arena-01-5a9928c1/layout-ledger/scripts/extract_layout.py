@@ -18,9 +18,9 @@ import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Tuple
+from typing import Any, Dict, List, Tuple
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 REQUIRED_NOTES = "Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences."
 
 
@@ -35,13 +35,6 @@ def source_sha256(text: str) -> str:
 def write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def write_jsonl(path: Path, rows: Iterable[Dict[str, Any]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        for row in rows:
-            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 def local_name(tag: str) -> str:
@@ -392,7 +385,7 @@ def extract(args: argparse.Namespace) -> int:
         "units": units,
     }
     write_json(outdir / "layout_units.json", ledger)
-    write_jsonl(outdir / "translation_sheet.jsonl", units)
+    write_json(outdir / "translation_sheet.json", units)
     intake = {
         "schema_version": SCHEMA_VERSION,
         "status": "warning" if warnings else "ok",
@@ -409,7 +402,7 @@ def extract(args: argparse.Namespace) -> int:
         "continuation_candidates": candidates,
         "requires_human_review": bool(warnings),
         "manual_takeover": [],
-        "ledger_policy": "layout_units.json is the immutable extraction baseline. Translations belong only in translation_sheet.jsonl and derived outputs.",
+        "ledger_policy": "layout_units.json is the immutable extraction baseline. Translations belong only in the translation_sheet.json array and derived outputs.",
     }
     takeover: List[Dict[str, Any]] = []
     for warning in warnings:
@@ -429,7 +422,7 @@ def failure_outputs(args: argparse.Namespace, exc: Exception) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     empty_ledger = {"schema_version": SCHEMA_VERSION, "source_file": str(args.input), "document_sha256": None, "extraction_mode": "unknown", "unit_count": 0, "units": []}
     write_json(outdir / "layout_units.json", empty_ledger)
-    write_jsonl(outdir / "translation_sheet.jsonl", [])
+    write_json(outdir / "translation_sheet.json", [])
     write_json(outdir / "intake_report.json", {
         "schema_version": SCHEMA_VERSION,
         "status": "failed",

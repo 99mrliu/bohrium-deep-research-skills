@@ -1,6 +1,8 @@
 # 接口与格式
 
-本格式版本为 `1.0`。所有 JSON/JSONL/Markdown 都是 UTF-8 文本；JSON 使用两空格缩进，JSONL 每行一个对象。示例目录中的全部内容均为合成数据。
+本格式版本为 `1.1`。所有 JSON/Markdown 都是 UTF-8 文本；JSON 使用两空格缩进。`translation_sheet.json` 必须是标准 JSON 数组，每个数组元素是一个单元对象，不允许把逐行 JSON 对象简单改后缀。
+
+`1.1` 相对 `1.0` 的变更仅是 sheet 容器与对应诊断命名：抽取和示例统一写标准数组，覆盖审计统一报 `SHEET_PARSE_ERROR`；为迁移已有工作文件，审计仍兼容旧版 JSON Lines 输入，但不生成或交付该格式。单元字段、坐标身份、哈希算法、覆盖状态和退出码不变。示例目录中的全部内容均为合成数据。
 
 ## 命令行
 
@@ -34,7 +36,7 @@ XHTML 输入不会假装调用过 Poppler，`extraction.mode=xhtml`、`tool=dire
 ```bash
 python3 scripts/audit_coverage.py \
   --ledger WORK/ledger/layout_units.json \
-  --sheet WORK/ledger/translation_sheet.jsonl \
+  --sheet WORK/ledger/translation_sheet.json \
   --outdir OUTPUT
 ```
 
@@ -48,7 +50,7 @@ python3 scripts/audit_coverage.py \
 
 | 字段 | 含义 |
 |---|---|
-| `schema_version` | 当前为 `1.0` |
+| `schema_version` | 当前为 `1.1` |
 | `source_file` | 调用时输入路径，不声称是规范绝对路径 |
 | `document_sha256` | 原始输入文件字节的 SHA-256；PDF 模式哈希 PDF，不是转换后的 XHTML |
 | `extraction_mode` | `pdf` 或 `xhtml` |
@@ -76,16 +78,18 @@ python3 scripts/audit_coverage.py \
 
 `source_sha256` 检验单元字符串自一致性；`document_sha256` 把 locator 绑到输入文件。若攻击者同时重写所有内容，单次审计不能替代外部签名或重新运行抽取，因此交付时保留原始文件哈希和运行记录。
 
-## `translation_sheet.jsonl`
+## `translation_sheet.json`
 
-初始 sheet 是 ledger 单元的逐行复制，顺序完全相同。译者只允许改变：
+初始 sheet 是 ledger `units` 的完整数组复制，顶层就是 `[...]`，顺序完全相同。译者只允许改变各数组元素中的：
 
 - `translation`：字符串；
 - `status`：`translated`、`untranslated`、`needs_review`；
 - `rationale`：字符串，完整翻译必须非空；
 - `notes`：备注，建议数组。
 
-其他必填字段必须与 ledger 完全一致。不得新增虚构 unit 来代替缺译，也不得复制旧行制造覆盖率。空 `translation` 必须配 `untranslated`；非空译文必须配 `translated` 或 `needs_review`。
+其他必填字段必须与 ledger 完全一致。不得新增虚构 unit 来代替缺译，也不得复制旧数组项制造覆盖率。空 `translation` 必须配 `untranslated`；非空译文必须配 `translated` 或 `needs_review`。
+
+审计优先把输入解析为标准 JSON 数组；完整 JSON 解析失败时才尝试旧版逐行 JSON 对象格式，单个紧凑旧记录也走兼容路径。数组诊断中的 `line` 是从 1 开始的数组索引；兼容模式下它表示物理行号。非对象数组项和逐行解析失败均以 `SHEET_PARSE_ERROR` 拒绝。
 
 ## `intake_report.json`
 
@@ -110,9 +114,9 @@ python3 scripts/audit_coverage.py \
 - `status`：`complete`、`partial`、`invalid`；
 - `integrity_status`：`pass` 或 `fail`；
 - `ledger_file_sha256` / `sheet_file_sha256`：审计时文件哈希；
-- `counts`：ledger 单元、sheet 行、完整翻译、非空译文、缺行、未译、待复核、无效拒绝数；
+- `counts`：ledger 单元、sheet 数组项、完整翻译、非空译文、缺项、未译、待复核、无效拒绝数；
 - `coverage_ratio`：`fully_translated / ledger_units`，只计有非空译文、`translated` 状态和非空 rationale 的有效行；
-- 缺行、未译、待复核、无效、重复、未知 unit 的列表；
+- 缺项、未译、待复核、无效、重复、未知 unit 的列表；
 - `out_of_order`、`source_tampering`、`integrity_errors`；
 - `preservation_warnings`：数字、方括号文献标记、圆括号公式/年份编号的启发式差异；
 - `limitations`：结构覆盖不等于语义质量或视觉阅读顺序正确。
@@ -120,7 +124,7 @@ python3 scripts/audit_coverage.py \
 状态判定：
 
 1. 任一 ledger/sheet 完整性错误、重复、未知、乱序、来源或 locator 不一致、状态矛盾等 → `invalid`。
-2. 完整性通过但有缺失行、空译文、待复核或缺 rationale → `partial`。
+2. 完整性通过但有缺失数组项、空译文、待复核或缺 rationale → `partial`。
 3. 其他情况 → `complete`。
 
 `bilingual.md` 和 `translation_zh.md` 始终按 ledger 顺序生成。缺失、空译文或无效记录显示带 `unit_id/page/bbox` 的占位。双语文件逐单元含 source、中文、rationale、notes、source SHA 和完整 locator。审计不会重写 ledger 或 sheet。

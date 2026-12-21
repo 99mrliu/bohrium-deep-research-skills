@@ -19,7 +19,7 @@ from audit_translation import (
     audit_records,
     load_glossary,
     load_records,
-    read_jsonl,
+    read_record_objects,
     write_json,
 )
 
@@ -100,7 +100,7 @@ def validate_ledger(
         raise AuditInputError("Baseline and final records must contain the same segment_id set")
     raw_entries = []
     if ledger_path:
-        raw_entries = read_jsonl(ledger_path)
+        raw_entries = read_record_objects(ledger_path)
     required = {
         "segment_id", "locator", "source_evidence", "before", "after",
         "rationale", "reviewer", "status",
@@ -232,10 +232,17 @@ def _known_contract_value(name: str, result: dict) -> tuple[bool, object]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--records", required=True, help="Current final bilingual JSONL")
+    parser.add_argument(
+        "--records",
+        required=True,
+        help="Current final bilingual JSON array (legacy line-delimited JSON is also accepted)",
+    )
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--glossary")
-    parser.add_argument("--ledger", help="Agent-authored repair ledger JSONL")
+    parser.add_argument(
+        "--ledger",
+        help="Agent-authored repair ledger JSON array (legacy line-delimited JSON is also accepted)",
+    )
     parser.add_argument("--baseline-records", help="Required to validate before/after repairs")
     parser.add_argument("--baseline-report", help="Optional comparison only; never reused as final status")
     parser.add_argument("--case-json", help="Actual /input/case.json")
@@ -274,9 +281,7 @@ def main(argv: list[str] | None = None) -> int:
         output_dir.mkdir(parents=True, exist_ok=True)
         write_json(output_dir / "qa_report.json", current)
         render_markdown(records, output_dir)
-        with (output_dir / "change_log.jsonl").open("w", encoding="utf-8") as handle:
-            for change in changes:
-                handle.write(json.dumps(change, ensure_ascii=False, sort_keys=True) + "\n")
+        write_json(output_dir / "change_log.json", changes)
 
         result = {
             "case_id": case_id,
@@ -286,7 +291,7 @@ def main(argv: list[str] | None = None) -> int:
             "qa_report": "qa_report.json",
             "bilingual": "bilingual.md",
             "translation_zh": "translation_zh.md",
-            "change_log_file": "change_log.jsonl",
+            "change_log_file": "change_log.json",
             "change_records": [change["change_id"] for change in changes],
             "sources": [
                 {"segment_id": record["segment_id"], "locator": record["locator"]}

@@ -2,9 +2,9 @@
 """Execute and verify the COMPLETELY SYNTHETIC layout-ledger example.
 
 The script writes an honest partial result before extraction, exercises complete,
-missing, duplicate, out-of-order, and tampered sheets, and leaves only text
-artifacts under examples/synthetic/output. Temporary negative-test artifacts are
-created under examples/synthetic/work and removed by TemporaryDirectory.
+missing, duplicate, out-of-order, and tampered JSON-array sheets, and leaves only
+text artifacts under examples/synthetic/output. Temporary negative-test artifacts
+are removed by TemporaryDirectory, and the empty parent work directory is removed.
 """
 
 from __future__ import annotations
@@ -42,14 +42,14 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def write_sheet(path: Path, rows: List[Dict[str, Any]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        for row in rows:
-            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    write_json(path, rows)
 
 
 def read_sheet(path: Path) -> List[Dict[str, Any]]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    value = read_json(path)
+    if not isinstance(value, list) or not all(isinstance(row, dict) for row in value):
+        raise TypeError("Translation sheet must be a standard JSON array of objects")
+    return value
 
 
 def digest(path: Path) -> str:
@@ -75,6 +75,10 @@ def main() -> int:
     output = SKILL_ROOT / OUTPUT_REL
     work = SKILL_ROOT / WORK_REL
     output.mkdir(parents=True, exist_ok=True)
+    # Remove obsolete line-oriented sheets left by pre-1.1 example runs.
+    for stale in output.glob("*.jsonl"):
+        if stale.is_file():
+            stale.unlink()
     work.mkdir(parents=True, exist_ok=True)
     case = read_json(SKILL_ROOT / CASE_REL)
     contract = case["output_contract"]
@@ -102,7 +106,7 @@ def main() -> int:
         "--input", str(INPUT_REL), "--outdir", str(OUTPUT_REL), "--work", str(WORK_REL),
     ])
     ledger_path = output / "layout_units.json"
-    sheet_path = output / "translation_sheet.jsonl"
+    sheet_path = output / "translation_sheet.json"
     ledger_hash_after_extract = digest(ledger_path)
     ledger = read_json(ledger_path)
     rows = read_sheet(sheet_path)
@@ -123,7 +127,7 @@ def main() -> int:
 
     python_script("audit_coverage.py", [
         "--ledger", str(OUTPUT_REL / "layout_units.json"),
-        "--sheet", str(OUTPUT_REL / "translation_sheet.jsonl"),
+        "--sheet", str(OUTPUT_REL / "translation_sheet.json"),
         "--outdir", str(OUTPUT_REL),
     ])
     coverage = read_json(output / "coverage_report.json")
@@ -132,6 +136,12 @@ def main() -> int:
         raise AssertionError("The fully translated synthetic example did not pass coverage audit")
     if digest(ledger_path) != ledger_hash_after_extract:
         raise AssertionError("Audit or translation changed the immutable source ledger")
+    if ledger.get("schema_version") != "1.1" or intake.get("schema_version") != "1.1" or coverage.get("schema_version") != "1.1":
+        raise AssertionError("Generated artifacts do not all use schema version 1.1")
+    if coverage["ledger_file_sha256"] != ledger_hash_after_extract or coverage["sheet_file_sha256"] != digest(sheet_path):
+        raise AssertionError("Coverage report file hashes do not match the audited ledger and sheet")
+    if ledger["document_sha256"] != digest(SKILL_ROOT / INPUT_REL) or intake["document_sha256"] != ledger["document_sha256"]:
+        raise AssertionError("Document hashes do not match the synthetic source bytes")
 
     units = ledger["units"]
     if len(units) != 14:
@@ -153,31 +163,38 @@ def main() -> int:
     negative_results: Dict[str, str] = {}
     with tempfile.TemporaryDirectory(prefix="checks-", dir=work) as temporary:
         temp = Path(temporary)
-        missing_sheet = temp / "missing.jsonl"
+        missing_sheet = temp / "missing.json"
         write_sheet(missing_sheet, rows[:-1])
         python_script("audit_coverage.py", ["--ledger", str(ledger_path), "--sheet", str(missing_sheet), "--outdir", str(temp / "missing")])
-        negative_results["missing_entry"] = read_json(temp / "missing" / "coverage_report.json")["status"]
+        missing_coverage = read_json(temp / "missing" / "coverage_report.json")
+        negative_results["missing_entry"] = missing_coverage["status"]
         if negative_results["missing_entry"] != "partial":
             raise AssertionError("Missing sheet entry was not honestly partial")
+        if missing_coverage["counts"]["fully_translated"] != 13 or missing_coverage["coverage_ratio"] != 0.928571:
+            raise AssertionError("Missing-entry negative test did not measure 13/14 coverage")
 
-        duplicate_sheet = temp / "duplicate.jsonl"
+        duplicate_sheet = temp / "duplicate.json"
         write_sheet(duplicate_sheet, rows + [copy.deepcopy(rows[0])])
         python_script("audit_coverage.py", ["--ledger", str(ledger_path), "--sheet", str(duplicate_sheet), "--outdir", str(temp / "duplicate")], expected=2)
         negative_results["duplicate_entry"] = read_json(temp / "duplicate" / "coverage_report.json")["status"]
 
-        reordered_sheet = temp / "reordered.jsonl"
+        reordered_sheet = temp / "reordered.json"
         write_sheet(reordered_sheet, list(reversed(rows)))
         python_script("audit_coverage.py", ["--ledger", str(ledger_path), "--sheet", str(reordered_sheet), "--outdir", str(temp / "reordered")], expected=2)
         negative_results["out_of_order"] = read_json(temp / "reordered" / "coverage_report.json")["status"]
 
         tampered_rows = copy.deepcopy(rows)
         tampered_rows[0]["source"] += " TAMPERED"
-        tampered_sheet = temp / "tampered.jsonl"
+        tampered_sheet = temp / "tampered.json"
         write_sheet(tampered_sheet, tampered_rows)
         python_script("audit_coverage.py", ["--ledger", str(ledger_path), "--sheet", str(tampered_sheet), "--outdir", str(temp / "tampered")], expected=2)
         negative_results["source_tampering"] = read_json(temp / "tampered" / "coverage_report.json")["status"]
         if any(status != "invalid" for key, status in negative_results.items() if key != "missing_entry"):
             raise AssertionError("A duplicate/order/tamper negative test was not rejected")
+
+    # TemporaryDirectory removed the negative-test child; remove the now-empty
+    # fixed parent as well so a successful example leaves no work directory.
+    work.rmdir()
 
     # Populate known values while retaining every original output_contract key.
     result = copy.deepcopy(contract)
@@ -194,7 +211,7 @@ def main() -> int:
         },
         "artifacts": {
             "layout_ledger": str(OUTPUT_REL / "layout_units.json"),
-            "translation_sheet": str(OUTPUT_REL / "translation_sheet.jsonl"),
+            "translation_sheet": str(OUTPUT_REL / "translation_sheet.json"),
             "intake_report": str(OUTPUT_REL / "intake_report.json"),
             "bilingual": str(OUTPUT_REL / "bilingual.md"),
             "translation_zh": str(OUTPUT_REL / "translation_zh.md"),
@@ -228,6 +245,8 @@ def main() -> int:
     checks = {
         "synthetic": True,
         "all_passed": True,
+        "schema_version": "1.1",
+        "translation_sheet_format": "standard_json_array",
         "unit_count": len(units),
         "coverage_status": coverage["status"],
         "coverage_ratio": coverage["coverage_ratio"],
@@ -237,13 +256,38 @@ def main() -> int:
         "duplicate_group_count": len(intake["duplicate_groups"]),
         "required_unit_fields_present": True,
         "required_kinds_present": sorted(required_kinds),
+        "source_and_document_hashes_verified": True,
+        "audited_file_hashes_verified": True,
         "ledger_unchanged_by_translation_and_audit": True,
         "all_output_contract_fields_preserved": sorted(contract),
         "case_id_from_case_json": case_id,
         "negative_tests": negative_results,
+        "missing_entry_negative_coverage": "13/14",
+        "work_directory_removed": not work.exists(),
+        "utf8_output_files": sorted({path.name for path in output.iterdir() if path.is_file()} | {"example_checks.json"}),
         "scope": "Only this completely synthetic fixture was measured; no platform gain or formal-case result is claimed.",
     }
     write_json(output / "example_checks.json", checks)
+
+    expected_outputs = {
+        "layout_units.json", "translation_sheet.json", "intake_report.json",
+        "bilingual.md", "translation_zh.md", "coverage_report.json",
+        "result.json", "example_checks.json",
+    }
+    actual_outputs = {path.name for path in output.iterdir() if path.is_file()}
+    if actual_outputs != expected_outputs:
+        raise AssertionError(f"Unexpected synthetic output set: {sorted(actual_outputs)}")
+    if any(path.suffix == ".jsonl" for path in output.iterdir()):
+        raise AssertionError("A legacy line-oriented sheet remains in synthetic output")
+    for relative in result["artifacts"].values():
+        if not (SKILL_ROOT / relative).is_file():
+            raise AssertionError(f"Result artifact does not exist: {relative}")
+    for path in output.iterdir():
+        if path.is_file():
+            path.read_bytes().decode("utf-8")
+    if work.exists():
+        raise AssertionError("Synthetic work directory was not removed")
+
     print(json.dumps({"synthetic_example": "PASS", "units": len(units), "coverage": coverage["status"], "negative_tests": negative_results}, ensure_ascii=False))
     return 0
 

@@ -26,8 +26,8 @@ def record(segment_id="s1", source="Dose 10 mg.", target="剂量 10 mg。"):
     }
 
 
-def write_jsonl(path, records):
-    path.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in records), encoding="utf-8")
+def write_json_array(path, records):
+    path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 class AuditTests(unittest.TestCase):
@@ -105,6 +105,26 @@ class AuditTests(unittest.TestCase):
             self.assertIn("locator", finding)
             self.assertIn("severity", finding)
 
+    def test_json_array_and_legacy_line_delimited_json_inputs(self):
+        with tempfile.TemporaryDirectory(prefix="relation-auditor-test-", dir=ROOT / "tests") as temp:
+            work = Path(temp)
+            expected = record()
+            array_path = work / "records.json"
+            write_json_array(array_path, [expected])
+            # The compatibility fixture deliberately uses old line-delimited content,
+            # while retaining a .json filename so no legacy-extension resource is created.
+            legacy_path = work / "legacy_records.json"
+            legacy_path.write_text(json.dumps(expected, ensure_ascii=False) + "\n", encoding="utf-8")
+
+            array_records = audit.load_records(array_path)
+            legacy_records = audit.load_records(legacy_path)
+            for loaded in (array_records, legacy_records):
+                for item in loaded:
+                    item.pop("_input_line")
+            self.assertEqual(array_records, [expected])
+            self.assertEqual(legacy_records, [expected])
+            self.assertEqual(audit.audit_records(array_records), audit.audit_records(legacy_records))
+
 
 class FinalizeTests(unittest.TestCase):
     def setUp(self):
@@ -115,8 +135,8 @@ class FinalizeTests(unittest.TestCase):
         self.temporary.cleanup()
 
     def test_finalize_reaudits_and_marks_hard_failure_partial(self):
-        current = self.work / "current.jsonl"
-        write_jsonl(current, [record(source="Dose 10 mg.", target="剂量 20 mg。")])
+        current = self.work / "current.json"
+        write_json_array(current, [record(source="Dose 10 mg.", target="剂量 20 mg。")])
         # A falsely clean old report must not affect the fresh result.
         old = self.work / "old.json"
         old.write_text(json.dumps({"summary": {"findings_total": 0, "hard_failures": 0}, "findings": []}), encoding="utf-8")
@@ -130,10 +150,10 @@ class FinalizeTests(unittest.TestCase):
         self.assertGreater(result["summary"]["hard_failures"], 0)
 
     def test_unlogged_target_change_is_rejected(self):
-        baseline = self.work / "baseline.jsonl"
-        current = self.work / "current.jsonl"
-        write_jsonl(baseline, [record()])
-        write_jsonl(current, [record(target="剂量 20 mg。")])
+        baseline = self.work / "baseline.json"
+        current = self.work / "current.json"
+        write_json_array(baseline, [record()])
+        write_json_array(current, [record(target="剂量 20 mg。")])
         code = finalize.main([
             "--records", str(current), "--baseline-records", str(baseline),
             "--output-dir", str(self.work / "out"), "--case-id", "real-test-case",
@@ -142,8 +162,8 @@ class FinalizeTests(unittest.TestCase):
         self.assertFalse((self.work / "out" / "result.json").exists())
 
     def test_dynamic_output_contract_requires_agent_value(self):
-        current = self.work / "current.jsonl"
-        write_jsonl(current, [record()])
+        current = self.work / "current.json"
+        write_json_array(current, [record()])
         case = self.work / "case.json"
         case.write_text(json.dumps({
             "case_id": "actual-case-007",
@@ -169,10 +189,16 @@ class FinalizeTests(unittest.TestCase):
         self.assertEqual(complete["status"], "success")
         self.assertEqual(complete["answer"], "完整翻译与审校文件已生成。")
         self.assertEqual(complete["case_id"], "actual-case-007")
+        self.assertEqual(complete["change_log_file"], "change_log.json")
+        change_log = json.loads(
+            (self.work / "complete" / "change_log.json").read_text(encoding="utf-8")
+        )
+        self.assertIsInstance(change_log, list)
+        self.assertEqual(change_log, [])
 
     def test_case_id_mismatch_is_rejected(self):
-        current = self.work / "current.jsonl"
-        write_jsonl(current, [record()])
+        current = self.work / "current.json"
+        write_json_array(current, [record()])
         case = self.work / "case.json"
         case.write_text(json.dumps({"case_id": "actual-case"}), encoding="utf-8")
         code = finalize.main([

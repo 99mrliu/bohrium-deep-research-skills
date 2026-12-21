@@ -4,10 +4,12 @@
 
 ## 输入
 
-- `baseline_records.jsonl`：故意有错的基线，Agent 已明确标出语义 violated；
-- `final_records.jsonl`：Agent 根据原文修订后的当前记录，含 preserved 裁决；
+`baseline_records.json`、`final_records.json` 与 `repair_ledger.json` 均为标准 JSON 数组；finalize 生成的 `change_log.json` 也是标准 JSON 数组。
+
+- `baseline_records.json`：故意有错的基线，Agent 已明确标出语义 violated；
+- `final_records.json`：Agent 根据原文修订后的当前记录，含 preserved 裁决；
 - `glossary.csv`：实际执行的锁定术语和禁用变体；
-- `repair_ledger.jsonl`：每段 before/after/source_evidence/rationale 及基线 finding_ids；
+- `repair_ledger.json`：每段 before/after/source_evidence/rationale 及基线 finding_ids；
 - `case.json`：合成 case_id 和含额外 `contract_extension` 的 output_contract；
 - `contract_values.json`：Agent 为任务特定合同字段提供的真实示例值。
 
@@ -19,7 +21,7 @@
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 ../../scripts/audit_translation.py \
-  --records baseline_records.jsonl --glossary glossary.csv \
+  --records baseline_records.json --glossary glossary.csv \
   --case-id synthetic-relation-auditor-001 \
   --output baseline_qa_report.json
 ```
@@ -30,7 +32,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 ../../scripts/audit_translation.py \
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 ../../scripts/audit_translation.py \
-  --records final_records.jsonl --glossary glossary.csv \
+  --records final_records.json --glossary glossary.csv \
   --case-id synthetic-relation-auditor-001 \
   --output final_qa_report.json
 ```
@@ -41,10 +43,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 ../../scripts/audit_translation.py \
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 ../../scripts/finalize.py \
-  --records final_records.jsonl --glossary glossary.csv \
-  --baseline-records baseline_records.jsonl \
+  --records final_records.json --glossary glossary.csv \
+  --baseline-records baseline_records.json \
   --baseline-report baseline_qa_report.json \
-  --ledger repair_ledger.jsonl \
+  --ledger repair_ledger.json \
   --case-json case.json --contract-values contract_values.json \
   --output-dir finalized
 ```
@@ -53,7 +55,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 ../../scripts/finalize.py \
 
 - `finalized/bilingual.md`；
 - `finalized/translation_zh.md`；
-- `finalized/change_log.jsonl`；
+- `finalized/change_log.json`；
 - `finalized/qa_report.json`；
 - `finalized/result.json`。
 
@@ -67,4 +69,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 ../../scripts/finalize.py \
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
-当前实测 9 tests，全部 OK。测试包含“假的干净旧报告不能掩盖当前硬失败”“未登记 target 改变被拒绝”“动态 output_contract 缺字段为 partial”和“真实 case_id 不可被覆盖”。
+当前实测 10 tests，全部 OK。测试包含标准 JSON 数组读取、旧 JSONL 内容兼容（兼容夹具仍使用 `.json` 文件名）、“假的干净旧报告不能掩盖当前硬失败”“未登记 target 改变被拒绝”“动态 output_contract 缺字段为 partial”和“真实 case_id 不可被覆盖”。

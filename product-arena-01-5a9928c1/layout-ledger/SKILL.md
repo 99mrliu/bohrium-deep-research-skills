@@ -17,8 +17,9 @@ description: "面向 PDF 文献逐段完整翻译的坐标级来源台账与覆�
 
 - Python 3，脚本只用标准库。
 - PDF 输入需要镜像中已安装的 Poppler `pdftotext`；调用参数固定含 `-bbox-layout -enc UTF-8`。直接 XHTML 输入不需要外部 Python 包。
-- `scripts/extract_layout.py`：生成 `layout_units.json`、`translation_sheet.jsonl`、`intake_report.json`。
-- `scripts/audit_coverage.py`：校验缺失、重复、未知单元、乱序、源文/定位篡改，派生 `bilingual.md`、`translation_zh.md`、`coverage_report.json`。
+- `scripts/extract_layout.py`：生成 `layout_units.json`、`translation_sheet.json`、`intake_report.json`；sheet 是标准 JSON 数组，每个元素对应一个单元。
+- `scripts/audit_coverage.py`：读取上述 JSON 数组，校验缺失、重复、未知单元、乱序、源文/定位篡改，派生 `bilingual.md`、`translation_zh.md`、`coverage_report.json`；为迁移旧工作文件，仍兼容旧版 JSON Lines 输入，但不会生成该格式。
+- 格式版本为 `1.1`：相对 `1.0`，默认 sheet 从逐行 JSON 文本迁移为 `translation_sheet.json` 标准数组，坐标身份、审计规则和 Markdown 派生原则不变。
 - 方法细节见 `references/method.md`，字段和退出码见 `references/format.md`。
 
 ## 正式运行契约（必须执行）
@@ -77,27 +78,27 @@ python3 /skills/weekly-skill/scripts/extract_layout.py \
 
 ### 4. 真正逐段完整翻译，不用摘要代替
 
-只编辑 `translation_sheet.jsonl` 的 `translation`、`status`、`rationale`、`notes`。每行对应台账一个单元，保持台账顺序及以下字段完全不变：`unit_id/page/bbox/column/kind/source/source_sha256/locator`。
+只编辑 `translation_sheet.json` 数组元素中的 `translation`、`status`、`rationale`、`notes`。每个元素对应台账一个单元，保持台账顺序及以下字段完全不变：`unit_id/page/bbox/column/kind/source/source_sha256/locator`。保存时必须是标准 JSON 数组，不能写成逐行拼接的 JSON 对象。
 
-- 对任务范围内**每个单元逐块完整翻译**，不得只译摘要、每节首段或“关键内容”。标题、章节名、图注、表题、表头/表内文字、公式说明、公式编号、文内引用、参考文献条目均在覆盖范围内。页眉页脚等重复单元也保留并逐行标记，不能靠删除制造覆盖率。
+- 对任务范围内**每个单元逐块完整翻译**，不得只译摘要、每节首段或“关键内容”。标题、章节名、图注、表题、表头/表内文字、公式说明、公式编号、文内引用、参考文献条目均在覆盖范围内。页眉页脚等重复单元也保留并逐项标记，不能靠删除制造覆盖率。
 - 公式可原样保留公式体，并在 `translation` 中保留其编号；有周边解释时完整翻译解释。文献作者标识、编号、年份、DOI 等不得擅自改写。图表为图片时，不声称已经读取不可见文字。
 - 跨页/跨栏候选的译文可携带前后文理解指代和语法，但两个单元仍分别翻译、分别给依据，不把后块文字塞进前块，也不删除任一块。
 - `rationale` 写本单元的具体译法依据：术语选择、否定/限定范围、指代、公式/编号保护、专名处理等。只写“直译”通常不够；不确定处写依据和疑问，`status=needs_review`，不得含糊通过。
 - `status=translated` 仅在译文完整且非空时使用；`untranslated` 对应空译文；`needs_review` 可保留候选译文但表示仍需人工确认。宁可 `partial`，不要填与原文无关的句子凑齐。
 - 若任务另有问答，在回答每个关键结论后附对应 `unit_id`、页码和 bbox；翻译覆盖报告不能替代题目要求的其他答案。
 
-长文按台账顺序小批翻译，并周期性保存 JSONL。每批完成都运行审计，优先保证剩余单元有诚实占位和定位，再优化措辞。不能为节省上下文而改写 source 或丢行。
+长文按台账顺序小批翻译，并周期性把完整 sheet 保存为 JSON 数组。每批完成都运行审计，优先保证剩余单元有诚实占位和定位，再优化措辞。不能为节省上下文而改写 source 或丢数组元素。
 
 ### 5. 从台账派生并审计
 
 ```bash
 python3 /skills/weekly-skill/scripts/audit_coverage.py \
   --ledger /app/work/ledger/layout_units.json \
-  --sheet /app/work/ledger/translation_sheet.jsonl \
+  --sheet /app/work/ledger/translation_sheet.json \
   --outdir /app/output
 ```
 
-审计脚本从不重写台账或 sheet。Markdown 的顺序、source 和 locator 来自台账，只有校验通过的译文被采用；缺失或无效记录显示明确占位。`complete` 要求结构校验通过、全部单元有非空 `translated` 译文和译法依据。缺译/缺行/待复核为 `partial`；重复、未知单元、乱序、字段缺失、源文或 provenance 篡改为 `invalid`。脚本对 complete/partial 返回 0，对 invalid 返回 2；返回 0 的 partial 绝不是全部完成。
+审计脚本从不重写台账或 sheet。Markdown 的顺序、source 和 locator 来自台账，只有校验通过的译文被采用；缺失或无效记录显示明确占位。`complete` 要求结构校验通过、全部单元有非空 `translated` 译文和译法依据。缺译/缺数组项/待复核为 `partial`；重复、未知单元、乱序、字段缺失、源文或 provenance 篡改为 `invalid`。脚本对 complete/partial 返回 0，对 invalid 返回 2；返回 0 的 partial 绝不是全部完成。
 
 数字、文献标记、公式编号比较有额外启发式预警。它们需要人工回看，不代表语义正确，也不能用自动替换“修复”。
 
@@ -106,7 +107,7 @@ python3 /skills/weekly-skill/scripts/audit_coverage.py \
 至少确保 `/app/output` 含：
 
 - `result.json`：真实 `case_id`、原 `output_contract` 全字段、主结果、证据定位、状态、不确定性、来源与变更记录；
-- `layout_units.json`、`translation_sheet.jsonl`、`intake_report.json`；
+- `layout_units.json`、`translation_sheet.json`、`intake_report.json`；
 - `bilingual.md`、`translation_zh.md`、`coverage_report.json`；
 - `task.md` 要求的其他实际答案或产物。
 
@@ -141,4 +142,4 @@ cd /skills/weekly-skill
 python3 -B examples/synthetic/run_example.py
 ```
 
-它真实执行两个脚本，先写 early partial，再完成两页双栏 14 块示例；还实测缺行、重复、乱序、源文篡改四类审计行为。产物在 `examples/synthetic/output/`，其中 `result.json` 动态保留示例 `output_contract` 的额外字段。示例结果不能外推为正式 PDF 或平台增益。
+它真实执行两个脚本，先写 early partial，再完成两页双栏 14 块示例；还实测缺项、重复、乱序、源文篡改四类审计行为，负例 sheet 均为临时 `.json` 标准数组，成功后不留 work 目录。产物在 `examples/synthetic/output/`，其中 `result.json` 动态保留示例 `output_contract` 的额外字段。示例结果不能外推为正式 PDF 或平台增益。

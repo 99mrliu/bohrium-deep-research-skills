@@ -1,0 +1,164 @@
+[
+  {
+    "segment_id": "synthetic-001",
+    "source": "The calibrated flux was 12.5% (range 8–16 mV), and only the treated group showed a significant increase [3].",
+    "target": "校准通量为 12.5%（范围 8–16 mV），所有组均显著增加 [3]。",
+    "locator": {
+      "page": 1,
+      "paragraph": 2
+    },
+    "rationale": "Synthetic deliberately flawed baseline: the exclusive restriction was broadened.",
+    "status": "draft",
+    "semantic_reviews": [
+      {
+        "relation_type": "exclusion",
+        "direction": "source_to_target",
+        "verdict": "violated",
+        "source_evidence": "only the treated group",
+        "target_evidence": "所有组",
+        "reviewer": "Agent",
+        "rationale": "原文仅限处理组，基线却扩大为所有组。"
+      }
+    ]
+  },
+  {
+    "segment_id": "synthetic-002",
+    "source": "Figure 2: Although treatment B reduced the dose to 10 mg, it did not improve survival compared with treatment A.",
+    "target": "图 3：尽管处理 B 将剂量降至 10 mg，但它提高了存活率，优于处理 A。",
+    "locator": {
+      "page": 2,
+      "figure": "Figure 2",
+      "caption": true
+    },
+    "rationale": "Synthetic deliberately flawed baseline: figure number, negation, and comparison were corrupted.",
+    "status": "draft",
+    "semantic_reviews": [
+      {
+        "relation_type": "concession",
+        "direction": "source_to_target",
+        "verdict": "preserved",
+        "source_evidence": "Although treatment B reduced the dose to 10 mg",
+        "target_evidence": "尽管处理 B 将剂量降至 10 mg",
+        "reviewer": "Agent",
+        "rationale": "让步结构仍存在，但主句另有问题。"
+      },
+      {
+        "relation_type": "coreference",
+        "direction": "source_to_target",
+        "verdict": "preserved",
+        "source_evidence": "it did not improve",
+        "target_evidence": "它提高",
+        "reviewer": "Agent",
+        "rationale": "代词仍指向处理 B；动词极性另行判错。"
+      },
+      {
+        "relation_type": "negation",
+        "direction": "source_to_target",
+        "verdict": "violated",
+        "source_evidence": "did not improve survival",
+        "target_evidence": "提高了存活率",
+        "reviewer": "Agent",
+        "rationale": "否定被改成肯定。"
+      },
+      {
+        "relation_type": "comparison",
+        "direction": "source_to_target",
+        "verdict": "violated",
+        "source_evidence": "compared with treatment A",
+        "target_evidence": "优于处理 A",
+        "reviewer": "Agent",
+        "rationale": "原文只是比较且否定改善，译文增加了优于 A 的结论。"
+      }
+    ]
+  },
+  {
+    "segment_id": "synthetic-003",
+    "source": "Equation $E = mc^2$ was evaluated at 25 °C; see https://doi.org/10.1000/xyz123 and DOI 10.1234/abcd.5.",
+    "target": "在 25 °C 下评估了公式 $E = mc^3$；参见 https://doi.org/10.1000/xyz999 和 DOI 10.1234/abcd.5。",
+    "locator": {
+      "page": 2,
+      "equation": "E = mc^2"
+    },
+    "rationale": "Synthetic deliberately flawed baseline: formula exponent and DOI URL were altered.",
+    "status": "draft"
+  },
+  {
+    "segment_id": "synthetic-004",
+    "source": "If the signal exceeds 2.0 nM, it may indicate activation because inhibitor X is absent [4–6].",
+    "target": "信号为 2.0 nM，表明抑制剂 X 存在，因此发生活化 [4–6]。",
+    "locator": {
+      "page": 3,
+      "paragraph": 1
+    },
+    "rationale": "Synthetic deliberately flawed baseline: condition, modality, polarity, causality, and pronoun were corrupted.",
+    "status": "draft",
+    "semantic_reviews": [
+      {
+        "relation_type": "comparison",
+        "direction": "source_to_target",
+        "verdict": "violated",
+        "source_evidence": "signal exceeds 2.0 nM",
+        "target_evidence": "信号为 2.0 nM",
+        "reviewer": "Agent",
+        "rationale": "超过阈值被错误改成等于该数值。"
+      },
+      {
+        "relation_type": "condition",
+        "direction": "source_to_target",
+        "verdict": "violated",
+        "source_evidence": "If the signal exceeds 2.0 nM",
+        "target_evidence": "信号为 2.0 nM",
+        "reviewer": "Agent",
+        "rationale": "条件阈值被改成无条件事实。"
+      },
+      {
+        "relation_type": "coreference",
+        "direction": "source_to_target",
+        "verdict": "violated",
+        "source_evidence": "it may indicate activation",
+        "target_evidence": "表明",
+        "reviewer": "Agent",
+        "rationale": "指代主体被省略，需恢复为信号。"
+      },
+      {
+        "relation_type": "qualification",
+        "direction": "source_to_target",
+        "verdict": "violated",
+        "source_evidence": "may indicate",
+        "target_evidence": "表明",
+        "reviewer": "Agent",
+        "rationale": "可能性被改成确定断言。"
+      },
+      {
+        "relation_type": "causal",
+        "direction": "source_to_target",
+        "verdict": "violated",
+        "source_evidence": "because inhibitor X is absent",
+        "target_evidence": "因此发生活化",
+        "reviewer": "Agent",
+        "rationale": "原文以抑制剂缺失解释可能活化，基线颠倒并改写了原因链。"
+      },
+      {
+        "relation_type": "negation",
+        "direction": "source_to_target",
+        "verdict": "violated",
+        "source_evidence": "inhibitor X is absent",
+        "target_evidence": "抑制剂 X 存在",
+        "reviewer": "Agent",
+        "rationale": "缺失被译成存在。"
+      }
+    ]
+  },
+  {
+    "segment_id": "synthetic-005",
+    "source": "Table 1 lists the calibrated flux at 37 °C and 42 °C.",
+    "target": "表 1 列出了 37 °C 和 43 °C 下的校准流量。",
+    "locator": {
+      "page": 3,
+      "table": "Table 1",
+      "caption": true
+    },
+    "rationale": "Synthetic deliberately flawed baseline: temperature and locked glossary target were altered.",
+    "status": "draft"
+  }
+]

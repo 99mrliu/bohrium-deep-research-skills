@@ -25,20 +25,20 @@ python3 -B examples/synthetic/run_example.py
 
 1. 在 `output/result.json` 提前写 partial；
 2. 真实调用 `extract_layout.py`；
-3. 将合成译文映射写入 sheet 的译文/状态/依据/备注字段，不改 ledger；
+3. 将合成译文映射写入标准 JSON 数组 sheet 的译文/状态/依据/备注字段，不改 ledger；
 4. 真实调用 `audit_coverage.py` 生成完整示例；
-5. 在 work 下的临时目录中实测缺行、重复、乱序、源文篡改四种情况；
-6. 验证 14 单元、两页双栏、一个跨页候选、一个重复组、所有必填字段和 kind、ledger 未变化、合同额外字段保留；
-7. 写最终 result 和 `example_checks.json`。
+5. 在 work 下的临时目录中实测缺项、重复、乱序、源文篡改四种情况，负例临时 sheet 也全是 `.json` 标准数组；
+6. 验证 14 单元、两页双栏、一个跨页候选、一个重复组、所有必填字段和 kind、来源/文件哈希、ledger 未变化、合同额外字段保留及 UTF-8；
+7. 写最终 result 和 `example_checks.json`，并在成功后移除空 work 目录。
 
-临时负例产物自动清理，`work/` 不是缓存或正式交付物。重复运行会覆盖 `output/` 中的同名文本产物，以便复核确定性行为。
+临时负例产物自动清理，成功后父级 `work/` 也通过 `rmdir` 移除，不留空目录或缓存。重复运行会覆盖 `output/` 中的同名文本产物，并清理旧版逐行 sheet 遗留文件，以便复核确定性行为。
 
 ## 输出
 
 `output/` 包含：
 
 - `layout_units.json`
-- `translation_sheet.jsonl`
+- `translation_sheet.json`（格式 `1.1` 的标准 JSON 数组，不是逐行 JSON 文本）
 - `intake_report.json`
 - `bilingual.md`
 - `translation_zh.md`
@@ -46,4 +46,4 @@ python3 -B examples/synthetic/run_example.py
 - `result.json`
 - `example_checks.json`
 
-完整例预期 `coverage_report.status=complete`、`coverage_ratio=1.0`。负例预期：缺行是 partial；重复、乱序和 source 篡改均为 invalid。这里的 14/14 仅是该合成 fixture 的实测结构覆盖，不是翻译质量得分、正式案例结果或相对基础 Agent 的增益。
+完整例预期 `coverage_report.status=complete`、`coverage_ratio=1.0`。负例预期：缺项是 partial；重复、乱序和 source 篡改均为 invalid。这里的 14/14 仅是该合成 fixture 的实测结构覆盖，不是翻译质量得分、正式案例结果或相对基础 Agent 的增益。

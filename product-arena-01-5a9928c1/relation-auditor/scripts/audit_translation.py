@@ -45,25 +45,55 @@ class AuditInputError(ValueError):
     """Raised for malformed records, glossary rows, or semantic reviews."""
 
 
-def read_jsonl(path: str | Path) -> list[dict]:
-    rows = []
-    with Path(path).open("r", encoding="utf-8-sig") as handle:
-        for line_number, line in enumerate(handle, 1):
+def read_record_objects(path: str | Path) -> list[dict]:
+    """Read a JSON array of objects, with legacy line-delimited JSON fallback.
+
+    ``_line_number`` is an internal source-location label for both formats; for
+    arrays it is the one-based array position, not a physical line number.
+    """
+    path = Path(path)
+    text = path.read_text(encoding="utf-8-sig")
+    try:
+        value = json.loads(text)
+    except json.JSONDecodeError as array_error:
+        rows = []
+        for line_number, line in enumerate(text.splitlines(), 1):
             if not line.strip():
                 continue
             try:
-                value = json.loads(line)
+                item = json.loads(line)
             except json.JSONDecodeError as exc:
-                raise AuditInputError(f"{path}:{line_number}: invalid JSON: {exc}") from exc
-            if not isinstance(value, dict):
+                raise AuditInputError(
+                    f"{path}: expected a JSON array of objects (legacy line-delimited "
+                    f"JSON fallback failed at line {line_number}: {exc})"
+                ) from array_error
+            if not isinstance(item, dict):
                 raise AuditInputError(f"{path}:{line_number}: expected a JSON object")
-            value["_line_number"] = line_number
-            rows.append(value)
+            item["_line_number"] = line_number
+            rows.append(item)
+        return rows
+    if isinstance(value, dict):
+        # A one-record legacy line-delimited file is also a valid JSON object.
+        value["_line_number"] = next(
+            (index for index, line in enumerate(text.splitlines(), 1) if line.strip()),
+            1,
+        )
+        return [value]
+    if not isinstance(value, list):
+        raise AuditInputError(f"{path}: expected a JSON array of objects")
+    rows = []
+    for index, item in enumerate(value, 1):
+        if not isinstance(item, dict):
+            raise AuditInputError(f"{path}: array item {index}: expected a JSON object")
+        # Copy so callers can add validation metadata without mutating parsed input.
+        item = dict(item)
+        item["_line_number"] = index
+        rows.append(item)
     return rows
 
 
 def load_records(path: str | Path) -> list[dict]:
-    raw_rows = read_jsonl(path)
+    raw_rows = read_record_objects(path)
     records = []
     seen = set()
     for row in raw_rows:
@@ -524,13 +554,17 @@ def audit_records(records: list[dict], glossary: list[dict] | None = None, case_
     return report
 
 
-def write_json(path: str | Path, value: dict) -> None:
+def write_json(path: str | Path, value: object) -> None:
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--records", required=True, help="UTF-8 bilingual JSONL")
+    parser.add_argument(
+        "--records",
+        required=True,
+        help="UTF-8 bilingual JSON array (legacy line-delimited JSON is also accepted)",
+    )
     parser.add_argument("--glossary", help="Optional UTF-8 CSV with source,target")
     parser.add_argument("--output", required=True, help="qa_report.json destination")
     parser.add_argument("--case-id", help="Real case identifier; never inferred from a filename")

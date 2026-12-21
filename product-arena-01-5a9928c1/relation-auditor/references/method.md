@@ -52,7 +52,7 @@ finalize 对台账做以下不变量检查：原文不变、定位不变、befor
 
 ## 5. fresh audit 与状态口径
 
-- audit 独立运行，直接读取当前 records 和当前 glossary。
+- audit 独立运行，直接读取当前 records 标准 JSON 数组和当前 glossary；仅为兼容历史工作文件接受旧逐行 JSON。
 - finalize 总是调用同一审计实现重新计算 findings；baseline-report 仅用于前后对比及 finding_id 校验。
 - 有硬失败、open review 或动态 output_contract 缺失字段即 partial。
 - 提前写出的 partial 可在每节更新；最终 success 仅表示当前规则无硬失败、Agent 候选均已裁决且合同已填，不等于人工认证或平台得分。

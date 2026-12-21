@@ -1,10 +1,10 @@
 # relation-auditor 数据与输出格式
 
-所有提交资源均为 UTF-8 文本。JSONL 每行一个完整 JSON object；允许空行，不允许 JSON 数组包装整个文件。脚本接受 UTF-8 BOM，但建议无 BOM。Python 3 标准库即可运行。
+所有提交资源均为 UTF-8 文本。records、repair ledger 和 change_log 均使用标准 JSON 数组，数组元素为完整 JSON object；不使用逐行 JSON 作为交付格式。脚本接受 UTF-8 BOM，但建议无 BOM。为兼容历史工作文件，records 和 repair ledger 的读取函数也接受旧 JSONL（每行一个 object），但新生成文件与交付一律为 `.json` 数组。Python 3 标准库即可运行。
 
-## 1. 双语 records JSONL
+## 1. 双语 records JSON 数组
 
-每行必填：
+数组中的每条 object 必填：
 
 | 字段 | 类型 | 约束 |
 |---|---|---|
@@ -18,7 +18,9 @@
 可选 `semantic_reviews` 是数组。允许保留其他任务字段，渲染器不会用它们替代必需字段。示例：
 
 ```json
-{"segment_id":"p2-s1","source":"It may not improve under anoxic conditions.","target":"在缺氧条件下，它可能不会改善。","locator":{"page":2,"paragraph":1},"rationale":"保留条件、指代、可能性和否定。","status":"revised","semantic_reviews":[]}
+[
+  {"segment_id":"p2-s1","source":"It may not improve under anoxic conditions.","target":"在缺氧条件下，它可能不会改善。","locator":{"page":2,"paragraph":1},"rationale":"保留条件、指代、可能性和否定。","status":"revised","semantic_reviews":[]}
+]
 ```
 
 此短例仅展示结构；空数组遇到语义线索会得到待裁决项，不是通过示例。
@@ -74,9 +76,9 @@ p53,p53,true,,保留大小写
 - 每个 segment 的 relation_type+direction 最多一条，需概括该关系在本段的整体判断；若同段多个独立关系结论不同，应在记录上游保持合理粒度，不能隐藏其中一项。
 - reviewer 必须字面为 `Agent`。这是可审计的 Agent 判断，不是人工认证；交付仍需提示人工复核。
 
-## 4. repair ledger JSONL
+## 4. repair ledger JSON 数组
 
-每条表示一个 segment 的一次完整前后快照：
+数组中的每条 object 表示一个 segment 的一次完整前后快照：
 
 | 字段 | 约束 |
 |---|---|
@@ -90,7 +92,7 @@ p53,p53,true,,保留大小写
 | `status` | 必须为 `applied` |
 | `finding_ids` | 可选字符串数组；提供 baseline-report 时每个 ID 必须存在 |
 
-校验还要求：ledger 存在时必须提供 baseline-records；baseline/final segment 集合相同、source 不变；所有实际 target 变化都有台账，未登录变化直接退出 2。输出 `change_log.jsonl` 增加稳定 `change_id`。
+校验还要求：ledger 存在时必须提供 baseline-records；baseline/final segment 集合相同、source 不变；所有实际 target 变化都有台账，未登录变化直接退出 2。输出 `change_log.json` 增加稳定 `change_id`；它是标准 JSON 数组，无修订时为 `[]`。
 
 该格式不接收“把全篇 A 改成 B”的替换指令，也没有自动修复入口。格式合法不代表科学理由正确，必须人工/Agent 阅读原文。
 
@@ -116,7 +118,7 @@ review_required, source_evidence, target_evidence, locator, message
 
 ## 6. finalize 输出与退出码
 
-输出目录包含 `qa_report.json,bilingual.md,translation_zh.md,change_log.jsonl,result.json`。不会修改传入 records。
+输出目录包含 `qa_report.json,bilingual.md,translation_zh.md,change_log.json,result.json`。不会修改传入 records。
 
 - audit：0 = 无硬失败（仍可能 review_required），1 = 有硬失败，2 = 输入错误。
 - finalize：0 = `status:success`，1 = `status:partial`，2 = 记录、合同或台账校验失败。

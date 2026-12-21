@@ -30,10 +30,10 @@ description: >-
 
 只把可重建中间态放在这里，例如：
 
-- `records.section-*.jsonl`：逐节即时保存的当前完整翻译记录；
-- `records.current.jsonl`：去重、按任务顺序合并后的当前记录；
-- `records.baseline.jsonl`：本轮针对性修订前的快照；
-- `glossary.csv`、`baseline_qa_report.json`、`repair_ledger.jsonl`；
+- `records.section-*.json`：逐节即时保存的当前完整翻译记录；
+- `records.current.json`：去重、按任务顺序合并后的当前记录；
+- `records.baseline.json`：本轮针对性修订前的快照；
+- `glossary.csv`、`baseline_qa_report.json`、`repair_ledger.json`；
 - `contract_values.json`：Agent 对动态 `output_contract` 中任务特定字段的真实回答；
 - PDF 文本抽取、OCR 和页面检查中间文件。
 
@@ -46,7 +46,7 @@ description: >-
 - `result.json`：真实 `case_id`、状态、来源定位、不确定性、动态合同全部字段及文件引用；
 - `bilingual.md`：逐段 Source/Target、locator、status、rationale；
 - `translation_zh.md`：完整中文译文，不是摘要；
-- `change_log.jsonl`：校验后的 Agent 修订台账，可为空文件但不能省略；
+- `change_log.json`：校验后的 Agent 修订台账，标准 JSON 数组；无修订时为 `[]`，不能省略；
 - `qa_report.json`：finalize 当场重新生成的当前报告。
 
 本方向不承诺 Office/幻灯片交付；若动态合同另需可编辑 Office、图示等，则按平台要求另做真实 PDF/PNG 预览，不得伪造渲染状态。
@@ -66,11 +66,11 @@ description: >-
 
 ### 1. 完整翻译并逐节建立记录
 
-遵循任务指定范围完整翻译标题、摘要、正文、图注、表头/单元格、公式与编号、引用标记和任务要求的其他部分。不得用大意、摘要或改写冒充全文翻译。每条 JSONL 至少含：
+遵循任务指定范围完整翻译标题、摘要、正文、图注、表头/单元格、公式与编号、引用标记和任务要求的其他部分。不得用大意、摘要或改写冒充全文翻译。记录文件使用标准 JSON 数组，每条 object 至少含：
 
 `segment_id/source/target/locator/rationale/status`
 
-使用稳定且唯一的 segment_id，locator 保留页码、章节、段落、图表或公式位置。跨页只影响定位，不在此 Skill 中重新做版面分段。每完成一节立即写入 `/app/work/records.section-*.jsonl`，再合并当前版本并运行一次审校；合并时排除重复 segment_id，确认没有漏段。
+使用稳定且唯一的 segment_id，locator 保留页码、章节、段落、图表或公式位置。跨页只影响定位，不在此 Skill 中重新做版面分段。每完成一节立即写入 `/app/work/records.section-*.json`，再合并当前版本并运行一次审校；合并时排除重复 segment_id，确认没有漏段。
 
 ### 2. 建立并执行术语表
 
@@ -80,7 +80,7 @@ description: >-
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 "$SKILL_DIR/scripts/audit_translation.py" \
-  --records /app/work/records.current.jsonl \
+  --records /app/work/records.current.json \
   --glossary /app/work/glossary.csv \
   --case-id '实际case_id' \
   --output /app/work/current_qa_report.json
@@ -103,7 +103,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 "$SKILL_DIR/scripts/audit_translation.py" \
 
 先保存基线记录和基线报告。对每个 `violated`、硬锚点或术语失败，Agent 回查 locator 指向的原文，只修改必要部分；禁止无证据自动替换、批量润色或把未读内容补成事实。
 
-将整段 before/after 写入 `/app/work/repair_ledger.jsonl`。finalize 强制检查：
+将整段 before/after 写入 `/app/work/repair_ledger.json`。finalize 强制检查：
 
 - before 与 baseline target 完全一致，after 与当前 target 完全一致；
 - source_evidence 是当前 source 的精确子串，source 在前后记录中未变；
@@ -117,11 +117,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 "$SKILL_DIR/scripts/audit_translation.py" \
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 "$SKILL_DIR/scripts/finalize.py" \
-  --records /app/work/records.current.jsonl \
+  --records /app/work/records.current.json \
   --glossary /app/work/glossary.csv \
-  --baseline-records /app/work/records.baseline.jsonl \
+  --baseline-records /app/work/records.baseline.json \
   --baseline-report /app/work/baseline_qa_report.json \
-  --ledger /app/work/repair_ledger.jsonl \
+  --ledger /app/work/repair_ledger.json \
   --case-json /input/case.json \
   --contract-values /app/work/contract_values.json \
   --output-dir /app/output
