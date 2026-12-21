@@ -156,9 +156,23 @@
     {
       "id": "protect_comparison",
       "kind": "comparison",
-      "pattern": "\\bcompared\\s+(?:with|to)\\b|\\bin\\s+contrast\\s+(?:with|to)\\b|\\bversus\\b|与[^。！？\\n]{1,80}相比|相较于|相比于",
+      "pattern": "\\bcompared\\s+(?:with|to)\\b|\\bin\\s+contrast\\s+(?:with|to)\\b|\\bversus\\b|\\b(?:higher|lower|greater|less|more|fewer|increased|decreased|improved|reduced)\\b[^.!?\\n]{0,80}\\bthan\\b|与[^。！？\\n]{1,80}相比|相较于|相比于|较[^。！？\\n]{1,80}(?:高|低|增加|降低|改善|减少|升高|下降)",
       "flags": ["IGNORECASE"],
-      "risk": "比较结构提示比较对象必须保留。"
+      "risk": "比较结构提示比较对象和方向必须保留。"
+    },
+    {
+      "id": "protect_causal_boundary",
+      "kind": "causal_boundary",
+      "pattern": "\\b(?:causal|causality|causation|cause|causes)\\b|因果",
+      "flags": ["IGNORECASE"],
+      "risk": "因果主张或其边界属于科学内容，不能借删除防御语强化或删除。"
+    },
+    {
+      "id": "protect_study_scope",
+      "kind": "study_scope_limitation",
+      "pattern": "\\b(?:single[- ]cent(?:er|re)|multi[- ]cent(?:er|re)|small sample|limited follow[- ]up|short follow[- ]up|unblinded|open[- ]label|exploratory)\\b|单中心|多中心|样本量|随访|未盲|开放标签|探索性",
+      "flags": ["IGNORECASE"],
+      "risk": "研究范围、样本、随访、盲法或探索性属性可能构成真实限制或后续建议。"
     }
   ]
 }

@@ -57,7 +57,11 @@ python3 <SKILL>/scripts/defense_diagnostics.py scan \
 
 按 `<SKILL>/references/runtime.md` 的 schema 写 `/app/work/revision.json`，必须覆盖 scan 中每个 candidate_id。`before` 逐字等于候选原文。可以附 `revised_text` 作交叉检查；若提供，它必须与按各项 after 生成的正文完全一致。全部保留、无候选且无补充改动时，填写非空 `no_change_reason`。
 
-**扫描不是召回率上限。** 对你在完整阅读中发现、但规则未命中的冗余防御，可使用顶层 `additional_changes`：每项提供 `before`、`after`、`rationale` 和 `evidence`。`before` 必须在原稿中恰好出现一次，且不得与任何 scan 候选区间重叠；重叠时仍用对应 candidate decision。补充改动与候选改动接受相同的引文、锁定文本、数值、科学保护和完整正文校验。不要为了绕过候选审计把命中区间拆成补充改动，也不要因此放弃对未命中结构的语义判断。
+**扫描不是召回率上限。** 对你在完整阅读中发现、但规则未命中的冗余防御，可使用顶层 `additional_changes`：每项提供 `before`、`after`、`rationale` 和 `evidence`。唯一命中的 `before` 可省略 `occurrence`；相同文本出现多处时，必须为每项写明从 1 开始的 `occurrence`，分别给出该处的删除或改写理由，不能用一个记录全局替换。越界、非整数或同一位置重复处置都会失败。
+
+补充改动的 `before` 不得与任何 scan 候选区间重叠；重叠时仍用对应 candidate decision。证据必须来自研究记录、case 或编辑要求，**不得引用原稿自身证明删除或强化结论合理**。补充改动与候选改动接受相同的锁定文本、数值多重集合、科学保护句和完整正文校验；不能无损处理时保留原文。不要为了绕过候选审计把命中区间拆成补充改动，也不要借补充通道做与冗余防御无关的全文改写。
+
+运行 `examples/run_additional_synthetic.sh` 可查看重复文本逐项处置的合成示例。正式任务中，不论是否使用该通道，都要在 finalize 后通读完整 `revised_discussion.md`，结合 `diagnostic_report.md` 的逐段映射和句级 diff 检查段落衔接、保留段落及末尾内容；不能只看命中的句子。
 
 运行：
 
@@ -78,6 +82,6 @@ finalize 会验证：候选覆盖、before/after、原稿与 scan 一致性、�
 
 - `result.json`：至少含 `case_id`、嵌套的 `result.text`（完整修订讨论正文）、`evidence`、`status`、`uncertainties`；
 - `revised_discussion.md`：与 `result.text` 完全一致的完整正文，不是摘要、建议清单或 diff；
-- `diagnostic_report.md`：逐候选定位、风险、材料核查、retain/rewrite/delete、before/after、证据和句级 diff。
+- `diagnostic_report.md`：逐候选定位、风险、材料核查、retain/rewrite/delete、before/after、证据、补充改动 occurrence/offsets、完整逐段映射和句级 diff。
 
 最后逐段对照原稿与材料：确认没有遗漏正文，没有误删真实限制或数据，没有新增无据主张，locked text 与忠实翻译逐字不变。仍有材料缺失、稿件歧义或未能验证之处时，使用 `status=partial` 并具体列出非空 `uncertainties`，不得宣称完全解决。

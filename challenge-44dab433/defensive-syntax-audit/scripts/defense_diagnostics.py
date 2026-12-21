@@ -35,6 +35,8 @@ STRICT_PROTECTIONS = {
     "future_recommendation",
     "comparison",
     "faithful_translation",
+    "causal_boundary",
+    "study_scope_limitation",
 }
 NUMBER_RE = re.compile(r"\d+(?:\.\d+)?(?:\s?%)?")
 CLOSERS = "\"'”’）)]}"
@@ -573,6 +575,18 @@ def markdown_verbatim(value: Any) -> str:
     return f"{fence}text\n{text}\n{fence}"
 
 
+def is_draft_reference(source: str, draft_path: Path) -> bool:
+    """Reject draft self-citation for supplemental scientific/editorial claims."""
+    normalized = source.replace("\\", "/")
+    aliases = {"draft", str(draft_path).replace("\\", "/"), draft_path.name}
+    try:
+        relative = draft_path.relative_to(draft_path.parent.parent).as_posix()
+        aliases.add(relative)
+    except ValueError:
+        pass
+    return normalized in aliases
+
+
 def apply_patches(draft_text: str, patches: list[dict[str, Any]]) -> str:
     output: list[str] = []
     cursor = 0
@@ -748,10 +762,26 @@ def validate_revision(
         if not isinstance(rationale, str) or not rationale.strip():
             errors.append(f"{label} 缺少非空 rationale")
         matches = occurrences(draft_text, before)
-        if len(matches) != 1:
-            errors.append(f"{label} 的 before 必须在原稿中恰好出现一次，实际为 {len(matches)} 次")
-            continue
-        start, end = matches[0]
+        occurrence = record.get("occurrence")
+        if occurrence is None:
+            if len(matches) != 1:
+                errors.append(
+                    f"{label} 的 before 在原稿中出现 {len(matches)} 次；"
+                    "唯一命中时可省略 occurrence，重复文本必须用 1-based occurrence 逐处指定"
+                )
+                continue
+            selected_occurrence = 1
+        else:
+            if isinstance(occurrence, bool) or not isinstance(occurrence, int) or occurrence < 1:
+                errors.append(f"{label} 的 occurrence 必须是从 1 开始的整数")
+                continue
+            if occurrence > len(matches):
+                errors.append(
+                    f"{label} 的 occurrence={occurrence} 超出 before 的实际出现次数 {len(matches)}"
+                )
+                continue
+            selected_occurrence = occurrence
+        start, end = matches[selected_occurrence - 1]
         overlapping_candidate = False
         for candidate in candidate_map.values():
             offsets = candidate.get("offsets", {})
@@ -768,9 +798,24 @@ def validate_revision(
         if overlapping_candidate:
             errors.append(f"{label} 与 scan 候选区间重叠；请改用对应 candidate decision")
             continue
+        additional_evidence = record.get("evidence")
+        if isinstance(additional_evidence, list):
+            for item in additional_evidence:
+                if (
+                    isinstance(item, dict)
+                    and isinstance(item.get("source"), str)
+                    and is_draft_reference(item["source"], draft_path)
+                ):
+                    errors.append(
+                        f"{label} 不得以原稿自身作为科学或编辑依据；请引用研究记录、case 或编辑要求"
+                    )
+        evidence_start = len(evidence_output)
         verified_records = check_evidence(
-            record.get("evidence"), "additional_change_id", additional_id, label
+            additional_evidence, "additional_change_id", additional_id, label
         )
+        for item in evidence_output[evidence_start:]:
+            item["occurrence"] = selected_occurrence
+            item["offsets"] = {"start": start, "end": end}
         patches.append({"candidate_id": additional_id, "start": start, "end": end, "after": after})
         report_decisions.append(
             {
@@ -779,6 +824,8 @@ def validate_revision(
                 "rationale": rationale if isinstance(rationale, str) else "",
                 "before": before,
                 "after": after,
+                "occurrence": selected_occurrence,
+                "offsets": {"start": start, "end": end},
                 "evidence": verified_records,
             }
         )
@@ -867,6 +914,40 @@ def sentence_diff(original: str, revised: str) -> str:
     return "".join(diff) if diff else "句界发生变化，但逐句文本未形成 unified diff；请核对完整正文。"
 
 
+def paragraph_integrity_markdown(original: str, revised: str) -> str:
+    """Expose the whole-document mapping, including unchanged trailing paragraphs."""
+    original_paragraphs = split_paragraphs(original)
+    revised_paragraphs = split_paragraphs(revised)
+    original_texts = [item["text"] for item in original_paragraphs]
+    revised_texts = [item["text"] for item in revised_paragraphs]
+    matcher = difflib.SequenceMatcher(a=original_texts, b=revised_texts, autojunk=False)
+    lines = [
+        f"- 原稿段落数：{len(original_paragraphs)}；修订稿段落数：{len(revised_paragraphs)}。",
+        "- 逐段映射覆盖完整原稿与完整修订稿；段落数变化不自动判错，删除或新增必须有对应补丁。",
+    ]
+    unchanged = 0
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            for offset in range(i2 - i1):
+                original_item = original_paragraphs[i1 + offset]
+                revised_item = revised_paragraphs[j1 + offset]
+                digest = sha256(original_item["text"])[:12]
+                lines.append(
+                    f"- 原稿 {original_item['paragraph_id']} = 修订稿 {revised_item['paragraph_id']}："
+                    f"逐字保留，sha256={digest}。"
+                )
+                unchanged += 1
+        else:
+            original_ids = [item["paragraph_id"] for item in original_paragraphs[i1:i2]]
+            revised_ids = [item["paragraph_id"] for item in revised_paragraphs[j1:j2]]
+            lines.append(
+                f"- {tag}：原稿 {', '.join(original_ids) or '无'} → "
+                f"修订稿 {', '.join(revised_ids) or '无'}；具体文字见句级 diff。"
+            )
+    lines.insert(1, f"- 逐字保留段落：{unchanged}；发生增删改的对齐区块已逐项列出。")
+    return "\n".join(lines)
+
+
 def diagnostic_markdown(
     case_id: str,
     status: str,
@@ -943,6 +1024,7 @@ def diagnostic_markdown(
             [
                 f"### {record['candidate_id']}",
                 "",
+                f"- 定位：occurrence={record.get('occurrence')}；offsets={record.get('offsets')}",
                 f"- 处置：{record.get('decision')}",
                 f"- 材料判断：{record.get('rationale')}",
                 "- before：",
@@ -955,6 +1037,7 @@ def diagnostic_markdown(
         for item in record.get("evidence", []):
             lines.append(f"  - source：{item['source']}；quote：{item['quote']}")
         lines.append("")
+    lines.extend(["## 完整正文逐段映射", "", paragraph_integrity_markdown(original, revised), ""])
     lines.extend(["## 句级 diff", "", markdown_verbatim(sentence_diff(original, revised)), ""])
     lines.extend(["## 验证失败与不确定性", ""])
     if errors:

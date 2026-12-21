@@ -74,7 +74,8 @@ offsets 是 Python Unicode 字符串的 `[start, end)` 区间。分句不把段�
   ],
   "additional_changes": [
     {
-      "before": "规则未命中、且在原稿中恰好出现一次的完整片段",
+      "before": "规则未命中的完整原稿片段",
+      "occurrence": 1,
       "after": "修订文本；删除时为空字符串",
       "rationale": "为何此未命中片段也需要修改",
       "evidence": [
@@ -86,7 +87,9 @@ offsets 是 Python Unicode 字符串的 `[start, end)` 区间。分句不把段�
 }
 ```
 
-`additional_changes` 可省略或为空数组。其 `before` 不得与任何 scan 候选区间重叠；若重叠，必须改为对应 candidate 的 decision，不能借补充通道绕过逐项审计。候选与补充改动共同生成完整正文，并共同接受锁定文本、数值及科学保护检查。
+`additional_changes` 可省略或为空数组。`before` 唯一命中时可省略 `occurrence`；重复文本必须为每条记录提供 1-based `occurrence`，逐处定位并分别说明理由。`occurrence` 不能为布尔值、0、负数或超过实际出现次数；对同一位置重复打补丁会因区间重叠而失败。省略 `occurrence` 的多义匹配不会被猜测处理。
+
+补充改动的 `before` 不得与任何 scan 候选区间重叠；若重叠，必须改为对应 candidate 的 decision，不能借补充通道绕过逐项审计。补充证据不得引用 draft 自身，应指向研究记录、case 或编辑要求。候选与补充改动共同生成完整正文，并共同接受锁定文本、数值及科学保护检查。`result.evidence` 中补充记录包含 `additional_change_id`、`occurrence` 和原稿 offsets。
 
 要求：
 
@@ -105,7 +108,7 @@ source 可指向：
 - `case` / `case.json`；
 - 与 draft 同目录下已登记材料的文件名、相对路径或传入路径。
 
-quote 必须是 source UTF-8 文本中的非空逐字子串。脚本不访问网络，也不通过任意未登记路径寻找证据。保留决定同样需要证据；引用 draft 只能证明原句存在，不能单独证明外部科学事实，Agent 应优先引用研究记录或编辑要求。
+quote 必须是 source UTF-8 文本中的非空逐字子串。脚本不访问网络，也不通过任意未登记路径寻找证据。候选的保留决定同样需要证据；引用 draft 只能证明原句存在，不能单独证明外部科学事实，Agent 应优先引用研究记录或编辑要求。对 `additional_changes`，draft 自引用会被硬校验直接拒绝。
 
 ## finalize
 
@@ -122,7 +125,7 @@ python3 <SKILL>/scripts/defense_diagnostics.py finalize \
 
 - `result.json`：`case_id`、`result.text`、`evidence`、`status`、`uncertainties`；
 - `revised_discussion.md`：完整正文，内容与 `result.text` 相同；
-- `diagnostic_report.md`：逐候选处置、材料理由、证据、before/after 与句级 unified diff。
+- `diagnostic_report.md`：逐候选处置、材料理由、证据、before/after、补充改动 occurrence/offsets、覆盖原稿与修订稿全部段落的逐段映射，以及句级 unified diff。逐段映射会列出未修改段落的 sha256，包括 unified diff 上下文未显示的末尾段落。
 
 成功时 exit 0。合法的 `status=partial` 且 uncertainties 非空也可正常完成，exit 0，但明确表示未完全解决。任何验证失败均 exit 2，并尽可能输出 partial：以完整原稿作为安全 `result.text`，把具体错误放入 uncertainties。读取输入失败导致无法获得原稿时，正文可能为空，同时错误必须明确记录。
 
@@ -131,12 +134,12 @@ python3 <SKILL>/scripts/defense_diagnostics.py finalize \
 finalize 检查：
 
 1. case、draft hash、scan 与 revision 的对应关系；
-2. 每个候选的 decision 覆盖、before/after 和不重叠修改区间；补充改动的唯一定位、候选排斥、rationale 和证据；
+2. 每个候选的 decision 覆盖、before/after 和不重叠修改区间；补充改动的唯一或 occurrence 定位、候选排斥、非 draft 证据、rationale 和 offsets；
 3. 完整正文由完整原稿加候选与补充改动的明确补丁生成，不截段、不拼接摘要；
 4. 每条 evidence 的 source 和 quote 可回查；
 5. case 中 `locked_text` / `locked_texts` / `locked_segments` 等字段的文本在原稿存在、修改区间不触及且修订后逐字保留；
 6. 数值与百分比多重集合不变；
-7. 修改触及带非随机设计、阴性结果、比较或未来建议保护标记的句子时，原科学句仍逐字存在；
+7. 修改触及带非随机设计、阴性结果、比较方向、因果边界、研究范围或未来建议保护标记的句子时，原科学句仍逐字存在；
 8. partial 必有非空 uncertainties。
 
 这些检查不能证明语义一定正确，也不能替代 Agent 对材料、比较对象、忠实翻译及未命中限制的人工复核。
@@ -150,3 +153,11 @@ sh <SKILL>/examples/run_synthetic.sh /tmp/defensive-work /tmp/defensive-output
 ```
 
 脚本不会写回 bundle。示例全部标注 synthetic，不是真研究；包含应处置的 universal-then-denial 与 hedge stack，以及必须保留的 non-randomized design、null result、数值和 future recommendation。
+
+补充改动、重复 occurrence、完整 `revised_text` 交叉检查和逐段映射可运行：
+
+```sh
+sh <SKILL>/examples/run_additional_synthetic.sh /tmp/additional-work /tmp/additional-output
+```
+
+该中文案例同样完全虚构，含两处相同空泛句、一个未命中退让句，以及锁定比较对象、数值、非随机因果边界、阴性结果和后续建议。
