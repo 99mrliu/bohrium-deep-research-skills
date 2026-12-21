@@ -37,7 +37,7 @@ def highlighted_text(paragraph):
 
 def comment_ids(paragraph):
     ids = []
-    for name in ("commentRangeStart", "commentReference"):
+    for name in ("commentRangeStart", "commentRangeEnd", "commentReference"):
         for node in paragraph.findall(f".//w:{name}", NS):
             value = node.get(f"{{{W}}}id")
             if value is not None and value not in ids:
@@ -119,18 +119,40 @@ def main():
     for index, paragraph in enumerate(root.findall(".//w:body//w:p", NS)):
         text = text_of(paragraph)
         marked = highlighted_text(paragraph)
-        match = ID_RE.search(text)
-        target_id = f"E{match.group(1)}" if match else None
+        inline_ids = [f"E{match.group(1).upper()}" for match in ID_RE.finditer(text)]
         ids = comment_ids(paragraph)
         anchored_comment_ids.update(ids)
         paragraph_comments = [comments[value] for value in ids if value in comments]
+        comment_target_ids = [
+            f"E{match.group(1).upper()}"
+            for comment in paragraph_comments
+            for match in ID_RE.finditer(comment["text"])
+        ]
         missing_comment_ids = [value for value in ids if value not in comments]
+        target_id = None
+        target_id_source = None
+        candidates = sorted(set(inline_ids))
+        if len(candidates) == 1:
+            target_id = candidates[0]
+            target_id_source = "paragraph_text"
+        elif len(candidates) > 1:
+            diagnostics.append({"type": "multiple_target_ids", "paragraph_index": index, "target_ids": candidates})
+        else:
+            comment_candidates = sorted(set(comment_target_ids))
+            candidates = comment_candidates
+            if len(comment_candidates) == 1:
+                target_id = comment_candidates[0]
+                target_id_source = "editorial_comment"
+            elif len(comment_candidates) > 1:
+                diagnostics.append({"type": "multiple_target_ids_in_comments", "paragraph_index": index, "target_ids": comment_candidates})
         record = {
             "paragraph_index": index,
             "text": text,
             "yellow_highlight": bool(marked),
             "highlighted_text": marked,
             "target_id": target_id,
+            "target_id_source": target_id_source,
+            "candidate_target_ids": candidates,
             "comments": paragraph_comments,
         }
         if missing_comment_ids:
@@ -139,6 +161,7 @@ def main():
         if target_id and marked:
             targets.append({
                 "target_id": target_id,
+                "target_id_source": target_id_source,
                 "paragraph_index": index,
                 "original": text,
                 "highlighted_text": marked,
@@ -146,9 +169,9 @@ def main():
                 "editor_goal": " ".join(item["text"] for item in paragraph_comments) or "Read the case instruction and local editorial requirement; do not infer a goal from highlighting alone.",
             })
         elif target_id and not marked:
-            diagnostics.append({"type": "numbered_without_yellow_highlight", "paragraph_index": index, "target_id": target_id})
+            diagnostics.append({"type": "numbered_without_yellow_highlight", "paragraph_index": index, "target_id": target_id, "target_id_source": target_id_source})
         elif marked and not target_id:
-            diagnostics.append({"type": "yellow_highlight_without_number", "paragraph_index": index, "text": text})
+            diagnostics.append({"type": "yellow_highlight_without_unambiguous_number", "paragraph_index": index, "candidate_target_ids": candidates, "text": text})
     for comment_id in sorted(set(comments) - anchored_comment_ids):
         diagnostics.append({"type": "unanchored_comment_requires_review", "comment_id": comment_id, "text": comments[comment_id]["text"]})
     seen = set()
@@ -162,7 +185,7 @@ def main():
     if not targets:
         diagnostics.append({"type": "no_eligible_targets"})
     case = {
-        "schema_version": "1.1",
+        "schema_version": "1.2",
         "case_id": args.case_id or config.get("case_id") or source.stem,
         "material_label": config.get("material_label", "input DOCX"),
         "source": {
@@ -173,7 +196,7 @@ def main():
             "case_metadata_file": config_path.name if config_path else None,
             "case_metadata_fields": sorted(config),
         },
-        "scope_rule": "Only paragraphs containing both an E-number and yellow highlighting are editable; all other paragraphs are read-only context.",
+        "scope_rule": "Only yellow-highlighted paragraphs with one unambiguous E-number in the paragraph text or anchored editorial comment are editable; all other paragraphs are read-only context.",
         "task_instruction": config.get("task_instruction", config.get("instruction", config.get("instructions"))),
         "output_contract": config.get("output_contract"),
         "language": config.get("language", "infer_from_source"),

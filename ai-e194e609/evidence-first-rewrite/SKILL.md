@@ -10,7 +10,7 @@ description: 对科研 Word 稿件中已编号且黄色高亮的句段做证据�
 ## 1. 范围与运行契约
 
 - 技能安装位置：`/skills/weekly-skill`；所有资源以该目录为根解析，不依赖当前工作目录。
-- 只读输入：`/input/` 中的完整 `.docx`、`input.json`、逐案说明和可选配置。先列出目录并读取实际 `input.json`；其中案例 ID、任务说明、锁定范围和 `output_contract` 优先于下面的通用示例。完整原稿用于理解上下文；只有同时含 `E01` 一类编号和黄色高亮的段落可改。未编号段、仅编号但未高亮段、未圈定文字均只读。
+- 只读输入：`/input/` 中的完整 `.docx`、`input.json`、逐案说明和可选配置。先列出目录并读取实际 `input.json`；其中案例 ID、任务说明、锁定范围和 `output_contract` 优先于下面的通用示例。完整原稿用于理解上下文；只有黄色高亮且具有唯一 `E01` 一类编号的段落可改，编号可位于段内或其锚定批注中。未编号段、编号歧义段、仅编号但未高亮段、未圈定文字均只读。
 - 工作区：`/app/work/` 保存 `case.json`、命题台账和草稿，不作为最终答案。
 - 交付区：`/app/output/result.json` 必须存在，并含 `case_id`、`result`、`evidence`、`status`、`uncertainties`。`result.rewrites` 覆盖全部目标，每项含 `target_id`、`replacement`、`fidelity_checklist`。可另交 `audit.json` 和 `run_record.json`。
 - 固定案例通常有 8 个目标，公开开发案例有 9 个；始终以实际提取的目标集合为准，不补号、不猜缺失段。
@@ -28,7 +28,7 @@ python3 /skills/weekly-skill/scripts/intake_docx.py \
 
 该命令要求 `/input` 下只有一个非临时 DOCX，并自动读取唯一的 `input.json`。存在多个候选文件时不得猜测：用 `--input /input/实际文件.docx --config /input/实际说明.json` 显式指定。只有输入说明未提供案例 ID 时才追加 `--case-id`。配置支持 `task_instruction`、`output_contract`、`language`、`genre`、`author_requirements`、`locked_strings`、`allow_unchanged`。`locked_strings` 可为全局数组，或以 `*` 和目标 ID 为键的对象；只有题面或作者明确允许原样保留时才把 ID 加入 `allow_unchanged`。
 
-脚本记录原稿 SHA-256、全部段落、目标段原文、高亮文字及定位异常，并解析 `word/comments.xml`、`commentRangeStart` 和 `commentReference`：每条目标对应的 `editorial_comments` 是编辑要求的直接证据，优先用于确定 `editor_goal`。未锚定批注、缺失批注正文和编号／高亮异常均进入 `diagnostics`，不得静默忽略。
+脚本记录原稿 SHA-256、全部段落、目标段原文、高亮文字及定位异常，并解析 `word/comments.xml`、`commentRangeStart`、`commentRangeEnd` 和 `commentReference`：每条目标对应的 `editorial_comments` 是编辑要求的直接证据，优先用于确定 `editor_goal`。正文无编号时，只接受锚定批注中唯一的 E 编号，并在 `target_id_source=editorial_comment` 记录来源；同段或批注出现多个不同编号时列为歧义，不静默取第一个。未锚定批注、缺失批注正文和编号／高亮异常均进入 `diagnostics`，不得静默忽略。
 
 `intake_status=needs_review` 时，先核对段落索引、批注和随案说明：编号与高亮未同时出现时不得自动扩权编辑；可将明确可定位的目标继续处理，但必须把其余目标列为未完成并交付 `partial`。不要把脚本的高亮识别当作编辑目标诊断，也不要把全文批注错误归入某一目标。
 
@@ -48,7 +48,7 @@ python3 /skills/weekly-skill/scripts/intake_docx.py \
 
 按 [改写协议](references/rewrite-protocol.md) 操作。优先使用拆句、合句、主语显化、信息重排和冗余合并，而不是近义词轮换。每段至少完成一次“编辑目标 → 具体文本变化”的因果核对：若声称删除重复，应指出合并了哪两处；若声称具体化，应指出原文中哪一事实被前置，而不是添加新事实。
 
-保留原稿语言、体裁、术语和引文格式。目标段在论证中的功能保持不变：方法段不得改成结果段， limitation 不得改成结论，方案不得写成已验证系统。句段已经清楚且题面允许保留时，可原样保留，但须在核对表中说明它为何无需改动；其他情况下原样返回会被审计标记。
+保留原稿语言、体裁、术语和引文格式。目标段在论证中的功能保持不变：方法段不得改成结果段， limitation 不得改成结论，方案不得写成已验证系统。`replacement` 覆盖该编号对应的完整目标段正文，而非只替换高亮词组；未高亮部分若含独有事实、条件或引文也必须保留。`target_id` 单独填写，默认不在 replacement 中重复编号或添加“修改后”等标签。句段已经清楚且题面允许保留时，可原样保留，但须在核对表中说明它为何无需改动；其他情况下原样返回会被审计标记。
 
 ## 4. 双向保真复核
 
@@ -100,12 +100,13 @@ python3 /skills/weekly-skill/scripts/intake_docx.py \
 ```bash
 python3 /skills/weekly-skill/scripts/audit_result.py \
   --case /app/work/case.json --draft /app/work/draft_result.json \
+  --docx /input/实际文件.docx \
   --output /app/output/result.json --report /app/output/audit.json
 ```
 
 如 `input.json` 的 `output_contract` 要求额外字段或更具体的证据定位，原样补齐，不用上述通用示例覆盖逐案契约。
 
-审计覆盖目标集合、越界 ID、空替换、未授权原样返回、数字、可识别引文、锁定字符串和核对表字段。作者—年份引文按首作者与年份归一化，百分号前空格不影响数值比较，避免把等义格式变化误报为缺失。退出码 `0` 表示这些确定性项目通过；`2` 表示仍有发现项，已写出结果和报告。修复所有可定位问题后重跑；无法修复时保留 `partial` 和具体 `uncertainties`，不要删报告或伪称通过。语义保真在报告中始终为 `not_determined_by_this_script`。
+审计覆盖目标集合、越界 ID、空替换、未授权原样返回、数字、可识别引文、锁定字符串和核对表字段。传入 `--docx` 时，还在内存中应用全部 replacement，核对输入 SHA-256 与目标原文，验证替换文本可精确回读且非目标段 canonical XML 不变；该检查不生成 revised DOCX，版本不符或范围审计失败会输出 `partial`。作者—年份引文按首作者与年份归一化，百分号前空格不影响数值比较，避免把等义格式变化误报为缺失。退出码 `0` 表示这些确定性项目通过；`2` 表示仍有发现项，已写出结果和报告。修复所有可定位问题后重跑；无法修复时保留 `partial` 和具体 `uncertainties`，不要删报告或伪称通过。语义保真在报告中始终为 `not_determined_by_this_script`。
 
 ## 6. 完成前的交付检查
 
@@ -124,4 +125,4 @@ cd /skills/weekly-skill
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/run_synthetic.py
 ```
 
-该命令真实调用审计器处理 3 段合成草稿，并在临时目录运行缺段失败测试；文本结果写入 `examples/synthetic/output/`。它验证交付与表层保护检查，不宣称验证真实稿件的语义等义或外部文献真实性。
+该命令真实调用审计器处理 3 段合成草稿，运行缺段失败测试及 6 项 DOCX 定位／替换回归；文本结果写入 `examples/synthetic/output/`。它验证交付、表层保护和替换范围检查，不宣称验证真实稿件的语义等义或外部文献真实性。
