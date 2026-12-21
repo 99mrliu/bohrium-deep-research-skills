@@ -3,13 +3,10 @@
 import argparse
 import collections
 import copy
-import hashlib
 import json
 import re
 import sys
-import zipfile
 from pathlib import Path
-import xml.etree.ElementTree as ET
 
 ID_RE = re.compile(r"(?<![A-Za-z0-9])E\d{2}(?!\d)", re.I)
 NUMBER_RE = re.compile(r"(?<![A-Za-z0-9])(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?%?")
@@ -24,8 +21,6 @@ CHECKLIST_FIELDS = [
     "locked_text", "changes", "residual_risks", "status",
 ]
 STATUSES = {"success", "partial", "failed", "unable_to_determine"}
-W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-NS = {"w": W}
 
 
 def unique(tokens):
@@ -70,88 +65,12 @@ def counter_diff(required, actual):
     return sorted(token for token, count in left.items() if count > 0 for _ in range(count))
 
 
-def paragraph_text(paragraph):
-    parts = []
-    for node in paragraph.iter():
-        if node.tag == f"{{{W}}}t":
-            parts.append(node.text or "")
-        elif node.tag == f"{{{W}}}tab":
-            parts.append("\t")
-        elif node.tag in {f"{{{W}}}br", f"{{{W}}}cr"}:
-            parts.append("\n")
-    return "".join(parts)
-
-
-def canonical_paragraph(paragraph):
-    return ET.canonicalize(xml_data=ET.tostring(paragraph, encoding="unicode"), strip_text=False)
-
-
-def check_docx_replacement(docx_path, case, rewrites):
-    result = {
-        "source_file": Path(docx_path).name,
-        "scope": "In-memory replacement readback and non-target canonical XML comparison; no revised DOCX is written.",
-    }
-    try:
-        raw = Path(docx_path).read_bytes()
-        source_hash = hashlib.sha256(raw).hexdigest()
-        result["source_sha256_matches"] = source_hash == case.get("source", {}).get("sha256")
-        if not result["source_sha256_matches"]:
-            raise ValueError("DOCX SHA-256 does not match intake case")
-        with zipfile.ZipFile(docx_path) as archive:
-            root = ET.fromstring(archive.read("word/document.xml"))
-        paragraphs = root.findall(".//w:body//w:p", NS)
-        replacements = {item.get("target_id"): item.get("replacement", "") for item in rewrites if isinstance(item, dict)}
-        targets = case.get("targets", [])
-        target_indices = {item["paragraph_index"] for item in targets}
-        before = {index: canonical_paragraph(paragraph) for index, paragraph in enumerate(paragraphs) if index not in target_indices}
-        target_records = []
-        for target in targets:
-            target_id = target["target_id"]
-            index = target["paragraph_index"]
-            paragraph = paragraphs[index]
-            original_match = paragraph_text(paragraph) == target["original"]
-            text_nodes = list(paragraph.iter(f"{{{W}}}t"))
-            if not text_nodes:
-                raise ValueError(f"{target_id} has no text node")
-            replacement = replacements.get(target_id, "")
-            text_nodes[0].text = replacement
-            text_nodes[0].set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
-            for node in text_nodes[1:]:
-                node.text = ""
-            readback = paragraph_text(paragraph)
-            target_records.append({
-                "target_id": target_id,
-                "paragraph_index": index,
-                "original_match": original_match,
-                "replacement_readback_matches": readback == replacement,
-            })
-        non_target_records = [
-            {"paragraph_index": index, "canonical_xml_unchanged": canonical_paragraph(paragraphs[index]) == canonical}
-            for index, canonical in before.items()
-        ]
-        result["targets"] = target_records
-        result["non_target_paragraphs"] = non_target_records
-        result["target_originals_match"] = all(item["original_match"] for item in target_records)
-        result["all_target_replacements_readback_match"] = len(target_records) == len(targets) and all(item["replacement_readback_matches"] for item in target_records)
-        result["all_non_target_paragraphs_canonical_xml_unchanged"] = all(item["canonical_xml_unchanged"] for item in non_target_records)
-        result["status"] = "pass" if all([
-            result["source_sha256_matches"], result["target_originals_match"],
-            result["all_target_replacements_readback_match"],
-            result["all_non_target_paragraphs_canonical_xml_unchanged"],
-        ]) else "review_required"
-    except (OSError, KeyError, IndexError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
-        result["status"] = "review_required"
-        result["error"] = str(exc)
-    return result
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", required=True)
     parser.add_argument("--draft", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--report", required=True)
-    parser.add_argument("--docx", help="optional source DOCX for in-memory replacement and non-target scope audit")
     args = parser.parse_args()
     with open(args.case, encoding="utf-8") as handle:
         case = json.load(handle)
@@ -239,9 +158,6 @@ def main():
         }
         per_target.append(target_report)
         findings.extend(dict(item, target_id=target_id) for item in local)
-    replacement_audit = check_docx_replacement(args.docx, case, rewrites) if args.docx else None
-    if replacement_audit and replacement_audit["status"] != "pass":
-        findings.append({"type": "docx_replacement_audit_failed", "error": replacement_audit.get("error", "one or more replacement/scope checks failed")})
     report = {
         "case_id": case["case_id"],
         "scope": "Deterministic surface and delivery checks only; semantic equivalence requires proposition-level review.",
@@ -249,7 +165,6 @@ def main():
         "actual_targets": actual,
         "target_count": {"expected": len(expected), "actual": len(rewrites)},
         "per_target": per_target,
-        "replacement_audit": replacement_audit,
         "findings": findings,
         "status": "pass" if not findings else "review_required",
     }

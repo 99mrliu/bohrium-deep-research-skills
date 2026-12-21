@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.1",
   "case_id": "SYNTHETIC",
   "material_label": "合成示例；由 run_synthetic.py 临时生成 DOCX，不是 P01 或固定案例",
   "source": {
@@ -19,7 +19,7 @@
       "targets"
     ]
   },
-  "scope_rule": "Only yellow-highlighted paragraphs with one unambiguous E-number in the paragraph text or anchored editorial comment are editable; all other paragraphs are read-only context.",
+  "scope_rule": "Only paragraphs containing both an E-number and yellow highlighting are editable; all other paragraphs are read-only context.",
   "task_instruction": null,
   "output_contract": null,
   "language": "zh-CN with one English target",
@@ -40,7 +40,6 @@
   "targets": [
     {
       "target_id": "E01",
-      "target_id_source": "paragraph_text",
       "paragraph_index": 0,
       "original": "E01 本研究拟构建一套课堂反馈系统，该系统具有十分重要的意义。系统计划招募120名教师，相关设计参考已有研究(Li, 2024)，目前尚未开展实证测试，未来将检验其可行性。",
       "highlighted_text": "E01 本研究拟构建一套课堂反馈系统，该系统具有十分重要的意义。系统计划招募120名教师，相关设计参考已有研究(Li, 2024)，目前尚未开展实证测试，未来将检验其可行性。",
@@ -56,7 +55,6 @@
     },
     {
       "target_id": "E02",
-      "target_id_source": "paragraph_text",
       "paragraph_index": 2,
       "original": "E02 The results show an 18% increase in species richness, which is very important. Trait dispersion was higher than the null-model expectation, but seed mass did not follow this direction; this pattern may reflect environmental filtering [2].",
       "highlighted_text": "E02 The results show an 18% increase in species richness, which is very important. Trait dispersion was higher than the null-model expectation, but seed mass did not follow this direction; this pattern may reflect environmental filtering [2].",
@@ -72,7 +70,6 @@
     },
     {
       "target_id": "E03",
-      "target_id_source": "paragraph_text",
       "paragraph_index": 4,
       "original": "E03 为说明语码转换，本文给出一个构造示例。该示例非常重要，并非课堂实录，不能用于推断实际互动频率。",
       "highlighted_text": "E03 为说明语码转换，本文给出一个构造示例。该示例非常重要，并非课堂实录，不能用于推断实际互动频率。",
@@ -94,10 +91,6 @@
       "yellow_highlight": true,
       "highlighted_text": "E01 本研究拟构建一套课堂反馈系统，该系统具有十分重要的意义。系统计划招募120名教师，相关设计参考已有研究(Li, 2024)，目前尚未开展实证测试，未来将检验其可行性。",
       "target_id": "E01",
-      "target_id_source": "paragraph_text",
-      "candidate_target_ids": [
-        "E01"
-      ],
       "comments": [
         {
           "comment_id": "0",
@@ -113,8 +106,6 @@
       "yellow_highlight": false,
       "highlighted_text": "",
       "target_id": null,
-      "target_id_source": null,
-      "candidate_target_ids": [],
       "comments": []
     },
     {
@@ -123,10 +114,6 @@
       "yellow_highlight": true,
       "highlighted_text": "E02 The results show an 18% increase in species richness, which is very important. Trait dispersion was higher than the null-model expectation, but seed mass did not follow this direction; this pattern may reflect environmental filtering [2].",
       "target_id": "E02",
-      "target_id_source": "paragraph_text",
-      "candidate_target_ids": [
-        "E02"
-      ],
       "comments": [
         {
           "comment_id": "1",
@@ -142,8 +129,6 @@
       "yellow_highlight": false,
       "highlighted_text": "",
       "target_id": null,
-      "target_id_source": null,
-      "candidate_target_ids": [],
       "comments": []
     },
     {
@@ -152,10 +137,6 @@
       "yellow_highlight": true,
       "highlighted_text": "E03 为说明语码转换，本文给出一个构造示例。该示例非常重要，并非课堂实录，不能用于推断实际互动频率。",
       "target_id": "E03",
-      "target_id_source": "paragraph_text",
-      "candidate_target_ids": [
-        "E03"
-      ],
       "comments": [
         {
           "comment_id": "2",
@@ -171,8 +152,6 @@
       "yellow_highlight": false,
       "highlighted_text": "",
       "target_id": null,
-      "target_id_source": null,
-      "candidate_target_ids": [],
       "comments": []
     }
   ],

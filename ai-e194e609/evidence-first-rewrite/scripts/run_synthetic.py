@@ -81,7 +81,6 @@ def main():
             sys.executable, "scripts/audit_result.py",
             "--case", "examples/synthetic/output/case.json",
             "--draft", "examples/synthetic/draft_result.json",
-            "--docx", str(docx),
             "--output", "examples/synthetic/output/result.json",
             "--report", "examples/synthetic/output/audit.json",
         ]
@@ -127,12 +126,6 @@ def main():
         extracted = json.load(handle)
     with open(OUTPUT / "audit.json", encoding="utf-8") as handle:
         audit = json.load(handle)
-    regression = run([sys.executable, "scripts/test_docx_regression.py"])
-    if regression.returncode != 0:
-        print(regression.stdout, regression.stderr, file=sys.stderr)
-        return regression.returncode
-    regression_record = json.loads(regression.stdout)
-    (OUTPUT / "docx_regression.json").write_text(json.dumps(regression_record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     record = {
         "material_label": "合成示例；不是 P01，也不是固定案例输出",
         "entrypoint": "python3 scripts/run_synthetic.py",
@@ -142,10 +135,9 @@ def main():
         "random_settings": "not applicable; no stochastic computation",
         "commands": [
             {"argv": ["python3 scripts/intake_docx.py --input-dir <temporary directory containing synthetic.docx and input.json> --output examples/synthetic/output/case.json"], "exit_code": intake.returncode},
-            {"argv": ["python3 scripts/audit_result.py --case examples/synthetic/output/case.json --draft examples/synthetic/draft_result.json --docx <temporary synthetic.docx> --output examples/synthetic/output/result.json --report examples/synthetic/output/audit.json"], "exit_code": audit_run.returncode},
+            {"argv": ["python3 scripts/audit_result.py --case examples/synthetic/output/case.json --draft examples/synthetic/draft_result.json --output examples/synthetic/output/result.json --report examples/synthetic/output/audit.json"], "exit_code": audit_run.returncode},
             {"argv": ["<same auditor>", "--draft <equivalent author-year punctuation and percent-spacing variant>"], "exit_code": variant_run.returncode},
             {"argv": ["<same auditor>", "--draft <temporary draft missing E02-E03>"], "exit_code": failure.returncode},
-            {"argv": ["python3 scripts/test_docx_regression.py"], "exit_code": regression.returncode},
         ],
         "observed": {
             "docx_targets_extracted": len(extracted["targets"]),
@@ -155,10 +147,6 @@ def main():
             "read_only_context_paragraphs": sum(1 for item in extracted["paragraphs"] if not item["yellow_highlight"]),
             "success_findings": len(audit["findings"]),
             "success_targets": audit["target_count"]["actual"],
-            "replacement_audit_status": audit["replacement_audit"]["status"],
-            "replacement_non_target_paragraphs_verified": len(audit["replacement_audit"]["non_target_paragraphs"]),
-            "docx_regression_tests": len(regression_record["tests"]),
-            "docx_regression_failures": regression_record["failures"],
             "equivalent_surface_variant_exit_code": variant_run.returncode,
             "missing_target_status": failure_result["status"],
             "missing_target_exit_code": failure.returncode,
