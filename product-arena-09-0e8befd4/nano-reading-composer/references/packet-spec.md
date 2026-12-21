@@ -10,6 +10,8 @@ The packet is the handoff between scientific reading and deterministic assembly.
 | `title` | recommended | Human-readable packet title; source titles remain in `sources`. |
 | `language` | no | BCP-47-like HTML language tag; default `en`. |
 | `synthetic` | no | Boolean. Must be true for synthetic fixtures; default false. |
+| `publication` | yes | `{created_at, agent_label, model_identity?}`. `created_at` is the actual packet-authoring RFC3339 time, not paper year or an implicit clock value. Use a generic honest agent role when model identity is unavailable. |
+| `nodes` | yes | Object mapping every local subject/object key to `{label, description?}`; labels are exported to RDF/JSON/HTML and must come from the source. |
 | `sources` | yes | Non-empty array of actual supplied sources. |
 | `assertions` | yes | Non-empty array of atomic assertion records. |
 | `uncertainty` | no | Array of packet-level limitations, conflicts, missing material, or coverage boundaries. |
@@ -49,13 +51,16 @@ Unknown optional bibliographic values are omitted, not guessed. `contract_values
   "subject": "local-entity-key",
   "predicate": "nrc:hasMeanScore",
   "object": {"kind": "literal", "value": 4.5, "datatype": "xsd:decimal"},
+  "kind": "measurement",
+  "atomicity_note": "One subject, relation, and object; coordinated outcomes are separate assertions.",
   "qualifiers": {"score_type": "raw mean", "condition": "Only if actually reported"},
   "evidence": [
     {
       "source_id": "paper-1",
       "quote": "Exact minimum sufficient excerpt.",
       "location": {"page": 4, "section": "Results", "paragraph": 2, "sentence": 1},
-      "support": "direct"
+      "support": "direct",
+      "minimality_note": "Why no smaller contiguous excerpt retains the complete claim scope."
     }
   ],
   "confidence": {"level": "high", "basis": "Why the quote supports this narrow reading."},
@@ -79,8 +84,9 @@ Unknown optional bibliographic values are omitted, not guessed. `contract_values
 
   A local object key and an absolute IRI are distinguished by the presence of a URI scheme. The controlled map's `object` expectation is enforced. Null, NaN, infinity, arrays, and arbitrary object structures are not RDF objects in this packet version.
 
-- `qualifiers`: optional JSON object for claim-defining population, condition, comparator, time, dose, matrix, model, units, or modality. It is fingerprinted, exported to publication info, included in `result.json`, and visible in HTML; use `{}` when none apply.
-- `evidence`: non-empty array. `source_id` must resolve to `sources`. `quote` and `location` are required. At least one locator from `page`, `section`, `paragraph`, `sentence`, `figure`, `table`, `field`, `formula`, `line`, or `fragment` must be populated; multiple locators are encouraged. For UTF-8 decodable sources, quote must be an exact substring. Binary sources require agent verification.
+- `kind` and `atomicity_note`: required review fields classifying the relation and explaining why the record has one subject/predicate/object. A conservative lint rejects unmistakable coordinated independent clauses but does not prove atomicity; legitimate coordinated entity names remain allowed.
+- `qualifiers`: optional JSON object for claim-defining population, condition, comparator, time, dose, matrix, model, units, or modality. It is fingerprinted and exported as canonical plus structured qualifier nodes in the **assertion graph**, included in `result.json`, and visible in HTML; use `{}` when none apply.
+- `evidence`: non-empty array. `source_id` must resolve to `sources`. `quote`, `location`, and `minimality_note` are required. At least one locator from `page`, `section`, `paragraph`, `sentence`, `figure`, `table`, `field`, `formula`, `line`, or `fragment` must be populated; multiple locators are encouraged. Numeric page/paragraph/sentence/line values are positive integers, never booleans. For UTF-8 decodable sources, quote matching preserves CR/LF exactly. Binary sources require agent verification.
 - `support`: `direct` for quote-level explicit facts; `inferred` for agent reasoning, with mandatory `inference_note`. Inference is not silently promoted to direct evidence.
 - `confidence.level`: `high`, `medium`, or `low`; `basis` is required prose. This is not a calibrated score or scientific truth label.
 - `uncertainty`: optional array of strings. Keep qualifiers that change interpretation; do not hide them only in prose outside the packet.
@@ -118,10 +124,10 @@ For assertion `a001`, the script derives a packet SHA-256 fingerprint and these 
 - `...:graph:provenance:a001`
 - `...:graph:publication-info:a001`
 
-All are stable for identical semantic content, local, non-resolvable, unsigned, and **not Trusty URIs**. The head links the three component graphs. The assertion graph contains the actual triple plus statement/evidence links. Provenance binds evidence to its primary source and actual source metadata. Publication info records deterministic generator/version, fingerprint, confidence, inference notes, and uncertainty.
+All are stable for identical packet content, local, non-resolvable, unsigned, and **not Trusty URIs**. The head links the three component graphs. The assertion graph contains the actual triple, human labels, atomicity review, and structured qualifiers. Provenance links the **assertion graph identifier** to evidence with `prov:wasDerivedFrom`, expands evidence locations, and records confidence, inference, minimality review, and uncertainty. Publication info records explicit `prov:generatedAtTime`/`dcterms:created`, reading-agent attribution, deterministic generator/activity/version, fingerprint, and source links.
 
 ## Dynamic output contract
 
 Common forms are recognized: a list of field names/specification objects, `{"fields": [...]}`, `{"required_fields": [...]}`, a direct field map, or a JSON-Schema-like `properties`/`required` object. A field specification may use `path`, `name`, `key`, `field`, or `id`; dotted paths are nested. Standard generated values cover common fields such as `assertions`, `sources`, `status`, `uncertainty`, `change_records`, `artifacts`, `errors`, and `warnings`. Supply other answers through `contract_values`.
 
-Every declared path is created. Required but unfilled values remain `null`, generate `contract_field_unfilled`, and force `partial`; they are never silently omitted or fabricated.
+Every declared path is created, including nested JSON-Schema properties. Required blank values generate `contract_field_unfilled` and force `partial`; basic type mismatches generate `contract_field_type` and also force `partial`. Generated fields such as `case_id`, status, assertions, sources, artifacts, and errors cannot be replaced by `contract_values`; hostile overrides are rejected and path collisions cannot silently replace containers.

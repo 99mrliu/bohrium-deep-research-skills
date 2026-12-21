@@ -21,7 +21,7 @@
       "passed": true
     },
     {
-      "details": "JSON-LD parsed as JSON with unique named-graph ids.",
+      "details": "The JSON-LD document parses as JSON and has unique named-graph ids; this is not external JSON-LD processor certification.",
       "name": "jsonld_parse",
       "passed": true
     },
@@ -41,6 +41,26 @@
       "passed": true
     },
     {
+      "details": "Each provenance graph links the assertion graph identifier to its evidence with prov:wasDerivedFrom.",
+      "name": "provenance_assertion_graph_derivation",
+      "passed": true
+    },
+    {
+      "details": "Each publication-info graph records explicit generatedAtTime and reading-agent attribution on the nanopublication.",
+      "name": "publication_time_and_agent",
+      "passed": true
+    },
+    {
+      "details": "Every non-empty qualifier object has canonical and structured qualifier triples in the assertion graph.",
+      "name": "qualifiers_in_assertion_graph",
+      "passed": true
+    },
+    {
+      "details": "Every assertion subject has an rdfs:label in the assertion graph and result records retain local keys/labels.",
+      "name": "human_readable_entity_labels",
+      "passed": true
+    },
+    {
       "details": "TriG contains each expected named graph exactly once. This is a serialization check, not a general TriG parser or reasoner.",
       "name": "trig_graph_labels",
       "passed": true
@@ -51,12 +71,12 @@
       "passed": true
     },
     {
-      "details": "case_id is preserved and every dynamically declared output_contract path exists. Unfilled fields remain explicit nulls and yield partial status.",
+      "details": "case_id and all dynamic paths are preserved; required blank/type-invalid fields force partial.",
       "name": "case_and_dynamic_contract_coverage",
       "passed": true
     },
     {
-      "details": "HTML is self-contained UTF-8 with one accessible section per assertion, no scripts, and no external resource dependency. Escaping is applied to all packet-derived text.",
+      "details": "HTML is self-contained UTF-8 with one section per assertion, no scripts/external resources, and escaped human labels. This is not accessibility certification.",
       "name": "offline_html_structure",
       "passed": true
     },
