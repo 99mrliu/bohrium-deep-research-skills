@@ -1,0 +1,40 @@
+{
+  "synthetic": true,
+  "example_notice": "SYNTHETIC completed agent adaptation from a real local Vision OCR smoke test; not an official answer, scientific claim, or benchmark result.",
+  "case_id": "synthetic-scan-ocr-guard-minimal",
+  "answer": "Observed value: 42.6 units. The field labeled 'Missing result' states 'not reported'.",
+  "evidence": [
+    {
+      "block_id": "doc-001-p0001-l0003",
+      "page": 1,
+      "bbox": [152.013, 390.901, 730.688, 72.879],
+      "coordinate_system": "rendered_pixels_top_left_at_200_dpi",
+      "backend": "swift-vision",
+      "confidence": 1.0,
+      "quote": "Observed value: 42.6 units"
+    },
+    {
+      "block_id": "doc-001-p0001-l0004",
+      "page": 1,
+      "bbox": [137.771, 508.0, 769.896, 97.0],
+      "coordinate_system": "rendered_pixels_top_left_at_200_dpi",
+      "backend": "swift-vision",
+      "confidence": 1.0,
+      "quote": "Missing result: not reported"
+    }
+  ],
+  "status": "success",
+  "uncertainty": "No unresolved review item remained in this clean synthetic run. OCR confidence is not independent proof of correctness.",
+  "change_records": [
+    {
+      "event": "synthetic_agent_contract_adaptation",
+      "detail": "Selected the two requested OCR lines, retained their page/pixel boxes, and completed the synthetic answer after visual inspection."
+    }
+  ],
+  "_scan_ocr_guard": {
+    "pipeline_status": "agent_adapted",
+    "task_fields_completed_by_agent": true,
+    "open_review_item_count": 0,
+    "status_reason": "Synthetic contract fields completed; structural validation does not prove semantic correctness."
+  }
+}
