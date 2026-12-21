@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "status": "warning",
+  "source_file": "examples/synthetic/two_column.xhtml",
+  "document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d",
+  "extraction": {
+    "mode": "xhtml",
+    "input": "examples/synthetic/two_column.xhtml",
+    "document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d",
+    "tool": "direct-xhtml",
+    "tool_version": "none"
+  },
+  "page_count": 2,
+  "unit_count": 14,
+  "column_count_by_page": {
+    "1": 2,
+    "2": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "width": 600.0,
+      "height": 800.0,
+      "block_count": 7,
+      "character_count": 236,
+      "word_count": 36,
+      "low_text": false
+    },
+    {
+      "page": 2,
+      "width": 600.0,
+      "height": 800.0,
+      "block_count": 7,
+      "character_count": 194,
+      "word_count": 36,
+      "low_text": false
+    }
+  ],
+  "warnings": [
+    {
+      "code": "DUPLICATE_BLOCK",
+      "severity": "info",
+      "source_sha256": "b4a89f0b3e4a635918ff2bc64f022d2b66962f9c06c98bbf3db28462adf85ca2",
+      "unit_ids": [
+        "p0001-b0001-b4a89f0b3e",
+        "p0002-b0001-b4a89f0b3e"
+      ],
+      "message": "Exact duplicate source blocks retained; distinguish running matter from accidental repetition."
+    },
+    {
+      "code": "CONTINUATION_CANDIDATE",
+      "severity": "info",
+      "from_unit_id": "p0001-b0007-b9ba716b91",
+      "to_unit_id": "p0002-b0002-45f32aeabd",
+      "message": "Possible cross-page/cross-column continuation; translate with context but do not merge unit identities automatically."
+    }
+  ],
+  "low_text_pages": [],
+  "duplicate_groups": [
+    {
+      "source_sha256": "b4a89f0b3e4a635918ff2bc64f022d2b66962f9c06c98bbf3db28462adf85ca2",
+      "source": "SYNTHETIC LAYOUT LEDGER",
+      "unit_ids": [
+        "p0001-b0001-b4a89f0b3e",
+        "p0002-b0001-b4a89f0b3e"
+      ],
+      "locators": [
+        {
+          "document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d",
+          "page": 1,
+          "bbox": {
+            "xMin": 50.0,
+            "yMin": 30.0,
+            "xMax": 550.0,
+            "yMax": 44.0
+          },
+          "column": 1,
+          "column_span": "full",
+          "block_index": 1,
+          "reading_order": 1,
+          "coordinate_system": "pdftotext-bbox-points-top-left-origin"
+        },
+        {
+          "document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d",
+          "page": 2,
+          "bbox": {
+            "xMin": 50.0,
+            "yMin": 30.0,
+            "xMax": 550.0,
+            "yMax": 44.0
+          },
+          "column": 1,
+          "column_span": "full",
+          "block_index": 1,
+          "reading_order": 1,
+          "coordinate_system": "pdftotext-bbox-points-top-left-origin"
+        }
+      ],
+      "interpretation": "Repeated headers/footers may be expected; repeated body blocks require visual inspection. No block is deleted automatically."
+    }
+  ],
+  "continuation_candidates": [
+    {
+      "from_unit_id": "p0001-b0007-b9ba716b91",
+      "to_unit_id": "p0002-b0002-45f32aeabd",
+      "boundary": "page",
+      "confidence": "high",
+      "rationale": "The preceding block has no terminal punctuation; adjacency and geometry suggest, but do not prove, continuation.",
+      "requires_human_confirmation": true,
+      "auto_merged": false,
+      "from_locator": {
+        "document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d",
+        "page": 1,
+        "bbox": {
+          "xMin": 320.0,
+          "yMin": 190.0,
+          "xMax": 550.0,
+          "yMax": 210.0
+        },
+        "column": 2,
+        "column_span": "column",
+        "block_index": 7,
+        "reading_order": 7,
+        "coordinate_system": "pdftotext-bbox-points-top-left-origin"
+      },
+      "to_locator": {
+        "document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d",
+        "page": 2,
+        "bbox": {
+          "xMin": 50.0,
+          "yMin": 90.0,
+          "xMax": 280.0,
+          "yMax": 112.0
+        },
+        "column": 1,
+        "column_span": "column",
+        "block_index": 2,
+        "reading_order": 2,
+        "coordinate_system": "pdftotext-bbox-points-top-left-origin"
+      }
+    }
+  ],
+  "requires_human_review": true,
+  "manual_takeover": [
+    {
+      "reason": "CONTINUATION_CANDIDATE",
+      "from_unit_id": "p0001-b0007-b9ba716b91",
+      "to_unit_id": "p0002-b0002-45f32aeabd",
+      "action": "Inspect the rendered pages and confirm the reading relationship; do not auto-merge."
+    }
+  ],
+  "ledger_policy": "layout_units.json is the immutable extraction baseline. Translations belong only in translation_sheet.jsonl and derived outputs."
+}

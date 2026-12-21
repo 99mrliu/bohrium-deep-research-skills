@@ -1,0 +1,182 @@
+{
+  "schema_version": "relation-auditor.qa_report.v1",
+  "algorithm_version": "relation-auditor.audit.v1",
+  "skill": "relation-auditor",
+  "case_id": "synthetic-relation-auditor-001",
+  "status": "pass",
+  "records_total": 5,
+  "findings": [],
+  "semantic_judgments": [
+    {
+      "segment_id": "synthetic-001",
+      "relation_type": "exclusion",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "“仅处理组”保留排他限定，未扩大到其他组。",
+      "source_evidence": "only the treated group",
+      "target_evidence": "仅处理组",
+      "locator": {
+        "page": 1,
+        "paragraph": 2
+      }
+    },
+    {
+      "segment_id": "synthetic-002",
+      "relation_type": "comparison",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "只保留与 A 的比较，不增加“优于”结论。",
+      "source_evidence": "compared with treatment A",
+      "target_evidence": "与处理 A 相比",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      }
+    },
+    {
+      "segment_id": "synthetic-002",
+      "relation_type": "concession",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "“尽管……但……”保留剂量降低与主句结果之间的让步。",
+      "source_evidence": "Although treatment B reduced the dose to 10 mg",
+      "target_evidence": "尽管处理 B 将剂量降至 10 mg",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      }
+    },
+    {
+      "segment_id": "synthetic-002",
+      "relation_type": "coreference",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "“它”在本句明确回指处理 B。",
+      "source_evidence": "it did not improve",
+      "target_evidence": "它并未提高",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      }
+    },
+    {
+      "segment_id": "synthetic-002",
+      "relation_type": "negation",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "“并未”保留否定极性。",
+      "source_evidence": "did not improve survival",
+      "target_evidence": "并未提高存活率",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "causal",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "“因为”保留由抑制剂缺失解释观察结果的方向。",
+      "source_evidence": "because inhibitor X is absent",
+      "target_evidence": "因为抑制剂 X 不存在",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "comparison",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "“超过”保留严格大于阈值的比较关系。",
+      "source_evidence": "signal exceeds 2.0 nM",
+      "target_evidence": "信号超过 2.0 nM",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "condition",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "“如果”保留阈值条件，未改成无条件事实。",
+      "source_evidence": "If the signal exceeds 2.0 nM",
+      "target_evidence": "如果信号超过 2.0 nM",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "coreference",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "“它”明确回指前面的信号。",
+      "source_evidence": "it may indicate activation",
+      "target_evidence": "它可能表明发生活化",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "negation",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "“不存在”准确保留抑制剂缺失。",
+      "source_evidence": "inhibitor X is absent",
+      "target_evidence": "抑制剂 X 不存在",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "qualification",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "“可能”保留认识模态，未强化为确定结论。",
+      "source_evidence": "may indicate",
+      "target_evidence": "可能表明",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    }
+  ],
+  "summary": {
+    "findings_total": 0,
+    "hard_failures": 0,
+    "errors": 0,
+    "warnings": 0,
+    "manual_review_open": 0,
+    "by_category": {}
+  },
+  "glossary": {
+    "entries": 4,
+    "applicable_segment_terms": 5
+  },
+  "scope_note": "Cue checks do not prove semantic equivalence. Agent judgments are recorded but remain human-reviewable."
+}

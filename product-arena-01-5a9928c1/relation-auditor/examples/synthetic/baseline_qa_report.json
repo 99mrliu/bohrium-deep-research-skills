@@ -1,0 +1,635 @@
+{
+  "schema_version": "relation-auditor.qa_report.v1",
+  "algorithm_version": "relation-auditor.audit.v1",
+  "skill": "relation-auditor",
+  "case_id": "synthetic-relation-auditor-001",
+  "status": "fail",
+  "records_total": 5,
+  "findings": [
+    {
+      "finding_id": "RA-4f25bf0fb814bd8a",
+      "segment_id": "synthetic-001",
+      "category": "semantic_fidelity",
+      "rule_id": "semantic.exclusion.violated",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "only the treated group",
+      "target_evidence": "所有组",
+      "locator": {
+        "page": 1,
+        "paragraph": 2
+      },
+      "message": "Agent confirmed a exclusion fidelity violation: 原文仅限处理组，基线却扩大为所有组。",
+      "details": {
+        "relation_type": "exclusion",
+        "direction": "source_to_target",
+        "reviewer": "Agent"
+      }
+    },
+    {
+      "finding_id": "RA-fbb4acc52975b3a3",
+      "segment_id": "synthetic-002",
+      "category": "hard_anchor",
+      "rule_id": "hard_anchor.figure_table.added",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "Figure 2: Although treatment B reduced the dose to 10 mg, it did not improve survival compared with treatment A.",
+      "target_evidence": "图 3",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      },
+      "message": "Target adds a figure_table anchor or changes its value.",
+      "details": {
+        "anchor_type": "figure_table",
+        "canonical": "figure:3",
+        "count": 1
+      }
+    },
+    {
+      "finding_id": "RA-295582da9dbc1c60",
+      "segment_id": "synthetic-002",
+      "category": "hard_anchor",
+      "rule_id": "hard_anchor.figure_table.missing",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "Figure 2",
+      "target_evidence": "图 3：尽管处理 B 将剂量降至 10 mg，但它提高了存活率，优于处理 A。",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      },
+      "message": "Source figure_table anchor is missing or occurs fewer times in target.",
+      "details": {
+        "anchor_type": "figure_table",
+        "canonical": "figure:2",
+        "count": 1
+      }
+    },
+    {
+      "finding_id": "RA-0ae9a1244718a608",
+      "segment_id": "synthetic-002",
+      "category": "semantic_fidelity",
+      "rule_id": "semantic.comparison.violated",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "compared with treatment A",
+      "target_evidence": "优于处理 A",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      },
+      "message": "Agent confirmed a comparison fidelity violation: 原文只是比较且否定改善，译文增加了优于 A 的结论。",
+      "details": {
+        "relation_type": "comparison",
+        "direction": "source_to_target",
+        "reviewer": "Agent"
+      }
+    },
+    {
+      "finding_id": "RA-fc8da0620a4c607a",
+      "segment_id": "synthetic-002",
+      "category": "semantic_fidelity",
+      "rule_id": "semantic.negation.violated",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "did not improve survival",
+      "target_evidence": "提高了存活率",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      },
+      "message": "Agent confirmed a negation fidelity violation: 否定被改成肯定。",
+      "details": {
+        "relation_type": "negation",
+        "direction": "source_to_target",
+        "reviewer": "Agent"
+      }
+    },
+    {
+      "finding_id": "RA-9f97dcf7f4fb4d4c",
+      "segment_id": "synthetic-003",
+      "category": "hard_anchor",
+      "rule_id": "hard_anchor.formula.added",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "Equation $E = mc^2$ was evaluated at 25 °C; see https://doi.org/10.1000/xyz123 and DOI 10.1234/abcd.5.",
+      "target_evidence": "$E = mc^3$",
+      "locator": {
+        "page": 2,
+        "equation": "E = mc^2"
+      },
+      "message": "Target adds a formula anchor or changes its value.",
+      "details": {
+        "anchor_type": "formula",
+        "canonical": "$E=mc^3$",
+        "count": 1
+      }
+    },
+    {
+      "finding_id": "RA-69cc695290cdfad6",
+      "segment_id": "synthetic-003",
+      "category": "hard_anchor",
+      "rule_id": "hard_anchor.formula.missing",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "$E = mc^2$",
+      "target_evidence": "在 25 °C 下评估了公式 $E = mc^3$；参见 https://doi.org/10.1000/xyz999 和 DOI 10.1234/abcd.5。",
+      "locator": {
+        "page": 2,
+        "equation": "E = mc^2"
+      },
+      "message": "Source formula anchor is missing or occurs fewer times in target.",
+      "details": {
+        "anchor_type": "formula",
+        "canonical": "$E=mc^2$",
+        "count": 1
+      }
+    },
+    {
+      "finding_id": "RA-e9ce76b53a075bcd",
+      "segment_id": "synthetic-003",
+      "category": "hard_anchor",
+      "rule_id": "hard_anchor.url.added",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "Equation $E = mc^2$ was evaluated at 25 °C; see https://doi.org/10.1000/xyz123 and DOI 10.1234/abcd.5.",
+      "target_evidence": "https://doi.org/10.1000/xyz999",
+      "locator": {
+        "page": 2,
+        "equation": "E = mc^2"
+      },
+      "message": "Target adds a url anchor or changes its value.",
+      "details": {
+        "anchor_type": "url",
+        "canonical": "https://doi.org/10.1000/xyz999",
+        "count": 1
+      }
+    },
+    {
+      "finding_id": "RA-ad66c76d8c2c4f58",
+      "segment_id": "synthetic-003",
+      "category": "hard_anchor",
+      "rule_id": "hard_anchor.url.missing",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "https://doi.org/10.1000/xyz123",
+      "target_evidence": "在 25 °C 下评估了公式 $E = mc^3$；参见 https://doi.org/10.1000/xyz999 和 DOI 10.1234/abcd.5。",
+      "locator": {
+        "page": 2,
+        "equation": "E = mc^2"
+      },
+      "message": "Source url anchor is missing or occurs fewer times in target.",
+      "details": {
+        "anchor_type": "url",
+        "canonical": "https://doi.org/10.1000/xyz123",
+        "count": 1
+      }
+    },
+    {
+      "finding_id": "RA-6a98b3deba76f7e1",
+      "segment_id": "synthetic-004",
+      "category": "semantic_fidelity",
+      "rule_id": "semantic.causal.violated",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "because inhibitor X is absent",
+      "target_evidence": "因此发生活化",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      },
+      "message": "Agent confirmed a causal fidelity violation: 原文以抑制剂缺失解释可能活化，基线颠倒并改写了原因链。",
+      "details": {
+        "relation_type": "causal",
+        "direction": "source_to_target",
+        "reviewer": "Agent"
+      }
+    },
+    {
+      "finding_id": "RA-18ce050cd4de6680",
+      "segment_id": "synthetic-004",
+      "category": "semantic_fidelity",
+      "rule_id": "semantic.comparison.violated",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "signal exceeds 2.0 nM",
+      "target_evidence": "信号为 2.0 nM",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      },
+      "message": "Agent confirmed a comparison fidelity violation: 超过阈值被错误改成等于该数值。",
+      "details": {
+        "relation_type": "comparison",
+        "direction": "source_to_target",
+        "reviewer": "Agent"
+      }
+    },
+    {
+      "finding_id": "RA-44a8a52a6f93024a",
+      "segment_id": "synthetic-004",
+      "category": "semantic_fidelity",
+      "rule_id": "semantic.condition.violated",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "If the signal exceeds 2.0 nM",
+      "target_evidence": "信号为 2.0 nM",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      },
+      "message": "Agent confirmed a condition fidelity violation: 条件阈值被改成无条件事实。",
+      "details": {
+        "relation_type": "condition",
+        "direction": "source_to_target",
+        "reviewer": "Agent"
+      }
+    },
+    {
+      "finding_id": "RA-de71cd70e3924686",
+      "segment_id": "synthetic-004",
+      "category": "semantic_fidelity",
+      "rule_id": "semantic.coreference.violated",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "it may indicate activation",
+      "target_evidence": "表明",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      },
+      "message": "Agent confirmed a coreference fidelity violation: 指代主体被省略，需恢复为信号。",
+      "details": {
+        "relation_type": "coreference",
+        "direction": "source_to_target",
+        "reviewer": "Agent"
+      }
+    },
+    {
+      "finding_id": "RA-1d63f1b864b39f19",
+      "segment_id": "synthetic-004",
+      "category": "semantic_fidelity",
+      "rule_id": "semantic.negation.violated",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "inhibitor X is absent",
+      "target_evidence": "抑制剂 X 存在",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      },
+      "message": "Agent confirmed a negation fidelity violation: 缺失被译成存在。",
+      "details": {
+        "relation_type": "negation",
+        "direction": "source_to_target",
+        "reviewer": "Agent"
+      }
+    },
+    {
+      "finding_id": "RA-970e312211eb2642",
+      "segment_id": "synthetic-004",
+      "category": "semantic_fidelity",
+      "rule_id": "semantic.qualification.violated",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "may indicate",
+      "target_evidence": "表明",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      },
+      "message": "Agent confirmed a qualification fidelity violation: 可能性被改成确定断言。",
+      "details": {
+        "relation_type": "qualification",
+        "direction": "source_to_target",
+        "reviewer": "Agent"
+      }
+    },
+    {
+      "finding_id": "RA-cff00c56a41b441c",
+      "segment_id": "synthetic-005",
+      "category": "glossary",
+      "rule_id": "glossary.forbidden_variant",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "calibrated flux",
+      "target_evidence": "校准流量",
+      "locator": {
+        "page": 3,
+        "table": "Table 1",
+        "caption": true
+      },
+      "message": "Forbidden target variant '校准流量' occurs for 'calibrated flux'.",
+      "details": {
+        "forbidden_variant": "校准流量"
+      }
+    },
+    {
+      "finding_id": "RA-2fc38c53c11c92af",
+      "segment_id": "synthetic-005",
+      "category": "glossary",
+      "rule_id": "glossary.required_target",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "calibrated flux",
+      "target_evidence": "表 1 列出了 37 °C 和 43 °C 下的校准流量。",
+      "locator": {
+        "page": 3,
+        "table": "Table 1",
+        "caption": true
+      },
+      "message": "Required glossary target '校准通量' is absent for 'calibrated flux'.",
+      "details": {
+        "expected_target": "校准通量",
+        "note": "固定术语；不得因语境流畅而改写"
+      }
+    },
+    {
+      "finding_id": "RA-af44e168010ee61d",
+      "segment_id": "synthetic-005",
+      "category": "hard_anchor",
+      "rule_id": "hard_anchor.number.added",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "Table 1 lists the calibrated flux at 37 °C and 42 °C.",
+      "target_evidence": "43",
+      "locator": {
+        "page": 3,
+        "table": "Table 1",
+        "caption": true
+      },
+      "message": "Target adds a number anchor or changes its value.",
+      "details": {
+        "anchor_type": "number",
+        "canonical": "43",
+        "count": 1
+      }
+    },
+    {
+      "finding_id": "RA-0c606bdc51d1abf3",
+      "segment_id": "synthetic-005",
+      "category": "hard_anchor",
+      "rule_id": "hard_anchor.number.missing",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "42",
+      "target_evidence": "表 1 列出了 37 °C 和 43 °C 下的校准流量。",
+      "locator": {
+        "page": 3,
+        "table": "Table 1",
+        "caption": true
+      },
+      "message": "Source number anchor is missing or occurs fewer times in target.",
+      "details": {
+        "anchor_type": "number",
+        "canonical": "42",
+        "count": 1
+      }
+    },
+    {
+      "finding_id": "RA-9f2594695ae6f909",
+      "segment_id": "synthetic-005",
+      "category": "hard_anchor",
+      "rule_id": "hard_anchor.unit.added",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "Table 1 lists the calibrated flux at 37 °C and 42 °C.",
+      "target_evidence": "43 °C",
+      "locator": {
+        "page": 3,
+        "table": "Table 1",
+        "caption": true
+      },
+      "message": "Target adds a unit anchor or changes its value.",
+      "details": {
+        "anchor_type": "unit",
+        "canonical": "43 °C",
+        "count": 1
+      }
+    },
+    {
+      "finding_id": "RA-641584005da6244d",
+      "segment_id": "synthetic-005",
+      "category": "hard_anchor",
+      "rule_id": "hard_anchor.unit.missing",
+      "severity": "error",
+      "hard_failure": true,
+      "review_required": false,
+      "source_evidence": "42 °C",
+      "target_evidence": "表 1 列出了 37 °C 和 43 °C 下的校准流量。",
+      "locator": {
+        "page": 3,
+        "table": "Table 1",
+        "caption": true
+      },
+      "message": "Source unit anchor is missing or occurs fewer times in target.",
+      "details": {
+        "anchor_type": "unit",
+        "canonical": "42 °C",
+        "count": 1
+      }
+    }
+  ],
+  "semantic_judgments": [
+    {
+      "segment_id": "synthetic-001",
+      "relation_type": "exclusion",
+      "direction": "source_to_target",
+      "verdict": "violated",
+      "reviewer": "Agent",
+      "rationale": "原文仅限处理组，基线却扩大为所有组。",
+      "source_evidence": "only the treated group",
+      "target_evidence": "所有组",
+      "locator": {
+        "page": 1,
+        "paragraph": 2
+      }
+    },
+    {
+      "segment_id": "synthetic-002",
+      "relation_type": "comparison",
+      "direction": "source_to_target",
+      "verdict": "violated",
+      "reviewer": "Agent",
+      "rationale": "原文只是比较且否定改善，译文增加了优于 A 的结论。",
+      "source_evidence": "compared with treatment A",
+      "target_evidence": "优于处理 A",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      }
+    },
+    {
+      "segment_id": "synthetic-002",
+      "relation_type": "concession",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "让步结构仍存在，但主句另有问题。",
+      "source_evidence": "Although treatment B reduced the dose to 10 mg",
+      "target_evidence": "尽管处理 B 将剂量降至 10 mg",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      }
+    },
+    {
+      "segment_id": "synthetic-002",
+      "relation_type": "coreference",
+      "direction": "source_to_target",
+      "verdict": "preserved",
+      "reviewer": "Agent",
+      "rationale": "代词仍指向处理 B；动词极性另行判错。",
+      "source_evidence": "it did not improve",
+      "target_evidence": "它提高",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      }
+    },
+    {
+      "segment_id": "synthetic-002",
+      "relation_type": "negation",
+      "direction": "source_to_target",
+      "verdict": "violated",
+      "reviewer": "Agent",
+      "rationale": "否定被改成肯定。",
+      "source_evidence": "did not improve survival",
+      "target_evidence": "提高了存活率",
+      "locator": {
+        "page": 2,
+        "figure": "Figure 2",
+        "caption": true
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "causal",
+      "direction": "source_to_target",
+      "verdict": "violated",
+      "reviewer": "Agent",
+      "rationale": "原文以抑制剂缺失解释可能活化，基线颠倒并改写了原因链。",
+      "source_evidence": "because inhibitor X is absent",
+      "target_evidence": "因此发生活化",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "comparison",
+      "direction": "source_to_target",
+      "verdict": "violated",
+      "reviewer": "Agent",
+      "rationale": "超过阈值被错误改成等于该数值。",
+      "source_evidence": "signal exceeds 2.0 nM",
+      "target_evidence": "信号为 2.0 nM",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "condition",
+      "direction": "source_to_target",
+      "verdict": "violated",
+      "reviewer": "Agent",
+      "rationale": "条件阈值被改成无条件事实。",
+      "source_evidence": "If the signal exceeds 2.0 nM",
+      "target_evidence": "信号为 2.0 nM",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "coreference",
+      "direction": "source_to_target",
+      "verdict": "violated",
+      "reviewer": "Agent",
+      "rationale": "指代主体被省略，需恢复为信号。",
+      "source_evidence": "it may indicate activation",
+      "target_evidence": "表明",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "negation",
+      "direction": "source_to_target",
+      "verdict": "violated",
+      "reviewer": "Agent",
+      "rationale": "缺失被译成存在。",
+      "source_evidence": "inhibitor X is absent",
+      "target_evidence": "抑制剂 X 存在",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    },
+    {
+      "segment_id": "synthetic-004",
+      "relation_type": "qualification",
+      "direction": "source_to_target",
+      "verdict": "violated",
+      "reviewer": "Agent",
+      "rationale": "可能性被改成确定断言。",
+      "source_evidence": "may indicate",
+      "target_evidence": "表明",
+      "locator": {
+        "page": 3,
+        "paragraph": 1
+      }
+    }
+  ],
+  "summary": {
+    "findings_total": 21,
+    "hard_failures": 21,
+    "errors": 21,
+    "warnings": 0,
+    "manual_review_open": 0,
+    "by_category": {
+      "glossary": 2,
+      "hard_anchor": 10,
+      "semantic_fidelity": 9
+    }
+  },
+  "glossary": {
+    "entries": 4,
+    "applicable_segment_terms": 5
+  },
+  "scope_note": "Cue checks do not prove semantic equivalence. Agent judgments are recorded but remain human-reviewable."
+}
