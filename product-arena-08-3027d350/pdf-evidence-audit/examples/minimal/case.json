@@ -1,0 +1,30 @@
+{
+  "case_id": "SYNTHETIC-pdf-evidence-audit-minimal",
+  "synthetic": true,
+  "task": "Identify the numbered cross-column section, transcribe the small table and the Greek/superscript line, and cite their page and bbox. This is a synthetic parser demonstration, not a scientific claim or official case.",
+  "materials": [
+    "synthetic.pdf"
+  ],
+  "output_contract": {
+    "cross_column_section": {
+      "type": "string",
+      "description": "Exact section heading from the native text layer"
+    },
+    "table": {
+      "type": "array",
+      "description": "Row arrays from the synthetic table"
+    },
+    "symbol_line": {
+      "type": "string",
+      "description": "Raw Greek and superscript line without LaTeX conversion"
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Block, table, or formula IDs with page and bbox"
+    },
+    "uncertainty": {
+      "type": "array",
+      "description": "Any unresolved parse ambiguity"
+    }
+  }
+}
