@@ -18,10 +18,10 @@
 |---|---|---|
 | `add` | 分配新稳定 ID，发布节点 | incoming_node_id、理由 |
 | `merge` | 只映射到显式 baseline target_id | 目标、身份理由、覆盖两篇身份的精确证据 |
-| `keep_distinct` | 分配新稳定 ID，保留同名不同对象 | 不合并理由；建议双来源证据 |
+| `keep_distinct` | 分配新稳定 ID，保留同名不同对象 | 不合并理由；同标签候选的 baseline `target_id`；覆盖两篇身份的精确证据 |
 | `defer` | 不发布节点，不建立映射；发布保持 partial | 未决原因；关联边自动延期 |
 
-每个 incoming 节点恰好一个有效决策。缺决策、重复决策、未知节点、未知动作、无效 merge 都使发布失败。merge 证据至少应分别命中目标和 incoming 节点的来源集合；标签相同不构成身份证据。
+每个 incoming 节点恰好一个有效决策。缺决策、重复决策、未知节点、未知动作、无效 merge/keep_distinct 都使发布失败。merge 证据至少应分别命中目标和 incoming 节点的来源集合；标签相同不构成身份证据。keep_distinct 遇到同标签 baseline 候选时必须显式填写比较目标，并用两篇精确证据说明何种标识、样品、模型实例或条件不同；无证据的不合并决定被拒绝并延期。
 
 引擎还检查 `sample_id`、`specimen_id`、`physical_sample(_id)`、`model_instance(_id)`、`dataset_instance_id`、`condition_id`。双方已有非空值冲突时拒绝 merge。此检查只是护栏，不证明未冲突的对象就是同一对象。
 
@@ -48,7 +48,7 @@ merge 只执行集合式追加和去重：
 - 自动护栏：映射后的 `[source,type,target,conditions]` 相同但 `assertion` 不同，也登记冲突。条件不同的显式冲突仍允许，因为 Agent 可识别来源结论张力；条件文本不会被删除。
 - conflict record 包含两个 surviving edge id、`coexisting_unresolved` 状态、理由和双方证据。两个边必须同时存在；引擎不择一、不改值、不静默覆盖。
 
-change_log 对 merge/add/keep_distinct/defer/reject_merge/add_edge/defer_edge/record_conflict 逐条记录 before、after、rationale、evidence。拒绝操作的 after 可以表达未发布状态，不得伪造成功。
+change_log 对 merge/add/keep_distinct/defer/reject_merge/reject_keep_distinct/add_edge/defer_edge/record_conflict 逐条记录 before、after、rationale、evidence。拒绝操作的 after 可以表达未发布状态，不得伪造成功。
 
 ## 2. 查询语义
 
@@ -65,13 +65,14 @@ change_log 对 merge/add/keep_distinct/defer/reject_merge/add_edge/defer_edge/re
 
 对查询 Q：
 
-- `before` 和 `after` 分别记录 node/edge/evidence 数量；
+- `before` 和 `after` 分别记录 node/edge/evidence 数量及完整节点/边 ID；
+- `diff` 明列 added/removed node/edge IDs，`readable_summary` 给出紧凑文字摘要；
 - `preserved = before_node_ids ⊆ after_node_ids AND before_edge_ids ⊆ after_edge_ids`；
 - 新节点查询允许 before=0，但其解释和 `new_node_zero_baseline_allowed` 必须明确；
-- 至少三个不同 ID 的实际查询、至少一个 `regression: true`；任何查询执行错误或 preserved=false 都阻断发布。
+- 至少三个不同 ID 的实际查询、至少一个 `regression: true`；至少三个 release 结果必须非空并带精确证据，额外空查询须解释；任何查询执行错误或 preserved=false 都阻断发布。
 
 集合保留不是“结果完全不变”：发布可以增加节点、边和证据，但不能让旧查询命中的基线 ID 消失。语义是否仍符合原问题由 Agent 结合返回子图、方向、条件和证据目检。
 
 ## 4. 发布门和退出
 
-契约字段、双来源分离、证据精确、图结构/无悬空、全处置、稳定 ID、实际查询、冲突未丢、回归保留、无延期和无运行错误全部通过才 complete/0。任何 defer 都表示显式未决，不能标 complete。额外业务契约字段由 `decisions.json` 顶层 `result_overrides` 填入，运行保护字段不可覆盖。任何失败均保留 release_graph、change_log、query_results、quality_gates、release_report、result，状态 partial、退出 2。失败产物用于人工接管，不表示可发布。
+契约字段、双来源分离、图对象证据精确、跨篇处置证据、图结构/无悬空、全处置、稳定 ID、实际查询、至少三个非空带证据结果、冲突未丢、回归保留、无延期和无运行错误全部通过才 complete/0。任何 defer 都表示显式未决，不能标 complete。发布报告逐对象列出精确引文、逐处置列出比较对象及双篇证据、逐查询列出前后 ID 与 added/removed diff；段落引用覆盖用于暴露未引用段落，不自动把未引用段落判为无关。额外业务契约字段由 `decisions.json` 顶层 `result_overrides` 填入，运行保护字段不可覆盖。任何失败均保留 release_graph、change_log、query_results、quality_gates、release_report、result，状态 partial、退出 2。失败产物用于人工接管，不表示可发布。

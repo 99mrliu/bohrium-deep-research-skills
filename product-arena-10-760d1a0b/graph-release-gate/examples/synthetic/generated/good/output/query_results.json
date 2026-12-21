@@ -3,6 +3,16 @@
     "id": "Q1_FIND_CALORX",
     "type": "find",
     "description": "Find the baseline protocol and its accumulated aliases/evidence.",
+    "query": {
+      "id": "Q1_FIND_CALORX",
+      "type": "find",
+      "description": "Find the baseline protocol and its accumulated aliases/evidence.",
+      "match": {
+        "label_contains": "CalorX",
+        "type": "method"
+      },
+      "regression": true
+    },
     "regression": true,
     "before": {
       "subgraph": {
@@ -123,6 +133,27 @@
       }
     },
     "preserved": true,
+    "result_ids": {
+      "before": {
+        "nodes": [
+          "B_METHOD_CALORX"
+        ],
+        "edges": []
+      },
+      "after": {
+        "nodes": [
+          "B_METHOD_CALORX"
+        ],
+        "edges": []
+      }
+    },
+    "diff": {
+      "added_node_ids": [],
+      "removed_node_ids": [],
+      "added_edge_ids": [],
+      "removed_edge_ids": []
+    },
+    "readable_summary": "before 1 nodes/0 edges; after 1 nodes/0 edges; after evidence 2; preserved=True",
     "preservation_rule": "All baseline result node/edge IDs must remain in the release result; before=0 is valid for new-node queries.",
     "new_node_zero_baseline_allowed": false
   },
@@ -130,6 +161,15 @@
     "id": "Q2_NEIGHBORS_CALORX",
     "type": "neighbors",
     "description": "Regression: retain baseline method neighbors while adding secondary assertions.",
+    "query": {
+      "id": "Q2_NEIGHBORS_CALORX",
+      "type": "neighbors",
+      "description": "Regression: retain baseline method neighbors while adding secondary assertions.",
+      "node_id": "B_METHOD_CALORX",
+      "direction": "both",
+      "depth": 1,
+      "regression": true
+    },
     "regression": true,
     "before": {
       "subgraph": {
@@ -604,6 +644,45 @@
       }
     },
     "preserved": true,
+    "result_ids": {
+      "before": {
+        "nodes": [
+          "B_METHOD_CALORX",
+          "B_PROPERTY_DUCTILITY",
+          "B_SAMPLE_ABX"
+        ],
+        "edges": [
+          "B_EDGE_EFFECT",
+          "B_EDGE_SAMPLE_TREATMENT"
+        ]
+      },
+      "after": {
+        "nodes": [
+          "B_METHOD_CALORX",
+          "B_PROPERTY_DUCTILITY",
+          "B_SAMPLE_ABX",
+          "N_4073DCB8D9AA5DAB"
+        ],
+        "edges": [
+          "B_EDGE_EFFECT",
+          "B_EDGE_SAMPLE_TREATMENT",
+          "N_34A9CE1B5AD65DB4",
+          "N_9552EDB2877F0420"
+        ]
+      }
+    },
+    "diff": {
+      "added_node_ids": [
+        "N_4073DCB8D9AA5DAB"
+      ],
+      "removed_node_ids": [],
+      "added_edge_ids": [
+        "N_34A9CE1B5AD65DB4",
+        "N_9552EDB2877F0420"
+      ],
+      "removed_edge_ids": []
+    },
+    "readable_summary": "before 3 nodes/2 edges; after 4 nodes/4 edges; after evidence 10; preserved=True",
     "preservation_rule": "All baseline result node/edge IDs must remain in the release result; before=0 is valid for new-node queries.",
     "new_node_zero_baseline_allowed": false
   },
@@ -611,6 +690,16 @@
     "id": "Q3_PATH_SAMPLE_PROPERTY",
     "type": "path",
     "description": "Regression: follow the baseline sample through treatment to the property.",
+    "query": {
+      "id": "Q3_PATH_SAMPLE_PROPERTY",
+      "type": "path",
+      "description": "Regression: follow the baseline sample through treatment to the property.",
+      "start_id": "B_SAMPLE_ABX",
+      "end_id": "B_PROPERTY_DUCTILITY",
+      "direction": "out",
+      "max_depth": 4,
+      "regression": true
+    },
     "regression": true,
     "before": {
       "subgraph": {
@@ -1020,6 +1109,40 @@
       }
     },
     "preserved": true,
+    "result_ids": {
+      "before": {
+        "nodes": [
+          "B_METHOD_CALORX",
+          "B_PROPERTY_DUCTILITY",
+          "B_SAMPLE_ABX"
+        ],
+        "edges": [
+          "B_EDGE_EFFECT",
+          "B_EDGE_SAMPLE_TREATMENT"
+        ]
+      },
+      "after": {
+        "nodes": [
+          "B_METHOD_CALORX",
+          "B_PROPERTY_DUCTILITY",
+          "B_SAMPLE_ABX"
+        ],
+        "edges": [
+          "B_EDGE_EFFECT",
+          "B_EDGE_SAMPLE_TREATMENT",
+          "N_9552EDB2877F0420"
+        ]
+      }
+    },
+    "diff": {
+      "added_node_ids": [],
+      "removed_node_ids": [],
+      "added_edge_ids": [
+        "N_9552EDB2877F0420"
+      ],
+      "removed_edge_ids": []
+    },
+    "readable_summary": "before 3 nodes/2 edges; after 3 nodes/3 edges; after evidence 8; preserved=True",
     "preservation_rule": "All baseline result node/edge IDs must remain in the release result; before=0 is valid for new-node queries.",
     "new_node_zero_baseline_allowed": false
   },
@@ -1027,6 +1150,13 @@
     "id": "Q4_NEW_SAMPLE_EVIDENCE",
     "type": "evidence",
     "description": "New-node query: baseline zero is expected; release must return the kept-distinct specimen and exact quote.",
+    "query": {
+      "id": "Q4_NEW_SAMPLE_EVIDENCE",
+      "type": "evidence",
+      "description": "New-node query: baseline zero is expected; release must return the kept-distinct specimen and exact quote.",
+      "incoming_node_id": "I_SAMPLE_ABX",
+      "regression": true
+    },
     "regression": true,
     "before": {
       "subgraph": {
@@ -1092,6 +1222,27 @@
       }
     },
     "preserved": true,
+    "result_ids": {
+      "before": {
+        "nodes": [],
+        "edges": []
+      },
+      "after": {
+        "nodes": [
+          "N_4073DCB8D9AA5DAB"
+        ],
+        "edges": []
+      }
+    },
+    "diff": {
+      "added_node_ids": [
+        "N_4073DCB8D9AA5DAB"
+      ],
+      "removed_node_ids": [],
+      "added_edge_ids": [],
+      "removed_edge_ids": []
+    },
+    "readable_summary": "before 0 nodes/0 edges; after 1 nodes/0 edges; after evidence 1; preserved=True",
     "preservation_rule": "All baseline result node/edge IDs must remain in the release result; before=0 is valid for new-node queries.",
     "new_node_zero_baseline_allowed": true
   }

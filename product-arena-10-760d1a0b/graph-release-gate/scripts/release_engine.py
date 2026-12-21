@@ -207,6 +207,7 @@ def decisions_template() -> dict[str, Any]:
         "_instructions": [
             "Exactly one decision per incoming node: add, merge, keep_distinct, or defer.",
             "merge requires an explicit baseline target_id, rationale, and exact evidence covering both source identities.",
+            "Same-label keep_distinct also requires the compared baseline target_id and exact evidence from both papers; otherwise the decision is rejected.",
             "Same labels are insufficient: distinct samples, model instances, datasets, or conditions must remain distinct.",
         ],
         "decisions": [],
@@ -218,6 +219,7 @@ def queries_template() -> dict[str, Any]:
         "schema_version": SCHEMA_VERSION,
         "_instructions": [
             "Provide at least three find/neighbors/path/evidence queries; mark regression queries.",
+            "At least three release results must be non-empty and contain exact evidence; additional empty queries require explanations.",
             "Every query is executed on baseline and release; new-node queries may have before=0.",
         ],
         "queries": [
@@ -402,6 +404,43 @@ def normalize_new_node(node: dict[str, Any], new_id: str) -> dict[str, Any]:
     result["origin_incoming_id"] = node.get("id")
     result.pop("_instructions", None)
     return result
+
+
+def evidence_source_ids(items: Any) -> set[str]:
+    if not isinstance(items, list):
+        return set()
+    return {item.get("source_id") for item in items
+            if isinstance(item, dict) and isinstance(item.get("source_id"), str)}
+
+
+def node_name_keys(node: dict[str, Any]) -> set[str]:
+    labels = [node.get("label", "")] + (node.get("aliases", []) if isinstance(node.get("aliases"), list) else [])
+    return {str(label).strip().casefold() for label in labels if str(label).strip()}
+
+
+def keep_distinct_problem(decision: dict[str, Any], base_nodes: dict[str, dict[str, Any]],
+                          incoming_node: dict[str, Any], index: dict[tuple[str, str], list[str]]) -> str | None:
+    ok, detail = evidence_valid(decision.get("evidence"), index)
+    if not ok:
+        return f"invalid keep_distinct evidence: {detail}"
+    target_id = decision.get("target_id")
+    target = base_nodes.get(target_id) if isinstance(target_id, str) else None
+    incoming_names = node_name_keys(incoming_node)
+    same_name_ids = [node_id for node_id, node in base_nodes.items()
+                     if incoming_names.intersection(node_name_keys(node))]
+    if same_name_ids and target is None:
+        return "keep_distinct needs target_id naming the compared same-label baseline node: " + ", ".join(sorted(same_name_ids))
+    if isinstance(target_id, str) and target is None:
+        return "keep_distinct target_id must reference an existing baseline node"
+    if target is not None:
+        decision_sources = evidence_source_ids(decision.get("evidence"))
+        target_sources = evidence_source_ids(target.get("evidence"))
+        incoming_sources = evidence_source_ids(incoming_node.get("evidence"))
+        if target_sources and not target_sources.intersection(decision_sources):
+            return "keep_distinct evidence does not cover the baseline comparison source"
+        if incoming_sources and not incoming_sources.intersection(decision_sources):
+            return "keep_distinct evidence does not cover the incoming source"
+    return None
 
 
 def check_graph_shape(graph: Any, label: str) -> list[str]:
@@ -639,6 +678,15 @@ def process_release(base: dict[str, Any], incoming: dict[str, Any], decisions_do
             mapping[incoming_id] = target_id
             log("merge", incoming_id, before, after, rationale, decision.get("evidence"))
         elif action in {"add", "keep_distinct"}:
+            if action == "keep_distinct":
+                problem = keep_distinct_problem(decision, nodes_by_id(base), node,
+                                                getattr(process_release, "_index", {}))
+                if problem:
+                    merge_problems.append(f"{incoming_id}: {problem}")
+                    deferred.append(incoming_id)
+                    log("reject_keep_distinct", incoming_id, nodes_by_id(base).get(decision.get("target_id")),
+                        None, problem, decision.get("evidence"))
+                    continue
             new_id = new_identifier(incoming_id, action, occupied)
             occupied.add(new_id)
             after = normalize_new_node(node, new_id)
@@ -732,6 +780,7 @@ def run_queries(base: dict[str, Any], release: dict[str, Any], queries_doc: Any,
             query_id = f"INVALID_QUERY_{position + 1}"
         record = {"id": query_id, "type": query.get("type") if isinstance(query, dict) else None,
                   "description": query.get("description", "") if isinstance(query, dict) else "",
+                  "query": copy.deepcopy(query) if isinstance(query, dict) else {},
                   "regression": bool(query.get("regression")) if isinstance(query, dict) else False,
                   "before": empty_subgraph(), "after": empty_subgraph(), "errors": []}
         if isinstance(queries_doc, dict) and queries_doc.get("notice"):
@@ -751,6 +800,21 @@ def run_queries(base: dict[str, Any], release: dict[str, Any], queries_doc: Any,
                 "after": {"nodes": len(after_nodes), "edges": len(after_edges), "evidence": len(after["subgraph"]["evidence"])},
             }
             record["preserved"] = before_nodes.issubset(after_nodes) and before_edges.issubset(after_edges)
+            record["result_ids"] = {
+                "before": {"nodes": sorted(before_nodes), "edges": sorted(before_edges)},
+                "after": {"nodes": sorted(after_nodes), "edges": sorted(after_edges)},
+            }
+            record["diff"] = {
+                "added_node_ids": sorted(after_nodes - before_nodes),
+                "removed_node_ids": sorted(before_nodes - after_nodes),
+                "added_edge_ids": sorted(after_edges - before_edges),
+                "removed_edge_ids": sorted(before_edges - after_edges),
+            }
+            record["readable_summary"] = (
+                f"before {len(before_nodes)} nodes/{len(before_edges)} edges; "
+                f"after {len(after_nodes)} nodes/{len(after_edges)} edges; "
+                f"after evidence {len(after['subgraph']['evidence'])}; preserved={record['preserved']}"
+            )
             record["preservation_rule"] = "All baseline result node/edge IDs must remain in the release result; before=0 is valid for new-node queries."
             record["new_node_zero_baseline_allowed"] = not before_nodes and not before_edges and bool(query.get("incoming_node_id") or query.get("incoming_start_id") or query.get("incoming_end_id"))
         except Exception as exc:
@@ -758,6 +822,9 @@ def run_queries(base: dict[str, Any], release: dict[str, Any], queries_doc: Any,
             record["counts"] = {"before": {"nodes": 0, "edges": 0, "evidence": 0},
                                 "after": {"nodes": 0, "edges": 0, "evidence": 0}}
             record["preserved"] = False
+            record["result_ids"] = {"before": {"nodes": [], "edges": []}, "after": {"nodes": [], "edges": []}}
+            record["diff"] = {"added_node_ids": [], "removed_node_ids": [], "added_edge_ids": [], "removed_edge_ids": []}
+            record["readable_summary"] = "Query execution failed; inspect errors."
         results.append(record)
     return results
 
@@ -772,11 +839,22 @@ def make_gates(result: dict[str, Any], contract: Any, base: dict[str, Any], inco
     missing_contract = sorted(set(fields) - set(result))
     shape_problems = check_graph_shape(base, "baseline") + check_graph_shape(incoming, "incoming") + check_graph_shape(release, "release")
     evidence_problems = all_graph_evidence(base, index, "baseline") + all_graph_evidence(incoming, index, "incoming") + all_graph_evidence(release, index, "release")
+    decision_evidence_problems = []
+    base_nodes = nodes_by_id(base)
+    incoming_nodes = nodes_by_id(incoming)
     for decision in decisions.get("decisions", []) if isinstance(decisions, dict) else []:
-        if isinstance(decision, dict) and decision.get("action") == "merge":
+        if not isinstance(decision, dict):
+            continue
+        action = decision.get("action")
+        incoming_id = decision.get("incoming_node_id")
+        if action == "merge":
             ok, detail = evidence_valid(decision.get("evidence"), index)
             if not ok:
-                evidence_problems.append(f"decision.{decision.get('incoming_node_id')}: {detail}")
+                decision_evidence_problems.append(f"decision.{incoming_id}: {detail}")
+        elif action == "keep_distinct" and incoming_id in incoming_nodes:
+            problem = keep_distinct_problem(decision, base_nodes, incoming_nodes[incoming_id], index)
+            if problem:
+                decision_evidence_problems.append(f"decision.{incoming_id}: {problem}")
 
     incoming_ids = set(nodes_by_id(incoming))
     decision_ids = [d.get("incoming_node_id") for d in decisions.get("decisions", []) if isinstance(d, dict)] if isinstance(decisions, dict) else []
@@ -794,6 +872,10 @@ def make_gates(result: dict[str, Any], contract: Any, base: dict[str, Any], inco
                          all(not q["errors"] and "subgraph" in q["before"] and "subgraph" in q["after"] for q in query_results))
     regressions = [q for q in query_results if q["regression"]]
     regression_ok = bool(regressions) and all(q["preserved"] for q in query_results)
+    evidenced_queries = [q for q in query_results if not q["errors"] and
+                         q["counts"]["after"]["evidence"] > 0 and
+                         (q["counts"]["after"]["nodes"] + q["counts"]["after"]["edges"]) > 0]
+    query_evidence_ok = len(evidenced_queries) >= 3
     declared_pairs = set()
     for edge in incoming.get("edges", []):
         if isinstance(edge, dict):
@@ -834,6 +916,9 @@ def make_gates(result: dict[str, Any], contract: Any, base: dict[str, Any], inco
          "details": {"baseline_sources": sorted(base_sources), "incoming_sources": sorted(incoming_sources),
                      "rule": "Baseline and incoming need nonempty, disjoint evidence sources with at least two source_ids overall."}},
         {"id": "evidence_complete_exact", "passed": not evidence_problems, "details": {"problems": evidence_problems}},
+        {"id": "cross_paper_decision_evidence", "passed": not decision_evidence_problems,
+         "details": {"problems": decision_evidence_problems,
+                     "rule": "Merge and same-label keep_distinct decisions need exact evidence covering both source identities."}},
         {"id": "dangling_edges", "passed": not shape_problems and not dangling,
          "details": {"shape_problems": shape_problems, "release_dangling": dangling}},
         {"id": "all_incoming_nodes_dispositioned", "passed": disposition_ok,
@@ -844,6 +929,9 @@ def make_gates(result: dict[str, Any], contract: Any, base: dict[str, Any], inco
                      "allocation": "SHA-256 namespaced deterministic IDs; baseline IDs never renumbered"}},
         {"id": "at_least_3_actual_queries", "passed": actual_queries_ok,
          "details": {"executed": len(query_results), "errors": {q["id"]: q["errors"] for q in query_results if q["errors"]}}},
+        {"id": "at_least_3_evidenced_query_results", "passed": query_evidence_ok,
+         "details": {"evidenced_queries": [q["id"] for q in evidenced_queries],
+                     "rule": "At least three release query results must be non-empty and contain exact evidence; additional empty queries need explanations."}},
         {"id": "conflicts_not_lost", "passed": conflicts_ok,
          "details": {"coexisting_conflict_records": len(release.get("conflicts", [])),
                      "release_edges": len(release_edge_ids), "missing_declared_conflicts": missing_declared}},
@@ -876,11 +964,112 @@ def set_contract_values(result: dict[str, Any], contract: Any, values: dict[str,
             result[name] = copy.deepcopy(value)
 
 
+def build_evidence_coverage(release: dict[str, Any], catalog: dict[str, Any]) -> dict[str, Any]:
+    """Build a human- and machine-readable audit from actual released objects."""
+    by_source: dict[str, dict[str, Any]] = {}
+    for segment in catalog.get("segments", []):
+        source_id = segment.get("source_id")
+        if not isinstance(source_id, str):
+            continue
+        entry = by_source.setdefault(source_id, {"source_id": source_id, "available_paragraph_ids": set(),
+                                                "cited_paragraph_ids": set(), "node_ids": set(), "edge_ids": set(),
+                                                "evidence_bindings": 0})
+        entry["available_paragraph_ids"].add(segment.get("paragraph_id"))
+    object_rows = []
+    for kind, collection in (("node", release.get("nodes", [])), ("edge", release.get("edges", []))):
+        for obj in collection if isinstance(collection, list) else []:
+            if not isinstance(obj, dict):
+                continue
+            evidence = obj.get("evidence") if isinstance(obj.get("evidence"), list) else []
+            object_rows.append({"kind": kind, "id": obj.get("id"),
+                                "label": obj.get("label") if kind == "node" else None,
+                                "relation": None if kind == "node" else {
+                                    "source": obj.get("source"), "type": obj.get("type"), "target": obj.get("target"),
+                                    "conditions": obj.get("conditions"), "assertion": obj.get("assertion")},
+                                "evidence": copy.deepcopy(evidence)})
+            for item in evidence:
+                if not isinstance(item, dict):
+                    continue
+                source_id = item.get("source_id")
+                if not isinstance(source_id, str):
+                    continue
+                entry = by_source.setdefault(source_id, {"source_id": source_id, "available_paragraph_ids": set(),
+                                                        "cited_paragraph_ids": set(), "node_ids": set(), "edge_ids": set(),
+                                                        "evidence_bindings": 0})
+                entry["cited_paragraph_ids"].add(item.get("paragraph_id"))
+                entry["node_ids" if kind == "node" else "edge_ids"].add(obj.get("id"))
+                entry["evidence_bindings"] += 1
+    sources = []
+    for source_id in sorted(by_source):
+        entry = by_source[source_id]
+        available = {x for x in entry["available_paragraph_ids"] if isinstance(x, str)}
+        cited = {x for x in entry["cited_paragraph_ids"] if isinstance(x, str)}
+        sources.append({"source_id": source_id,
+                        "nodes_with_evidence": len({x for x in entry["node_ids"] if x}),
+                        "edges_with_evidence": len({x for x in entry["edge_ids"] if x}),
+                        "evidence_bindings": entry["evidence_bindings"],
+                        "available_paragraphs": len(available), "cited_paragraphs": len(cited),
+                        "paragraph_coverage_ratio": len(cited & available) / len(available) if available else None,
+                        "cited_paragraph_ids": sorted(cited), "uncited_paragraph_ids": sorted(available - cited)})
+    total = len(object_rows)
+    covered = sum(1 for row in object_rows if row["evidence"])
+    return {"total_objects": total, "covered_objects": covered,
+            "object_coverage_ratio": covered / total if total else 0.0,
+            "evidence_bindings": sum(len(row["evidence"]) for row in object_rows),
+            "uncovered_object_ids": [row["id"] for row in object_rows if not row["evidence"]],
+            "objects": object_rows, "by_source": sources,
+            "paragraph_coverage_note": "Cited paragraphs are an audit denominator, not a completeness target; uncited paragraphs may be irrelevant and require Agent review."}
+
+
+def build_decision_audit(base: dict[str, Any], incoming: dict[str, Any], decisions: dict[str, Any],
+                         release: dict[str, Any], changes: list[dict[str, Any]], mapping: dict[str, str]) -> list[dict[str, Any]]:
+    base_nodes, incoming_nodes = nodes_by_id(base), nodes_by_id(incoming)
+    deferred = set(release.get("deferred", []))
+    audit = []
+    for decision in decisions.get("decisions", []) if isinstance(decisions, dict) else []:
+        if not isinstance(decision, dict):
+            continue
+        incoming_id = decision.get("incoming_node_id")
+        node = incoming_nodes.get(incoming_id, {})
+        target_id = decision.get("target_id")
+        target = base_nodes.get(target_id) if isinstance(target_id, str) else None
+        operation = next((change for change in changes if
+                          change.get("target_id") == incoming_id or
+                          (isinstance(change.get("after"), dict) and change["after"].get("origin_incoming_id") == incoming_id)), None)
+        release_id = mapping.get(incoming_id)
+        outcome = "applied" if release_id else ("deferred_or_rejected" if incoming_id in deferred else "not_applied")
+        same_name_ids = [node_id for node_id, candidate in base_nodes.items()
+                         if node_name_keys(node).intersection(node_name_keys(candidate))]
+        audit.append({"incoming_node_id": incoming_id, "incoming_label": node.get("label"),
+                      "incoming_type": node.get("type"), "incoming_source_attributes": copy.deepcopy(node.get("source_attributes", [])),
+                      "baseline_target_id": target_id, "baseline_label": target.get("label") if target else None,
+                      "baseline_source_attributes": copy.deepcopy(target.get("source_attributes", [])) if target else [],
+                      "same_label_baseline_ids": sorted(same_name_ids), "action": decision.get("action"),
+                      "operation": operation.get("operation") if operation else None, "outcome": outcome,
+                      "release_node_id": release_id, "rationale": decision.get("rationale"),
+                      "outcome_detail": operation.get("rationale") if operation and outcome != "applied" else None,
+                      "evidence": copy.deepcopy(decision.get("evidence", []))})
+    return audit
+
+
+def markdown_cell(value: Any) -> str:
+    if value is None or value == "":
+        return "—"
+    text = canonical(value) if isinstance(value, (dict, list)) else str(value)
+    return text.replace("|", "\\|").replace("\n", "<br>")
+
+
+def markdown_evidence(items: Any) -> str:
+    if not isinstance(items, list) or not items:
+        return "—"
+    return "<br>".join(f"{markdown_cell(item.get('source_id'))}/{markdown_cell(item.get('paragraph_id'))}: “{markdown_cell(item.get('quote'))}”"
+                       for item in items if isinstance(item, dict))
+
+
 def render_report(result: dict[str, Any], release: dict[str, Any], queries: list[dict[str, Any]],
-                  gates: dict[str, Any], changes: list[dict[str, Any]]) -> str:
-    lines = [
-        "# Graph release report", "",
-    ]
+                  gates: dict[str, Any], changes: list[dict[str, Any]], coverage: dict[str, Any],
+                  decision_audit: list[dict[str, Any]]) -> str:
+    lines = ["# Graph release report", ""]
     if result.get("notice"):
         lines.extend([str(result["notice"]), ""])
     lines.extend([
@@ -890,25 +1079,83 @@ def render_report(result: dict[str, Any], release: dict[str, Any], queries: list
         f"- coexisting unresolved conflicts: {len(release.get('conflicts', []))}",
         f"- deferred items: {len(release.get('deferred', []))}",
         f"- change operations: {len(changes)}", "",
-        "## Quality gates", "",
-        "| gate | result |", "|---|---|",
+        "## Quality gates", "", "| gate | result |", "|---|---|",
     ])
     for check in gates["checks"]:
         lines.append(f"| {check['id']} | {'PASS' if check['passed'] else 'FAIL'} |")
+
+    lines.extend(["", "## Node and edge evidence coverage", "",
+                  f"Exact evidence covers **{coverage['covered_objects']}/{coverage['total_objects']}** released objects "
+                  f"({coverage['object_coverage_ratio']:.0%}) with **{coverage['evidence_bindings']}** bindings.", "",
+                  "| source | nodes | edges | evidence bindings | cited / available paragraphs | uncited paragraph IDs |",
+                  "|---|---:|---:|---:|---:|---|"])
+    for source in coverage["by_source"]:
+        lines.append(f"| {markdown_cell(source['source_id'])} | {source['nodes_with_evidence']} | {source['edges_with_evidence']} | "
+                     f"{source['evidence_bindings']} | {source['cited_paragraphs']}/{source['available_paragraphs']} | "
+                     f"{markdown_cell(source['uncited_paragraph_ids'])} |")
+    lines.extend(["", coverage["paragraph_coverage_note"], "",
+                  "| kind | released ID | object / directed conditioned relation | exact evidence |", "|---|---|---|---|"])
+    for row in coverage["objects"]:
+        if row["kind"] == "node":
+            description = f"{row['label']}"
+        else:
+            relation = row["relation"] or {}
+            description = (f"{relation.get('source')} —{relation.get('type')}→ {relation.get('target')}; "
+                           f"conditions={canonical(relation.get('conditions'))}; assertion={canonical(relation.get('assertion'))}")
+        lines.append(f"| {row['kind']} | {markdown_cell(row['id'])} | {markdown_cell(description)} | {markdown_evidence(row['evidence'])} |")
+
+    lines.extend(["", "## Cross-paper merge and keep_distinct decisions", "",
+                  "| incoming object and source attributes | baseline comparison and source attributes | action / operation / outcome | released ID | rationale | exact decision evidence |",
+                  "|---|---|---|---|---|---|"])
+    for decision in decision_audit:
+        incoming_label = f"{decision['incoming_node_id']} · {decision['incoming_label']} · {decision['incoming_type']}; attrs={canonical(decision['incoming_source_attributes'])}"
+        baseline_label = (f"{decision['baseline_target_id']} · {decision['baseline_label']}; "
+                          f"attrs={canonical(decision['baseline_source_attributes'])}") if decision["baseline_target_id"] else None
+        action = f"{decision['action']} / {decision['operation']} / {decision['outcome']}"
+        rationale = decision["rationale"]
+        if decision.get("outcome_detail"):
+            rationale = f"{rationale}; outcome: {decision['outcome_detail']}"
+        lines.append(f"| {markdown_cell(incoming_label)} | {markdown_cell(baseline_label)} | {markdown_cell(action)} | "
+                     f"{markdown_cell(decision['release_node_id'])} | {markdown_cell(rationale)} | {markdown_evidence(decision['evidence'])} |")
+
     lines.extend(["", "## Executed query regression", "",
-                  "| query | type | before nodes/edges | after nodes/edges | preserved |", "|---|---|---:|---:|---|"])
+                  "| query | before nodes/edges | after nodes/edges | after evidence | added nodes / edges | removed nodes / edges | preserved |",
+                  "|---|---:|---:|---:|---|---|---|"])
     for query in queries:
-        lines.append(f"| {query['id']} | {query['type']} | {query['counts']['before']['nodes']}/{query['counts']['before']['edges']} | "
-                     f"{query['counts']['after']['nodes']}/{query['counts']['after']['edges']} | {query['preserved']} |")
+        diff = query.get("diff", {})
+        lines.append(f"| {query['id']} | {query['counts']['before']['nodes']}/{query['counts']['before']['edges']} | "
+                     f"{query['counts']['after']['nodes']}/{query['counts']['after']['edges']} | {query['counts']['after']['evidence']} | "
+                     f"{markdown_cell(diff.get('added_node_ids'))} / {markdown_cell(diff.get('added_edge_ids'))} | "
+                     f"{markdown_cell(diff.get('removed_node_ids'))} / {markdown_cell(diff.get('removed_edge_ids'))} | {query['preserved']} |")
+    for query in queries:
+        lines.extend(["", f"### {query['id']} — {query['type']}", "", str(query.get("description") or "No description."),
+                      f"Parameters: `{markdown_cell(query.get('query', {}))}`", "",
+                      f"- before node IDs: {markdown_cell(query.get('result_ids', {}).get('before', {}).get('nodes', []))}",
+                      f"- before edge IDs: {markdown_cell(query.get('result_ids', {}).get('before', {}).get('edges', []))}",
+                      f"- after node IDs: {markdown_cell(query.get('result_ids', {}).get('after', {}).get('nodes', []))}",
+                      f"- after edge IDs: {markdown_cell(query.get('result_ids', {}).get('after', {}).get('edges', []))}",
+                      "", "| after evidence owner | source / paragraph | exact quote |", "|---|---|---|"])
+        after_evidence = query.get("after", {}).get("subgraph", {}).get("evidence", [])
+        if not after_evidence:
+            lines.append("| — | — | No returned evidence; inspect the zero-result explanation. |")
+        for item in after_evidence:
+            lines.append(f"| {markdown_cell(item.get('owner_type'))}:{markdown_cell(item.get('owner_id'))} | "
+                         f"{markdown_cell(item.get('source_id'))}/{markdown_cell(item.get('paragraph_id'))} | {markdown_cell(item.get('quote'))} |")
         if query["errors"]:
-            lines.append(f"\nQuery {query['id']} error: {'; '.join(query['errors'])}")
+            lines.append(f"\nQuery error: {'; '.join(query['errors'])}")
         for side in ("before", "after"):
             explanation = query[side].get("zero_result_explanation") if isinstance(query.get(side), dict) else None
             if explanation:
-                lines.append(f"\n{query['id']} {side} zero/limit explanation: {explanation}")
+                lines.append(f"\n{side} zero/limit explanation: {explanation}")
+
+    if release.get("conflicts"):
+        lines.extend(["", "## Conflicts retained", "", "| conflict | surviving edges | rationale | exact evidence |", "|---|---|---|---|"])
+        for conflict in release["conflicts"]:
+            lines.append(f"| {markdown_cell(conflict.get('id'))} | {markdown_cell([conflict.get('edge_a'), conflict.get('edge_b')])} | "
+                         f"{markdown_cell(conflict.get('rationale'))} | {markdown_evidence(conflict.get('evidence'))} |")
     lines.extend(["", "## Release boundary", "",
                   "Different source-specific values, samples, and conditions remain separate assertions. Conflicts coexist and are not resolved by majority vote.",
-                  "Deferred or rejected merges do not create nodes or dangling edges. Inspect quality_gates.json and change_log.json before publishing.", ""])
+                  "Deferred or rejected decisions do not create nodes or dangling edges. Paragraph coverage exposes uncited paragraphs for review but does not label them irrelevant automatically.", ""])
     return "\n".join(lines)
 
 
@@ -1024,10 +1271,14 @@ def command_release(args: argparse.Namespace) -> int:
     if result.get("notice"):
         gates["notice"] = result["notice"]
     complete = gates["all_passed"]
+    coverage = build_evidence_coverage(release, catalog)
+    decision_audit = build_decision_audit(base, incoming, decisions, release, changes, mapping)
     result["status"] = "complete" if complete else "partial"
     result["phase"] = "released" if complete else "release_blocked"
     summary = {"release_nodes": len(release.get("nodes", [])), "release_edges": len(release.get("edges", [])),
                "conflicts": len(release.get("conflicts", [])), "queries": len(query_results),
+               "evidence_coverage": coverage["object_coverage_ratio"],
+               "queries_with_after_evidence": sum(1 for q in query_results if q["counts"]["after"]["evidence"] > 0),
                "all_quality_gates_passed": complete}
     uncertainties = ["Conflicts coexist and require future source-specific review." for _ in release.get("conflicts", [])]
     uncertainties += [f"Deferred: {x}" for x in release.get("deferred", [])]
@@ -1038,16 +1289,19 @@ def command_release(args: argparse.Namespace) -> int:
     result["query_results"] = query_results
     result["change_log"] = changes
     result["release_graph"] = release
+    result["evidence_coverage"] = coverage
+    result["decision_audit"] = decision_audit
     set_contract_values(result, contract, {
         "answer": summary, "main_result": summary, "result": summary, "results": summary,
         "graph": release, "release_graph": release, "evidence": evidence_records(release),
         "sources": catalog.get("sources", []), "uncertainty": uncertainties,
         "queries": query_results, "query_results": query_results,
         "change_log": changes, "quality_gates": gates, "artifacts": result["artifacts"],
+        "evidence_coverage": coverage, "decision_audit": decision_audit,
     })
     fields, _ = contract_schema(contract)
     reserved = {"case_id", "status", "sources", "uncertainty", "errors", "warnings", "artifacts",
-                "quality_gates", "query_results", "change_log", "release_graph"}
+                "quality_gates", "query_results", "change_log", "release_graph", "evidence_coverage", "decision_audit"}
     unknown_overrides = sorted(set(overrides) - set(fields))
     if unknown_overrides:
         result["warnings"] = list(result.get("warnings", [])) + [
@@ -1058,7 +1312,8 @@ def command_release(args: argparse.Namespace) -> int:
     # Runtime status remains honest even if a contract field has the same name.
     result["status"] = "complete" if complete else "partial"
     write_json(output / "quality_gates.json", gates)
-    write_text(output / "release_report.md", render_report(result, release, query_results, gates, changes))
+    write_text(output / "release_report.md", render_report(result, release, query_results, gates, changes,
+                                                           coverage, decision_audit))
     write_json(output / "result.json", result)
     print(json.dumps({"command": "release", "status": result["status"], "case_id": case_id,
                       "failed_gates": [c["id"] for c in gates["checks"] if not c["passed"]],

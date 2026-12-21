@@ -4,6 +4,8 @@
     "release_edges": 4,
     "conflicts": 1,
     "queries": 4,
+    "evidence_coverage": 1.0,
+    "queries_with_after_evidence": 4,
     "all_quality_gates_passed": true
   },
   "sources": [
@@ -104,6 +106,8 @@
     "release_edges": 4,
     "conflicts": 1,
     "queries": 4,
+    "evidence_coverage": 1.0,
+    "queries_with_after_evidence": 4,
     "all_quality_gates_passed": true
   },
   "quality_gates": {
@@ -146,6 +150,14 @@
         }
       },
       {
+        "id": "cross_paper_decision_evidence",
+        "passed": true,
+        "details": {
+          "problems": [],
+          "rule": "Merge and same-label keep_distinct decisions need exact evidence covering both source identities."
+        }
+      },
+      {
         "id": "dangling_edges",
         "passed": true,
         "details": {
@@ -185,6 +197,19 @@
         "details": {
           "executed": 4,
           "errors": {}
+        }
+      },
+      {
+        "id": "at_least_3_evidenced_query_results",
+        "passed": true,
+        "details": {
+          "evidenced_queries": [
+            "Q1_FIND_CALORX",
+            "Q2_NEIGHBORS_CALORX",
+            "Q3_PATH_SAMPLE_PROPERTY",
+            "Q4_NEW_SAMPLE_EVIDENCE"
+          ],
+          "rule": "At least three release query results must be non-empty and contain exact evidence; additional empty queries need explanations."
         }
       },
       {
@@ -232,6 +257,16 @@
       "id": "Q1_FIND_CALORX",
       "type": "find",
       "description": "Find the baseline protocol and its accumulated aliases/evidence.",
+      "query": {
+        "id": "Q1_FIND_CALORX",
+        "type": "find",
+        "description": "Find the baseline protocol and its accumulated aliases/evidence.",
+        "match": {
+          "label_contains": "CalorX",
+          "type": "method"
+        },
+        "regression": true
+      },
       "regression": true,
       "before": {
         "subgraph": {
@@ -352,6 +387,27 @@
         }
       },
       "preserved": true,
+      "result_ids": {
+        "before": {
+          "nodes": [
+            "B_METHOD_CALORX"
+          ],
+          "edges": []
+        },
+        "after": {
+          "nodes": [
+            "B_METHOD_CALORX"
+          ],
+          "edges": []
+        }
+      },
+      "diff": {
+        "added_node_ids": [],
+        "removed_node_ids": [],
+        "added_edge_ids": [],
+        "removed_edge_ids": []
+      },
+      "readable_summary": "before 1 nodes/0 edges; after 1 nodes/0 edges; after evidence 2; preserved=True",
       "preservation_rule": "All baseline result node/edge IDs must remain in the release result; before=0 is valid for new-node queries.",
       "new_node_zero_baseline_allowed": false
     },
@@ -359,6 +415,15 @@
       "id": "Q2_NEIGHBORS_CALORX",
       "type": "neighbors",
       "description": "Regression: retain baseline method neighbors while adding secondary assertions.",
+      "query": {
+        "id": "Q2_NEIGHBORS_CALORX",
+        "type": "neighbors",
+        "description": "Regression: retain baseline method neighbors while adding secondary assertions.",
+        "node_id": "B_METHOD_CALORX",
+        "direction": "both",
+        "depth": 1,
+        "regression": true
+      },
       "regression": true,
       "before": {
         "subgraph": {
@@ -833,6 +898,45 @@
         }
       },
       "preserved": true,
+      "result_ids": {
+        "before": {
+          "nodes": [
+            "B_METHOD_CALORX",
+            "B_PROPERTY_DUCTILITY",
+            "B_SAMPLE_ABX"
+          ],
+          "edges": [
+            "B_EDGE_EFFECT",
+            "B_EDGE_SAMPLE_TREATMENT"
+          ]
+        },
+        "after": {
+          "nodes": [
+            "B_METHOD_CALORX",
+            "B_PROPERTY_DUCTILITY",
+            "B_SAMPLE_ABX",
+            "N_4073DCB8D9AA5DAB"
+          ],
+          "edges": [
+            "B_EDGE_EFFECT",
+            "B_EDGE_SAMPLE_TREATMENT",
+            "N_34A9CE1B5AD65DB4",
+            "N_9552EDB2877F0420"
+          ]
+        }
+      },
+      "diff": {
+        "added_node_ids": [
+          "N_4073DCB8D9AA5DAB"
+        ],
+        "removed_node_ids": [],
+        "added_edge_ids": [
+          "N_34A9CE1B5AD65DB4",
+          "N_9552EDB2877F0420"
+        ],
+        "removed_edge_ids": []
+      },
+      "readable_summary": "before 3 nodes/2 edges; after 4 nodes/4 edges; after evidence 10; preserved=True",
       "preservation_rule": "All baseline result node/edge IDs must remain in the release result; before=0 is valid for new-node queries.",
       "new_node_zero_baseline_allowed": false
     },
@@ -840,6 +944,16 @@
       "id": "Q3_PATH_SAMPLE_PROPERTY",
       "type": "path",
       "description": "Regression: follow the baseline sample through treatment to the property.",
+      "query": {
+        "id": "Q3_PATH_SAMPLE_PROPERTY",
+        "type": "path",
+        "description": "Regression: follow the baseline sample through treatment to the property.",
+        "start_id": "B_SAMPLE_ABX",
+        "end_id": "B_PROPERTY_DUCTILITY",
+        "direction": "out",
+        "max_depth": 4,
+        "regression": true
+      },
       "regression": true,
       "before": {
         "subgraph": {
@@ -1249,6 +1363,40 @@
         }
       },
       "preserved": true,
+      "result_ids": {
+        "before": {
+          "nodes": [
+            "B_METHOD_CALORX",
+            "B_PROPERTY_DUCTILITY",
+            "B_SAMPLE_ABX"
+          ],
+          "edges": [
+            "B_EDGE_EFFECT",
+            "B_EDGE_SAMPLE_TREATMENT"
+          ]
+        },
+        "after": {
+          "nodes": [
+            "B_METHOD_CALORX",
+            "B_PROPERTY_DUCTILITY",
+            "B_SAMPLE_ABX"
+          ],
+          "edges": [
+            "B_EDGE_EFFECT",
+            "B_EDGE_SAMPLE_TREATMENT",
+            "N_9552EDB2877F0420"
+          ]
+        }
+      },
+      "diff": {
+        "added_node_ids": [],
+        "removed_node_ids": [],
+        "added_edge_ids": [
+          "N_9552EDB2877F0420"
+        ],
+        "removed_edge_ids": []
+      },
+      "readable_summary": "before 3 nodes/2 edges; after 3 nodes/3 edges; after evidence 8; preserved=True",
       "preservation_rule": "All baseline result node/edge IDs must remain in the release result; before=0 is valid for new-node queries.",
       "new_node_zero_baseline_allowed": false
     },
@@ -1256,6 +1404,13 @@
       "id": "Q4_NEW_SAMPLE_EVIDENCE",
       "type": "evidence",
       "description": "New-node query: baseline zero is expected; release must return the kept-distinct specimen and exact quote.",
+      "query": {
+        "id": "Q4_NEW_SAMPLE_EVIDENCE",
+        "type": "evidence",
+        "description": "New-node query: baseline zero is expected; release must return the kept-distinct specimen and exact quote.",
+        "incoming_node_id": "I_SAMPLE_ABX",
+        "regression": true
+      },
       "regression": true,
       "before": {
         "subgraph": {
@@ -1321,6 +1476,27 @@
         }
       },
       "preserved": true,
+      "result_ids": {
+        "before": {
+          "nodes": [],
+          "edges": []
+        },
+        "after": {
+          "nodes": [
+            "N_4073DCB8D9AA5DAB"
+          ],
+          "edges": []
+        }
+      },
+      "diff": {
+        "added_node_ids": [
+          "N_4073DCB8D9AA5DAB"
+        ],
+        "removed_node_ids": [],
+        "added_edge_ids": [],
+        "removed_edge_ids": []
+      },
+      "readable_summary": "before 0 nodes/0 edges; after 1 nodes/0 edges; after evidence 1; preserved=True",
       "preservation_rule": "All baseline result node/edge IDs must remain in the release result; before=0 is valid for new-node queries.",
       "new_node_zero_baseline_allowed": true
     }
@@ -1908,5 +2084,319 @@
       }
     ],
     "deferred": []
-  }
+  },
+  "evidence_coverage": {
+    "total_objects": 8,
+    "covered_objects": 8,
+    "object_coverage_ratio": 1.0,
+    "evidence_bindings": 10,
+    "uncovered_object_ids": [],
+    "objects": [
+      {
+        "kind": "node",
+        "id": "B_METHOD_CALORX",
+        "label": "CalorX",
+        "relation": null,
+        "evidence": [
+          {
+            "source_id": "SYN-PAPER-A",
+            "paragraph_id": "A-P1",
+            "quote": "CalorX (CX-9) is the shared protocol identifier"
+          },
+          {
+            "source_id": "SYN-PAPER-B",
+            "paragraph_id": "B-P1",
+            "quote": "identifies protocol CX-9 as CalorX"
+          }
+        ]
+      },
+      {
+        "kind": "node",
+        "id": "B_PROPERTY_DUCTILITY",
+        "label": "ductility",
+        "relation": null,
+        "evidence": [
+          {
+            "source_id": "SYN-PAPER-A",
+            "paragraph_id": "A-P2",
+            "quote": "increased ductility in the synthetic baseline experiment"
+          },
+          {
+            "source_id": "SYN-PAPER-B",
+            "paragraph_id": "B-P2",
+            "quote": "left ductility unchanged"
+          }
+        ]
+      },
+      {
+        "kind": "node",
+        "id": "B_SAMPLE_ABX",
+        "label": "ABX",
+        "relation": null,
+        "evidence": [
+          {
+            "source_id": "SYN-PAPER-A",
+            "paragraph_id": "A-P3",
+            "quote": "Physical sample ABX, specimen A-17"
+          }
+        ]
+      },
+      {
+        "kind": "node",
+        "id": "N_4073DCB8D9AA5DAB",
+        "label": "ABX",
+        "relation": null,
+        "evidence": [
+          {
+            "source_id": "SYN-PAPER-B",
+            "paragraph_id": "B-P3",
+            "quote": "different physical sample named ABX, specimen B-04"
+          }
+        ]
+      },
+      {
+        "kind": "edge",
+        "id": "B_EDGE_EFFECT",
+        "label": null,
+        "relation": {
+          "source": "B_METHOD_CALORX",
+          "type": "reports_effect",
+          "target": "B_PROPERTY_DUCTILITY",
+          "conditions": "CX-9 protocol at 300 K; synthetic baseline experiment",
+          "assertion": {
+            "effect": "increased"
+          }
+        },
+        "evidence": [
+          {
+            "source_id": "SYN-PAPER-A",
+            "paragraph_id": "A-P2",
+            "quote": "At 300 K, CalorX increased ductility"
+          }
+        ]
+      },
+      {
+        "kind": "edge",
+        "id": "B_EDGE_SAMPLE_TREATMENT",
+        "label": null,
+        "relation": {
+          "source": "B_SAMPLE_ABX",
+          "type": "treated_with",
+          "target": "B_METHOD_CALORX",
+          "conditions": "specimen A-17 at 300 K",
+          "assertion": {
+            "treatment": "CalorX"
+          }
+        },
+        "evidence": [
+          {
+            "source_id": "SYN-PAPER-A",
+            "paragraph_id": "A-P3",
+            "quote": "specimen A-17, received CalorX at 300 K"
+          }
+        ]
+      },
+      {
+        "kind": "edge",
+        "id": "N_34A9CE1B5AD65DB4",
+        "label": null,
+        "relation": {
+          "source": "N_4073DCB8D9AA5DAB",
+          "type": "treated_with",
+          "target": "B_METHOD_CALORX",
+          "conditions": "specimen B-04 at 300 K",
+          "assertion": {
+            "treatment": "CalorX"
+          }
+        },
+        "evidence": [
+          {
+            "source_id": "SYN-PAPER-B",
+            "paragraph_id": "B-P3",
+            "quote": "specimen B-04, received CalorX at 300 K"
+          }
+        ]
+      },
+      {
+        "kind": "edge",
+        "id": "N_9552EDB2877F0420",
+        "label": null,
+        "relation": {
+          "source": "B_METHOD_CALORX",
+          "type": "reports_effect",
+          "target": "B_PROPERTY_DUCTILITY",
+          "conditions": "CX-9 protocol at 300 K; synthetic secondary experiment",
+          "assertion": {
+            "effect": "unchanged"
+          }
+        },
+        "evidence": [
+          {
+            "source_id": "SYN-PAPER-B",
+            "paragraph_id": "B-P2",
+            "quote": "At 300 K, CalorX left ductility unchanged"
+          }
+        ]
+      }
+    ],
+    "by_source": [
+      {
+        "source_id": "SYN-PAPER-A",
+        "nodes_with_evidence": 3,
+        "edges_with_evidence": 2,
+        "evidence_bindings": 5,
+        "available_paragraphs": 3,
+        "cited_paragraphs": 3,
+        "paragraph_coverage_ratio": 1.0,
+        "cited_paragraph_ids": [
+          "A-P1",
+          "A-P2",
+          "A-P3"
+        ],
+        "uncited_paragraph_ids": []
+      },
+      {
+        "source_id": "SYN-PAPER-B",
+        "nodes_with_evidence": 3,
+        "edges_with_evidence": 2,
+        "evidence_bindings": 5,
+        "available_paragraphs": 3,
+        "cited_paragraphs": 3,
+        "paragraph_coverage_ratio": 1.0,
+        "cited_paragraph_ids": [
+          "B-P1",
+          "B-P2",
+          "B-P3"
+        ],
+        "uncited_paragraph_ids": []
+      }
+    ],
+    "paragraph_coverage_note": "Cited paragraphs are an audit denominator, not a completeness target; uncited paragraphs may be irrelevant and require Agent review."
+  },
+  "decision_audit": [
+    {
+      "incoming_node_id": "I_METHOD_CALORX",
+      "incoming_label": "CalorX",
+      "incoming_type": "method",
+      "incoming_source_attributes": [
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P1",
+          "attributes": {
+            "protocol_id": "CX-9"
+          }
+        }
+      ],
+      "baseline_target_id": "B_METHOD_CALORX",
+      "baseline_label": "CalorX",
+      "baseline_source_attributes": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P1",
+          "attributes": {
+            "protocol_id": "CX-9"
+          }
+        }
+      ],
+      "same_label_baseline_ids": [
+        "B_METHOD_CALORX"
+      ],
+      "action": "merge",
+      "operation": "merge",
+      "outcome": "applied",
+      "release_node_id": "B_METHOD_CALORX",
+      "rationale": "Both papers explicitly bind the distinctive protocol identifier CX-9 to CalorX; this is identifier evidence, not a label-only merge.",
+      "outcome_detail": null,
+      "evidence": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P1",
+          "quote": "CalorX (CX-9) is the shared protocol identifier"
+        },
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P1",
+          "quote": "identifies protocol CX-9 as CalorX"
+        }
+      ]
+    },
+    {
+      "incoming_node_id": "I_PROPERTY_DUCTILITY",
+      "incoming_label": "ductility",
+      "incoming_type": "property",
+      "incoming_source_attributes": [],
+      "baseline_target_id": "B_PROPERTY_DUCTILITY",
+      "baseline_label": "ductility",
+      "baseline_source_attributes": [],
+      "same_label_baseline_ids": [
+        "B_PROPERTY_DUCTILITY"
+      ],
+      "action": "merge",
+      "operation": "merge",
+      "outcome": "applied",
+      "release_node_id": "B_PROPERTY_DUCTILITY",
+      "rationale": "Both relation statements use the same generic measured property ductility; experimental assertions remain on separate conditioned edges.",
+      "outcome_detail": null,
+      "evidence": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P2",
+          "quote": "increased ductility"
+        },
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P2",
+          "quote": "left ductility unchanged"
+        }
+      ]
+    },
+    {
+      "incoming_node_id": "I_SAMPLE_ABX",
+      "incoming_label": "ABX",
+      "incoming_type": "material_sample",
+      "incoming_source_attributes": [
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P3",
+          "attributes": {
+            "sample_id": "B-04",
+            "conditions": "300 K"
+          }
+        }
+      ],
+      "baseline_target_id": "B_SAMPLE_ABX",
+      "baseline_label": "ABX",
+      "baseline_source_attributes": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P3",
+          "attributes": {
+            "sample_id": "A-17",
+            "conditions": "300 K"
+          }
+        }
+      ],
+      "same_label_baseline_ids": [
+        "B_SAMPLE_ABX"
+      ],
+      "action": "keep_distinct",
+      "operation": "keep_distinct",
+      "outcome": "applied",
+      "release_node_id": "N_4073DCB8D9AA5DAB",
+      "rationale": "The shared label ABX names different physical specimens: A-17 versus B-04, so the incoming sample must receive a new stable ID.",
+      "outcome_detail": null,
+      "evidence": [
+        {
+          "source_id": "SYN-PAPER-A",
+          "paragraph_id": "A-P3",
+          "quote": "Physical sample ABX, specimen A-17"
+        },
+        {
+          "source_id": "SYN-PAPER-B",
+          "paragraph_id": "B-P3",
+          "quote": "different physical sample named ABX, specimen B-04"
+        }
+      ]
+    }
+  ]
 }

@@ -38,14 +38,14 @@ init 成功也只表示“等待 Agent 事务”，不是 complete。材料缺�
 
 ## Agent 的语义职责
 
-1. **读首篇，建立基线**：从 primary 的真实正文抽取有实质意义的节点与有向边。每个节点/边写唯一 ID、`evidence`（原文精确短引），边写 `source`、`target`、`type`、`conditions`、`assertion` 和来源特定属性。
+1. **读首篇，建立基线**：逐段阅读 primary，抽取有实质意义的节点与有向边，不只抽取回答三个查询所需的少量三元组。每个节点/边写唯一 ID、`evidence`（原文精确短引），边写 `source`、`target`、`type`、`conditions`、`assertion` 和来源特定属性。
 2. **读次篇，独立建立增量**：使用独立 `I_...` 局部 ID；不要预先把次篇节点写成首篇 ID。第二篇的样品、实验条件、数值和结论仍属于第二篇。
 3. **逐节点决策**：每个 incoming 节点必须恰好一次 `add`、`merge`、`keep_distinct` 或 `defer`。
    - `merge`：显式 `target_id` 必须已经存在于 baseline；写具体身份理由和跨两篇的精确证据。通用术语同名、标签相同或共现不是理由。不同物理样品、模型实例、数据实例或条件不得因同名合并。
-   - `keep_distinct`：同名但身份不同、证据不足或来源对象需分离时使用，引擎分配新 ID。
+   - `keep_distinct`：同名但身份不同、证据不足或来源对象需分离时使用，引擎分配新 ID。若 baseline 存在同标签候选，必须以其 ID 填 `target_id`，并给出来自 baseline/incoming 两篇的精确不合并证据；不得只写“同名但不同”。
    - `add`：首篇没有对应对象的新概念；`defer`：当前证据不能处置，相关边不发布，结果必须保持 partial。
 4. **保留来源差异**：合并节点只累计 aliases/evidence/source_attributes；不要把不同来源的数值、样本或条件合成一个结论。不同关系断言使用不同边。冲突边以 `conflicts_with` 指向明确边 ID，并写 `conflict_rationale`；不要删除较弱或较旧的断言。
-5. **设计回归查询**：至少三个 `find` / `neighbors` / `path` / `evidence` 查询，至少一个标记 `regression: true`。同时覆盖旧结果保留和新增能力；新节点可用 `incoming_node_id`，其 baseline=0 合法但必须有解释。
+5. **设计回归查询**：至少三个 `find` / `neighbors` / `path` / `evidence` 查询，至少一个标记 `regression: true`。至少三个 release 结果必须非空且含精确证据；额外的零结果查询可以保留，但必须有解释。同时覆盖旧结果保留和新增能力；新节点可用 `incoming_node_id`，其 baseline=0 合法但必须有解释。
 6. **适配任务字段**：把 `output_contract` 中额外业务字段的实质答案写入 `decisions.json` 顶层 `result_overrides`；`case_id/status/sources/uncertainty` 等运行字段由引擎保护，不能覆盖。
 
 详细字段与规则见 `references/graph.schema.json`、`references/transaction-and-queries.md`。
@@ -62,16 +62,16 @@ release 总是尽力写以下产物，即使门失败：
 
 - `release_graph.json`：基线 ID 原样保留、增量处置后的发布图及冲突记录；
 - `change_log.json`：逐操作 `before / after / rationale`（含拒绝合并、延期边）；
-- `query_results.json`：每个查询在 baseline 和 release 各执行一次的子图、证据、数量、零结果解释和 `preserved`；
-- `quality_gates.json`：契约字段、精确证据、dangling edges、全处置、稳定 ID、至少三个实际查询、冲突未丢、回归保留及运行错误；
-- `release_report.md`：可读发布摘要；
+- `query_results.json`：每个查询在 baseline 和 release 各执行一次的子图、证据、数量、前后节点/边 ID、added/removed diff、零结果解释和 `preserved`；
+- `quality_gates.json`：契约字段、精确证据、跨篇 merge/keep_distinct 证据、dangling edges、全处置、稳定 ID、至少三个实际查询、至少三个非空带证据结果、冲突未丢、回归保留及运行错误；
+- `release_report.md`：逐节点/边证据表、各来源段落引用覆盖、跨篇对象属性和双篇引文对照、逐查询前后 ID 差异与返回证据；
 - `result.json`：原 case_id、所有契约字段、真实状态、来源、不确定性和产物索引。
 
 全部质量门通过才 `status=complete`、退出 0；双来源未分离或存在任何 defer 均不能 complete。否则仍写产物、`status=partial`、退出 2。不要用人工改状态绕过门。
 
 ## 异常与限制
 
-- **坏合并/缺证据**：拒绝该 merge，节点不映射，相关边延期；报告具体失败门，非零退出。
+- **坏合并/坏不合并/缺证据**：拒绝该 merge 或 keep_distinct，节点不映射，相关边延期；报告具体失败门，非零退出。
 - **冲突**：两条边共存并生成 conflict record；引擎不裁决科学真伪、不多数投票。
 - **查询零结果**：返回空子图及原因；新节点 baseline=0 不自动算回归破坏，但发布后仍须符合查询意图。
 - **缺材料、坏 JSON、重复/未知 ID、悬空边**：保留 partial 和可接管位置；坏 JSON 的对应输入按空事务继续产出门报告。
@@ -86,4 +86,4 @@ release 总是尽力写以下产物，即使门失败：
 /skills/weekly-skill/scripts/run_example.sh
 ```
 
-开发目录中也可运行 `skill/scripts/run_example.sh`。脚本真实生成 `examples/synthetic/generated/`：good 路径含明确 merge、同名 `keep_distinct`、冲突共存和 4 个前后查询；bad 路径故意提交同名且缺证据的坏合并，预期 release 退出 2。所有示例文本和输出均为 **SYNTHETIC / 合成示例**，不是正式案例答案、官方对照或科学结论。
+开发目录中也可运行 `skill/scripts/run_example.sh`。脚本真实生成 `examples/synthetic/generated/`：good 路径含明确 merge、同名 `keep_distinct`、冲突共存和 4 个前后查询；bad 路径故意提交同名且缺证据的坏合并，预期 release 退出 2。临时回归还验证 keep_distinct 缺双篇证据、三个查询全空、合法 defer 与契约覆盖，前三类错误/未决均退出 2，临时目录运行后自动清理。所有示例文本和输出均为 **SYNTHETIC / 合成示例**，不是正式案例答案、官方对照或科学结论。

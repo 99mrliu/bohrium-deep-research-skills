@@ -32,11 +32,19 @@
     },
     {
       "id": "evidence_complete_exact",
+      "passed": true,
+      "details": {
+        "problems": []
+      }
+    },
+    {
+      "id": "cross_paper_decision_evidence",
       "passed": false,
       "details": {
         "problems": [
           "decision.I_SAMPLE_ABX: evidence must be a non-empty array"
-        ]
+        ],
+        "rule": "Merge and same-label keep_distinct decisions need exact evidence covering both source identities."
       }
     },
     {
@@ -81,6 +89,18 @@
       "details": {
         "executed": 4,
         "errors": {}
+      }
+    },
+    {
+      "id": "at_least_3_evidenced_query_results",
+      "passed": true,
+      "details": {
+        "evidenced_queries": [
+          "Q1_FIND_CALORX",
+          "Q2_NEIGHBORS_CALORX",
+          "Q3_PATH_SAMPLE_PROPERTY"
+        ],
+        "rule": "At least three release query results must be non-empty and contain exact evidence; additional empty queries need explanations."
       }
     },
     {

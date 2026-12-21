@@ -88,9 +88,9 @@
       "properties": {
         "incoming_node_id": {"type": "string"},
         "action": {"enum": ["add", "merge", "keep_distinct", "defer"]},
-        "target_id": {"type": ["string", "null"], "description": "Required and baseline-existing only for merge."},
+        "target_id": {"type": ["string", "null"], "description": "Merge requires a baseline target. Same-label keep_distinct also requires the compared baseline target ID."},
         "rationale": {"type": "string", "minLength": 1},
-        "evidence": {"type": "array", "items": {"$ref": "#/properties/evidence/items"}, "description": "Merge requires non-empty exact evidence covering both identities."}
+        "evidence": {"type": "array", "items": {"$ref": "#/properties/evidence/items"}, "description": "Merge and same-label keep_distinct require non-empty exact evidence covering both identities."}
       }
     },
     "decisions": {
