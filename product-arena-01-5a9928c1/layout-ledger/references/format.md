@@ -1,8 +1,6 @@
-# 接口与格式
+# 接口与格式 · layout-ledger 2.0
 
-本格式版本为 `1.1`。所有 JSON/Markdown 都是 UTF-8 文本；JSON 使用两空格缩进。`translation_sheet.json` 必须是标准 JSON 数组，每个数组元素是一个单元对象，不允许把逐行 JSON 对象简单改后缀。
-
-`1.1` 相对 `1.0` 的变更仅是 sheet 容器与对应诊断命名：抽取和示例统一写标准数组，覆盖审计统一报 `SHEET_PARSE_ERROR`；为迁移已有工作文件，审计仍兼容旧版 JSON Lines 输入，但不生成或交付该格式。单元字段、坐标身份、哈希算法、覆盖状态和退出码不变。示例目录中的全部内容均为合成数据。
+所有交付资源为 UTF-8 文本；JSON 使用两空格缩进。`translation_sheet.json` 与批次文件都是**标准 JSON 对象数组**，不是逐行拼接对象。示例目录全部内容均为合成数据。2.0 保留 1.x 的坐标身份、source 哈希和标准数组，新增真实术语表、阻断式锚点 QA、安全批次合并和 clean 中文派生视图。旧逐行 sheet 只由审计器为迁移兼容读取，所有新生成文件均为数组。
 
 ## 命令行
 
@@ -10,39 +8,88 @@
 
 ```bash
 python3 scripts/extract_layout.py \
-  --input SOURCE.pdf \
-  --outdir WORK/ledger \
-  --work WORK/pdftotext \
+  --input SOURCE.pdf --outdir WORK/ledger --work WORK/pdftotext \
   [--tool pdftotext] [--low-text-chars 40] [--low-text-words 8]
 ```
 
-- `--input`：PDF，或已存在的 `pdftotext -bbox-layout` XHTML。扩展名为 `.pdf` 或文件头为 `%PDF` 时走 PDF 路径，否则按 XHTML 解析。
-- `--outdir`：三份抽取产物的目录。
-- `--work`：PDF 转换 XHTML 的指定工作目录。脚本不调用系统临时目录。
-- `--tool`：已安装的 pdftotext 命令或路径；默认值 `pdftotext`，通过 PATH 查找。
-- 低文本阈值是预警阈值，不是删除阈值。每页满足“非空白字符数低于阈值 **或** 空格分词数低于阈值”即预警。
-- 成功抽取返回 0，即使 intake 是 `warning`。转换、读取或 XML 解析失败返回 2，同时尽可能留下 `status=failed` 的 intake、空 ledger 和空 sheet。
+- `--input` 为 PDF 或已有 `pdftotext -bbox-layout` XHTML；扩展名 `.pdf` 或文件头 `%PDF` 走 PDF 路径，否则按 XHTML 解析。
+- PDF 临时 XHTML 只进入 `--work`。实际调用为 `pdftotext -bbox-layout -enc UTF-8 INPUT WORK/HASH_PREFIX-bbox.xhtml`。
+- 直接 XHTML 模式记录 `tool=direct-xhtml`，不假装调用 Poppler。
+- 低文本阈值只预警不删除；每页非空白字符数或空格分词数低于对应阈值即预警。
+- 成功返回 0（intake 可为 warning）；读取、转换或 XML 失败返回 2，并尽量留下 failed intake、空 ledger、空 sheet。
 
-PDF 实际调用为：
+### 分批与安全合并
 
-```text
-pdftotext -bbox-layout -enc UTF-8 INPUT.pdf WORK/DOCUMENT_HASH_PREFIX-bbox.xhtml
+先保留完整原始 sheet，再 split：
+
+```bash
+cp WORK/ledger/translation_sheet.json WORK/original_translation_sheet.json
+python3 scripts/batch_sheet.py split \
+  --sheet WORK/original_translation_sheet.json \
+  --outdir WORK/batches --batch-size 8
 ```
 
-XHTML 输入不会假装调用过 Poppler，`extraction.mode=xhtml`、`tool=direct-xhtml`。
+- `--batch-size` 必须为正整数，指定每批最大单元数。
+- split 生成 `batch_001.json` 等完整小批数组及 `manifest.json`。空数组可形成零批 manifest。
+- manifest 记录 `schema_version=2.0`、原 sheet SHA-256、总记录数、批大小、批次路径/起止索引/unit_ids/初始哈希、四个可写字段和 merge 政策。
+- 原 sheet 自身有重复或无效 unit_id 时拒绝 split。
 
-### 覆盖审计
+翻译若干批后 merge：
+
+```bash
+python3 scripts/batch_sheet.py merge \
+  --sheet WORK/original_translation_sheet.json \
+  --manifest WORK/batches/manifest.json \
+  --output WORK/ledger/translation_sheet.json
+```
+
+merge 同时以原始完整 sheet 与 manifest 为依据，逐批、逐全局位置验证：
+
+1. 原 sheet 文件哈希与 split 时一致，manifest 描述和批次偏移完整；
+2. 每批都是对象数组，unit 非空且唯一，批次路径不重复、不越出 manifest 目录；
+3. 批内及全局 unit 顺序与原 sheet 完全一致，无缺失、重复、未知或额外项；
+4. 每项字段集合不变；除 `translation/status/rationale/notes` 外所有值（含 source、source_sha256、page、bbox、locator 和其他扩展字段）完全相同；
+5. 输出不得覆盖原 sheet、manifest 或批次。
+
+无编辑 roundtrip 直接复制原 sheet 字节，因此即使原 JSON 使用非规范排版也字节一致；有合法编辑时以两空格缩进标准数组写出。任何校验失败返回 2、 stderr 带机器可读错误代码且不写合并结果；成功返回 0。
+
+### 覆盖、术语和锚点审计
 
 ```bash
 python3 scripts/audit_coverage.py \
   --ledger WORK/ledger/layout_units.json \
   --sheet WORK/ledger/translation_sheet.json \
+  --glossary WORK/ledger/glossary.csv \
   --outdir OUTPUT
 ```
 
-- complete / partial：返回 0。
-- invalid、输入无法读取或结构无法处理：返回 2。
-- 即使 partial 或 invalid，也尽量生成三份检查产物；缺译占位不是译文。
+- `--glossary` 是通用 CLI 的可选项，但**正式运行必须提供本案例实际术语表**。
+- complete/partial 返回 0；invalid、输入无法读取或配置无法处理返回 2。
+- 即使 partial/invalid，也尽量生成 `bilingual.md`、`translation_zh.md`、`translation_clean.md` 和 `coverage_report.json`。
+- 审计绝不自动改 ledger、sheet 或译文。
+
+## `glossary.csv`
+
+表头必须恰好包含以下五列（顺序不限，UTF-8 BOM 可读取）：
+
+| 列 | 规则 |
+|---|---|
+| `source` | 非空源术语；原文出现即触发检查 |
+| `target` | 非空唯一锁定译名；译文中必须出现 |
+| `case_sensitive` | 空值默认 false；支持 true/false、yes/no、1/0 |
+| `forbidden_variants` | 多个禁用变体以 `|` 分隔，可为空 |
+| `note` | 本案例依据、上下文或人工审校说明，可为空 |
+
+匹配采用字面量，不执行正则；英文/数字 token 两端使用 ASCII 边界，避免把 `map` 匹配到 `mapping`。同一 `case_sensitive` 策略控制源术语、锁定译名和禁用变体。默认大小写不敏感。CSV 含逗号时使用标准引号；竖线保留为变体分隔符，不支持字面竖线变体。
+
+至少一条规则。空 source/target、非法布尔值、重复源规则、重复禁用变体或目标本身包含禁用变体会拒绝审计。每条源文命中的规则形成逐单元证据，所有 kind 一视同仁，包括标题、正文、图注和页眉页脚。没有可用非空译文的单元标记 `not_checked`，其缺译由覆盖检查负责，避免把同一缺项重复算成术语错误。
+
+术语失败代码：
+
+- `LOCKED_TARGET_MISSING`：源文出现 source，但译文无 target；
+- `FORBIDDEN_VARIANT_PRESENT`：译文出现一个或多个禁用变体。
+
+同一 unit-term 可含两个代码，但只算一个 `glossary_errors` 失败检查；`glossary_violations` 另计原子问题数。两者都为 0 才可能 complete。
 
 ## `layout_units.json`
 
@@ -50,93 +97,79 @@ python3 scripts/audit_coverage.py \
 
 | 字段 | 含义 |
 |---|---|
-| `schema_version` | 当前为 `1.1` |
-| `source_file` | 调用时输入路径，不声称是规范绝对路径 |
-| `document_sha256` | 原始输入文件字节的 SHA-256；PDF 模式哈希 PDF，不是转换后的 XHTML |
+| `schema_version` | 当前 `2.0` |
+| `source_file` | 调用时输入路径，不声称规范绝对路径 |
+| `document_sha256` | 原始输入字节 SHA-256；PDF 模式哈希 PDF |
 | `extraction_mode` | `pdf` 或 `xhtml` |
-| `unit_count` | `units` 数量 |
-| `units` | 按推断阅读次序排列的来源单元 |
+| `unit_count` / `units` | 单元数及按推断阅读次序排列的单元 |
 
 每个单元至少包含：
 
 | 字段 | 类型与约束 |
 |---|---|
-| `unit_id` | `p页-b原始块序号-源文哈希前十位`；是坐标/内容身份，不是预设语义段号 |
+| `unit_id` | `p页-b原始块序号-源文哈希前十位`，不是预设语义段号 |
 | `page` | 从 1 开始的 XHTML 页序 |
-| `bbox` | `{xMin,yMin,xMax,yMax}`，数值来自 block 属性 |
-| `column` | 从 1 开始的几何推断栏号；通栏块也保留此字段，并另看 `column_span` |
-| `kind` | `title/abstract/heading/paragraph/caption/table_caption/table_header/formula/reference/header/footer` 等启发式类别 |
-| `source` | 原 XHTML word 文本按物理行加空格、再按行加空格连接；不润色、不纠错、不摘要 |
-| `source_sha256` | 对上述 UTF-8 `source` 字符串计算的 SHA-256 |
-| `translation` | 抽取时为空；翻译只在 sheet 填 |
-| `status` | 抽取时为 `untranslated` |
-| `locator` | 文档哈希、页、bbox、栏、通栏状态、原始块序号、阅读次序、坐标系说明 |
-| `rationale` | 抽取时为空；翻译后必须给具体译法依据 |
-| `notes` | 抽取/翻译备注；数组是示例实现的常用类型 |
-| `reading_order` | 页内推断阅读序，单独保存，不改变原始块序号 |
-| `column_span` | `full`、`column` 或 `single` |
+| `bbox` | `{xMin,yMin,xMax,yMax}`，沿用 block 属性 |
+| `column` | 几何推断栏号；通栏另看 `column_span` |
+| `kind` | title/abstract/heading/paragraph/caption/table_caption/table_header/formula/reference/header/footer 等 |
+| `source` | XHTML word 按物理行加空格连接，不纠错、不摘要 |
+| `source_sha256` | UTF-8 source 的 SHA-256 |
+| `translation/status` | 抽取时分别为空和 `untranslated`；翻译只写 sheet/批次 |
+| `locator` | 文档哈希、页、bbox、栏、块序、阅读次序、坐标系 |
+| `rationale/notes` | 抽取时为空/抽取备注；译后写具体依据和备注 |
+| `reading_order/column_span` | 页内推断次序及 full/column/single |
 
-`source_sha256` 检验单元字符串自一致性；`document_sha256` 把 locator 绑到输入文件。若攻击者同时重写所有内容，单次审计不能替代外部签名或重新运行抽取，因此交付时保留原始文件哈希和运行记录。
+source 哈希检验单元字符串自一致性，document 哈希绑定 locator。若攻击者同时重写所有来源与哈希，单次审计不能替代外部签名或重新抽取。
 
-## `translation_sheet.json`
+## `translation_sheet.json` 与批次
 
-初始 sheet 是 ledger `units` 的完整数组复制，顶层就是 `[...]`，顺序完全相同。译者只允许改变各数组元素中的：
+初始 sheet 是 ledger `units` 的完整数组复制。译者只允许改变：
 
 - `translation`：字符串；
 - `status`：`translated`、`untranslated`、`needs_review`；
 - `rationale`：字符串，完整翻译必须非空；
 - `notes`：备注，建议数组。
 
-其他必填字段必须与 ledger 完全一致。不得新增虚构 unit 来代替缺译，也不得复制旧数组项制造覆盖率。空 `translation` 必须配 `untranslated`；非空译文必须配 `translated` 或 `needs_review`。
+其他字段必须与 ledger/原 sheet 完全一致，也不能新增/删除键。空译文必须配 `untranslated`；非空译文配 `translated` 或 `needs_review`。批次与完整 sheet 都是数组，不复制旧项制造覆盖率。
 
-审计优先把输入解析为标准 JSON 数组；完整 JSON 解析失败时才尝试旧版逐行 JSON 对象格式，单个紧凑旧记录也走兼容路径。数组诊断中的 `line` 是从 1 开始的数组索引；兼容模式下它表示物理行号。非对象数组项和逐行解析失败均以 `SHEET_PARSE_ERROR` 拒绝。
+审计优先解析标准数组；失败时才尝试旧迁移格式。数组诊断 `line` 是从 1 开始的数组索引，旧兼容模式表示物理行号。非对象项和解析失败以 `SHEET_PARSE_ERROR` 拒绝。
 
 ## `intake_report.json`
 
-主要字段：
+主要字段：`status=ok/warning/failed`；抽取模式、工具版本、命令、返回码、stderr、临时转换路径和哈希；页尺寸/块数/低文本状态；`column_count_by_page`；warnings；`duplicate_groups`；带两端 locator 且 `auto_merged=false` 的 `continuation_candidates`；`manual_takeover`。warning 表示需人工查看，接续候选不是已证明关系。
 
-- `status`：`ok`、`warning` 或 `failed`；
-- `extraction`：模式、工具版本、实际命令、返回码、stderr、工作 XHTML 路径及相应哈希（适用时）；
-- `pages`：页尺寸、块数、字符/词数、低文本布尔值；
-- `column_count_by_page`：几何推断栏数；
-- `warnings`：带 `code`、严重级别和定位的预警；
-- `low_text_pages`：低文本页数组；
-- `duplicate_groups`：相同 source 哈希的 unit、原文和 locators，绝不自动删除；
-- `continuation_candidates`：`from_unit_id`、`to_unit_id`、page/column 边界、置信度、理由、两端 locator、`auto_merged=false`；
-- `manual_takeover`：需要渲染、OCR 或人工判断的位置与动作。
+## 保留性锚点检查
 
-`warning` 不表示翻译失败，而表示抽取结果必须检查。接续候选也不是已证明的段落关系。
+`preservation_errors` 每项含 `unit_id`、`category`、`expected`、`actual`、`evidence`（页/bbox/kind及源/译匹配）和 `manual_action`，`resolved=false`。旧字段名 `preservation_warnings` 仅为兼容别名，2.0 中同样阻断 complete。
+
+| category | 规则 |
+|---|---|
+| `citation` | 方括号数字引用多重集 |
+| `number` | 未由其他类别覆盖的独立数字多重集 |
+| `equation_label` | 圆括号数字/多级编号多重集（也可捕获年份供复核） |
+| `doi` | 常见 `10.xxxx/...` DOI，大小写归一；DOI 位于 URL 内时不重复计 DOI |
+| `url` | http/https/ftp/www URL，保守去除句末标点 |
+| `numeric_unit` | 常见温度、长度、质量、时间、浓度、能量等带数单位；数值和单位共同比较 |
+| `formula_body` | kind=formula 时，去掉尾部独立公式编号后删除全部空白再比较；编号另由 equation_label 检查 |
+
+独立数字排除引用、圆括号编号、DOI/URL 和带数单位内字符；带数单位变化不会同时算 generic number。formula 单元只做 formula_body + equation_label，避免再对同一公式重复报数字/单位/引用。规则保守，复杂公式说明、合法数字格式转换或罕见单位可能需人工判断，但报告未清零前状态仍 partial，不能由脚本自动“修复”。
 
 ## 覆盖报告与 Markdown
 
-`coverage_report.json` 的关键字段：
+`coverage_report.json` 关键字段：
 
-- `status`：`complete`、`partial`、`invalid`；
-- `integrity_status`：`pass` 或 `fail`；
-- `ledger_file_sha256` / `sheet_file_sha256`：审计时文件哈希；
-- `counts`：ledger 单元、sheet 数组项、完整翻译、非空译文、缺项、未译、待复核、无效拒绝数；
-- `coverage_ratio`：`fully_translated / ledger_units`，只计有非空译文、`translated` 状态和非空 rationale 的有效行；
-- 缺项、未译、待复核、无效、重复、未知 unit 的列表；
-- `out_of_order`、`source_tampering`、`integrity_errors`；
-- `preservation_warnings`：数字、方括号文献标记、圆括号公式/年份编号的启发式差异；
-- `limitations`：结构覆盖不等于语义质量或视觉阅读顺序正确。
+- `status=complete/partial/invalid`、`integrity_status=pass/fail`、`qa_status=pass/open`；
+- ledger/sheet/glossary 文件 SHA-256；
+- `counts`：总单元、sheet 项、完整翻译、非空译文、缺项、未译、待复核、拒绝项、锚点错误/错误单元、术语适用检查/失败检查/失败单元/原子问题；
+- `coverage_ratio=fully_translated/ledger_units`，不抵消术语或锚点错误；
+- 缺项、未译、待复核、无效、重复、未知、乱序、source_tampering、missing_rationale、integrity_errors；
+- `preservation_errors`；
+- `glossary.checks/errors/unit_evidence`：逐单元、逐命中规则的 expected/actual、source/target/forbidden 证据、note 和人工动作。
 
-状态判定：
+状态判定：任一完整性错误为 invalid；否则任何覆盖缺口、needs_review、缺 rationale、术语失败或未解决锚点差异均为 partial；所有 QA 清零才 complete。
 
-1. 任一 ledger/sheet 完整性错误、重复、未知、乱序、来源或 locator 不一致、状态矛盾等 → `invalid`。
-2. 完整性通过但有缺失数组项、空译文、待复核或缺 rationale → `partial`。
-3. 其他情况 → `complete`。
-
-`bilingual.md` 和 `translation_zh.md` 始终按 ledger 顺序生成。缺失、空译文或无效记录显示带 `unit_id/page/bbox` 的占位。双语文件逐单元含 source、中文、rationale、notes、source SHA 和完整 locator。审计不会重写 ledger 或 sheet。
+`bilingual.md` 和 `translation_zh.md` 按 ledger 顺序，缺译/无效记录显示 unit/page/bbox 占位。`translation_clean.md` 无标题和逐单元元数据，仅以空行连接有效译文；缺译/无效项用带定位的显式占位。三者均从同一 ledger + 同一 sheet 派生。
 
 ## 正式 `result.json`
 
-字段由当前 `/input/case.json` 的 `output_contract` 决定，不能用本示例替代正式合同。实现应当：
-
-1. 深复制合同对象的所有键和嵌套扩展值；
-2. 用外层实际 `case.case_id` 填 `case_id`；
-3. 按合同原字段类型写主结果、产物路径、来源、状态、不确定性和变更记录；
-4. 开始时写 partial，阶段完成时更新，最终逐键核对；
-5. 所有最终文件位于 `/app/output`，中间文件位于 `/app/work`。
-
-合成示例特意包含 `contract_extension` 额外对象，`run_example.py` 验证它原样保留，以演示动态合同而非固定字段白名单。
+字段由当前 `/input/case.json` 的 `output_contract` 决定：深复制所有键及嵌套扩展，用真实 `case.case_id`，按原字段类型填主结果、路径、来源、状态、不确定性和变更记录。开始写 partial，阶段完成时更新，最终逐键核对；最终文件位于 `/app/output`，中间文件位于 `/app/work`。只有带实际 glossary 的审计 complete 且任务其他要求完成，result 才为 complete。

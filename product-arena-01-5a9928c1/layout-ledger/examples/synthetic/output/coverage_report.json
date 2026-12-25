@@ -1,11 +1,13 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "2.0",
   "status": "complete",
   "integrity_status": "pass",
+  "qa_status": "pass",
   "source_file": "examples/synthetic/two_column.txt",
-  "document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d",
-  "ledger_file_sha256": "f6b8c6b9442b3e717ee6250eb233a8c74d7cff4d379ceb210393ecb6f8e50bfa",
-  "sheet_file_sha256": "650f425c773eabf59d0861529f5cd0f8bd55d53da5db1c251e077b9221835fb8",
+  "document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47",
+  "ledger_file_sha256": "e8abdbfd62b3e3b0f97665b05de8de8ce1842b135a44108582e5845a2d5a688d",
+  "sheet_file_sha256": "eb7cd09efd927afe150344b27a0c5bbcfbb851e649790342225240629dfb4e94",
+  "glossary_file_sha256": "4747d5aa0c4085e3b6f9753e61591d7e13d4f4fa3032ea74f9567223f01937a0",
   "counts": {
     "ledger_units": 14,
     "sheet_records": 14,
@@ -14,7 +16,13 @@
     "missing_sheet_entries": 0,
     "untranslated": 0,
     "needs_review": 0,
-    "invalid_or_rejected": 0
+    "invalid_or_rejected": 0,
+    "preservation_errors": 0,
+    "preservation_error_units": 0,
+    "glossary_applicable_checks": 6,
+    "glossary_errors": 0,
+    "glossary_error_units": 0,
+    "glossary_violations": 0
   },
   "coverage_ratio": 1.0,
   "missing_sheet_entries": [],
@@ -27,12 +35,601 @@
   "source_tampering": [],
   "missing_rationale_unit_ids": [],
   "integrity_errors": [],
+  "preservation_errors": [],
   "preservation_warnings": [],
+  "glossary": {
+    "provided": true,
+    "status": "pass",
+    "rule_count": 5,
+    "case_default": "insensitive",
+    "checks": [
+      {
+        "unit_id": "p0001-b0001-b4a89f0b3e",
+        "kind": "header",
+        "glossary_line": 3,
+        "source": "SYNTHETIC LAYOUT LEDGER",
+        "target": "合成版面来源台账",
+        "case_sensitive": true,
+        "forbidden_variants": [
+          "合成布局台账"
+        ],
+        "note": "完全合成页眉锁定译名；验证大小写敏感配置",
+        "passed": true,
+        "codes": [],
+        "expected": {
+          "locked_target": "合成版面来源台账",
+          "forbidden_variants_absent": [
+            "合成布局台账"
+          ]
+        },
+        "actual": {
+          "locked_target_found": true,
+          "forbidden_variants_found": {}
+        },
+        "evidence": {
+          "page": 1,
+          "bbox": {
+            "xMin": 50.0,
+            "yMin": 30.0,
+            "xMax": 550.0,
+            "yMax": 44.0
+          },
+          "source_matches": [
+            "SYNTHETIC LAYOUT LEDGER"
+          ],
+          "target_matches": [
+            "合成版面来源台账"
+          ]
+        },
+        "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+      },
+      {
+        "unit_id": "p0001-b0002-99a9812777",
+        "kind": "title",
+        "glossary_line": 2,
+        "source": "Coordinate Evidence",
+        "target": "坐标证据",
+        "case_sensitive": false,
+        "forbidden_variants": [
+          "Coordinate Proof"
+        ],
+        "note": "完全合成标题术语；默认大小写不敏感",
+        "passed": true,
+        "codes": [],
+        "expected": {
+          "locked_target": "坐标证据",
+          "forbidden_variants_absent": [
+            "Coordinate Proof"
+          ]
+        },
+        "actual": {
+          "locked_target_found": true,
+          "forbidden_variants_found": {}
+        },
+        "evidence": {
+          "page": 1,
+          "bbox": {
+            "xMin": 60.0,
+            "yMin": 65.0,
+            "xMax": 540.0,
+            "yMax": 92.0
+          },
+          "source_matches": [
+            "Coordinate Evidence"
+          ],
+          "target_matches": [
+            "坐标证据"
+          ]
+        },
+        "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+      },
+      {
+        "unit_id": "p0001-b0004-ddd7428705",
+        "kind": "paragraph",
+        "glossary_line": 5,
+        "source": "coordinate anchors",
+        "target": "坐标锚点",
+        "case_sensitive": false,
+        "forbidden_variants": [
+          "坐标定位点"
+        ],
+        "note": "完全合成摘要术语",
+        "passed": true,
+        "codes": [],
+        "expected": {
+          "locked_target": "坐标锚点",
+          "forbidden_variants_absent": [
+            "坐标定位点"
+          ]
+        },
+        "actual": {
+          "locked_target_found": true,
+          "forbidden_variants_found": {}
+        },
+        "evidence": {
+          "page": 1,
+          "bbox": {
+            "xMin": 50.0,
+            "yMin": 148.0,
+            "xMax": 280.0,
+            "yMax": 192.0
+          },
+          "source_matches": [
+            "coordinate anchors"
+          ],
+          "target_matches": [
+            "坐标锚点"
+          ]
+        },
+        "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+      },
+      {
+        "unit_id": "p0001-b0005-e12495a191",
+        "kind": "caption",
+        "glossary_line": 6,
+        "source": "coordinate map",
+        "target": "坐标示意图",
+        "case_sensitive": false,
+        "forbidden_variants": [
+          "坐标地图"
+        ],
+        "note": "完全合成图注术语",
+        "passed": true,
+        "codes": [],
+        "expected": {
+          "locked_target": "坐标示意图",
+          "forbidden_variants_absent": [
+            "坐标地图"
+          ]
+        },
+        "actual": {
+          "locked_target_found": true,
+          "forbidden_variants_found": {}
+        },
+        "evidence": {
+          "page": 1,
+          "bbox": {
+            "xMin": 50.0,
+            "yMin": 220.0,
+            "xMax": 280.0,
+            "yMax": 240.0
+          },
+          "source_matches": [
+            "coordinate map"
+          ],
+          "target_matches": [
+            "坐标示意图"
+          ]
+        },
+        "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+      },
+      {
+        "unit_id": "p0001-b0006-7c59b7b02f",
+        "kind": "paragraph",
+        "glossary_line": 4,
+        "source": "ledger",
+        "target": "台账",
+        "case_sensitive": true,
+        "forbidden_variants": [
+          "分类账",
+          "账本"
+        ],
+        "note": "完全合成正文术语；小写 ledger 使用锁定译名",
+        "passed": true,
+        "codes": [],
+        "expected": {
+          "locked_target": "台账",
+          "forbidden_variants_absent": [
+            "分类账",
+            "账本"
+          ]
+        },
+        "actual": {
+          "locked_target_found": true,
+          "forbidden_variants_found": {}
+        },
+        "evidence": {
+          "page": 1,
+          "bbox": {
+            "xMin": 320.0,
+            "yMin": 120.0,
+            "xMax": 550.0,
+            "yMax": 164.0
+          },
+          "source_matches": [
+            "ledger",
+            "ledger"
+          ],
+          "target_matches": [
+            "台账"
+          ]
+        },
+        "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+      },
+      {
+        "unit_id": "p0002-b0001-b4a89f0b3e",
+        "kind": "header",
+        "glossary_line": 3,
+        "source": "SYNTHETIC LAYOUT LEDGER",
+        "target": "合成版面来源台账",
+        "case_sensitive": true,
+        "forbidden_variants": [
+          "合成布局台账"
+        ],
+        "note": "完全合成页眉锁定译名；验证大小写敏感配置",
+        "passed": true,
+        "codes": [],
+        "expected": {
+          "locked_target": "合成版面来源台账",
+          "forbidden_variants_absent": [
+            "合成布局台账"
+          ]
+        },
+        "actual": {
+          "locked_target_found": true,
+          "forbidden_variants_found": {}
+        },
+        "evidence": {
+          "page": 2,
+          "bbox": {
+            "xMin": 50.0,
+            "yMin": 30.0,
+            "xMax": 550.0,
+            "yMax": 44.0
+          },
+          "source_matches": [
+            "SYNTHETIC LAYOUT LEDGER"
+          ],
+          "target_matches": [
+            "合成版面来源台账"
+          ]
+        },
+        "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+      }
+    ],
+    "errors": [],
+    "unit_evidence": [
+      {
+        "unit_id": "p0001-b0001-b4a89f0b3e",
+        "kind": "header",
+        "status": "pass",
+        "checks": [
+          {
+            "unit_id": "p0001-b0001-b4a89f0b3e",
+            "kind": "header",
+            "glossary_line": 3,
+            "source": "SYNTHETIC LAYOUT LEDGER",
+            "target": "合成版面来源台账",
+            "case_sensitive": true,
+            "forbidden_variants": [
+              "合成布局台账"
+            ],
+            "note": "完全合成页眉锁定译名；验证大小写敏感配置",
+            "passed": true,
+            "codes": [],
+            "expected": {
+              "locked_target": "合成版面来源台账",
+              "forbidden_variants_absent": [
+                "合成布局台账"
+              ]
+            },
+            "actual": {
+              "locked_target_found": true,
+              "forbidden_variants_found": {}
+            },
+            "evidence": {
+              "page": 1,
+              "bbox": {
+                "xMin": 50.0,
+                "yMin": 30.0,
+                "xMax": 550.0,
+                "yMax": 44.0
+              },
+              "source_matches": [
+                "SYNTHETIC LAYOUT LEDGER"
+              ],
+              "target_matches": [
+                "合成版面来源台账"
+              ]
+            },
+            "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+          }
+        ]
+      },
+      {
+        "unit_id": "p0001-b0002-99a9812777",
+        "kind": "title",
+        "status": "pass",
+        "checks": [
+          {
+            "unit_id": "p0001-b0002-99a9812777",
+            "kind": "title",
+            "glossary_line": 2,
+            "source": "Coordinate Evidence",
+            "target": "坐标证据",
+            "case_sensitive": false,
+            "forbidden_variants": [
+              "Coordinate Proof"
+            ],
+            "note": "完全合成标题术语；默认大小写不敏感",
+            "passed": true,
+            "codes": [],
+            "expected": {
+              "locked_target": "坐标证据",
+              "forbidden_variants_absent": [
+                "Coordinate Proof"
+              ]
+            },
+            "actual": {
+              "locked_target_found": true,
+              "forbidden_variants_found": {}
+            },
+            "evidence": {
+              "page": 1,
+              "bbox": {
+                "xMin": 60.0,
+                "yMin": 65.0,
+                "xMax": 540.0,
+                "yMax": 92.0
+              },
+              "source_matches": [
+                "Coordinate Evidence"
+              ],
+              "target_matches": [
+                "坐标证据"
+              ]
+            },
+            "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+          }
+        ]
+      },
+      {
+        "unit_id": "p0001-b0003-d21b4a64a2",
+        "kind": "abstract",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "unit_id": "p0001-b0004-ddd7428705",
+        "kind": "paragraph",
+        "status": "pass",
+        "checks": [
+          {
+            "unit_id": "p0001-b0004-ddd7428705",
+            "kind": "paragraph",
+            "glossary_line": 5,
+            "source": "coordinate anchors",
+            "target": "坐标锚点",
+            "case_sensitive": false,
+            "forbidden_variants": [
+              "坐标定位点"
+            ],
+            "note": "完全合成摘要术语",
+            "passed": true,
+            "codes": [],
+            "expected": {
+              "locked_target": "坐标锚点",
+              "forbidden_variants_absent": [
+                "坐标定位点"
+              ]
+            },
+            "actual": {
+              "locked_target_found": true,
+              "forbidden_variants_found": {}
+            },
+            "evidence": {
+              "page": 1,
+              "bbox": {
+                "xMin": 50.0,
+                "yMin": 148.0,
+                "xMax": 280.0,
+                "yMax": 192.0
+              },
+              "source_matches": [
+                "coordinate anchors"
+              ],
+              "target_matches": [
+                "坐标锚点"
+              ]
+            },
+            "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+          }
+        ]
+      },
+      {
+        "unit_id": "p0001-b0005-e12495a191",
+        "kind": "caption",
+        "status": "pass",
+        "checks": [
+          {
+            "unit_id": "p0001-b0005-e12495a191",
+            "kind": "caption",
+            "glossary_line": 6,
+            "source": "coordinate map",
+            "target": "坐标示意图",
+            "case_sensitive": false,
+            "forbidden_variants": [
+              "坐标地图"
+            ],
+            "note": "完全合成图注术语",
+            "passed": true,
+            "codes": [],
+            "expected": {
+              "locked_target": "坐标示意图",
+              "forbidden_variants_absent": [
+                "坐标地图"
+              ]
+            },
+            "actual": {
+              "locked_target_found": true,
+              "forbidden_variants_found": {}
+            },
+            "evidence": {
+              "page": 1,
+              "bbox": {
+                "xMin": 50.0,
+                "yMin": 220.0,
+                "xMax": 280.0,
+                "yMax": 240.0
+              },
+              "source_matches": [
+                "coordinate map"
+              ],
+              "target_matches": [
+                "坐标示意图"
+              ]
+            },
+            "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+          }
+        ]
+      },
+      {
+        "unit_id": "p0001-b0006-7c59b7b02f",
+        "kind": "paragraph",
+        "status": "pass",
+        "checks": [
+          {
+            "unit_id": "p0001-b0006-7c59b7b02f",
+            "kind": "paragraph",
+            "glossary_line": 4,
+            "source": "ledger",
+            "target": "台账",
+            "case_sensitive": true,
+            "forbidden_variants": [
+              "分类账",
+              "账本"
+            ],
+            "note": "完全合成正文术语；小写 ledger 使用锁定译名",
+            "passed": true,
+            "codes": [],
+            "expected": {
+              "locked_target": "台账",
+              "forbidden_variants_absent": [
+                "分类账",
+                "账本"
+              ]
+            },
+            "actual": {
+              "locked_target_found": true,
+              "forbidden_variants_found": {}
+            },
+            "evidence": {
+              "page": 1,
+              "bbox": {
+                "xMin": 320.0,
+                "yMin": 120.0,
+                "xMax": 550.0,
+                "yMax": 164.0
+              },
+              "source_matches": [
+                "ledger",
+                "ledger"
+              ],
+              "target_matches": [
+                "台账"
+              ]
+            },
+            "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+          }
+        ]
+      },
+      {
+        "unit_id": "p0001-b0007-b9ba716b91",
+        "kind": "paragraph",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "unit_id": "p0002-b0001-b4a89f0b3e",
+        "kind": "header",
+        "status": "pass",
+        "checks": [
+          {
+            "unit_id": "p0002-b0001-b4a89f0b3e",
+            "kind": "header",
+            "glossary_line": 3,
+            "source": "SYNTHETIC LAYOUT LEDGER",
+            "target": "合成版面来源台账",
+            "case_sensitive": true,
+            "forbidden_variants": [
+              "合成布局台账"
+            ],
+            "note": "完全合成页眉锁定译名；验证大小写敏感配置",
+            "passed": true,
+            "codes": [],
+            "expected": {
+              "locked_target": "合成版面来源台账",
+              "forbidden_variants_absent": [
+                "合成布局台账"
+              ]
+            },
+            "actual": {
+              "locked_target_found": true,
+              "forbidden_variants_found": {}
+            },
+            "evidence": {
+              "page": 2,
+              "bbox": {
+                "xMin": 50.0,
+                "yMin": 30.0,
+                "xMax": 550.0,
+                "yMax": 44.0
+              },
+              "source_matches": [
+                "SYNTHETIC LAYOUT LEDGER"
+              ],
+              "target_matches": [
+                "合成版面来源台账"
+              ]
+            },
+            "manual_action": "Apply the glossary manually to this unit: include the locked target and remove every forbidden variant."
+          }
+        ]
+      },
+      {
+        "unit_id": "p0002-b0002-45f32aeabd",
+        "kind": "paragraph",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "unit_id": "p0002-b0003-251296b89e",
+        "kind": "formula",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "unit_id": "p0002-b0004-319519c6c9",
+        "kind": "table_caption",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "unit_id": "p0002-b0005-2db952ca37",
+        "kind": "table_header",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "unit_id": "p0002-b0006-6bf20feaf8",
+        "kind": "paragraph",
+        "status": "pass",
+        "checks": []
+      },
+      {
+        "unit_id": "p0002-b0007-39538f3e76",
+        "kind": "reference",
+        "status": "pass",
+        "checks": []
+      }
+    ]
+  },
   "outputs": [
     "bilingual.md",
     "translation_zh.md",
+    "translation_clean.md",
     "coverage_report.json"
   ],
-  "derivation_policy": "Markdown is generated in ledger order from ledger source/coordinates plus only validated sheet translations. The ledger and sheet are never rewritten by this script.",
-  "limitations": "Numeric/citation/equation comparisons are conservative heuristics. A passing audit proves structural coverage and self-consistent hashes, not translation adequacy or visual reading-order correctness."
+  "derivation_policy": "All Markdown is generated in ledger order from ledger source/coordinates plus only validated sheet translations. translation_clean.md contains only translations or explicit missing/invalid locators. Inputs are never rewritten.",
+  "limitations": "Anchor and glossary comparisons are conservative literal/multiset heuristics, not semantic equivalence. A complete audit requires zero open coverage, terminology, and anchor findings, but still does not prove translation adequacy or visual reading-order correctness."
 }

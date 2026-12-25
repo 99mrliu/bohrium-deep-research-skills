@@ -21,7 +21,7 @@ SYNTHETIC LAYOUT LEDGER
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "running header"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 1, "bbox": {"xMin": 50.0, "yMin": 30.0, "xMax": 550.0, "yMax": 44.0}, "column": 1, "column_span": "full", "block_index": 1, "reading_order": 1, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 50.0, "yMin": 30.0, "xMax": 550.0, "yMax": 44.0}, "column": 1, "column_span": "full", "block_index": 1, "reading_order": 1, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
 ## `p0001-b0002-99a9812777`
 
@@ -41,7 +41,7 @@ Coordinate Evidence for Synthetic Translation
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "title"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 1, "bbox": {"xMin": 60.0, "yMin": 65.0, "xMax": 540.0, "yMax": 92.0}, "column": 1, "column_span": "full", "block_index": 2, "reading_order": 2, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 60.0, "yMin": 65.0, "xMax": 540.0, "yMax": 92.0}, "column": 1, "column_span": "full", "block_index": 2, "reading_order": 2, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
 ## `p0001-b0003-d21b4a64a2`
 
@@ -61,27 +61,27 @@ Abstract
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "section label"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 1, "bbox": {"xMin": 50.0, "yMin": 120.0, "xMax": 280.0, "yMax": 138.0}, "column": 1, "column_span": "column", "block_index": 3, "reading_order": 3, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 50.0, "yMin": 120.0, "xMax": 280.0, "yMax": 138.0}, "column": 1, "column_span": "column", "block_index": 3, "reading_order": 3, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
-## `p0001-b0004-cde4912d29`
+## `p0001-b0004-ddd7428705`
 
 page=1 · column=1 · kind=paragraph · bbox={"xMin": 50.0, "yMin": 148.0, "xMax": 280.0, "yMax": 192.0} · status=translated
 
-source_sha256: `cde4912d294f4c888f350b4d181c488b350145329c5ea4df36184cd11d72440b`
+source_sha256: `ddd7428705ae46ea2154049e88104a8b14785d91ea8631d19dd862df07930b46`
 
 ### Source
 
-We test whether coordinate anchors preserve every source block.
+We test whether coordinate anchors preserve every source block at 25 °C.
 
 ### 中文
 
-我们检验坐标锚点是否能保留每一个来源块。
+我们检验坐标锚点是否能在 25 °C 下保留每一个来源块。
 
-**译法依据：** whether 译为“是否能”，every 译为“每一个”，保留检验范围和全称限定。
+**译法依据：** whether 译为“是否能”，every 译为“每一个”，保留检验范围、全称限定及带数单位 25 °C。
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=2", "synthetic"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 1, "bbox": {"xMin": 50.0, "yMin": 148.0, "xMax": 280.0, "yMax": 192.0}, "column": 1, "column_span": "column", "block_index": 4, "reading_order": 4, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 50.0, "yMin": 148.0, "xMax": 280.0, "yMax": 192.0}, "column": 1, "column_span": "column", "block_index": 4, "reading_order": 4, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
 ## `p0001-b0005-e12495a191`
 
@@ -101,27 +101,27 @@ Figure 1. Synthetic coordinate map.
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "caption"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 1, "bbox": {"xMin": 50.0, "yMin": 220.0, "xMax": 280.0, "yMax": 240.0}, "column": 1, "column_span": "column", "block_index": 5, "reading_order": 5, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 50.0, "yMin": 220.0, "xMax": 280.0, "yMax": 240.0}, "column": 1, "column_span": "column", "block_index": 5, "reading_order": 5, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
-## `p0001-b0006-993775b615`
+## `p0001-b0006-7c59b7b02f`
 
 page=1 · column=2 · kind=paragraph · bbox={"xMin": 320.0, "yMin": 120.0, "xMax": 550.0, "yMax": 164.0} · status=translated
 
-source_sha256: `993775b61528c58edd96f65fce7506f87ff500644d8d108586f7b100d03bb362`
+source_sha256: `7c59b7b02fcb85a825b72418037395a6adc3318646804b5529acf3f32c0af97d`
 
 ### Source
 
-The ledger records page and block coordinates before translation.
+The ledger records page and block coordinates before translation. See https://example.org/ledger.
 
 ### 中文
 
-台账在翻译之前记录页码和块坐标。
+台账在翻译之前记录页码和块坐标；参见 https://example.org/ledger。
 
-**译法依据：** before translation 明确译为时间限定“在翻译之前”，page 和 block 分别对应页码和块。
+**译法依据：** ledger 按术语表译为台账，before translation 明确译为时间限定；URL 原样保留。
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=2", "synthetic"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 1, "bbox": {"xMin": 320.0, "yMin": 120.0, "xMax": 550.0, "yMax": 164.0}, "column": 2, "column_span": "column", "block_index": 6, "reading_order": 6, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 320.0, "yMin": 120.0, "xMax": 550.0, "yMax": 164.0}, "column": 2, "column_span": "column", "block_index": 6, "reading_order": 6, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
 ## `p0001-b0007-b9ba716b91`
 
@@ -141,7 +141,7 @@ The measured value remains
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "cross-page candidate; translate with following context"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 1, "bbox": {"xMin": 320.0, "yMin": 190.0, "xMax": 550.0, "yMax": 210.0}, "column": 2, "column_span": "column", "block_index": 7, "reading_order": 7, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 320.0, "yMin": 190.0, "xMax": 550.0, "yMax": 210.0}, "column": 2, "column_span": "column", "block_index": 7, "reading_order": 7, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
 ## `p0002-b0001-b4a89f0b3e`
 
@@ -161,7 +161,7 @@ SYNTHETIC LAYOUT LEDGER
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "running header"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 2, "bbox": {"xMin": 50.0, "yMin": 30.0, "xMax": 550.0, "yMax": 44.0}, "column": 1, "column_span": "full", "block_index": 1, "reading_order": 1, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 50.0, "yMin": 30.0, "xMax": 550.0, "yMax": 44.0}, "column": 1, "column_span": "full", "block_index": 1, "reading_order": 1, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
 ## `p0002-b0002-45f32aeabd`
 
@@ -181,7 +181,7 @@ stable across the synthetic boundary [1].
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "cross-page candidate; human confirmation still required"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 2, "bbox": {"xMin": 50.0, "yMin": 90.0, "xMax": 280.0, "yMax": 112.0}, "column": 1, "column_span": "column", "block_index": 2, "reading_order": 2, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 50.0, "yMin": 90.0, "xMax": 280.0, "yMax": 112.0}, "column": 1, "column_span": "column", "block_index": 2, "reading_order": 2, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
 ## `p0002-b0003-251296b89e`
 
@@ -201,7 +201,7 @@ E = mc^2 (1)
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "formula preserved verbatim"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 2, "bbox": {"xMin": 50.0, "yMin": 145.0, "xMax": 280.0, "yMax": 166.0}, "column": 1, "column_span": "column", "block_index": 3, "reading_order": 3, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 50.0, "yMin": 145.0, "xMax": 280.0, "yMax": 166.0}, "column": 1, "column_span": "column", "block_index": 3, "reading_order": 3, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
 ## `p0002-b0004-319519c6c9`
 
@@ -221,7 +221,7 @@ Table 1. Synthetic symbols.
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "table caption"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 2, "bbox": {"xMin": 50.0, "yMin": 195.0, "xMax": 280.0, "yMax": 216.0}, "column": 1, "column_span": "column", "block_index": 4, "reading_order": 4, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 50.0, "yMin": 195.0, "xMax": 280.0, "yMax": 216.0}, "column": 1, "column_span": "column", "block_index": 4, "reading_order": 4, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
 ## `p0002-b0005-2db952ca37`
 
@@ -241,7 +241,7 @@ Symbol | Meaning
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "table header"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 2, "bbox": {"xMin": 50.0, "yMin": 225.0, "xMax": 280.0, "yMax": 246.0}, "column": 1, "column_span": "column", "block_index": 5, "reading_order": 5, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 50.0, "yMin": 225.0, "xMax": 280.0, "yMax": 246.0}, "column": 1, "column_span": "column", "block_index": 5, "reading_order": 5, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
 ## `p0002-b0006-6bf20feaf8`
 
@@ -261,24 +261,24 @@ No measured performance is claimed by this synthetic example.
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=2", "synthetic", "negative scope retained"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 2, "bbox": {"xMin": 320.0, "yMin": 90.0, "xMax": 550.0, "yMax": 134.0}, "column": 2, "column_span": "column", "block_index": 6, "reading_order": 6, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 320.0, "yMin": 90.0, "xMax": 550.0, "yMax": 134.0}, "column": 2, "column_span": "column", "block_index": 6, "reading_order": 6, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
-## `p0002-b0007-7e3cb89fde`
+## `p0002-b0007-39538f3e76`
 
 page=2 · column=2 · kind=reference · bbox={"xMin": 320.0, "yMin": 165.0, "xMax": 550.0, "yMax": 188.0} · status=translated
 
-source_sha256: `7e3cb89fde44c432f84b8a9231ccce3703a009e1ea4a44b9931b1bda4be74f91`
+source_sha256: `39538f3e769f0ecc1fb32c69d250766758df2e4116d3c8945f2b1ffe27392cdc`
 
 ### Source
 
-[1] A. Example. Synthetic Methods 1 (2026).
+[1] A. Example. Synthetic Methods 1 (2026). DOI:10.1234/synthetic.2026.01.
 
 ### 中文
 
-[1] A. Example. 《合成方法》1 (2026)。
+[1] A. Example. 《合成方法》1 (2026)。DOI:10.1234/synthetic.2026.01。
 
-**译法依据：** 作者标识、文献序号、卷号 1 和年份 (2026) 保留；仅翻译合成刊名。
+**译法依据：** 作者标识、文献序号、卷号、年份和 DOI 原样保留；仅翻译合成刊名。
 
 **备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "reference"]
 
-**坐标定位：** `{"document_sha256": "79c1d57f855be65645894f4388d75f4fba859ad661c1036ce099cd69ab26d17d", "page": 2, "bbox": {"xMin": 320.0, "yMin": 165.0, "xMax": 550.0, "yMax": 188.0}, "column": 2, "column_span": "column", "block_index": 7, "reading_order": 7, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
+**坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 320.0, "yMin": 165.0, "xMax": 550.0, "yMax": 188.0}, "column": 2, "column_span": "column", "block_index": 7, "reading_order": 7, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`

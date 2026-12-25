@@ -20,7 +20,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-SCHEMA_VERSION = "1.1"
+SCHEMA_VERSION = "2.0"
 REQUIRED_NOTES = "Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences."
 
 

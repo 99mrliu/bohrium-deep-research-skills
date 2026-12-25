@@ -27,13 +27,13 @@ page=1 · column=1 · kind=abstract · bbox={"xMin": 50.0, "yMin": 120.0, "xMax"
 
 **译法依据：** 论文结构标题采用通行译名。
 
-## `p0001-b0004-cde4912d29`
+## `p0001-b0004-ddd7428705`
 
 page=1 · column=1 · kind=paragraph · bbox={"xMin": 50.0, "yMin": 148.0, "xMax": 280.0, "yMax": 192.0} · status=translated
 
-我们检验坐标锚点是否能保留每一个来源块。
+我们检验坐标锚点是否能在 25 °C 下保留每一个来源块。
 
-**译法依据：** whether 译为“是否能”，every 译为“每一个”，保留检验范围和全称限定。
+**译法依据：** whether 译为“是否能”，every 译为“每一个”，保留检验范围、全称限定及带数单位 25 °C。
 
 ## `p0001-b0005-e12495a191`
 
@@ -43,13 +43,13 @@ page=1 · column=1 · kind=caption · bbox={"xMin": 50.0, "yMin": 220.0, "xMax":
 
 **译法依据：** Figure 统一译为“图”，编号 1 原样保留；map 在图示语境译为示意图。
 
-## `p0001-b0006-993775b615`
+## `p0001-b0006-7c59b7b02f`
 
 page=1 · column=2 · kind=paragraph · bbox={"xMin": 320.0, "yMin": 120.0, "xMax": 550.0, "yMax": 164.0} · status=translated
 
-台账在翻译之前记录页码和块坐标。
+台账在翻译之前记录页码和块坐标；参见 https://example.org/ledger。
 
-**译法依据：** before translation 明确译为时间限定“在翻译之前”，page 和 block 分别对应页码和块。
+**译法依据：** ledger 按术语表译为台账，before translation 明确译为时间限定；URL 原样保留。
 
 ## `p0001-b0007-b9ba716b91`
 
@@ -107,10 +107,10 @@ page=2 · column=2 · kind=paragraph · bbox={"xMin": 320.0, "yMin": 90.0, "xMax
 
 **译法依据：** 句首 No 的否定范围和被动语态完整译出，避免把示例误述为效果证明。
 
-## `p0002-b0007-7e3cb89fde`
+## `p0002-b0007-39538f3e76`
 
 page=2 · column=2 · kind=reference · bbox={"xMin": 320.0, "yMin": 165.0, "xMax": 550.0, "yMax": 188.0} · status=translated
 
-[1] A. Example. 《合成方法》1 (2026)。
+[1] A. Example. 《合成方法》1 (2026)。DOI:10.1234/synthetic.2026.01。
 
-**译法依据：** 作者标识、文献序号、卷号 1 和年份 (2026) 保留；仅翻译合成刊名。
+**译法依据：** 作者标识、文献序号、卷号、年份和 DOI 原样保留；仅翻译合成刊名。
