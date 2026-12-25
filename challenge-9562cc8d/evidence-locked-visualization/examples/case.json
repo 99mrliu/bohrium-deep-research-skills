@@ -1,0 +1,29 @@
+{
+  "case_id": "synthetic-example-evidence-lock-v1",
+  "label": "合成示例",
+  "files": [
+    {"path": "synthetic_measurements.csv", "role": "primary_table"}
+  ],
+  "data_dictionary": {
+    "group": {"type": "categorical", "description": "合成处理组"},
+    "length_mm": {"type": "continuous", "unit": "mm", "description": "合成长度"},
+    "dose_mg_L": {"type": "continuous", "unit": "mg/L", "description": "合成剂量"},
+    "response_index": {"type": "continuous", "unit": null, "description": "无单位合成响应指数"}
+  },
+  "output_contract": {
+    "fields": [
+      {"name": "analysis_summary", "type": "object"},
+      {"name": "evidence_files", "type": "array"},
+      {"name": "review_notes", "type": "string"}
+    ],
+    "nested_example": {
+      "quality": {
+        "type": "object",
+        "properties": {
+          "source_checked": {"type": "boolean"},
+          "independent_recalculation": {"type": "string"}
+        }
+      }
+    }
+  }
+}

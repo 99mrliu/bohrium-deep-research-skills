@@ -1,0 +1,26 @@
+{
+  "case_id": "synthetic-three-group-layout-stress-v1",
+  "synthetic": true,
+  "title": "合成示例：长字段名与三组出版图件压力测试",
+  "data_dictionary": [
+    {"name": "sample_identifier", "unit": "none", "description": "合成样本编号"},
+    {"name": "experimental_condition_with_a_very_long_name", "unit": "none", "description": "合成无序处理组"},
+    {"name": "baseline_adjusted_response_in_milligrams_per_litre", "unit": "mg/L", "description": "合成连续响应"},
+    {"name": "positive_skewed_biomarker_concentration_in_nanograms_per_millilitre", "unit": "ng/mL", "description": "合成正偏生物标志物"},
+    {"name": "reactor_temperature_in_degrees_celsius", "unit": "deg C", "description": "合成温度"},
+    {"name": "optical_density_measurement_at_600_nanometres", "unit": "OD600", "description": "合成光密度"}
+  ],
+  "output_contract": {
+    "statistics_file": "statistics.json",
+    "cleaning_file": "cleaning.json",
+    "figures": ["all_numeric_distributions", "grouped_box_scatter_mean_sd", "key_scatter", "pearson_heatmap"],
+    "evidence": {
+      "captions": "captions.md",
+      "run_manifest": "run_manifest.json",
+      "layout_audit": "layout_audit.json",
+      "export_audit": "export_audit.json",
+      "accessibility_report": "accessibility_report.json"
+    },
+    "custom_note": "原样保留这个合成契约字段，不代表正式评分接口。"
+  }
+}
