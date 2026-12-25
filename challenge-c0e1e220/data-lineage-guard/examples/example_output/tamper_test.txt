@@ -1,0 +1,24 @@
+合成示例：篡改后的预期失败审计；不是正式案例答案。
+FAIL: cleaned row hash mismatch: S001::csv_table:row:1
+FAIL: numeric mismatch descriptive.response_mg.mean: artifact=12.364, recomputed=np.float64(40011.92)
+FAIL: numeric mismatch descriptive.response_mg.median: artifact=12.0, recomputed=np.float64(12.1)
+FAIL: numeric mismatch descriptive.response_mg.max: artifact=28.0, recomputed=np.float64(999999.0)
+FAIL: numeric mismatch descriptive.response_mg.sd: artifact=3.456621664766529, recomputed=np.float64(199997.30836264812)
+FAIL: numeric mismatch hypothesis_test.t: artifact=-0.5022372726565699, recomputed=np.float64(0.9999932830927889)
+FAIL: numeric mismatch hypothesis_test.p_value: artifact=0.6243561702731762, recomputed=np.float64(0.3370521777032094)
+FAIL: numeric mismatch hypothesis_test.df: artifact=12.320719712266216, recomputed=np.float64(12.000000000097613)
+FAIL: numeric mismatch hypothesis_test.mean_difference: artifact=-0.6782051282051285, recomputed=76921.54487179487
+FAIL: numeric mismatch confidence_interval.lower: artifact=-3.611932261830624, recomputed=np.float64(-90677.22971796154)
+FAIL: numeric mismatch confidence_interval.upper: artifact=2.2555220054203673, recomputed=np.float64(244520.3194615513)
+FAIL: numeric mismatch effect_size.Hedges_g: artifact=-0.18667801792472458, recomputed=0.37131285209274584
+PASS: case_id matches result and manifest
+PASS: all 12 dynamically declared contract fields exist
+PASS: case.json SHA-256 verified
+PASS: task.md SHA-256 verified
+PASS: S001: original and immutable snapshot SHA-256 agree
+PASS: S002: original and immutable snapshot SHA-256 agree
+PASS: SVG is text-readable and complete
+PASS: all 26 cleaned rows trace to independently hashed raw snapshot rows
+PASS: all 10 ledger events map to cleaned rows and hashes
+AUDIT FAIL: 9 passed, 12 failed
+EXPECTED FAILURE OBSERVED: checker exit=1; cleaned row tampering rejected.

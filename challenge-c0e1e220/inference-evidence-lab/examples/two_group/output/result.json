@@ -1,0 +1,447 @@
+{
+  "case_id": "synthetic-two_group-v1",
+  "status": "completed",
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "cleaning",
+      "descriptive",
+      "hypothesis_test",
+      "effect_size",
+      "confidence_interval",
+      "interpretation",
+      "limitations",
+      "sources",
+      "uncertainty",
+      "summary",
+      "visualizations"
+    ]
+  },
+  "analysis_plan": {
+    "declared_before_diagnostics": true,
+    "primary": "独立两组 Welch 均值差；多组 Welch omnibus 与全部两两 Welch 均值差",
+    "direction": "所有两两差值均为 comparison − reference；结局单位：synthetic score unit，未静默换算",
+    "outcome_unit": "synthetic score unit",
+    "sensitivity": "Mann–Whitney（两组）或 Kruskal–Wallis（多组），其秩分布目标不同，不作有利 p 替换",
+    "multiplicity": "同一多组结局的全部两两 Welch p 使用 Holm；单个预先声明两比较无校正",
+    "field_selection": {
+      "group": "case_constraints_or_data_dictionary",
+      "outcome": "case_constraints_or_data_dictionary"
+    },
+    "group_levels_in_order": [
+      "control",
+      "treatment"
+    ],
+    "alpha": 0.05,
+    "random_seed": 20261225
+  },
+  "cleaning": {
+    "original_rows": 73,
+    "exact_duplicates_detected": 1,
+    "exact_duplicates_removed": 1,
+    "exact_duplicates_retained": 0,
+    "duplicate_policy": "dedupe",
+    "duplicate_policy_description": "完全相同的整行只保留首次；未按关键字段猜测去重",
+    "analysis_rows": 69,
+    "missing_group": 1,
+    "missing_or_nonnumeric_outcome": 2,
+    "outliers_flagged_retained": 1,
+    "outlier_policy": "组内 Tukey 1.5×IQR 标记，不删除、不缩尾",
+    "complete_case_scope": [
+      "arm",
+      "score"
+    ],
+    "excluded_group_levels": [],
+    "row_ledger": "cleaned_data.csv"
+  },
+  "descriptive": {
+    "groups": [
+      {
+        "group": "control",
+        "n": 34,
+        "mean": 50.40294622588236,
+        "sd": 4.287944532426021,
+        "median": 51.006974400000004,
+        "q1": 46.6670070575,
+        "q3": 53.3516172925,
+        "min": 42.04692939,
+        "max": 58.34399706,
+        "tukey_1_5_iqr_flagged_retained": 0,
+        "outlier_rule": "组内 Tukey 1.5×IQR 仅标记；主分析保留原始观测"
+      },
+      {
+        "group": "treatment",
+        "n": 35,
+        "mean": 54.18852864457142,
+        "sd": 10.529620926604013,
+        "median": 54.17593946,
+        "q1": 47.303246419999994,
+        "q3": 58.39058424,
+        "min": 32.64914136,
+        "max": 95.0,
+        "tukey_1_5_iqr_flagged_retained": 1,
+        "outlier_rule": "组内 Tukey 1.5×IQR 仅标记；主分析保留原始观测"
+      }
+    ],
+    "outcome_unit": "synthetic score unit",
+    "center_and_spread": "均值/标准差与中位数/四分位数并列；中心与离散统计量单位为 synthetic score unit，未静默换算"
+  },
+  "hypothesis_test": [
+    {
+      "evidence_id": "EV-f5a1ae2bce12",
+      "method": "Welch two-sample t-test",
+      "statistic": 1.9657537287465785,
+      "df": 45.24082468193666,
+      "p_value": 0.05548261615718809,
+      "alternative": "two-sided",
+      "p_adjusted": null,
+      "sensitivity_analyses": [
+        {
+          "method": "Mann–Whitney U",
+          "estimand": "两组秩分布/随机排序概率，不是算术均值差",
+          "use": "预先声明的敏感性分析，不根据有利 p 值替换 Welch 主结果",
+          "statistic": 783.0,
+          "p_value": 0.02442038551701397,
+          "rank_biserial": 0.31596638655462184,
+          "direction": "正值与比较组较大秩一致，不能解释为均值效应量"
+        }
+      ]
+    }
+  ],
+  "effect_size": [
+    {
+      "evidence_id": "EV-f5a1ae2bce12",
+      "name": "Hedges g",
+      "value": 0.46312642139092935,
+      "ci": {
+        "level": 0.95,
+        "lower": -0.015296875648752706,
+        "upper": 0.9415497184306114,
+        "method": "normal approximation to Hedges g sampling variance"
+      },
+      "note": "正号表示比较组高于参照组；区间为大样本近似，小样本须谨慎。"
+    }
+  ],
+  "confidence_interval": [
+    {
+      "evidence_id": "EV-f5a1ae2bce12",
+      "estimate": {
+        "level": 0.95,
+        "lower": -0.09254036159732015,
+        "upper": 7.663705198975441,
+        "method": "Welch–Satterthwaite t interval"
+      },
+      "effect": {
+        "level": 0.95,
+        "lower": -0.015296875648752706,
+        "upper": 0.9415497184306114,
+        "method": "normal approximation to Hedges g sampling variance"
+      }
+    }
+  ],
+  "interpretation": [
+    {
+      "evidence_id": "EV-f5a1ae2bce12",
+      "text": "比较组 treatment 相对参照组 control 的均值差（比较−参照）为 3.78558 synthetic score unit；比较组均值更高。95% Welch CI [-0.0925404, 7.66371]，Welch t=1.96575，df=45.2408，p=0.0554826；Hedges g=0.463126，95% CI [-0.0152969, 0.94155]。区间跨越 0，不能据此断言等效或证明没有差异。"
+    }
+  ],
+  "limitations": [
+    "本流程面向独立组数值结局的均值推断；配对、重复测量、聚类或复杂抽样需要匹配设计的方法。",
+    "Welch 对小样本和极端分布并非无条件稳健；分布诊断用于揭示近似风险，不作自动选检验门控。",
+    "Mann–Whitney/Kruskal 的秩目标与均值差不同，形状不同的时候尤其不能当作均值检验替代。",
+    "Hedges g 使用正态近似区间；多组 ω² 是普通方差分解效应量及固定组 n 的 bootstrap 区间。",
+    "统计不显著不等于等效；关联不证明因果；实际意义需要预设领域阈值和研究设计支持。"
+  ],
+  "sources": [
+    {
+      "file": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/two_group/case.json",
+      "role": "case_declaration",
+      "sha256": "aa937dc17ee199c67451d25b42ba16c417ad10df07f230b5e47554fc325951e0"
+    },
+    {
+      "file": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/two_group/task.md",
+      "role": "task_statement",
+      "sha256": "c24dc4df50ad0c929cf240f67838ae1ec0e1bb41321e4be69bd4ece34be0ff68"
+    },
+    {
+      "source_type": "delimited",
+      "source_file": "observations.csv",
+      "source_sha256": "4a6677d8ec914e5dc7fcecf2695cecb20c2a2dabb36bb054e3b291933e36d8d7",
+      "table": null,
+      "query": null,
+      "columns_used": [
+        "arm",
+        "score"
+      ],
+      "outcome_unit": "synthetic score unit",
+      "parser": {
+        "encoding": "utf-8-sig",
+        "delimiter": "sniffed",
+        "parse_errors": [],
+        "header_detected": true,
+        "header_mode": "source_header",
+        "column_name_source": "source_header"
+      },
+      "selection_audit": [
+        {
+          "source": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/two_group/observations.csv",
+          "table": null,
+          "score": 204.000073,
+          "declared_group": "arm",
+          "declared_outcome": "score"
+        },
+        {
+          "source": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/two_group/output/cleaned_data.csv",
+          "table": null,
+          "score": 204.000072,
+          "declared_group": "arm",
+          "declared_outcome": "score"
+        },
+        {
+          "source": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/two_group/output/analysis_values.csv",
+          "table": null,
+          "score": 8.000001,
+          "declared_group": "arm",
+          "declared_outcome": "score"
+        }
+      ],
+      "file": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/two_group/observations.csv",
+      "role": "analysis_data"
+    }
+  ],
+  "uncertainty": [
+    "字段由明确声明确定；仍有抽样不确定性，见各 CI。"
+  ],
+  "analyses": [
+    {
+      "evidence_id": "EV-f5a1ae2bce12",
+      "analysis_role": "pairwise_primary",
+      "status": "estimable",
+      "estimand": "独立两组算术均值差：比较组−参照组；Welch 允许方差不等",
+      "outcome": "score",
+      "group": "arm",
+      "contrast": {
+        "reference": "control",
+        "comparison": "treatment"
+      },
+      "estimate": {
+        "name": "mean_difference",
+        "value": 3.78558241868906,
+        "units": "synthetic score unit"
+      },
+      "raw_estimates": {
+        "comparison_mean": 54.18852864457142,
+        "reference_mean": 50.40294622588236,
+        "n_comparison": 35,
+        "n_reference": 34
+      },
+      "confidence_intervals": {
+        "estimate": {
+          "level": 0.95,
+          "lower": -0.09254036159732015,
+          "upper": 7.663705198975441,
+          "method": "Welch–Satterthwaite t interval"
+        },
+        "effect": {
+          "level": 0.95,
+          "lower": -0.015296875648752706,
+          "upper": 0.9415497184306114,
+          "method": "normal approximation to Hedges g sampling variance"
+        }
+      },
+      "effect_size": {
+        "name": "Hedges g",
+        "value": 0.46312642139092935,
+        "ci": {
+          "level": 0.95,
+          "lower": -0.015296875648752706,
+          "upper": 0.9415497184306114,
+          "method": "normal approximation to Hedges g sampling variance"
+        },
+        "note": "正号表示比较组高于参照组；区间为大样本近似，小样本须谨慎。"
+      },
+      "test": {
+        "method": "Welch two-sample t-test",
+        "statistic": 1.9657537287465785,
+        "df": 45.24082468193666,
+        "p_value": 0.05548261615718809,
+        "alternative": "two-sided"
+      },
+      "multiplicity": {
+        "method": null,
+        "p_adjusted": null
+      },
+      "sensitivity_analyses": [
+        {
+          "method": "Mann–Whitney U",
+          "estimand": "两组秩分布/随机排序概率，不是算术均值差",
+          "use": "预先声明的敏感性分析，不根据有利 p 值替换 Welch 主结果",
+          "statistic": 783.0,
+          "p_value": 0.02442038551701397,
+          "rank_biserial": 0.31596638655462184,
+          "direction": "正值与比较组较大秩一致，不能解释为均值效应量"
+        }
+      ],
+      "distribution_diagnostics": {
+        "comparison": {
+          "n": 35,
+          "skewness": 1.4664423392625632,
+          "note": "诊断仅描述分布，不用于门控或替换预先声明的 Welch 主分析。",
+          "shapiro": {
+            "statistic": 0.8878982915185467,
+            "p_value": 0.0018992764734003806,
+            "n_used": 35,
+            "interpretation": "只作分布描述；p 值不触发主分析方法切换。"
+          }
+        },
+        "reference": {
+          "n": 34,
+          "skewness": -0.18546882395513142,
+          "note": "诊断仅描述分布，不用于门控或替换预先声明的 Welch 主分析。",
+          "shapiro": {
+            "statistic": 0.9618654581516622,
+            "p_value": 0.2753649760098461,
+            "n_used": 34,
+            "interpretation": "只作分布描述；p 值不触发主分析方法切换。"
+          }
+        }
+      },
+      "numeric_direction": "higher",
+      "interpretation": "比较组 treatment 相对参照组 control 的均值差（比较−参照）为 3.78558 synthetic score unit；比较组均值更高。95% Welch CI [-0.0925404, 7.66371]，Welch t=1.96575，df=45.2408，p=0.0554826；Hedges g=0.463126，95% CI [-0.0152969, 0.94155]。区间跨越 0，不能据此断言等效或证明没有差异。",
+      "source_locators": [
+        {
+          "source_type": "delimited",
+          "source_file": "observations.csv",
+          "source_sha256": "4a6677d8ec914e5dc7fcecf2695cecb20c2a2dabb36bb054e3b291933e36d8d7",
+          "table": null,
+          "query": null,
+          "columns_used": [
+            "arm",
+            "score"
+          ],
+          "outcome_unit": "synthetic score unit",
+          "parser": {
+            "encoding": "utf-8-sig",
+            "delimiter": "sniffed",
+            "parse_errors": [],
+            "header_detected": true,
+            "header_mode": "source_header",
+            "column_name_source": "source_header"
+          },
+          "selection_audit": [
+            {
+              "source": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/two_group/observations.csv",
+              "table": null,
+              "score": 204.000073,
+              "declared_group": "arm",
+              "declared_outcome": "score"
+            },
+            {
+              "source": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/two_group/output/cleaned_data.csv",
+              "table": null,
+              "score": 204.000072,
+              "declared_group": "arm",
+              "declared_outcome": "score"
+            },
+            {
+              "source": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/two_group/output/analysis_values.csv",
+              "table": null,
+              "score": 8.000001,
+              "declared_group": "arm",
+              "declared_outcome": "score"
+            }
+          ]
+        }
+      ],
+      "figure_anchors": [
+        {
+          "file": "distribution.svg",
+          "anchor": "distribution-all",
+          "sha256": "c688122b631e6e77cb85090948fef5f5476ca2ff31b5bece690447b3565def2c"
+        },
+        {
+          "file": "pairwise_forest.svg",
+          "anchor": "forest-EV-f5a1ae2bce12",
+          "sha256": "2d3e742c850cc159117668fe789b61ff9f4149439eaf06f281495ca3b6aacdb9"
+        }
+      ],
+      "limitations": [
+        "观察性均值差不自动具有因果解释；实际重要性需领域阈值。"
+      ],
+      "example_notice": "合成示例：仅用于验证 Skill 流程，不是正式案例答案。"
+    }
+  ],
+  "design_not_supported": "none",
+  "example_notice": "合成示例：仅用于验证 Skill 流程，不是正式案例答案。",
+  "artifacts": {
+    "evidence_cards.json": {
+      "path": "evidence_cards.json",
+      "sha256": "f05d4945b5bea68d390ea7c1a53cbc7f669e4dcad52a3c9aa826aa9af218da7e"
+    },
+    "report.md": {
+      "path": "report.md",
+      "sha256": "cb52387c510e47815339e4fe63a9a2e452e63102a4220250552770c0ee58bd45"
+    },
+    "analysis_values.csv": {
+      "path": "analysis_values.csv",
+      "sha256": "a6c23857700175aba298253f7bb73f609717c96de9b158bc79f1f9cb68a02e53"
+    },
+    "distribution.svg": {
+      "path": "distribution.svg",
+      "sha256": "c688122b631e6e77cb85090948fef5f5476ca2ff31b5bece690447b3565def2c"
+    },
+    "pairwise_forest.svg": {
+      "path": "pairwise_forest.svg",
+      "sha256": "2d3e742c850cc159117668fe789b61ff9f4149439eaf06f281495ca3b6aacdb9"
+    },
+    "reproducibility.json": {
+      "path": "reproducibility.json",
+      "sha256": "0d04c4237aeb99c66757266e909c05c8722ae07841fb0608ec6b0093cdbc595b"
+    },
+    "cleaned_data.csv": {
+      "path": "cleaned_data.csv",
+      "sha256": "019e20630155ce59a4bd221b173d3dda8f05029dbbf87295e3e8c0704d094530"
+    }
+  },
+  "summary": {
+    "interpretations": [
+      {
+        "evidence_id": "EV-f5a1ae2bce12",
+        "text": "比较组 treatment 相对参照组 control 的均值差（比较−参照）为 3.78558 synthetic score unit；比较组均值更高。95% Welch CI [-0.0925404, 7.66371]，Welch t=1.96575，df=45.2408，p=0.0554826；Hedges g=0.463126，95% CI [-0.0152969, 0.94155]。区间跨越 0，不能据此断言等效或证明没有差异。"
+      }
+    ],
+    "evidence_ids": [
+      "EV-f5a1ae2bce12"
+    ]
+  },
+  "visualizations": {
+    "evidence_cards.json": {
+      "path": "evidence_cards.json",
+      "sha256": "f05d4945b5bea68d390ea7c1a53cbc7f669e4dcad52a3c9aa826aa9af218da7e"
+    },
+    "report.md": {
+      "path": "report.md",
+      "sha256": "cb52387c510e47815339e4fe63a9a2e452e63102a4220250552770c0ee58bd45"
+    },
+    "analysis_values.csv": {
+      "path": "analysis_values.csv",
+      "sha256": "a6c23857700175aba298253f7bb73f609717c96de9b158bc79f1f9cb68a02e53"
+    },
+    "distribution.svg": {
+      "path": "distribution.svg",
+      "sha256": "c688122b631e6e77cb85090948fef5f5476ca2ff31b5bece690447b3565def2c"
+    },
+    "pairwise_forest.svg": {
+      "path": "pairwise_forest.svg",
+      "sha256": "2d3e742c850cc159117668fe789b61ff9f4149439eaf06f281495ca3b6aacdb9"
+    },
+    "reproducibility.json": {
+      "path": "reproducibility.json",
+      "sha256": "0d04c4237aeb99c66757266e909c05c8722ae07841fb0608ec6b0093cdbc595b"
+    },
+    "cleaned_data.csv": {
+      "path": "cleaned_data.csv",
+      "sha256": "019e20630155ce59a4bd221b173d3dda8f05029dbbf87295e3e8c0704d094530"
+    }
+  }
+}

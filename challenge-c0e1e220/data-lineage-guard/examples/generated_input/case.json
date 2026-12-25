@@ -1,0 +1,65 @@
+{
+  "case_id": "synthetic-lineage-demo",
+  "synthetic_example": true,
+  "data_files": [
+    {
+      "path": "measurements.csv",
+      "role": "primary"
+    },
+    {
+      "path": "audit_copy.tsv",
+      "role": "cross-source audit copy"
+    }
+  ],
+  "constraints": {
+    "primary_source": "measurements.csv",
+    "group_column": "cohort",
+    "outcome_column": "response_mg",
+    "key_columns": [
+      "sample_id"
+    ],
+    "missing_tokens": [
+      "-999"
+    ],
+    "duplicate_policy": "mark_only",
+    "alpha": 0.05
+  },
+  "data_dictionary": {
+    "sample_id": {
+      "role": "identifier",
+      "description": "Synthetic specimen key; uniqueness must be audited."
+    },
+    "cohort": {
+      "role": "group",
+      "description": "Synthetic control/treatment label."
+    },
+    "response_mg": {
+      "role": "outcome",
+      "unit": "mg",
+      "description": "Synthetic continuous response."
+    },
+    "instrument_reading": {
+      "description": "Synthetic reading with deliberately unspecified unit."
+    },
+    "site": {
+      "role": "covariate",
+      "description": "Synthetic collection site."
+    }
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "cleaning",
+      "descriptive",
+      "hypothesis_test",
+      "effect_size",
+      "confidence_interval",
+      "interpretation",
+      "limitations",
+      "sources",
+      "uncertainty",
+      "change_records",
+      "lineage_summary"
+    ]
+  }
+}

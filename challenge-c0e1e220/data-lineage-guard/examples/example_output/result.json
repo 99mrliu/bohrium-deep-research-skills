@@ -1,0 +1,691 @@
+{
+  "case_id": "synthetic-lineage-demo",
+  "status": "completed",
+  "run_status": "ok",
+  "cleaning": {
+    "status": "ok",
+    "selected_table": "S001::csv_table",
+    "rows_in": 26,
+    "rows_out": 26,
+    "rows_deleted": 0,
+    "numeric_columns": [
+      "response_mg",
+      "instrument_reading"
+    ],
+    "units": {
+      "sample_id": {
+        "unit": null,
+        "source": "not stated; no unit inferred"
+      },
+      "cohort": {
+        "unit": null,
+        "source": "not stated; no unit inferred"
+      },
+      "response_mg": {
+        "unit": "mg",
+        "source": "data_dictionary.unit"
+      },
+      "instrument_reading": {
+        "unit": null,
+        "source": "not stated; no unit inferred"
+      },
+      "site": {
+        "unit": null,
+        "source": "not stated; no unit inferred"
+      }
+    },
+    "missing": {
+      "sample_id": {
+        "missing_n": 0,
+        "observed_tokens": {},
+        "valid_n_after_numeric_coercion": 26
+      },
+      "cohort": {
+        "missing_n": 0,
+        "observed_tokens": {},
+        "valid_n_after_numeric_coercion": 26
+      },
+      "response_mg": {
+        "missing_n": 1,
+        "observed_tokens": {
+          "-999": 1
+        },
+        "valid_n_after_numeric_coercion": 25
+      },
+      "instrument_reading": {
+        "missing_n": 2,
+        "observed_tokens": {
+          "NA": 1,
+          "unparseable:bad": 1
+        },
+        "valid_n_after_numeric_coercion": 24
+      },
+      "site": {
+        "missing_n": 0,
+        "observed_tokens": {},
+        "valid_n_after_numeric_coercion": 26
+      }
+    },
+    "missing_policy": "exact tokens only; variable-wise valid n; no zero filling",
+    "duplicates": {
+      "exact_duplicate_groups": 1,
+      "exact_duplicate_rows": 2,
+      "key_duplicate_groups": 1,
+      "key_columns": [
+        "sample_id"
+      ],
+      "key_missing_rows_excluded_from_key_duplicate_test": 0,
+      "policy": "mark only when no explicit deletion policy; exact and key duplicates are distinct"
+    },
+    "outliers": {
+      "response_mg": {
+        "status": "assessed",
+        "q1": 10.7,
+        "q3": 12.8,
+        "iqr": 2.1000000000000014,
+        "lower_fence": 7.549999999999997,
+        "upper_fence": 15.950000000000003,
+        "flagged_n": 1,
+        "flagged_source_rows": [
+          12
+        ],
+        "policy": "IQR flag only; no deletion or winsorization"
+      },
+      "instrument_reading": {
+        "status": "assessed",
+        "q1": 4.775,
+        "q3": 5.225,
+        "iqr": 0.4499999999999993,
+        "lower_fence": 4.100000000000001,
+        "upper_fence": 5.899999999999999,
+        "flagged_n": 1,
+        "flagged_source_rows": [
+          11
+        ],
+        "policy": "IQR flag only; no deletion or winsorization"
+      }
+    },
+    "cross_source_consistency": [
+      {
+        "left": "S001::csv_table",
+        "right": "S002::csv_table",
+        "shared_columns": [
+          "sample_id",
+          "cohort",
+          "response_mg",
+          "instrument_reading",
+          "site"
+        ],
+        "left_rows": 26,
+        "right_rows": 26,
+        "shared_projection_equal_in_row_order": true,
+        "column_checks": {
+          "sample_id": {
+            "left_missing_text_n": 0,
+            "right_missing_text_n": 0,
+            "same_position_text_mismatch_n": 0
+          },
+          "cohort": {
+            "left_missing_text_n": 0,
+            "right_missing_text_n": 0,
+            "same_position_text_mismatch_n": 0
+          },
+          "response_mg": {
+            "left_missing_text_n": 0,
+            "right_missing_text_n": 0,
+            "left_numeric_mean_missing_normalized": 12.364,
+            "right_numeric_mean_missing_normalized": 12.364,
+            "same_position_text_mismatch_n": 0
+          },
+          "instrument_reading": {
+            "left_missing_text_n": 0,
+            "right_missing_text_n": 0,
+            "left_numeric_mean_missing_normalized": 4.966666666666668,
+            "right_numeric_mean_missing_normalized": 4.966666666666668,
+            "same_position_text_mismatch_n": 0
+          },
+          "site": {
+            "left_missing_text_n": 0,
+            "right_missing_text_n": 0,
+            "same_position_text_mismatch_n": 0
+          }
+        },
+        "interpretation": "Audit only: similarity does not prove duplicate provenance; sources are not pooled automatically."
+      }
+    ],
+    "cleaned_file": "cleaned.csv",
+    "ledger_file": "change_ledger.csv"
+  },
+  "descriptive": {
+    "numeric": {
+      "response_mg": {
+        "n": 25,
+        "valid_n": 25,
+        "missing_n": 1,
+        "unit": "mg",
+        "unit_source": "data_dictionary.unit",
+        "missing_rule": "variable-wise valid n; missing values are not zero-filled",
+        "outlier_iqr": {
+          "status": "assessed",
+          "q1": 10.7,
+          "q3": 12.8,
+          "iqr": 2.1000000000000014,
+          "lower_fence": 7.549999999999997,
+          "upper_fence": 15.950000000000003,
+          "flagged_n": 1,
+          "flagged_source_rows": [
+            12
+          ],
+          "policy": "IQR flag only; no deletion or winsorization"
+        },
+        "min": 9.8,
+        "max": 28.0,
+        "mean": 12.364,
+        "median": 12.0,
+        "q1": 10.7,
+        "q3": 12.8,
+        "iqr": 2.1000000000000014,
+        "sd": 3.456621664766529,
+        "se_mean": 0.6913243329533059,
+        "mean_ci_95": [
+          10.937176703599219,
+          13.790823296400783
+        ],
+        "skewness": 4.112692309196608
+      },
+      "instrument_reading": {
+        "n": 24,
+        "valid_n": 24,
+        "missing_n": 2,
+        "unit": null,
+        "unit_source": "not stated; no unit inferred",
+        "missing_rule": "variable-wise valid n; missing values are not zero-filled",
+        "outlier_iqr": {
+          "status": "assessed",
+          "q1": 4.775,
+          "q3": 5.225,
+          "iqr": 0.4499999999999993,
+          "lower_fence": 4.100000000000001,
+          "upper_fence": 5.899999999999999,
+          "flagged_n": 1,
+          "flagged_source_rows": [
+            11
+          ],
+          "policy": "IQR flag only; no deletion or winsorization"
+        },
+        "min": 4.1,
+        "max": 5.8,
+        "mean": 4.966666666666666,
+        "median": 4.95,
+        "q1": 4.775,
+        "q3": 5.225,
+        "iqr": 0.4499999999999993,
+        "sd": 0.4218661096755149,
+        "se_mean": 0.08611305903983477,
+        "mean_ci_95": [
+          4.7885282317274465,
+          5.144805101605885
+        ],
+        "skewness": -0.18559050442001326
+      }
+    },
+    "categorical": {
+      "sample_id": {
+        "n": 26,
+        "missing_n": 0,
+        "unique_n": 24,
+        "counts": {
+          "S006": 3,
+          "S001": 1,
+          "S002": 1,
+          "S003": 1,
+          "S004": 1,
+          "S005": 1,
+          "S007": 1,
+          "S008": 1,
+          "S009": 1,
+          "S010": 1,
+          "S011": 1,
+          "S012": 1,
+          "S013": 1,
+          "S014": 1,
+          "S015": 1,
+          "S016": 1,
+          "S017": 1,
+          "S018": 1,
+          "S019": 1,
+          "S020": 1,
+          "S021": 1,
+          "S022": 1,
+          "S023": 1,
+          "S024": 1
+        },
+        "counts_truncated": false
+      },
+      "cohort": {
+        "n": 26,
+        "missing_n": 0,
+        "unique_n": 2,
+        "counts": {
+          "control": 14,
+          "treatment": 12
+        },
+        "counts_truncated": false
+      },
+      "site": {
+        "n": 26,
+        "missing_n": 0,
+        "unique_n": 2,
+        "counts": {
+          "south": 14,
+          "north": 12
+        },
+        "counts_truncated": false
+      }
+    },
+    "alpha_for_mean_ci": 0.05,
+    "missing_tokens": [
+      "",
+      "NA",
+      "N/A",
+      "NaN",
+      "nan",
+      "null",
+      "NULL",
+      "None",
+      ".",
+      "-999"
+    ],
+    "calculation": "numpy/pandas/scipy; sample SD uses ddof=1; percentiles use linear interpolation"
+  },
+  "hypothesis_test": {
+    "method": "Welch independent two-sample t test",
+    "n1": 13,
+    "n2": 12,
+    "alpha": 0.05,
+    "direction": "group_1 minus group_2",
+    "mean1": 12.038461538461538,
+    "mean2": 12.716666666666667,
+    "mean_difference": -0.6782051282051285,
+    "sd1": 4.836585996605881,
+    "sd2": 0.5373898759633258,
+    "status": "ok",
+    "t": -0.5022372726565699,
+    "df": 12.320719712266216,
+    "p_value": 0.6243561702731762,
+    "mean_difference_ci": [
+      -3.611932261830624,
+      2.2555220054203673
+    ],
+    "confidence_level": 0.95,
+    "hedges_g": -0.18667801792472458,
+    "hedges_g_ci_95": [
+      -0.9731439188537415,
+      0.5997878830042923
+    ],
+    "hedges_g_note": "small-sample bias corrected; approximate normal-theory CI",
+    "analysis_plan": {
+      "table_id": "S001::csv_table",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/generated_input/measurements.csv",
+      "group_column": "cohort",
+      "outcome_column": "response_mg",
+      "role_origin": {
+        "group": "explicit",
+        "outcome": "explicit"
+      },
+      "key_columns": [
+        "sample_id"
+      ],
+      "alpha": 0.05,
+      "inference_population": "selected table only; no automatic pooling across sources",
+      "group_order": [
+        "control",
+        "treatment"
+      ],
+      "analysis_n_by_group": {
+        "control": 13,
+        "treatment": 12
+      },
+      "excluded_for_this_test_n": 1
+    },
+    "assumption_note": "Welch does not require equal variances; no normality/Levene gate is used. Small samples limit distribution assessment."
+  },
+  "effect_size": {
+    "status": "ok",
+    "name": "Hedges g",
+    "value": -0.18667801792472458,
+    "ci_95": [
+      -0.9731439188537415,
+      0.5997878830042923
+    ],
+    "direction": "control minus treatment",
+    "note": "small-sample bias corrected; approximate normal-theory CI"
+  },
+  "confidence_interval": {
+    "status": "ok",
+    "estimand": "difference of group means",
+    "difference": -0.6782051282051285,
+    "ci": [
+      -3.611932261830624,
+      2.2555220054203673
+    ],
+    "confidence_level": 0.95,
+    "method": "Welch-Satterthwaite",
+    "unit": "mg",
+    "unit_note": "not converted; unit unknown means numerical CI only"
+  },
+  "interpretation": "response_mg 在 control 与 treatment 间的 Welch 检验未达到预设 0.05 显著性水平；均值差（control−treatment）为 -0.678205，95% CI [-3.61193, 2.25552]。Hedges g=-0.18667801792472458。统计显著不等于实际重要；实际意义需领域阈值。该观察性比较本身不证明因果，重复/异常标记仍须源数据核验。",
+  "limitations": [
+    "IQR 标记不是测量错误判定；重复行在无明确删除政策时仍参与统计，解释时需考虑独立性。",
+    "横断面组间关联不提供因果识别；缺失机制与实际意义阈值需领域确认。"
+  ],
+  "sources": [
+    {
+      "source_id": "S001",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/generated_input/measurements.csv",
+      "snapshot": "source_snapshots/S001_measurements.csv",
+      "sha256": "4f01f74511548e2bfac3d5f9b7466965f2b72445b6bd8872a640664e2dee4bf8",
+      "snapshot_sha256": "4f01f74511548e2bfac3d5f9b7466965f2b72445b6bd8872a640664e2dee4bf8",
+      "size_bytes": 802,
+      "reference_metadata": {
+        "path": "measurements.csv",
+        "role": "primary"
+      },
+      "parse_status": "ok",
+      "tables": [
+        {
+          "table_id": "S001::csv_table",
+          "table": "csv_table",
+          "rows": 26,
+          "columns": [
+            "sample_id",
+            "cohort",
+            "response_mg",
+            "instrument_reading",
+            "site"
+          ],
+          "encoding": "utf-8-sig",
+          "delimiter": ",",
+          "header_detected": true,
+          "header_detection_method": "dictionary_header_match",
+          "schema_assignment": {
+            "source": "input_header",
+            "columns": [
+              "sample_id",
+              "cohort",
+              "response_mg",
+              "instrument_reading",
+              "site"
+            ]
+          },
+          "dialect_note": "all cells initially read as text; blank lines retained"
+        }
+      ]
+    },
+    {
+      "source_id": "S002",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/generated_input/audit_copy.tsv",
+      "snapshot": "source_snapshots/S002_audit_copy.tsv",
+      "sha256": "88cf8831b8f0e7d0738c297a5d89117c1e613c222d0ef2673fff59385e22ea90",
+      "snapshot_sha256": "88cf8831b8f0e7d0738c297a5d89117c1e613c222d0ef2673fff59385e22ea90",
+      "size_bytes": 802,
+      "reference_metadata": {
+        "path": "audit_copy.tsv",
+        "role": "cross-source audit copy"
+      },
+      "parse_status": "ok",
+      "tables": [
+        {
+          "table_id": "S002::csv_table",
+          "table": "csv_table",
+          "rows": 26,
+          "columns": [
+            "sample_id",
+            "cohort",
+            "response_mg",
+            "instrument_reading",
+            "site"
+          ],
+          "encoding": "utf-8-sig",
+          "delimiter": "\t",
+          "header_detected": true,
+          "header_detection_method": "dictionary_header_match",
+          "schema_assignment": {
+            "source": "input_header",
+            "columns": [
+              "sample_id",
+              "cohort",
+              "response_mg",
+              "instrument_reading",
+              "site"
+            ]
+          },
+          "dialect_note": "all cells initially read as text; blank lines retained"
+        }
+      ]
+    }
+  ],
+  "uncertainty": [
+    {
+      "type": "unit_unknown",
+      "column": "instrument_reading",
+      "message": "instrument_reading 的单位未明确；保留原数值，不猜测、不换算。"
+    }
+  ],
+  "change_records": {
+    "event_counts": {
+      "exact_duplicate": 2,
+      "iqr_outlier_flag": 2,
+      "key_duplicate": 3,
+      "missing_token_normalized": 2,
+      "numeric_coercion_failed": 1
+    },
+    "events_total": 10,
+    "changed_or_flagged_rows": 8,
+    "ledger_file": "change_ledger.csv",
+    "cleaned_file": "cleaned.csv",
+    "row_policy": "one ledger record per row/action; all source rows retained",
+    "events_preview": [
+      {
+        "row_id": "S001::csv_table:row:3",
+        "source_id": "S001",
+        "source_table": "csv_table",
+        "source_row": 3,
+        "action": "missing_token_normalized",
+        "before": "{\"instrument_reading\":\"NA\"}",
+        "after": "null",
+        "reason": "exact configured/standard missing token; set to missing, never zero",
+        "policy": "mark_or_explicit_transform_no_row_deletion",
+        "original_row_hash": "e2362f673deca9bb280f2e4b3854b6d2579f80a1621a8f7c5b59546e2b89c8f4",
+        "cleaned_row_hash": "3125cbb1f4aeeda755fea28bab932a91fd5d151104eb08d68819d389184d92f0"
+      },
+      {
+        "row_id": "S001::csv_table:row:7",
+        "source_id": "S001",
+        "source_table": "csv_table",
+        "source_row": 7,
+        "action": "missing_token_normalized",
+        "before": "{\"response_mg\":\"-999\"}",
+        "after": "null",
+        "reason": "exact configured/standard missing token; set to missing, never zero",
+        "policy": "mark_or_explicit_transform_no_row_deletion",
+        "original_row_hash": "e4fee893a785745151fc731561beca438ac5547a3ac58e56d2f9dc5a5ad0d90e",
+        "cleaned_row_hash": "b8e4ec7d7666f0cb32c22a4210fb13fc3bd9b7cbd2cf78d466cd5c154dc3f2c8"
+      },
+      {
+        "row_id": "S001::csv_table:row:15",
+        "source_id": "S001",
+        "source_table": "csv_table",
+        "source_row": 15,
+        "action": "numeric_coercion_failed",
+        "before": "{\"instrument_reading\":\"bad\"}",
+        "after": "null",
+        "reason": "unparseable or non-finite numeric text set to missing and excluded variable-wise",
+        "policy": "mark_or_explicit_transform_no_row_deletion",
+        "original_row_hash": "9e243e3853f4bcab08ba38903adaf31425782873ce6ca7c1183f3e362266f8af",
+        "cleaned_row_hash": "fd8559ebad77015f589f9ea8b789c5f3f3d059b47cc7668819a3dcc94c27d90d"
+      },
+      {
+        "row_id": "S001::csv_table:row:6",
+        "source_id": "S001",
+        "source_table": "csv_table",
+        "source_row": 6,
+        "action": "exact_duplicate",
+        "before": "{\"raw_row_hash\":\"b5b24801e7ef1e92d42bada18d75524c697f05a9615e86916354c48807a1efc7\"}",
+        "after": "{\"duplicate_group_size\":2,\"member_source_rows\":[6,25]}",
+        "reason": "complete raw-row duplicate; marked only, retained in analysis absent an explicit deletion policy",
+        "policy": "mark_or_explicit_transform_no_row_deletion",
+        "original_row_hash": "b5b24801e7ef1e92d42bada18d75524c697f05a9615e86916354c48807a1efc7",
+        "cleaned_row_hash": "b58d65a355e67c1e5a57e77c9ae67ca42e6ec742d59bc8ee58f2833749b208af"
+      },
+      {
+        "row_id": "S001::csv_table:row:25",
+        "source_id": "S001",
+        "source_table": "csv_table",
+        "source_row": 25,
+        "action": "exact_duplicate",
+        "before": "{\"raw_row_hash\":\"b5b24801e7ef1e92d42bada18d75524c697f05a9615e86916354c48807a1efc7\"}",
+        "after": "{\"duplicate_group_size\":2,\"member_source_rows\":[6,25]}",
+        "reason": "complete raw-row duplicate; marked only, retained in analysis absent an explicit deletion policy",
+        "policy": "mark_or_explicit_transform_no_row_deletion",
+        "original_row_hash": "b5b24801e7ef1e92d42bada18d75524c697f05a9615e86916354c48807a1efc7",
+        "cleaned_row_hash": "790d7e70f15ad09443216c7304484dfff93e98ef33da35c29fe6d1fcf1d3607d"
+      },
+      {
+        "row_id": "S001::csv_table:row:6",
+        "source_id": "S001",
+        "source_table": "csv_table",
+        "source_row": 6,
+        "action": "key_duplicate",
+        "before": "{\"key_value\":{\"sample_id\":\"S006\"},\"keys\":[\"sample_id\"]}",
+        "after": "{\"duplicate_group_size\":3,\"member_source_rows\":[6,25,26]}",
+        "reason": "key duplicate is not necessarily an exact row duplicate; marked only",
+        "policy": "mark_or_explicit_transform_no_row_deletion",
+        "original_row_hash": "b5b24801e7ef1e92d42bada18d75524c697f05a9615e86916354c48807a1efc7",
+        "cleaned_row_hash": "b58d65a355e67c1e5a57e77c9ae67ca42e6ec742d59bc8ee58f2833749b208af"
+      },
+      {
+        "row_id": "S001::csv_table:row:25",
+        "source_id": "S001",
+        "source_table": "csv_table",
+        "source_row": 25,
+        "action": "key_duplicate",
+        "before": "{\"key_value\":{\"sample_id\":\"S006\"},\"keys\":[\"sample_id\"]}",
+        "after": "{\"duplicate_group_size\":3,\"member_source_rows\":[6,25,26]}",
+        "reason": "key duplicate is not necessarily an exact row duplicate; marked only",
+        "policy": "mark_or_explicit_transform_no_row_deletion",
+        "original_row_hash": "b5b24801e7ef1e92d42bada18d75524c697f05a9615e86916354c48807a1efc7",
+        "cleaned_row_hash": "790d7e70f15ad09443216c7304484dfff93e98ef33da35c29fe6d1fcf1d3607d"
+      },
+      {
+        "row_id": "S001::csv_table:row:26",
+        "source_id": "S001",
+        "source_table": "csv_table",
+        "source_row": 26,
+        "action": "key_duplicate",
+        "before": "{\"key_value\":{\"sample_id\":\"S006\"},\"keys\":[\"sample_id\"]}",
+        "after": "{\"duplicate_group_size\":3,\"member_source_rows\":[6,25,26]}",
+        "reason": "key duplicate is not necessarily an exact row duplicate; marked only",
+        "policy": "mark_or_explicit_transform_no_row_deletion",
+        "original_row_hash": "8fbdd04fb0e58b7eea780425ed35759ed72fbc335365fd0b6cd2136edacae295",
+        "cleaned_row_hash": "736942a1c8eb80798fb895ef8a00849d337a027b057b79e33a21d4ccf5b8a1e3"
+      },
+      {
+        "row_id": "S001::csv_table:row:12",
+        "source_id": "S001",
+        "source_table": "csv_table",
+        "source_row": 12,
+        "action": "iqr_outlier_flag",
+        "before": "{\"response_mg\":28.0}",
+        "after": "{\"lower_fence\":7.549999999999997,\"upper_fence\":15.950000000000003}",
+        "reason": "1.5*IQR flag; potential measurement issue requires source verification",
+        "policy": "mark_or_explicit_transform_no_row_deletion",
+        "original_row_hash": "0f97cfa6e5c68575dcdbc427fdc7a9ac5b45fd443d6998f8682a3ad6fcafb5b4",
+        "cleaned_row_hash": "eed379abd1f6e872cafb57ed0ca7dd38ef90ee7c706e61bc27410671fd7361ce"
+      },
+      {
+        "row_id": "S001::csv_table:row:11",
+        "source_id": "S001",
+        "source_table": "csv_table",
+        "source_row": 11,
+        "action": "iqr_outlier_flag",
+        "before": "{\"instrument_reading\":4.1}",
+        "after": "{\"lower_fence\":4.100000000000001,\"upper_fence\":5.899999999999999}",
+        "reason": "1.5*IQR flag; potential measurement issue requires source verification",
+        "policy": "mark_or_explicit_transform_no_row_deletion",
+        "original_row_hash": "a16912f5fd9a8d39a632eb92512350119d87875b733c1cd009342054e7d856fb",
+        "cleaned_row_hash": "96f89d2b61f098db79dca32575936f6b94b86e796dba3b18213b04acabd68a4d"
+      }
+    ]
+  },
+  "output_contract_required_fields": [
+    "case_id",
+    "cleaning",
+    "descriptive",
+    "hypothesis_test",
+    "effect_size",
+    "confidence_interval",
+    "interpretation",
+    "limitations",
+    "sources",
+    "uncertainty",
+    "change_records",
+    "lineage_summary"
+  ],
+  "lineage_summary": {
+    "raw_snapshot_directory": "source_snapshots",
+    "source_manifest": "source_manifest.json",
+    "selected_table": "S001::csv_table",
+    "input_rows": 26,
+    "output_rows": 26,
+    "sha256_verified_at_snapshot": true
+  },
+  "analysis_plan": {
+    "table_id": "S001::csv_table",
+    "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/generated_input/measurements.csv",
+    "group_column": "cohort",
+    "outcome_column": "response_mg",
+    "role_origin": {
+      "group": "explicit",
+      "outcome": "explicit"
+    },
+    "key_columns": [
+      "sample_id"
+    ],
+    "alpha": 0.05,
+    "inference_population": "selected table only; no automatic pooling across sources",
+    "group_order": [
+      "control",
+      "treatment"
+    ],
+    "analysis_n_by_group": {
+      "control": 13,
+      "treatment": 12
+    },
+    "excluded_for_this_test_n": 1
+  },
+  "artifacts": {
+    "result": "result.json",
+    "report": "report.md",
+    "cleaned": "cleaned.csv",
+    "ledger": "change_ledger.csv",
+    "manifest": "source_manifest.json",
+    "plot": "distribution.svg"
+  },
+  "run": {
+    "pipeline_version": "1.0.1",
+    "started_at": "2026-12-25T03:29:14.088530+00:00",
+    "finished_at": "2026-12-25T03:29:14.360858+00:00",
+    "command": "python3 '/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/scripts/lineage_pipeline.py' --case '/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/generated_input/case.json' --task '/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/generated_input/task.md' --work '/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/example_work' --output '/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/example_output' --seed 20261225",
+    "seed": 20261225,
+    "software": {
+      "python": "3.12.14 (main, Aug 14 2026, 15:24:41) [Clang 22.1.3 ]",
+      "platform": "macOS-15.7.4-arm64-arm-64bit",
+      "numpy": "2.5.3",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "example_notice": "合成示例，仅用于演示；不是正式案例答案。"
+}

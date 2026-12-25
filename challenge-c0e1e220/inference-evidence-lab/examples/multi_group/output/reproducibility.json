@@ -1,0 +1,104 @@
+{
+  "case_id": "synthetic-multi_group-v1",
+  "status": "completed",
+  "pipeline_version": "1.1.0",
+  "generated_at_utc": "2026-12-25T03:29:19.501787+00:00",
+  "command": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/scripts/evidence_pipeline.py --case /Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/multi_group/case.json --task /Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/multi_group/task.md --materials /Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/multi_group --output /Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/multi_group/output --synthetic-example --seed 20261225 --preview-dir /Users/liuhengshen/Desktop/bhr_product/_inbox/c0e1e220-inference-evidence-lab/previews-main/multi_group",
+  "python": "3.12.14",
+  "platform": "macOS-15.7.4-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "random_seed": 20261225,
+  "randomness": "SVG jitter derived from seed/group; omega-squared bootstrap uses seed+101 and 400 resamples; Shapiro n>5000 uses deterministic subsampling.",
+  "input_sha256": {
+    "case.json": "d596be95ae5d8f165cc744733693f66324a3a4b6a3da74718c4c8511d4b0c72a",
+    "task.md": "c24dc4df50ad0c929cf240f67838ae1ec0e1bb41321e4be69bd4ece34be0ff68",
+    "analysis_data": "bc0081f77f4362fd715e5c45508e7ca604115d09fb0eefea59ed26d822a3435f"
+  },
+  "selected_source": {
+    "source_type": "delimited",
+    "source_file": "observations.csv",
+    "source_sha256": "bc0081f77f4362fd715e5c45508e7ca604115d09fb0eefea59ed26d822a3435f",
+    "table": null,
+    "query": null,
+    "columns_used": [
+      "arm",
+      "score"
+    ],
+    "outcome_unit": "synthetic score unit",
+    "parser": {
+      "encoding": "utf-8-sig",
+      "delimiter": "sniffed",
+      "parse_errors": [],
+      "header_detected": true,
+      "header_mode": "source_header",
+      "column_name_source": "source_header"
+    },
+    "selection_audit": [
+      {
+        "source": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/multi_group/observations.csv",
+        "table": null,
+        "score": 204.000107,
+        "declared_group": "arm",
+        "declared_outcome": "score"
+      },
+      {
+        "source": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/multi_group/output/cleaned_data.csv",
+        "table": null,
+        "score": 204.000106,
+        "declared_group": "arm",
+        "declared_outcome": "score"
+      },
+      {
+        "source": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/multi_group/output/analysis_values.csv",
+        "table": null,
+        "score": 8.000004,
+        "declared_group": "arm",
+        "declared_outcome": "score"
+      }
+    ]
+  },
+  "source_discovery_log": [
+    {
+      "file": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/multi_group/observations.csv",
+      "status": "read",
+      "rows": 107,
+      "sha256": "bc0081f77f4362fd715e5c45508e7ca604115d09fb0eefea59ed26d822a3435f",
+      "encoding": "utf-8-sig",
+      "delimiter": "sniffed",
+      "parse_errors": [],
+      "header_detected": true,
+      "header_mode": "source_header",
+      "column_name_source": "source_header"
+    },
+    {
+      "file": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/multi_group/output/analysis_values.csv",
+      "status": "read",
+      "rows": 4,
+      "sha256": "3084da8baf6a8a6c5b1f56dd621a1c61725189b32c10769f05b081d56ed3bf8d",
+      "encoding": "utf-8-sig",
+      "delimiter": "sniffed",
+      "parse_errors": [],
+      "header_detected": true,
+      "header_mode": "source_header",
+      "column_name_source": "source_header"
+    },
+    {
+      "file": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__inference-evidence-lab/skill/examples/multi_group/output/cleaned_data.csv",
+      "status": "read",
+      "rows": 106,
+      "sha256": "052795a8e38acbcd7eb0dab15cf2aa4d0f505371c3dc7925dc1779b5a0e4723d",
+      "encoding": "utf-8-sig",
+      "delimiter": "sniffed",
+      "parse_errors": [],
+      "header_detected": true,
+      "header_mode": "source_header",
+      "column_name_source": "source_header"
+    }
+  ],
+  "example_notice": "合成示例：仅用于验证 Skill 流程，不是正式案例答案。"
+}

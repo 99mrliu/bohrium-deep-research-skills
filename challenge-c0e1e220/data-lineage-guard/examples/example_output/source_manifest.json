@@ -1,0 +1,179 @@
+{
+  "manifest_version": "1.0",
+  "case_id": "synthetic-lineage-demo",
+  "created_at": "2026-12-25T03:29:14.088530+00:00",
+  "case_file": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/generated_input/case.json",
+  "case_sha256": "01bf04b3b0bae723363e60fa9409d1e04cd9e602ad9571a44a64fb023be82c35",
+  "task_file": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/generated_input/task.md",
+  "task_sha256": "1003368ae72780ef383c8b07d9149c38b73a4735b6c285989ffee30226da3337",
+  "random_seed": 20261225,
+  "software": {
+    "python": "3.12.14 (main, Aug 14 2026, 15:24:41) [Clang 22.1.3 ]",
+    "platform": "macOS-15.7.4-arm64-arm-64bit",
+    "numpy": "2.5.3",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "sources": [
+    {
+      "source_id": "S001",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/generated_input/measurements.csv",
+      "snapshot": "source_snapshots/S001_measurements.csv",
+      "sha256": "4f01f74511548e2bfac3d5f9b7466965f2b72445b6bd8872a640664e2dee4bf8",
+      "snapshot_sha256": "4f01f74511548e2bfac3d5f9b7466965f2b72445b6bd8872a640664e2dee4bf8",
+      "size_bytes": 802,
+      "reference_metadata": {
+        "path": "measurements.csv",
+        "role": "primary"
+      },
+      "tables": [
+        {
+          "table_id": "S001::csv_table",
+          "table": "csv_table",
+          "rows": 26,
+          "columns": [
+            "sample_id",
+            "cohort",
+            "response_mg",
+            "instrument_reading",
+            "site"
+          ],
+          "encoding": "utf-8-sig",
+          "delimiter": ",",
+          "header_detected": true,
+          "header_detection_method": "dictionary_header_match",
+          "schema_assignment": {
+            "source": "input_header",
+            "columns": [
+              "sample_id",
+              "cohort",
+              "response_mg",
+              "instrument_reading",
+              "site"
+            ]
+          },
+          "dialect_note": "all cells initially read as text; blank lines retained"
+        }
+      ],
+      "parse_status": "ok"
+    },
+    {
+      "source_id": "S002",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/generated_input/audit_copy.tsv",
+      "snapshot": "source_snapshots/S002_audit_copy.tsv",
+      "sha256": "88cf8831b8f0e7d0738c297a5d89117c1e613c222d0ef2673fff59385e22ea90",
+      "snapshot_sha256": "88cf8831b8f0e7d0738c297a5d89117c1e613c222d0ef2673fff59385e22ea90",
+      "size_bytes": 802,
+      "reference_metadata": {
+        "path": "audit_copy.tsv",
+        "role": "cross-source audit copy"
+      },
+      "tables": [
+        {
+          "table_id": "S002::csv_table",
+          "table": "csv_table",
+          "rows": 26,
+          "columns": [
+            "sample_id",
+            "cohort",
+            "response_mg",
+            "instrument_reading",
+            "site"
+          ],
+          "encoding": "utf-8-sig",
+          "delimiter": "\t",
+          "header_detected": true,
+          "header_detection_method": "dictionary_header_match",
+          "schema_assignment": {
+            "source": "input_header",
+            "columns": [
+              "sample_id",
+              "cohort",
+              "response_mg",
+              "instrument_reading",
+              "site"
+            ]
+          },
+          "dialect_note": "all cells initially read as text; blank lines retained"
+        }
+      ],
+      "parse_status": "ok"
+    }
+  ],
+  "cross_source_consistency": [
+    {
+      "left": "S001::csv_table",
+      "right": "S002::csv_table",
+      "shared_columns": [
+        "sample_id",
+        "cohort",
+        "response_mg",
+        "instrument_reading",
+        "site"
+      ],
+      "left_rows": 26,
+      "right_rows": 26,
+      "shared_projection_equal_in_row_order": true,
+      "column_checks": {
+        "sample_id": {
+          "left_missing_text_n": 0,
+          "right_missing_text_n": 0,
+          "same_position_text_mismatch_n": 0
+        },
+        "cohort": {
+          "left_missing_text_n": 0,
+          "right_missing_text_n": 0,
+          "same_position_text_mismatch_n": 0
+        },
+        "response_mg": {
+          "left_missing_text_n": 0,
+          "right_missing_text_n": 0,
+          "left_numeric_mean_missing_normalized": 12.364,
+          "right_numeric_mean_missing_normalized": 12.364,
+          "same_position_text_mismatch_n": 0
+        },
+        "instrument_reading": {
+          "left_missing_text_n": 0,
+          "right_missing_text_n": 0,
+          "left_numeric_mean_missing_normalized": 4.966666666666668,
+          "right_numeric_mean_missing_normalized": 4.966666666666668,
+          "same_position_text_mismatch_n": 0
+        },
+        "site": {
+          "left_missing_text_n": 0,
+          "right_missing_text_n": 0,
+          "same_position_text_mismatch_n": 0
+        }
+      },
+      "interpretation": "Audit only: similarity does not prove duplicate provenance; sources are not pooled automatically."
+    }
+  ],
+  "example_notice": "合成示例，仅用于演示；不是正式案例答案。",
+  "missing_declared_files": [],
+  "selected_table": "S001::csv_table",
+  "analysis_plan": {
+    "table_id": "S001::csv_table",
+    "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__data-lineage-guard/skill/examples/generated_input/measurements.csv",
+    "group_column": "cohort",
+    "outcome_column": "response_mg",
+    "role_origin": {
+      "group": "explicit",
+      "outcome": "explicit"
+    },
+    "key_columns": [
+      "sample_id"
+    ],
+    "alpha": 0.05,
+    "inference_population": "selected table only; no automatic pooling across sources",
+    "group_order": [
+      "control",
+      "treatment"
+    ],
+    "analysis_n_by_group": {
+      "control": 13,
+      "treatment": 12
+    },
+    "excluded_for_this_test_n": 1
+  }
+}
