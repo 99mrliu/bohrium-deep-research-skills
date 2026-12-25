@@ -1,0 +1,104 @@
+{
+  "synthetic": true,
+  "stages": [
+    {
+      "name": "import",
+      "argv": [
+        "python3",
+        "{plan_dir}/stages/import_data.py",
+        "--case",
+        "{input}/case.json",
+        "--source",
+        "{input}/measurements.csv",
+        "--output",
+        "{work}/imported.csv",
+        "--manifest",
+        "{work}/import_manifest.json"
+      ],
+      "inputs": [
+        "{plan_dir}/stages/import_data.py",
+        "{input}/case.json",
+        "{input}/measurements.csv"
+      ],
+      "outputs": [
+        "{work}/imported.csv",
+        "{work}/import_manifest.json"
+      ],
+      "timeout_seconds": 20
+    },
+    {
+      "name": "clean",
+      "argv": [
+        "python3",
+        "{plan_dir}/stages/clean_data.py",
+        "--input",
+        "{work}/imported.csv",
+        "--output",
+        "{output}/cleaned.csv",
+        "--rules",
+        "{work}/cleaning_rules.json"
+      ],
+      "inputs": [
+        "{plan_dir}/stages/clean_data.py",
+        "{work}/imported.csv"
+      ],
+      "outputs": [
+        "{output}/cleaned.csv",
+        "{work}/cleaning_rules.json"
+      ],
+      "timeout_seconds": 20,
+      "depends_on": ["import"]
+    },
+    {
+      "name": "analyze",
+      "argv": [
+        "python3",
+        "{plan_dir}/stages/analyze_data.py",
+        "--input",
+        "{output}/cleaned.csv",
+        "--output",
+        "{output}/statistics.json",
+        "--fail-once",
+        "{work}/analyze_failure.once"
+      ],
+      "inputs": [
+        "{plan_dir}/stages/analyze_data.py",
+        "{output}/cleaned.csv",
+        "{work}/cleaning_rules.json"
+      ],
+      "outputs": ["{output}/statistics.json"],
+      "timeout_seconds": 20,
+      "depends_on": ["clean"]
+    },
+    {
+      "name": "report",
+      "argv": [
+        "python3",
+        "{plan_dir}/stages/report_results.py",
+        "--stats",
+        "{output}/statistics.json",
+        "--rules",
+        "{work}/cleaning_rules.json",
+        "--task",
+        "{input}/task.md",
+        "--output",
+        "{output}/report.md"
+      ],
+      "inputs": [
+        "{plan_dir}/stages/report_results.py",
+        "{output}/statistics.json",
+        "{work}/cleaning_rules.json",
+        "{input}/task.md"
+      ],
+      "outputs": ["{output}/report.md"],
+      "timeout_seconds": 20,
+      "depends_on": ["analyze"]
+    }
+  ],
+  "contract": {
+    "cleaned_csv": {"path": "cleaned.csv"},
+    "statistics_json": {"path": "statistics.json"},
+    "report": {"path": "report.md"},
+    "quality_flag": {"value": "synthetic_verified"}
+  }
+}
