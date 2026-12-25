@@ -1,0 +1,14 @@
+{
+  "case_id": "synthetic-qc-reconciliation-001",
+  "encoding": "utf-8",
+  "delimiter": ";",
+  "operations": [
+    {"id": "record-normalize", "action": "normalize_text", "column": "record", "using": ["trim", "nfkc"]},
+    {"id": "reading-missing", "action": "classify_missing", "column": "reading", "tokens": {"-999": "instrument_sentinel", "NA": "not_reported"}, "blank": true},
+    {"id": "reading-convert", "action": "convert_units", "column": "reading", "unit_column": "reading_unit", "target_unit": "mg/L", "unit_missing_tokens": ["NA", "-999"], "decimal_comma": true, "conversions": {"mg/L": {"scale": "1", "offset": "0"}, "ug/L": {"scale": "0.001", "offset": "0"}}, "lod_prefix": "<"},
+    {"id": "reading-qc", "action": "flag_range", "column": "reading", "min": "0", "max": "1000"},
+    {"id": "temp-convert", "action": "convert_units", "column": "temp", "unit_column": "temp_unit", "target_unit": "K", "conversions": {"degC": {"scale": "1", "offset": "273.15"}, "K": {"scale": "1", "offset": "0"}}},
+    {"id": "window-convert", "action": "convert_units", "column": "temp_window", "unit_column": "temp_unit", "target_unit": "K", "conversions": {"degC": {"scale": "1", "offset": "273.15"}, "K": {"scale": "1", "offset": "0"}}},
+    {"id": "record-dedupe", "action": "deduplicate", "key": ["record"], "compare": ["record", "assay", "reading", "reading_unit", "temp", "temp_window", "temp_unit", "note"], "normalize": ["trim", "nfkc", "casefold"]}
+  ]
+}

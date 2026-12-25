@@ -1,0 +1,103 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "case_id",
+      "pass": true,
+      "detail": "synthetic-source-fidelity-001"
+    },
+    {
+      "check": "contract_fields_present",
+      "pass": true,
+      "detail": {
+        "required": [
+          "status",
+          "cleaned_table",
+          "quality_report",
+          "cell_ledger",
+          "analysis_readiness",
+          "chart_spec",
+          "provenance",
+          "uncertainties",
+          "changes"
+        ]
+      }
+    },
+    {
+      "check": "row_conservation",
+      "pass": true,
+      "detail": {
+        "cleaned": 10,
+        "archive": 1,
+        "input": 11
+      }
+    },
+    {
+      "check": "source_cell_count",
+      "pass": true,
+      "detail": 99
+    },
+    {
+      "check": "quarantine_is_subset",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "check": "original_columns_unchanged",
+      "pass": true,
+      "detail": "all emitted original columns equal source_cells"
+    },
+    {
+      "check": "field_counts_recomputed",
+      "pass": true,
+      "detail": {
+        "sample_id": {
+          "ledger_cells": 11,
+          "missing": 0,
+          "qc": 0,
+          "review": 0
+        },
+        "analyte": {
+          "ledger_cells": 11,
+          "missing": 0,
+          "qc": 0,
+          "review": 0
+        },
+        "value": {
+          "ledger_cells": 11,
+          "missing": 2,
+          "qc": 2,
+          "review": 0
+        },
+        "temp": {
+          "ledger_cells": 11,
+          "missing": 0,
+          "qc": 0,
+          "review": 0
+        },
+        "temp_range": {
+          "ledger_cells": 11,
+          "missing": 0,
+          "qc": 0,
+          "review": 0
+        },
+        "temp_error": {
+          "ledger_cells": 11,
+          "missing": 0,
+          "qc": 0,
+          "review": 0
+        }
+      }
+    },
+    {
+      "check": "artifact_hashes",
+      "pass": true,
+      "detail": 10
+    },
+    {
+      "check": "status_is_honest",
+      "pass": true,
+      "detail": "partial"
+    }
+  ]
+}

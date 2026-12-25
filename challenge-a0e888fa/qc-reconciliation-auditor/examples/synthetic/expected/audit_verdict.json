@@ -1,0 +1,432 @@
+{
+  "all_pass": true,
+  "assertion_count": 31,
+  "assertions": [
+    {
+      "assertion": "case_id",
+      "pass": true,
+      "expected": "synthetic-qc-reconciliation-001",
+      "observed": "synthetic-qc-reconciliation-001",
+      "evidence": ""
+    },
+    {
+      "assertion": "contract_field_coverage",
+      "pass": true,
+      "expected": [
+        "status",
+        "candidate_table",
+        "quality_report",
+        "reconciliation",
+        "audit_verdict",
+        "review_queue",
+        "analysis_contract",
+        "provenance",
+        "uncertainties",
+        "changes"
+      ],
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "row_conservation",
+      "pass": true,
+      "expected": 11,
+      "observed": {
+        "emitted": 11,
+        "quality": 11
+      },
+      "evidence": ""
+    },
+    {
+      "assertion": "quarantine_subset",
+      "pass": true,
+      "expected": "subset of candidate",
+      "observed": 2,
+      "evidence": ""
+    },
+    {
+      "assertion": "raw_columns_unchanged",
+      "pass": true,
+      "expected": "all original columns verbatim",
+      "observed": true,
+      "evidence": ""
+    },
+    {
+      "assertion": "normalize:record-normalize",
+      "pass": true,
+      "expected": {
+        "2": "A01",
+        "3": "A01",
+        "4": "B02",
+        "5": "C03",
+        "6": "D04",
+        "7": "E05",
+        "8": "F06",
+        "9": "G07",
+        "10": "G07",
+        "11": "H08",
+        "12": "I09"
+      },
+      "observed": {
+        "2": "A01",
+        "3": "A01",
+        "4": "B02",
+        "5": "C03",
+        "6": "D04",
+        "7": "E05",
+        "8": "F06",
+        "9": "G07",
+        "10": "G07",
+        "11": "H08",
+        "12": "I09"
+      },
+      "evidence": ""
+    },
+    {
+      "assertion": "missing:reading-missing",
+      "pass": true,
+      "expected": {
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "",
+        "9": "",
+        "10": "",
+        "11": "instrument_sentinel",
+        "12": ""
+      },
+      "observed": {
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "",
+        "9": "",
+        "10": "",
+        "11": "instrument_sentinel",
+        "12": ""
+      },
+      "evidence": "exact per-column token map; zero is not implicitly missing"
+    },
+    {
+      "assertion": "zero_not_sentinel:reading-missing",
+      "pass": true,
+      "expected": [],
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "unit_value:reading-convert",
+      "pass": true,
+      "expected": {
+        "2": "2.5",
+        "3": "2.5",
+        "5": "",
+        "6": "2.500",
+        "7": "1001",
+        "8": "1.0",
+        "9": "3.0",
+        "10": "3.4",
+        "12": "1.25"
+      },
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "pm_scale_only:reading-convert",
+      "pass": true,
+      "expected": {},
+      "observed": [],
+      "evidence": "offset is never applied to ± component"
+    },
+    {
+      "assertion": "interval_endpoints:reading-convert",
+      "pass": true,
+      "expected": {},
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "unit_failures_visible:reading-convert",
+      "pass": true,
+      "expected": [
+        "4"
+      ],
+      "observed": [
+        "4"
+      ],
+      "evidence": ""
+    },
+    {
+      "assertion": "qc_flags:reading-qc",
+      "pass": true,
+      "expected": "bounds applied to converted values",
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "unit_value:temp-convert",
+      "pass": true,
+      "expected": {
+        "2": "293.15",
+        "3": "293.15",
+        "4": "294.15",
+        "5": "295.15",
+        "6": "296.15",
+        "7": "297.15",
+        "8": "298.15",
+        "9": "299.15",
+        "10": "299.15",
+        "11": "300.15",
+        "12": "301.15"
+      },
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "pm_scale_only:temp-convert",
+      "pass": true,
+      "expected": {
+        "8": "0.2"
+      },
+      "observed": [],
+      "evidence": "offset is never applied to ± component"
+    },
+    {
+      "assertion": "interval_endpoints:temp-convert",
+      "pass": true,
+      "expected": {},
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "unit_failures_visible:temp-convert",
+      "pass": true,
+      "expected": [],
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "unit_value:window-convert",
+      "pass": true,
+      "expected": {
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "",
+        "9": "",
+        "10": "",
+        "11": "",
+        "12": ""
+      },
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "pm_scale_only:window-convert",
+      "pass": true,
+      "expected": {},
+      "observed": [],
+      "evidence": "offset is never applied to ± component"
+    },
+    {
+      "assertion": "interval_endpoints:window-convert",
+      "pass": true,
+      "expected": {
+        "2": "291.15",
+        "3": "291.15",
+        "4": "291.15",
+        "5": "291.15",
+        "6": "291.15",
+        "7": "291.15",
+        "8": "291.15",
+        "9": "291.15",
+        "10": "291.15",
+        "11": "291.15",
+        "12": "291.15"
+      },
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "unit_failures_visible:window-convert",
+      "pass": true,
+      "expected": [],
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "duplicate_group_order_invariant",
+      "pass": true,
+      "expected": {
+        "2": "bb7e7b9baf2d5c0f",
+        "3": "bb7e7b9baf2d5c0f",
+        "4": "58651254ae96e19a",
+        "5": "a972df194c9f0229",
+        "6": "f026601c16ede8ce",
+        "7": "e85719cc9f1af86b",
+        "8": "61ffe64816403d4d",
+        "9": "646051aaf5cf0cd6",
+        "10": "646051aaf5cf0cd6",
+        "11": "4d8a60df6dd0d99c",
+        "12": "1ac5e25ec54ca80b"
+      },
+      "observed": {
+        "2": "bb7e7b9baf2d5c0f",
+        "3": "bb7e7b9baf2d5c0f",
+        "4": "58651254ae96e19a",
+        "5": "a972df194c9f0229",
+        "6": "f026601c16ede8ce",
+        "7": "e85719cc9f1af86b",
+        "8": "61ffe64816403d4d",
+        "9": "646051aaf5cf0cd6",
+        "10": "646051aaf5cf0cd6",
+        "11": "4d8a60df6dd0d99c",
+        "12": "1ac5e25ec54ca80b"
+      },
+      "evidence": ""
+    },
+    {
+      "assertion": "duplicate_membership",
+      "pass": true,
+      "expected": {
+        "archive": [
+          "3"
+        ],
+        "conflicts": [
+          "10",
+          "9"
+        ]
+      },
+      "observed": {
+        "archive": [
+          "3"
+        ],
+        "conflicts": [
+          "9",
+          "10"
+        ]
+      },
+      "evidence": ""
+    },
+    {
+      "assertion": "duplicate_status",
+      "pass": true,
+      "expected": {
+        "2": "exact_kept",
+        "3": "exact_archived",
+        "4": "unique",
+        "5": "unique",
+        "6": "unique",
+        "7": "unique",
+        "8": "unique",
+        "9": "conflict_retained",
+        "10": "conflict_retained",
+        "11": "unique",
+        "12": "unique"
+      },
+      "observed": {
+        "2": "exact_kept",
+        "3": "exact_archived",
+        "4": "unique",
+        "5": "unique",
+        "6": "unique",
+        "7": "unique",
+        "8": "unique",
+        "9": "conflict_retained",
+        "10": "conflict_retained",
+        "11": "unique",
+        "12": "unique"
+      },
+      "evidence": ""
+    },
+    {
+      "assertion": "operation_coverage",
+      "pass": true,
+      "expected": 7,
+      "observed": [
+        "record-normalize",
+        "reading-missing",
+        "reading-convert",
+        "reading-qc",
+        "temp-convert",
+        "window-convert",
+        "record-dedupe"
+      ],
+      "evidence": ""
+    },
+    {
+      "assertion": "quality_review_count",
+      "pass": true,
+      "expected": 2,
+      "observed": 2,
+      "evidence": ""
+    },
+    {
+      "assertion": "quality_row_counts",
+      "pass": true,
+      "expected": {
+        "candidate": 10,
+        "excluded": 1
+      },
+      "observed": {
+        "status": "partial",
+        "input_rows": 11,
+        "input_columns": 8,
+        "candidate_rows": 10,
+        "excluded_exact_duplicate_rows": 1,
+        "quarantine_rows_subset": 2,
+        "duplicate_groups": 2,
+        "conflict_groups": 1,
+        "row_conservation": true,
+        "missing_by_field": {
+          "reading": 1
+        },
+        "qc_flags_by_field": {
+          "reading": 1
+        },
+        "conversion_events": 31,
+        "review_count": 2,
+        "denominator": "all original rows; quarantine is a subset, never an additive row term"
+      },
+      "evidence": ""
+    },
+    {
+      "assertion": "quality_missing:reading",
+      "pass": true,
+      "expected": 1,
+      "observed": 1,
+      "evidence": ""
+    },
+    {
+      "assertion": "quality_qc:reading",
+      "pass": true,
+      "expected": 1,
+      "observed": 1,
+      "evidence": ""
+    },
+    {
+      "assertion": "artifact_hashes",
+      "pass": true,
+      "expected": "all listed artifact hashes match",
+      "observed": [],
+      "evidence": ""
+    },
+    {
+      "assertion": "status_not_overclaimed",
+      "pass": true,
+      "expected": "partial/failed when review exists",
+      "observed": "partial",
+      "evidence": ""
+    }
+  ],
+  "scope": "Internal artifact and workorder consistency; not external scientific validity."
+}
