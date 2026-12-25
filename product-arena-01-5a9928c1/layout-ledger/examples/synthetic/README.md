@@ -4,7 +4,7 @@
 
 ## 输入设计
 
-`two_column.xhtml` 是文本型 pdftotext 风格 bbox-layout XHTML，共两页、每页双栏、14 个非空 block，包含：
+`two_column.txt` 是文本型 pdftotext 风格 bbox-layout XHTML（采用平台支持的 `.txt` 资源扩展名），共两页、每页双栏、14 个非空 block，包含：
 
 - 重复页眉（触发重复块预警）；
 - 标题、摘要标签、正文和图注；

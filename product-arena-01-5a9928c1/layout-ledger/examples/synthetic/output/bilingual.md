@@ -1,7 +1,7 @@
 # 双语来源台账 / Bilingual layout ledger
 
 > 本文件由未改写的 layout_units.json 派生；坐标、栏与源文 SHA-256 是证据锚点。
-> Source input: `examples/synthetic/two_column.xhtml`
+> Source input: `examples/synthetic/two_column.txt`
 
 ## `p0001-b0001-b4a89f0b3e`
 

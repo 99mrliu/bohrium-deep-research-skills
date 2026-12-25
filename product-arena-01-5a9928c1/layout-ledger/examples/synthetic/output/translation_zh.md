@@ -1,7 +1,7 @@
 # 中文逐单元译文
 
 > 缺译、无效或被拒绝的记录保留显式占位，不用摘要补齐。
-> Source input: `examples/synthetic/two_column.xhtml`
+> Source input: `examples/synthetic/two_column.txt`
 
 ## `p0001-b0001-b4a89f0b3e`
 
