@@ -8,7 +8,8 @@ The parser preserves the original `case_id` and creates a placeholder for each t
 
 Runtime fields:
 
-- `status`: `success`, `partial`, or `input_error` for the current result scope.
+- `status`: task status, initially `partial` (or `input_error`); it does not become `success` from parsing alone.
+- `parse_status`: native extraction status, independent of task completion.
 - `result_scope`: initially `native_pdf_parse_only`; change it when an agent has performed the actual requested task.
 - `task_adaptation_required`: initially `true`; set to `false` only after every contract field is addressed.
 - `sources`: source path relative to the input directory where possible, full SHA-256, page count, and preview files.
@@ -41,7 +42,7 @@ HTML comments carry stable IDs, pages, roles, and bboxes. Tables appear once as 
 
 ## `tables.json`
 
-Top-level `tables[]`. Each table has `table_id`, source/page/bbox, detection strategy, dimensions, `data`, `cells`, `source_span_ids`, `unassigned_table_span_ids`, `pymupdf_extract`, optional `caption_block_id`, Markdown, and HTML.
+Top-level `tables[]` and `continuation_groups[]`. Each table has `table_id`, source/page/bbox, actual detection strategy, dimensions, `data`, `cells`, `source_span_ids`, `unassigned_table_span_ids`, `unassigned_nonempty_span_ids`, `pymupdf_extract`, optional `caption_block_id`, Markdown, HTML, and continuation links. A continuation group contains its fragment IDs/pages, logical rows/Markdown, per-fragment row provenance, and any repeated headers removed only from the grouped view.
 
 A cell has zero-based `row`/`column`, one-based page provenance at table/cell level, `row_span`, `col_span`, bbox, exact native text, and source spans. Continuation coordinates of a merged geometric cell have `merged_into` and empty text; read the master coordinate for its content. Empty does not automatically mean zero or not measured.
 
@@ -55,11 +56,15 @@ Top-level `formulas[]`. Each record has formula ID, source page/bbox, block/line
 
 ## `document.json`
 
-Document metadata and source hashes, parser/PyMuPDF versions, coordinate system, section list, repeated margin elements, warnings, summaries, preview index, and page layouts. `page_layouts[].reading_order` is the compact navigation index for targeted evidence lookup.
+Document metadata and source hashes, parser/PyMuPDF versions, coordinate system, front-matter block IDs, section list, table continuation groups, repeated margin elements, warnings, summaries, preview index, and page layouts. `page_layouts[].reading_order` includes barriers and column assignments for targeted evidence lookup.
 
 ## `audit.json`
 
 Per-document raw counts, disposition counts, unaccounted/duplicate/mismatch checks, source and partition hashes, replacement characters, and table orphan IDs. Global checks cover conservation, source hashes, preview completeness, and the explicit absence of OCR/external pipelines. Warnings and limitations remain even when status is `success`; success is not a guarantee of scientific correctness.
+
+## `delivery_audit.json`
+
+Written by `scripts/finalize_result.py` after the original case ID, contract fields/types, adaptation state, and evidence citations pass. The audit explicitly sets `semantic_correctness_proven` to false. Rejection leaves the delivered `result.json` unchanged.
 
 ## Evidence item pattern for agent adaptation
 

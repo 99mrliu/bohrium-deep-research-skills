@@ -22,7 +22,7 @@ import unicodedata
 
 import fitz  # PyMuPDF
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 GREEK_RE = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
 MATH_RE = re.compile(r"[\u2200-\u22ff\u27c0-\u27ef\u2980-\u2aff]")
 SUP_RE = re.compile(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ]")
@@ -31,9 +31,15 @@ NUMBERED_HEADING_RE = re.compile(r"^\s*(\d+(?:\.\d+){0,5})[.)]?\s+\S")
 KNOWN_HEADING_RE = re.compile(
     r"^\s*(?:abstract|summary|introduction|background|methods?|methodology|"
     r"results?(?:\s+and\s+discussion)?|discussion|conclusions?|references|"
-    r"acknowledg(?:e)?ments?|appendix|supplementary\s+materials?)\s*:?\.?\s*$",
+    r"acknowledg(?:e)?ments?|appendix|supplementary\s+materials?|"
+    r"摘要|引言|前言|背景|方法|材料与方法|结果|结果与讨论|讨论|结论|参考文献|致谢|附录|补充材料)\s*:?\.?\s*$",
     re.I,
 )
+ABSTRACT_PREFIX_RE = re.compile(r"^\s*(?:abstract|摘要)\s*[:.．—-]?\s*", re.I)
+KEYWORDS_PREFIX_RE = re.compile(r"^\s*(?:keywords?|key\s+words|关键词)\s*[:：.．]?\s*", re.I)
+AFFILIATION_RE = re.compile(r"\b(?:university|institute|institution|laboratory|lab\.?|center|centre|college|school|department|hospital|academy)\b|@|大学|研究院|研究所|实验室|学院|医院", re.I)
+REFERENCE_HEADING_RE = re.compile(r"^\s*(?:references|bibliography|参考文献)\s*:?\.?\s*$", re.I)
+APPENDIX_HEADING_RE = re.compile(r"^\s*(?:appendix|supplementary|附录|补充材料)\b", re.I)
 PAGE_NUMBER_RE = re.compile(r"^\s*(?:(?:page|p\.)\s*)?\d+(?:\s*(?:/|of)\s*\d+)?\s*$", re.I)
 EQUATION_NUMBER_RE = re.compile(r"\(([A-Za-z]?\d+(?:[.\-]\d+)*)\)\s*$")
 
@@ -319,11 +325,9 @@ def plausible_text_table(data, rows, cols) -> bool:
 def extract_tables(page, page_number: int, doc_id: str, spans: list[dict]) -> tuple[list[dict], list[str]]:
     warnings = []
     found = []
-    strategies = []
     try:
         finder = page.find_tables()
-        found = list(finder.tables)
-        strategies.append("lines_default")
+        found = [(table, "lines_default") for table in finder.tables]
     except Exception as exc:
         warnings.append(f"Page {page_number}: default find_tables failed: {exc}")
     if not found:
@@ -333,13 +337,12 @@ def extract_tables(page, page_number: int, doc_id: str, spans: list[dict]) -> tu
             for table in candidates:
                 data, rows, cols = table_grid(table)
                 if plausible_text_table(data, rows, cols):
-                    found.append(table)
-            strategies.append("text_fallback")
+                    found.append((table, "text_fallback"))
         except Exception as exc:
             warnings.append(f"Page {page_number}: text find_tables fallback failed: {exc}")
     tables = []
     seen_boxes = []
-    for local_index, table in enumerate(found):
+    for table, strategy in found:
         data, rows, cols = table_grid(table)
         if rows < 1 or cols < 1:
             continue
@@ -413,19 +416,22 @@ def extract_tables(page, page_number: int, doc_id: str, spans: list[dict]) -> tu
             "page": page_number,
             "page_index": page_number - 1,
             "bbox": box,
-            "detection_strategy": "lines_default" if strategies and strategies[0] == "lines_default" and local_index < len(found) else "text_fallback",
+            "detection_strategy": strategy,
             "row_count": rows,
             "column_count": cols,
             "data": matrix,
             "cells": cells,
             "source_span_ids": [s["span_id"] for s in table_spans],
             "unassigned_table_span_ids": [s["span_id"] for s in table_spans if s["span_id"] not in assigned_span_ids],
+            "unassigned_nonempty_span_ids": [s["span_id"] for s in table_spans if s["span_id"] not in assigned_span_ids and s["text"].strip()],
             "pymupdf_extract": data,
             "caption_block_id": None,
             "markdown": matrix_to_markdown(matrix),
             "html": matrix_to_html(matrix),
             "note": "Native cells only; scientific meaning and header semantics are not inferred.",
         }
+        if table_value["unassigned_nonempty_span_ids"]:
+            warnings.append(f"Page {page_number}: table {table_id} has {len(table_value['unassigned_nonempty_span_ids'])} non-empty spans outside assigned cells")
         tables.append(table_value)
     return tables, warnings
 
@@ -624,10 +630,89 @@ def classify_blocks(all_pages: list[dict]) -> None:
         if page_value["page"] == 1:
             candidates = [b for b in page_value["blocks"] if b.get("role") == "heading" and b["bbox"][1] < page_value["height"] * 0.3]
             if candidates:
-                title = min(candidates, key=lambda b: (b["bbox"][1], -block_max_size(b)))
+                title = max(candidates, key=lambda b: (block_max_size(b), -b["bbox"][1]))
                 if block_max_size(title) >= body_size * 1.35 and not NUMBERED_HEADING_RE.match(title["text"].strip()):
                     title["role"] = "title"
                     title["section_level"] = 0
+
+
+def refine_front_matter(all_pages: list[dict]) -> dict:
+    """Conservative first-page roles; candidates retain their native text and IDs."""
+    result = {"title_block_ids": [], "title_continuation_block_ids": [], "author_block_ids": [],
+              "affiliation_block_ids": [], "abstract_block_ids": [], "keyword_block_ids": []}
+    if not all_pages:
+        return result
+    first = all_pages[0]
+    titles = [b for b in first["blocks"] if b.get("role") == "title"]
+    title = titles[0] if titles else None
+    title_blocks = list(titles)
+    if title:
+        title_size = block_max_size(title)
+        for block in first["blocks"]:
+            if block is title or block.get("role") != "heading" or NUMBERED_HEADING_RE.match(block["text"].strip()):
+                continue
+            vertical_gap = abs(block["bbox"][1] - title["bbox"][3])
+            if vertical_gap <= 45 and block_max_size(block) >= title_size * 0.88:
+                block["role"] = "title_continuation"
+                block["title_block_id"] = title["block_id"]
+                title_blocks.append(block)
+                result["title_continuation_block_ids"].append(block["block_id"])
+        result["title_block_ids"] = [b["block_id"] for b in title_blocks]
+    for page_value in all_pages:
+        for block in page_value["blocks"]:
+            if block.get("role") in ("header", "footer", "table"):
+                continue
+            text = block["text"].strip()
+            if ABSTRACT_PREFIX_RE.match(text):
+                block["role"] = "abstract" if len(text) > len(ABSTRACT_PREFIX_RE.match(text).group(0)) else "abstract_heading"
+                result["abstract_block_ids"].append(block["block_id"])
+            elif KEYWORDS_PREFIX_RE.match(text):
+                block["role"] = "keywords"
+                result["keyword_block_ids"].append(block["block_id"])
+    if title:
+        title_bottom = max(b["bbox"][3] for b in title_blocks)
+        abstract_tops = [b["bbox"][1] for b in first["blocks"] if b["block_id"] in result["abstract_block_ids"]]
+        section_tops = [b["bbox"][1] for b in first["blocks"]
+                        if b.get("role") == "heading" and b not in title_blocks
+                        and (NUMBERED_HEADING_RE.match(b["text"].strip()) or KNOWN_HEADING_RE.match(b["text"].strip())
+                             or block_max_size(b) >= b.get("body_font_size_estimate", 10.0) * 1.35)]
+        boundary = min(abstract_tops + section_tops + [first["height"] * 0.45])
+        eligible = [b for b in first["blocks"]
+                    if b.get("role") in ("heading", "paragraph") and b not in title_blocks
+                    and b["bbox"][1] >= title_bottom - 2 and b["bbox"][3] <= boundary + 1
+                    and len(b["text"]) <= 500]
+        eligible.sort(key=lambda b: (b["bbox"][1], b["bbox"][0]))
+        for index, block in enumerate(eligible[:3]):
+            if index == 0:
+                block["role"] = "authors"
+                result["author_block_ids"].append(block["block_id"])
+            elif index == 1 or AFFILIATION_RE.search(block["text"]):
+                block["role"] = "affiliation"
+                result["affiliation_block_ids"].append(block["block_id"])
+            block["front_matter_candidate"] = True
+    return result
+
+
+def refine_reference_roles(all_pages: list[dict]) -> None:
+    in_references = False
+    for page_value in all_pages:
+        for entry in page_value["reading_entries"]:
+            if entry["entry_type"] != "block":
+                continue
+            block = entry["block"]
+            text = block["text"].strip()
+            if block.get("role") == "heading" and REFERENCE_HEADING_RE.match(text):
+                in_references = True
+                continue
+            if not in_references:
+                continue
+            if block.get("role") == "heading" and (APPENDIX_HEADING_RE.match(text) or NUMBERED_HEADING_RE.match(text) or KNOWN_HEADING_RE.match(text)):
+                in_references = False
+                continue
+            block["role"] = "reference_entry"
+            block["reference_candidate"] = True
+            block.pop("section_level", None)
+            block.pop("section_number", None)
 
 
 def line_intervals(entries: list[dict]) -> list[list[float]]:
@@ -688,19 +773,41 @@ def order_band(entries: list[dict], page_width: float) -> tuple[list[dict], dict
     bounds = [0.0] + [v for gap in gaps for v in gap] + [page_width]
     columns = [[bounds[i], bounds[i + 1]] for i in range(0, len(bounds) - 1, 2)]
     ordered = []
-    for column in columns:
-        members = [e for e in entries if column[0] <= center(e["bbox"])[0] <= column[1]]
+    column_members = [[] for _ in columns]
+    fallback_ids = []
+    for entry in entries:
+        box = entry["bbox"]
+        overlaps = [max(0.0, min(box[2], column[1]) - max(box[0], column[0])) for column in columns]
+        best = max(range(len(columns)), key=lambda index: overlaps[index])
+        if overlaps[best] <= 0:
+            # A narrow object entirely inside a gutter gets a disclosed nearest-column
+            # assignment instead of being silently dumped after the whole band.
+            entry_center = center(box)[0]
+            best = min(range(len(columns)), key=lambda index: abs(entry_center - (columns[index][0] + columns[index][1]) / 2))
+            entry["column_assignment"] = "nearest_gutter_fallback"
+            fallback_ids.append(entry["id"])
+        else:
+            entry["column_assignment"] = "maximum_horizontal_overlap"
+        column_members[best].append(entry)
+    for members in column_members:
         ordered.extend(sorted(members, key=lambda e: (e["bbox"][1], e["bbox"][0])))
-    # A defensive append prevents loss if an entry lies exactly outside all bounds.
-    missing = [e for e in entries if e not in ordered]
-    ordered.extend(sorted(missing, key=lambda e: (e["bbox"][1], e["bbox"][0])))
-    return ordered, {"columns": columns, "gaps": gaps, "method": "left_to_right_columns_then_top_to_bottom"}
+    return ordered, {"columns": columns, "gaps": gaps, "method": "left_to_right_columns_then_top_to_bottom",
+                     "gutter_fallback_entry_ids": fallback_ids}
 
 
 def order_page(page_value: dict, tables: list[dict]) -> list[dict]:
     entries = []
+    block_by_id = {b["block_id"]: b for b in page_value["blocks"]}
+    table_caption_ids = set()
+    for table in tables:
+        caption = block_by_id.get(table.get("caption_block_id"))
+        if caption:
+            table["caption_text"] = caption["text"]
+            table_caption_ids.add(caption["block_id"])
     for block in page_value["blocks"]:
-        if block.get("role") in ("header", "footer", "table"):
+        if block.get("role") in ("header", "footer", "table") or block["block_id"] in table_caption_ids:
+            if block["block_id"] in table_caption_ids:
+                block["exclusion_reason"] = "serialized_with_table_entry"
             continue
         if not block["text"].strip():
             block["exclusion_reason"] = "no_visible_text"
@@ -709,13 +816,19 @@ def order_page(page_value: dict, tables: list[dict]) -> list[dict]:
     for table in tables:
         entries.append({"entry_type": "table", "table": table, "bbox": table["bbox"], "id": table["table_id"]})
     for entry in entries:
-        width = entry["bbox"][2] - entry["bbox"][0]
-        entry["cross_column"] = bool(width >= page_value["width"] * 0.52)
-    barriers = sorted((e for e in entries if e["cross_column"]), key=lambda e: (e["bbox"][1], e["bbox"][0]))
+        box = entry["bbox"]
+        width = box[2] - box[0]
+        spans_center = box[0] < page_value["width"] * 0.48 and box[2] > page_value["width"] * 0.52
+        entry["cross_column"] = bool(width >= page_value["width"] * 0.52 or (entry["entry_type"] == "table" and spans_center))
+        role = entry["block"].get("role") if entry["entry_type"] == "block" else None
+        section_barrier = role in ("title", "abstract_heading") or (role == "heading" and int(entry["block"].get("section_level", 1)) <= 1)
+        entry["is_barrier"] = entry["cross_column"] or section_barrier
+        entry["barrier_reason"] = "cross_column_geometry" if entry["cross_column"] else "title_or_level_1_section" if section_barrier else None
+    barriers = sorted((e for e in entries if e["is_barrier"]), key=lambda e: (e["bbox"][1], e["bbox"][0]))
     ordered = []
     layout_bands = []
     cursor = 0.0
-    regular = [e for e in entries if not e["cross_column"]]
+    regular = [e for e in entries if not e["is_barrier"]]
     for barrier in barriers:
         band = [e for e in regular if cursor <= e["bbox"][1] < barrier["bbox"][1] and e not in ordered]
         band_ordered, layout = order_band(band, page_value["width"])
@@ -723,14 +836,14 @@ def order_page(page_value: dict, tables: list[dict]) -> list[dict]:
         layout["y_range"] = [cursor, barrier["bbox"][1]]
         layout_bands.append(layout)
         ordered.append(barrier)
-        layout_bands.append({"y_range": barrier["bbox"], "method": "cross_column_barrier", "entry_id": barrier["id"]})
+        layout_bands.append({"y_range": barrier["bbox"], "method": "reading_barrier",
+                             "barrier_reason": barrier["barrier_reason"], "entry_id": barrier["id"]})
         cursor = max(cursor, barrier["bbox"][3])
     tail = [e for e in regular if e not in ordered]
     tail_ordered, layout = order_band(tail, page_value["width"])
     ordered.extend(tail_ordered)
     layout["y_range"] = [cursor, page_value["height"]]
     layout_bands.append(layout)
-    # Keep every entry exactly once even for unusual overlapping geometry.
     missing = [e for e in entries if e not in ordered]
     ordered.extend(sorted(missing, key=lambda e: (e["bbox"][1], e["bbox"][0])))
     page_value["layout_bands"] = layout_bands
@@ -794,6 +907,90 @@ def link_captions(all_pages: list[dict], tables: list[dict]) -> None:
         if candidates:
             block = min(candidates, key=lambda item: item[0])[1]
             table["caption_block_id"] = block["block_id"]
+
+
+def table_grid_signature(table: dict) -> list[float]:
+    """Relative x-grid used only for conservative continuation matching."""
+    first_cells = sorted((c for c in table["cells"] if c["row"] == 0 and c.get("bbox")), key=lambda c: c["column"])
+    if first_cells:
+        values = [first_cells[0]["bbox"][0]] + [c["bbox"][2] for c in first_cells]
+    else:
+        values = [table["bbox"][0], table["bbox"][2]]
+    return [round(float(v), 1) for v in values]
+
+
+def link_table_continuations(all_pages: list[dict], tables: list[dict], doc_id: str) -> list[dict]:
+    """Link adjacent fragments only with geometry plus continuation/header evidence."""
+    pages = {p["page"]: p for p in all_pages}
+    blocks = {b["block_id"]: b for p in all_pages for b in p["blocks"]}
+    for table in tables:
+        table.update({"continuation_group_id": None, "continuation_index": 0,
+                      "previous_table_id": None, "next_table_id": None})
+    links = []
+    for previous in sorted(tables, key=lambda t: (t["page"], t["bbox"][1], t["bbox"][0])):
+        if previous.get("next_table_id") or previous["page"] not in pages:
+            continue
+        next_page = previous["page"] + 1
+        if next_page not in pages:
+            continue
+        previous_height = pages[previous["page"]]["height"]
+        next_height = pages[next_page]["height"]
+        if previous["bbox"][3] < previous_height * 0.50:
+            continue
+        previous_header = [visible_key(str(value)) for value in (previous["data"][0] if previous["data"] else [])]
+        for candidate in [t for t in tables if t["page"] == next_page]:
+            if candidate.get("previous_table_id") or candidate["column_count"] != previous["column_count"]:
+                continue
+            if candidate["bbox"][1] > next_height * 0.50:
+                continue
+            first_sig, second_sig = table_grid_signature(previous), table_grid_signature(candidate)
+            tolerance = max(12.0, pages[next_page]["width"] * 0.025)
+            geometry_match = len(first_sig) == len(second_sig) and all(abs(a - b) <= tolerance for a, b in zip(first_sig, second_sig))
+            if not geometry_match:
+                continue
+            candidate_header = [visible_key(str(value)) for value in (candidate["data"][0] if candidate["data"] else [])]
+            repeated_header = bool(previous_header) and previous_header == candidate_header
+            caption = blocks.get(candidate.get("caption_block_id"), {}).get("text", "")
+            explicit_continuation = bool(re.search(r"\bcontinued\b|\bcontinuation\b|续表|下表续", caption, re.I))
+            if not (repeated_header or explicit_continuation):
+                continue
+            previous["next_table_id"] = candidate["table_id"]
+            candidate["previous_table_id"] = previous["table_id"]
+            links.append({"previous": previous["table_id"], "next": candidate["table_id"],
+                          "repeated_header": repeated_header, "explicit_continuation": explicit_continuation,
+                          "geometry_match": True})
+            break
+    groups = []
+    for first in tables:
+        if first["previous_table_id"] or not first["next_table_id"]:
+            continue
+        group_id = f"{doc_id}:tc{len(groups):03d}"
+        fragments = []
+        current = first
+        while current:
+            current["continuation_group_id"] = group_id
+            current["continuation_index"] = len(fragments)
+            fragments.append(current)
+            current = next((t for t in tables if t["table_id"] == current["next_table_id"]), None)
+        rows = []
+        provenance = []
+        removed = []
+        for index, fragment in enumerate(fragments):
+            link = next((item for item in links if item["next"] == fragment["table_id"]), None)
+            skip = bool(index and link and link["repeated_header"])
+            selected = fragment["data"][1:] if skip and fragment["data"] else fragment["data"]
+            if skip:
+                removed.append({"table_id": fragment["table_id"], "row": 0, "reason": "exact_repeated_header_in_group_view_only"})
+            rows.extend(selected)
+            provenance.append({"table_id": fragment["table_id"], "page": fragment["page"],
+                               "bbox": fragment["bbox"], "source_row_start": 1 if skip else 0,
+                               "rows_contributed": len(selected)})
+        groups.append({"continuation_group_id": group_id, "table_ids": [t["table_id"] for t in fragments],
+                       "pages": [t["page"] for t in fragments], "column_count": first["column_count"],
+                       "data": rows, "markdown": matrix_to_markdown(rows), "fragment_provenance": provenance,
+                       "removed_repeated_headers": removed,
+                       "note": "Logical view only; every original fragment and cell remains unchanged."})
+    return groups
 
 
 def formula_candidates(all_pages: list[dict], doc_id: str) -> list[dict]:
@@ -867,6 +1064,10 @@ def reading_markdown(page_value: dict, doc_id: str) -> str:
     for entry in page_value["reading_entries"]:
         if entry["entry_type"] == "table":
             table = entry["table"]
+            if table.get("caption_block_id") and table.get("caption_text"):
+                lines.append(f"<!-- table_caption: {table['caption_block_id']} | page: {table['page']} -->")
+                lines.append(table["caption_text"])
+                lines.append("")
             lines.append(f"<!-- table: {table['table_id']} | page: {table['page']} | bbox: {table['bbox']} -->")
             lines.append(table["markdown"])
             lines.append("")
@@ -918,6 +1119,8 @@ def audit_document(doc_value: dict) -> dict:
             disposition = "table_region"
         elif block.get("role") in ("header", "footer"):
             disposition = block["role"]
+        elif block.get("exclusion_reason") == "serialized_with_table_entry":
+            disposition = "table_caption"
         elif block.get("reading_order") is not None:
             disposition = "reading_order"
         elif not span["text"]:
@@ -937,7 +1140,7 @@ def audit_document(doc_value: dict) -> dict:
     total = sum(span["char_count"] for span in spans)
     accounted = sum(disposition_chars.values())
     replacement_chars = sum(span["text"].count("\ufffd") for span in spans)
-    table_orphans = {t["table_id"]: t["unassigned_table_span_ids"] for t in doc_value["tables"] if t["unassigned_table_span_ids"]}
+    table_orphans = {t["table_id"]: t["unassigned_nonempty_span_ids"] for t in doc_value["tables"] if t["unassigned_nonempty_span_ids"]}
     return {
         "document_id": doc_value["document_id"],
         "source_pdf": doc_value["source_pdf"],
@@ -974,6 +1177,7 @@ def parse_documents(pdf_paths: list[Path], input_dir: Path, work: Path, output: 
     all_tables = []
     all_formulas = []
     all_figures = []
+    all_table_continuations = []
     markdown_parts = []
     doc_audits = []
     sources = []
@@ -997,6 +1201,8 @@ def parse_documents(pdf_paths: list[Path], input_dir: Path, work: Path, output: 
             "formulas": [],
             "figures": [],
             "sections": [],
+            "front_matter": {},
+            "table_continuations": [],
             "repeated_margin_elements": [],
             "warnings": [],
         }
@@ -1039,10 +1245,13 @@ def parse_documents(pdf_paths: list[Path], input_dir: Path, work: Path, output: 
             repeated = detect_repeated_margin_blocks(doc_value["pages"])
             doc_value["repeated_margin_elements"] = repeated
             classify_blocks(doc_value["pages"])
+            doc_value["front_matter"] = refine_front_matter(doc_value["pages"])
+            link_captions(doc_value["pages"], doc_value["tables"])
             for page_value in doc_value["pages"]:
                 page_value["reading_entries"] = order_page(page_value, page_tables[page_value["page"]])
+            refine_reference_roles(doc_value["pages"])
             doc_value["sections"] = assign_sections(doc_value["pages"], doc_id)
-            link_captions(doc_value["pages"], doc_value["tables"])
+            doc_value["table_continuations"] = link_table_continuations(doc_value["pages"], doc_value["tables"], doc_id)
             link_figure_captions(doc_value["pages"], doc_value["figures"])
             doc_value["formulas"] = formula_candidates(doc_value["pages"], doc_id)
             doc_value["_spans"] = all_spans
@@ -1077,6 +1286,7 @@ def parse_documents(pdf_paths: list[Path], input_dir: Path, work: Path, output: 
                 "page_count": len(doc_value["pages"]), "block_count": len(doc_value["blocks"]),
                 "table_count": len(doc_value["tables"]), "formula_candidate_count": len(doc_value["formulas"]),
                 "figure_candidate_count": len(doc_value["figures"]),
+                "table_continuation_group_count": len(doc_value["table_continuations"]),
                 "section_count": len(doc_value["sections"]), "possibly_scanned_pages": possibly_scanned,
                 "empty_native_text_pages": empty_pages,
             }
@@ -1084,7 +1294,7 @@ def parse_documents(pdf_paths: list[Path], input_dir: Path, work: Path, output: 
                 "page": p["page"], "width": p["width"], "height": p["height"], "rotation": p["rotation"],
                 "native_character_count": p["native_character_count"], "embedded_image_count": p["embedded_image_count"],
                 "layout_bands": p["layout_bands"],
-                "reading_order": [{"order": e["reading_order"], "id": e["id"], "type": e["entry_type"], "bbox": e["bbox"], "cross_column": e["cross_column"]} for e in p["reading_entries"]],
+                "reading_order": [{"order": e["reading_order"], "id": e["id"], "type": e["entry_type"], "bbox": e["bbox"], "cross_column": e["cross_column"], "barrier_reason": e.get("barrier_reason"), "column_assignment": e.get("column_assignment")} for e in p["reading_entries"]],
             } for p in doc_value["pages"]]
             markdown_parts.append(f"<!-- document: {doc_id} | source: {relative} | sha256: {doc_value['sha256']} -->")
             for page_value in doc_value["pages"]:
@@ -1094,6 +1304,7 @@ def parse_documents(pdf_paths: list[Path], input_dir: Path, work: Path, output: 
             all_tables.extend(doc_value["tables"])
             all_formulas.extend(doc_value["formulas"])
             all_figures.extend(doc_value["figures"])
+            all_table_continuations.extend(doc_value["table_continuations"])
             sources.append({"document_id": doc_id, "path": relative, "sha256": doc_value["sha256"], "page_count": len(doc_value["pages"]), "previews": previews})
             documents.append(doc_value)
             pdf.close()
@@ -1107,7 +1318,7 @@ def parse_documents(pdf_paths: list[Path], input_dir: Path, work: Path, output: 
         for block in all_blocks:
             handle.write(json.dumps(serialize_block(block), ensure_ascii=False) + "\n")
     atomic_text(output / "reading_order.md", "\n".join(markdown_parts).rstrip() + "\n")
-    dump_json(output / "tables.json", {"schema_version": VERSION, "coordinate_system": "page_points_top_left", "tables": all_tables})
+    dump_json(output / "tables.json", {"schema_version": VERSION, "coordinate_system": "page_points_top_left", "tables": all_tables, "continuation_groups": all_table_continuations})
     dump_json(output / "formulas.json", {"schema_version": VERSION, "interpretation": "candidates_only_raw_spans_preserved", "formulas": all_formulas})
     dump_json(output / "figures.json", {"schema_version": VERSION, "interpretation": "geometry_only_raster_and_clustered_vector_candidates", "figures": all_figures})
     public_documents = []
@@ -1135,16 +1346,18 @@ def parse_documents(pdf_paths: list[Path], input_dir: Path, work: Path, output: 
             "Native digital text only: no OCR or image-table recognition.",
             "Formula records are raw-span candidates, not semantic math or LaTeX.",
             "Column and heading detection are geometric heuristics; inspect layout previews for unusual layouts.",
-            "Text-strategy table fallback can be uncertain on borderless or multi-page tables; tables are not automatically stitched across pages.",
+            "Text-strategy table fallback can be uncertain on borderless tables; cross-page groups require grid plus repeated-header or explicit-continuation evidence.",
         ],
     }
     dump_json(output / "audit.json", audit)
     set_typed(result, "sources", sources)
-    set_typed(result, "uncertainty", audit["warnings"] + (fatal_errors if fatal_errors else []))
+    existing_uncertainty = result.get("uncertainty") if isinstance(result.get("uncertainty"), list) else []
+    set_typed(result, "uncertainty", existing_uncertainty + audit["warnings"] + fatal_errors + ["Contracted task fields still require agent adaptation and final validation."])
     set_typed(result, "errors", fatal_errors)
     result["parse_summary"] = {
         "document_count": len(documents), "block_count": len(all_blocks), "table_count": len(all_tables),
-        "formula_candidate_count": len(all_formulas), "figure_candidate_count": len(all_figures), "audit_status": audit["status"],
+        "formula_candidate_count": len(all_formulas), "figure_candidate_count": len(all_figures),
+        "table_continuation_group_count": len(all_table_continuations), "audit_status": audit["status"],
         "character_conservation_pass": audit["checks"]["all_character_conservation_pass"],
     }
     return audit["status"], documents
@@ -1197,7 +1410,8 @@ def main(argv=None) -> int:
         if not pdf_paths:
             raise ValueError("no actual PDF artifact found by reference, .pdf suffix, or %PDF- magic")
         status, _ = parse_documents(pdf_paths, input_dir, work, output, result)
-        result["status"] = status
+        result["parse_status"] = status
+        result["status"] = "input_error" if status == "input_error" else "partial"
         set_typed(result, "artifacts", {
             "blocks": str(output / "blocks.jsonl"), "reading_order": str(output / "reading_order.md"),
             "tables": str(output / "tables.json"), "formulas": str(output / "formulas.json"),
@@ -1208,9 +1422,9 @@ def main(argv=None) -> int:
         result["agent_next_step"] = "Read the original case task and output_contract; select and verify evidence from these artifacts, fill every contracted field, and do not return generic full text as the answer."
         result["change_records"].append({"time": now(), "event": "native_parse_complete", "status": status})
         dump_json(output / "result.json", result)
-        run_record.update({"finished_at": now(), "status": status})
+        run_record.update({"finished_at": now(), "parse_status": status, "task_status": result["status"]})
         dump_json(work / "run.json", run_record)
-        print(json.dumps({"status": status, "result": str(output / "result.json")}, ensure_ascii=False))
+        print(json.dumps({"status": result["status"], "parse_status": status, "result": str(output / "result.json")}, ensure_ascii=False))
         return 2 if status == "input_error" else 0
     except Exception as exc:
         result["status"] = "input_error"

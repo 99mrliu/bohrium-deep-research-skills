@@ -1,10 +1,8 @@
-# Clearly synthetic minimal example
+# Clearly synthetic minimal examples
 
-This is a software fixture only. Every title, value, citation, and scientific-looking statement is invented; it is not an official case, prepared official answer, or benchmark result.
+Every title, value, citation, and scientific-looking statement in these fixtures is invented. They are software tests, not official cases, prepared official answers, or benchmark results. Only UTF-8 text/code is bundled; PDFs and PNGs are generated at runtime outside the Skill.
 
-`case.json` is the textual input contract. `generate_example.py` creates the PDF at runtime, so no PDF, PNG, cache, or other binary is stored in the skill. `result.json` shows a case-specific agent adaptation after parsing; the parser itself initially leaves contracted answer fields empty.
-
-## Run outside the skill directory
+## Main two-column example
 
 With the skill installed at `/skills/weekly-skill`:
 
@@ -19,17 +17,32 @@ python3 /skills/weekly-skill/scripts/pdf_audit.py \
   --output /app/work/synthetic-minimal/output
 ```
 
-The generated first page has a title, two columns, a numbered heading crossing the gutter, Greek text, a real superscript span, a ruled 3x3 table, and a vector figure with native caption. Both pages have the same running header and individual folios. The second page has another two-column passage and references.
+The deterministic two-page PDF contains a title, inline abstract, two columns, level-1 barriers, Greek text, a real superscript span, a ruled 3×3 table and caption, a vector figure, repeated running matter, and references. Expected checks:
 
-Expected parser behavior for this fixture:
-
-- overall native parse status `success` unless the runtime cannot render or open the generated file;
-- one table with three rows and three columns;
-- a formula/symbol candidate containing alpha, beta, gamma, and a separate superscript `2` span;
-- a clustered-vector candidate for the figure region linked to its native caption in `figures.json`;
-- repeated header/footer spans excluded from narrative but retained in `blocks.jsonl`;
-- left column before right column within column bands, with the wide heading used as a barrier;
-- zero unaccounted characters and equal source/partition character hashes;
+- native `parse_status=success` while task `status=partial` and `task_adaptation_required=true`;
+- left column before right column within bands, with Results and References correctly delimiting page-two flow;
+- one table with three rows/columns and its caption serialized with the table entry;
+- one formula candidate with alpha, beta, gamma, and a separate superscript `2` span;
+- one clustered-vector candidate linked to its figure caption;
+- repeated margins excluded but retained in `blocks.jsonl`;
+- zero unaccounted characters and equal source/partition hashes;
 - source and annotated PNGs for both pages under `work/previews`.
 
-Inspect those PNGs rather than relying only on the status. Then fill the case contract using targeted block/table/formula IDs as illustrated in `result.json`. IDs depend on the generated source-byte hash, so regenerate citations from actual output if generator or PDF library versions change.
+`case.json` is the textual input contract. `result.json` shows a completed synthetic agent adaptation with stable IDs from the deterministic PDF. After copying/adapting the actual run result, validate it:
+
+```bash
+python3 /skills/weekly-skill/scripts/finalize_result.py \
+  --case /skills/weekly-skill/examples/minimal/case.json \
+  --output /app/work/synthetic-minimal/output --status success
+```
+
+The finalizer checks the contract and actual evidence IDs/pages/bboxes; it does not prove scientific meaning.
+
+## Upgrade regression fixtures
+
+```bash
+python3 /skills/weekly-skill/examples/minimal/regression_upgrade.py \
+  --output-dir /app/work/synthetic-regression
+```
+
+This separate synthetic suite verifies split title blocks, authors, affiliation, inline abstract, reference-entry demotion, Appendix termination, repeated-header continuation grouping, explicit continuation without header deletion, and rejection of an unsupported continuation. It prints a JSON success summary only after all assertions pass. Generated artifacts remain under the specified external directory.

@@ -1,81 +1,79 @@
 ---
 name: pdf-evidence-audit
-description: Parse born-digital scientific PDFs into evidence-addressable native text, multi-column reading order, sections, PyMuPDF tables, figure geometry, and raw formula/symbol spans; use for PDF extraction, evidence-grounded scientific QA, translation, and structured field completion with page/bbox provenance and character-conservation audits. No OCR.
+description: Parse born-digital scientific PDFs into evidence-addressable native text, column-aware reading order, front matter, sections, native tables with evidence-gated cross-page continuations, figure geometry, and raw formula spans; use for PDF extraction, scientific QA, translation, and structured field completion with page/bbox provenance and contract/citation finalization. No OCR.
 ---
 
 # PDF Evidence Audit
 
-Use this skill when the input contains a scientific PDF with a native text layer and the requested result must be checked against the paper. The parser is an independent Python 3 + PyMuPDF 2.x workflow. It does not call another extraction pipeline, perform OCR, access the network, or infer scientific content.
+Use this skill for a scientific PDF with a native text layer when the answer must be checked against the source. The independent Python 3 + PyMuPDF 2.x workflow performs no OCR, network access, or scientific inference.
 
 ## Non-negotiable evidence rules
 
-1. Read the actual `/input/case.json`, its task, and every `output_contract` field before interpreting the parse. Never answer from a filename, domain label, or synthetic example.
-2. The parser creates evidence artifacts, **not the answer to the case question**. Select the blocks, table cells, or formula spans relevant to that question and adapt `result.json` to the actual contract. Do not return generic full text as the main result.
-3. Preserve the original `case_id`, all original contract field names, and their expected JSON types. Parser placeholders are deliberately empty; replace them with supported content during task adaptation.
-4. Attach page number, bbox, and stable block/table/formula ID to every material claim. Quote raw text when exact wording or symbols matter.
-5. Report not reported, unreadable, conflicting, and uncertain content explicitly. Never fill missing text or table cells by guessing. Do not silently repair Unicode, turn formulas into LaTeX, or normalize away raw-span differences.
-6. `success` means the stated scope succeeded. The parser's `result_scope` is initially `native_pdf_parse_only`; after answering the case, update the scope and keep `status` honest about both parsing and task completion.
+1. Read `/input/case.json`, the actual task, every supplied PDF, and every `output_contract` field. Never answer from a filename, domain label, or synthetic example.
+2. The parser creates evidence artifacts, **not the case answer**. Select the relevant blocks, table cells, formula spans, or figure regions and complete the actual contract; do not return generic full text as the main result.
+3. Preserve original `case_id`, contract field names, and JSON types. Address every field explicitly, including justified `not_reported`, empty, conflicting, or unreadable outcomes.
+4. Attach page, bbox, and a stable block/table/cell/formula/figure ID to every material claim. Preserve raw text and symbols; never guess missing content or silently convert notation to LaTeX.
+5. `parse_status=success` covers native parsing only. Top-level task `status` remains `partial` until contract adaptation and final validation. Do not mark success merely because the PDF opened.
 
-## Run
+## 1. Run the parser
 
-Dependencies are Python 3 and PyMuPDF 2.x (tested with 2.1); all other imports are from the standard library. Invoke the script by its installed path. In the evaluation image the skill is normally `/skills/weekly-skill`:
+Dependencies are Python 3 and PyMuPDF 2.x (tested with 2.1); all other imports are standard library. In the evaluation image the skill is normally `/skills/weekly-skill`:
 
 ```bash
 python3 /skills/weekly-skill/scripts/pdf_audit.py \
-  --case /input/case.json \
-  --input-dir /input \
-  --work /app/work \
-  --output /app/output
+  --case /input/case.json --input-dir /input \
+  --work /app/work --output /app/output
 ```
 
-All four options are required and explicit. Discovery checks case-referenced PDF paths, recursive case-insensitive `.pdf` suffixes, and `%PDF-` magic for extensionless files. Multiple distinct PDFs are parsed separately. No filename or paper title is assumed.
+All paths are explicit. Discovery handles case-referenced PDFs, case-insensitive suffixes, extensionless `%PDF-` files, and multiple documents. The script writes an honest partial `result.json` before discovery and updates it after parsing. Exit `0` means a usable parse or partial result; exit `2` means input failure. Neither exit code means the scientific task is complete.
 
-The CLI writes an honest partial `/app/output/result.json` immediately after reading the case, before PDF discovery and parsing. This early file already contains the original `case_id` and type-shaped placeholders for every known contract field. It is updated again after discovery and after parsing. Exit code `0` means `success` or usable `partial`; `2` means `input_error`.
+## 2. Inspect and answer the actual case
 
-## Adapt the parse to the case
-
-1. **Check coverage first.** Read `audit.json` and `document.json`. Confirm source SHA-256, page count, character conservation, possible scanned pages, warnings, and preview paths. Inspect the source and annotated layout PNGs when reading order, table geometry, or symbols affect the answer.
-2. **Locate, do not dump.** Use `document.json` section titles and page layouts to find candidate sections. Read the corresponding entries in `blocks.jsonl` and `reading_order.md`. For QA, use only passages needed for the question; for translation, preserve the requested scope rather than translating running headers or excluded table text twice.
-3. **Use structured cells for table questions.** `tables.json` contains `data`, cell-level provenance, merged-cell links, Markdown/HTML, source span IDs, and PyMuPDF's original extraction for comparison. Check the table caption and preview. Do not treat a text-strategy fallback as proof of logical headers, and do not stitch pages without explicit evidence.
-4. **Locate graphics and notation structurally.** `figures.json` contains raster-image boxes and clustered vector-path candidates with linked captions; inspect the preview before treating a candidate as a figure. `formulas.json` preserves line text, individual spans, character bboxes/origins, fonts, flags, Greek/math codepoints, superscript flags, and equation-number candidates. The plain line `mc2` can coexist with a separate superscript `2` span; consult `raw_spans` before describing the notation. Never claim semantic figure or formula understanding from geometry alone.
-5. **Complete the actual contract.** Replace empty contracted fields with the requested answer, extraction, translation, or knowledge structure. Add an evidence item for each key conclusion, for example:
+1. Read `audit.json` and `document.json`. Check source hashes, page counts, character conservation, table-cell orphans, warnings, front-matter roles, sections, and layout bands. Inspect source and annotated PNGs in `/app/work/previews` whenever order, cells, or symbols affect the answer.
+2. Use `blocks.jsonl` and `reading_order.md` for targeted reading. Level-1 sections and geometric cross-column entries are reading barriers; columns use horizontal-overlap assignment with disclosed gutter fallback. Running headers/footers remain available as excluded raw blocks.
+3. Use `tables.json` for cell-level evidence. Original fragments stay unchanged. `continuation_groups[]` is a separate logical view created only for adjacent pages with compatible grids and either an exact repeated header or an explicit continued caption. Repeated headers are removed only from that grouped view, never from source fragments. Do not merge same-shaped independent tables yourself.
+4. Use `figures.json` for raster/vector geometry and `formulas.json` for raw spans, character coordinates, Greek codepoints, superscript flags, and equation-number candidates. Geometry and detection do not establish scientific meaning.
+5. Complete `/app/output/result.json`. Set `result_scope` to the actual case task, set `task_adaptation_required=false` only when all fields are addressed, retain relevant warnings, and append an adaptation change record. An example evidence object is:
 
    ```json
-   {"block_id": "doc_...:p0003:b0012", "page": 3, "bbox": [55.0, 120.0, 270.0, 181.0], "supports": "exact quoted native text"}
+   {"id": "doc_...:p0003:b0012", "kind": "block", "page": 3,
+    "bbox": [55.0, 120.0, 270.0, 181.0], "quote": "exact native text"}
    ```
 
-   Keep parser warnings that remain relevant, add task-specific uncertainty, set `task_adaptation_required` to `false` only when every requested field is addressed, and append a change record describing the adaptation. Do not delete source hashes or audit paths.
-6. **Final self-check.** Validate `result.json` as JSON; compare its keys with the original contract; verify cited IDs exist and page/bbox values match; check that repeated headers/footers were not used as conclusions; and confirm `status` is `success`, `partial`, or `input_error` for a truthful reason.
+## 3. Finalize (mandatory)
 
-For detailed decision rules and field semantics, read `references/methods.md`, `references/output-schema.md`, and `references/troubleshooting.md` as needed.
+```bash
+python3 /skills/weekly-skill/scripts/finalize_result.py \
+  --case /input/case.json --output /app/output --status success
+```
+
+Use `--status partial`, `insufficient_evidence`, or `input_error` when truthful. Success requires completed task scope, `task_adaptation_required=false`, and an adaptation record. The gate checks original `case_id`, contract presence/types, evidence IDs, and cited page/bbox values against actual artifacts. It writes `delivery_audit.json`; rejection leaves `result.json` unchanged. Passing does **not** prove semantic correctness.
 
 ## Outputs
 
-| Artifact | Location | Purpose |
-|---|---|---|
-| `result.json` | output | Original contract plus sources, uncertainty, status, artifact paths, and change records; requires case-specific adaptation |
-| `blocks.jsonl` | output | Every native text block and every raw span, including excluded running matter and table text |
-| `reading_order.md` | output | Ordered narrative with inline page/bbox/ID comments and table placeholders rendered as Markdown |
-| `tables.json` | output | `find_tables` geometry, exact native cell text, merged-cell mapping, and provenance |
-| `formulas.json` | output | Formula/symbol candidates with unmodified raw spans and character geometry |
-| `figures.json` | output | Embedded-raster and clustered-vector geometry with optional caption links |
-| `document.json` | output | Document/page metadata, section hierarchy, repeated margins, layouts, counts, and preview index |
-| `audit.json` | output | Character counts/hashes, span dispositions, table orphans, warnings, and global checks |
-| `previews/` | work | Per-page source PNGs and annotated reading-order/table/running-matter PNGs |
-| `run.json` | work | Actual runtime and input-path record |
+| Artifact | Purpose |
+|---|---|
+| `result.json` | Original contract, sources, uncertainty, `status`, `parse_status`, artifacts, and change records |
+| `blocks.jsonl` | Every native block/line/span, including running matter, front-matter roles, references, and excluded content |
+| `reading_order.md` | Ordered narrative with stable page/bbox/ID comments and table captions grouped with tables |
+| `tables.json` | Original cell geometry plus conservative `continuation_groups` and per-fragment provenance |
+| `formulas.json` | Raw formula/symbol candidates without semantic conversion |
+| `figures.json` | Embedded-raster and clustered-vector candidates with caption links |
+| `document.json` | Front matter, sections, repeated margins, layouts, continuation links, counts, and preview index |
+| `audit.json` | Character dispositions/hashes, non-empty table-cell orphans, warnings, and checks |
+| `delivery_audit.json` | Final contract/citation validation result, written only by the finalizer |
+| `previews/` | Source and annotated page PNGs under work, not the Skill bundle |
 
-Page numbers are one-based; `page_index` is zero-based. Bounding boxes are PDF points in PyMuPDF's top-left page coordinate system; page rotation is recorded separately. IDs incorporate the source-byte hash and stable native object indices.
+Page numbers are one-based. Bboxes are PDF points in PyMuPDF's top-left coordinate system; rotation is recorded separately. IDs incorporate the source hash and native indices.
 
 ## Failure behavior and limits
 
-- Missing/malformed case input, no actual PDF, an unreadable PDF, or a password-protected PDF without credentials produces `input_error`; available error details remain in `result.json`.
-- No OCR is attempted. Image-only or very low-text pages with embedded images produce warnings and normally `partial`; an entirely unreadable input can be `input_error`.
-- Multi-column ordering uses cross-column barriers and vertical whitespace gutters, not a learned layout model. Inspect unusual floating figures, sidebars, vertical text, and overlapping blocks.
-- Heading levels are inferred from numbering, font size, boldness, and known scientific section labels. They are candidates until checked against the preview.
-- Tables use native `page.find_tables()` with a conservative text-strategy fallback. Image tables are not recognized, borderless tables can be ambiguous, and cross-page continuation tables are not automatically merged.
-- Formula detection identifies native symbol/superscript candidates; it does not produce LaTeX, parse mathematics, or recover symbols absent from the text layer.
-- Character conservation proves that extracted raw native spans were serialized and assigned exactly once; it does not prove that the PDF publisher encoded the visually correct glyphs.
+- Missing/malformed inputs, encryption, corrupt PDFs, and unreadable files produce `input_error` with diagnostic artifacts.
+- No OCR is attempted. Image-only/low-text pages and broken publisher encodings remain explicit uncertainty.
+- Column, title, author, affiliation, abstract, and section roles are deterministic candidates; inspect unusual layouts. Subsections are not forced to be full-width barriers unless geometry supports it.
+- Borderless/image tables and logical header semantics can remain ambiguous. Cross-page grouping is deliberately conservative.
+- Formula records are not LaTeX or mathematical interpretations. Character conservation proves serialization coverage, not correct publisher glyph mapping.
 
-## Synthetic example
+## Synthetic verification
 
-`examples/minimal/` contains only UTF-8 text/code. Its generator creates a two-page, two-column digital PDF at runtime with a cross-column heading, table, real Greek and superscript spans, repeated header/footer, and figure caption. The included adapted `result.json` is clearly synthetic and is not an official answer or benchmark result. Follow `examples/minimal/README.md`; keep generated PDF/PNG files outside the skill directory.
+`examples/minimal/` contains only UTF-8 text/code and clearly synthetic fixtures. `generate_example.py` creates a deterministic two-page, two-column PDF; `regression_upgrade.py` tests split titles, authors, affiliation, abstract, references, repeated-header continuations, explicit continuations, and independent-table rejection. Generated PDFs/PNGs stay outside the Skill. The adapted example result is not an official case answer or benchmark result.

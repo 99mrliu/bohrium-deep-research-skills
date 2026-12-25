@@ -30,7 +30,7 @@ Font size and numbering are heuristic evidence, especially with custom publisher
 
 ## Missing table or implausible cells
 
-Check whether the table is an image: this parser cannot recognize it. For a native borderless table, text-strategy fallback may be uncertain. Compare `data`, `pymupdf_extract`, cell bboxes, orphan span IDs, and source preview. Multi-page tables are not automatically joined. Mark unresolved merged headers or continuations as uncertain rather than padding cells.
+Check whether the table is an image: this parser cannot recognize it. For a native borderless table, text-strategy fallback may be uncertain. Compare `data`, `pymupdf_extract`, cell bboxes, non-empty orphan span IDs, and source preview. Cross-page groups require adjacent-page grid agreement plus repeated-header or explicit-continuation evidence. Inspect `continuation_groups` and fragment provenance; do not manually merge same-shaped independent tables. Mark unresolved headers or continuations as uncertain rather than padding cells.
 
 ## Decimal points or symbols appear out of order in PyMuPDF extraction
 
@@ -50,4 +50,4 @@ The audit counts U+FFFD but cannot repair a broken publisher font map. Quote raw
 
 ## Contract remains empty after parser success
 
-That is expected before agent adaptation. Parser success covers native extraction only. Read the original question, select targeted evidence, fill every original field, update result scope and adaptation status, and append a change record. Returning the entire `reading_order.md` is not contract completion.
+That is expected before agent adaptation. `parse_status=success` covers native extraction only and task `status` stays `partial`. Read the original question, select targeted evidence, fill every original field, update result scope and adaptation status, and append a change record. Run `scripts/finalize_result.py`; it rejects premature success and invalid evidence references without changing the result. Returning the entire `reading_order.md` is not contract completion.
