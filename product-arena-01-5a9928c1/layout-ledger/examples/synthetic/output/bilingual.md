@@ -19,7 +19,7 @@ SYNTHETIC LAYOUT LEDGER
 
 **译法依据：** ledger 在此指逐块登记的来源台账，而非财务分类账；保留合成示例性质。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "running header"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 50.0, "yMin": 30.0, "xMax": 550.0, "yMax": 44.0}, "column": 1, "column_span": "full", "block_index": 1, "reading_order": 1, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -39,7 +39,7 @@ Coordinate Evidence for Synthetic Translation
 
 **译法依据：** Coordinate Evidence 直译为坐标证据，点明本例的核验对象。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "title"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 60.0, "yMin": 65.0, "xMax": 540.0, "yMax": 92.0}, "column": 1, "column_span": "full", "block_index": 2, "reading_order": 2, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -59,7 +59,7 @@ Abstract
 
 **译法依据：** 论文结构标题采用通行译名。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "section label"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 50.0, "yMin": 120.0, "xMax": 280.0, "yMax": 138.0}, "column": 1, "column_span": "column", "block_index": 3, "reading_order": 3, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -79,7 +79,7 @@ We test whether coordinate anchors preserve every source block at 25 °C.
 
 **译法依据：** whether 译为“是否能”，every 译为“每一个”，保留检验范围、全称限定及带数单位 25 °C。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=2", "synthetic"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=2"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 50.0, "yMin": 148.0, "xMax": 280.0, "yMax": 192.0}, "column": 1, "column_span": "column", "block_index": 4, "reading_order": 4, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -99,7 +99,7 @@ Figure 1. Synthetic coordinate map.
 
 **译法依据：** Figure 统一译为“图”，编号 1 原样保留；map 在图示语境译为示意图。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "caption"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 50.0, "yMin": 220.0, "xMax": 280.0, "yMax": 240.0}, "column": 1, "column_span": "column", "block_index": 5, "reading_order": 5, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -119,7 +119,7 @@ The ledger records page and block coordinates before translation. See https://ex
 
 **译法依据：** ledger 按术语表译为台账，before translation 明确译为时间限定；URL 原样保留。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=2", "synthetic"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=2"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 320.0, "yMin": 120.0, "xMax": 550.0, "yMax": 164.0}, "column": 2, "column_span": "column", "block_index": 6, "reading_order": 6, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -139,7 +139,7 @@ The measured value remains
 
 **译法依据：** 这是跨页候选的前半段，只译当前来源块，不擅自吸收下一块文字或补写谓语。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "cross-page candidate; translate with following context"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 1, "bbox": {"xMin": 320.0, "yMin": 190.0, "xMax": 550.0, "yMax": 210.0}, "column": 2, "column_span": "column", "block_index": 7, "reading_order": 7, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -159,7 +159,7 @@ SYNTHETIC LAYOUT LEDGER
 
 **译法依据：** ledger 在此指逐块登记的来源台账，而非财务分类账；保留合成示例性质。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "running header"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 50.0, "yMin": 30.0, "xMax": 550.0, "yMax": 44.0}, "column": 1, "column_span": "full", "block_index": 1, "reading_order": 1, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -179,7 +179,7 @@ stable across the synthetic boundary [1].
 
 **译法依据：** 承接上一候选块理解 stable，但仍独立对应当前块；文献标记 [1] 原样保留。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "cross-page candidate; human confirmation still required"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 50.0, "yMin": 90.0, "xMax": 280.0, "yMax": 112.0}, "column": 1, "column_span": "column", "block_index": 2, "reading_order": 2, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -199,7 +199,7 @@ E = mc^2 (1)
 
 **译法依据：** 公式体和编号 (1) 原样保留，不改写变量、上标标记或等号。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "formula preserved verbatim"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 50.0, "yMin": 145.0, "xMax": 280.0, "yMax": 166.0}, "column": 1, "column_span": "column", "block_index": 3, "reading_order": 3, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -219,7 +219,7 @@ Table 1. Synthetic symbols.
 
 **译法依据：** Table 统一译为“表”，编号 1 保留，symbols 在表格标题中译为符号表。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "table caption"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 50.0, "yMin": 195.0, "xMax": 280.0, "yMax": 216.0}, "column": 1, "column_span": "column", "block_index": 4, "reading_order": 4, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -239,7 +239,7 @@ Symbol | Meaning
 
 **译法依据：** 两个表头逐项对译，竖线列分隔符原样保留。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "table header"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 50.0, "yMin": 225.0, "xMax": 280.0, "yMax": 246.0}, "column": 1, "column_span": "column", "block_index": 5, "reading_order": 5, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -259,7 +259,7 @@ No measured performance is claimed by this synthetic example.
 
 **译法依据：** 句首 No 的否定范围和被动语态完整译出，避免把示例误述为效果证明。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=2", "synthetic", "negative scope retained"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=2"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 320.0, "yMin": 90.0, "xMax": 550.0, "yMax": 134.0}, "column": 2, "column_span": "column", "block_index": 6, "reading_order": 6, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`
 
@@ -279,6 +279,6 @@ source_sha256: `39538f3e769f0ecc1fb32c69d250766758df2e4116d3c8945f2b1ffe27392cdc
 
 **译法依据：** 作者标识、文献序号、卷号、年份和 DOI 原样保留；仅翻译合成刊名。
 
-**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1", "synthetic", "reference"]
+**备注：** ["Coordinates originate in pdftotext bbox XHTML; column labels are geometric inferences.", "physical_lines_joined=1"]
 
 **坐标定位：** `{"document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47", "page": 2, "bbox": {"xMin": 320.0, "yMin": 165.0, "xMax": 550.0, "yMax": 188.0}, "column": 2, "column_span": "column", "block_index": 7, "reading_order": 7, "coordinate_system": "pdftotext-bbox-points-top-left-origin"}`

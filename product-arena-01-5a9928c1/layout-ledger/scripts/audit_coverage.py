@@ -20,7 +20,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
-SCHEMA_VERSION = "2.0"
+SCHEMA_VERSION = "3.0"
 REQUIRED_FIELDS = [
     "unit_id", "page", "bbox", "column", "kind", "source", "source_sha256",
     "translation", "status", "locator", "rationale", "notes",
@@ -60,7 +60,7 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def read_sheet(path: Path) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    """Read the v2 JSON array, retaining the old line-oriented fallback.
+    """Read the v3 JSON array, retaining the old line-oriented fallback.
 
     The internal ``line`` location is a one-based array index for the current
     format and a physical line number for the legacy migration fallback.
@@ -602,7 +602,7 @@ def audit(
         "out_of_order": out_of_order, "source_tampering": source_tampering,
         "missing_rationale_unit_ids": sorted(set(missing_rationale)), "integrity_errors": integrity_errors,
         "preservation_errors": preservation_errors,
-        # Backward-compatible field name; in 2.0 these are blocking, not warnings.
+        # Backward-compatible field name; in 3.0 these are blocking, not warnings.
         "preservation_warnings": preservation_errors,
         "glossary": {
             "provided": glossary_path is not None,

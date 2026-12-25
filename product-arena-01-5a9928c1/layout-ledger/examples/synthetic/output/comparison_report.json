@@ -1,12 +1,12 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "3.0",
   "synthetic": true,
   "notice": "COMPLETELY SYNTHETIC controlled fixture comparison; not a formal case, foundational Agent, platform whiteboard, or platform-gain measurement.",
   "baseline_type": "naive_synthetic_baseline",
   "baseline_definition": "The same synthetic final sheet with one omitted unit, one forbidden glossary variant/missing locked target, and one removed citation marker.",
   "same_audit_and_glossary": true,
-  "audit_script_sha256": "1df64f7e9e629815e8cf1dfd46ef3ff6aae05efeced7056bce766aa75d31b0e8",
-  "ledger_file_sha256": "e8abdbfd62b3e3b0f97665b05de8de8ce1842b135a44108582e5845a2d5a688d",
+  "audit_script_sha256": "08476f3c866d602bb0d90e8bb675e5af8fd4a85619a8a14f92375d9033b5c59a",
+  "ledger_file_sha256": "b385c21ba7664b15c7c3a93d3c6c6429a39304a6d0a3bee9fe3ac1043167c1ff",
   "glossary_file_sha256": "4747d5aa0c4085e3b6f9753e61591d7e13d4f4fa3032ea74f9567223f01937a0",
   "controlled_mutations": [
     {
@@ -60,5 +60,16 @@
     "glossary_violations": -2,
     "anchor_errors": -1
   },
-  "scope": "Only deterministic synthetic-code behavior is measured; no semantic-quality or official-score improvement is claimed."
+  "protocol_efficiency": {
+    "measurement_unit": "characters",
+    "measurement_method": "Python len() of each UTF-8-decoded JSON file, including JSON whitespace and newlines; all four answers files are summed.",
+    "final_full_sheet_json_characters": 15388,
+    "all_answers_json_characters": 2461,
+    "reduction_characters": 12927,
+    "reduction_ratio": 0.84007,
+    "reduction_percent": 84.01,
+    "answers_file_count": 4,
+    "scope": "Synthetic serialized-character comparison only; not tokens, elapsed time, formal efficiency, or official score."
+  },
+  "scope": "Only deterministic synthetic-code behavior and serialized characters are measured; no semantic-quality, runtime, token, official-score, or formal-efficiency improvement is claimed."
 }

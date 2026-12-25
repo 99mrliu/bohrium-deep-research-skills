@@ -1,7 +1,7 @@
 {
   "case_id": "synthetic-layout-ledger-001",
   "status": "complete",
-  "summary": "COMPLETELY SYNTHETIC 14-unit example: final coverage, terminology, anchors and batch roundtrip passed; no formal-case or platform-performance claim.",
+  "summary": "COMPLETELY SYNTHETIC 14-unit v3 example: packet/answers merge, coverage, terminology, anchors and byte roundtrip passed; no formal-case or platform-performance claim.",
   "primary_result": {
     "unit_count": 14,
     "fully_translated": 14,
@@ -9,6 +9,17 @@
     "glossary_errors": 0,
     "anchor_errors": 0,
     "batch_roundtrip_byte_identical": true,
+    "protocol_efficiency": {
+      "measurement_unit": "characters",
+      "measurement_method": "Python len() of each UTF-8-decoded JSON file, including JSON whitespace and newlines; all four answers files are summed.",
+      "final_full_sheet_json_characters": 15388,
+      "all_answers_json_characters": 2461,
+      "reduction_characters": 12927,
+      "reduction_ratio": 0.84007,
+      "reduction_percent": 84.01,
+      "answers_file_count": 4,
+      "scope": "Synthetic serialized-character comparison only; not tokens, elapsed time, formal efficiency, or official score."
+    },
     "naive_synthetic_baseline": {
       "status": "partial",
       "fully_translated": 13,
@@ -365,7 +376,7 @@
     {
       "path": "examples/synthetic/two_column.txt",
       "document_sha256": "1602caa3e896f1448a03075509c78d907746e6d6f2cede25dca7d384434fbe47",
-      "ledger_file_sha256": "e8abdbfd62b3e3b0f97665b05de8de8ce1842b135a44108582e5845a2d5a688d",
+      "ledger_file_sha256": "b385c21ba7664b15c7c3a93d3c6c6429a39304a6d0a3bee9fe3ac1043167c1ff",
       "coordinate_origin": "synthetic pdftotext-style XHTML bbox attributes"
     }
   ],
@@ -394,15 +405,15 @@
     },
     {
       "sequence": 2,
-      "action": "all synthetic translations and rationales applied in mutable sheet fields only"
+      "action": "original blank sheet preserved and split into four packet/answers pairs"
     },
     {
       "sequence": 3,
-      "action": "split/merge roundtrip and missing/reordered/tampered batch rejection executed"
+      "action": "answers filled from packet evidence and translation_map; merge restored full original metadata"
     },
     {
       "sequence": 4,
-      "action": "glossary, anchor, clean-output, negative and controlled baseline audits executed"
+      "action": "roundtrip, packet tamper, answer omission/order/source-field rejection and all QA audits executed"
     },
     {
       "sequence": 5,

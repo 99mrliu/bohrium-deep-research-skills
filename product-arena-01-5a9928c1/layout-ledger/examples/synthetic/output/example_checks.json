@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "all_passed": true,
-  "schema_version": "2.0",
+  "schema_version": "3.0",
   "translation_sheet_format": "standard_json_array",
   "unit_count": 14,
   "coverage_status": "complete",
@@ -15,6 +15,36 @@
     "paragraph",
     "title"
   ],
+  "compact_protocol": {
+    "packet_fields": [
+      "unit_id",
+      "page",
+      "kind",
+      "source"
+    ],
+    "answer_required_fields": [
+      "unit_id",
+      "translation",
+      "status",
+      "rationale"
+    ],
+    "answer_optional_fields": [
+      "notes"
+    ],
+    "final_source_provenance_restored_from_original": true,
+    "packets_byte_unchanged": true
+  },
+  "protocol_efficiency": {
+    "measurement_unit": "characters",
+    "measurement_method": "Python len() of each UTF-8-decoded JSON file, including JSON whitespace and newlines; all four answers files are summed.",
+    "final_full_sheet_json_characters": 15388,
+    "all_answers_json_characters": 2461,
+    "reduction_characters": 12927,
+    "reduction_ratio": 0.84007,
+    "reduction_percent": 84.01,
+    "answers_file_count": 4,
+    "scope": "Synthetic serialized-character comparison only; not tokens, elapsed time, formal efficiency, or official score."
+  },
   "batch_roundtrip": {
     "byte_identical": true,
     "batch_count": 4,
@@ -26,9 +56,13 @@
     ]
   },
   "batch_negative_tests": {
-    "missing": "rejected_returncode_2",
-    "reordered": "rejected_returncode_2",
-    "tampered": "rejected_returncode_2"
+    "missing": "rejected_returncode_2_no_output",
+    "reordered": "rejected_returncode_2_no_output",
+    "duplicate": "rejected_returncode_2_no_output",
+    "unknown": "rejected_returncode_2_no_output",
+    "invalid_status": "rejected_returncode_2_no_output",
+    "tampered": "rejected_returncode_2_no_output",
+    "packet_tampered": "rejected_returncode_2_no_output"
   },
   "page_count": 2,
   "columns_by_page": {
@@ -137,5 +171,5 @@
     "translation_sheet.json",
     "translation_zh.md"
   ],
-  "scope": "Only this completely synthetic fixture and its controlled naive synthetic baseline were measured; no Agent/platform comparison, formal-case result, or score gain is claimed."
+  "scope": "Only this completely synthetic fixture and its controlled naive synthetic baseline were measured; character counts are not tokens/time/formal efficiency; no Agent/platform comparison, formal-case result, or score gain is claimed."
 }

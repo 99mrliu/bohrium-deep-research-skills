@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Execute and verify the COMPLETELY SYNTHETIC layout-ledger 2.0 example.
+"""Execute and verify the COMPLETELY SYNTHETIC layout-ledger 3.0 example.
 
-The naive baseline is a controlled mutation of this same synthetic translation,
-not a foundational Agent, platform whiteboard, formal case, or performance claim.
-All temporary audits and batches are removed after a successful run.
+The real workflow is extract blank sheet -> preserve original -> split four
+packet/answers pairs -> fill only answers -> merge final full sheet -> glossary
+and anchor audit. The naive baseline is a controlled synthetic mutation, not a
+formal Agent, platform whiteboard, formal case, or performance claim.
 """
 
 from __future__ import annotations
@@ -114,7 +115,6 @@ def main() -> int:
     output = SKILL_ROOT / OUTPUT_REL
     work = SKILL_ROOT / WORK_REL
     output.mkdir(parents=True, exist_ok=True)
-    # Clean only known obsolete generated files inside this synthetic output.
     for path in output.iterdir():
         if path.is_file() and path.suffix not in {".md", ".json"}:
             path.unlink()
@@ -128,7 +128,7 @@ def main() -> int:
     result = copy.deepcopy(contract)
     result.update({
         "case_id": case_id, "status": "partial",
-        "summary": "Synthetic run started; extraction, batch merge, terminology and anchor audits are not yet complete.",
+        "summary": "Synthetic run started; extraction, compact answers, merge, terminology and anchor audits are not yet complete.",
         "primary_result": {}, "artifacts": {},
         "sources": [{"path": str(INPUT_REL), "role": "completely synthetic source XHTML"}],
         "uncertainties": ["Extraction and quality audits have not finished."], "warnings": [],
@@ -144,65 +144,135 @@ def main() -> int:
     glossary_path = SKILL_ROOT / GLOSSARY_REL
     ledger_hash_after_extract = digest(ledger_path)
     ledger = read_json(ledger_path)
-    rows = read_sheet(sheet_path)
+    original_sheet_hash = digest(sheet_path)
     translation_map = read_json(SKILL_ROOT / MAP_REL)
     mapping = {entry["source"]: entry for entry in translation_map["entries"]}
     if len(mapping) != len(translation_map["entries"]):
         raise ValueError("Duplicate source keys in synthetic translation mapping")
 
-    for row in rows:
-        mapped = mapping.get(row["source"])
-        if mapped is None:
-            raise ValueError(f"No synthetic translation supplied for {row['unit_id']}: {row['source']}")
-        row["translation"] = mapped["translation"]
-        row["status"] = "translated"
-        row["rationale"] = mapped["rationale"]
-        row["notes"] = row["notes"] + mapped["notes"]
-    write_sheet(sheet_path, rows)
-    original_sheet_hash = digest(sheet_path)
-
     with tempfile.TemporaryDirectory(prefix="checks-", dir=work) as temporary:
         temp = Path(temporary)
-
-        # Real split/merge roundtrip, four batches (4/4/4/2), with exact bytes.
+        original_path = temp / "original_translation_sheet.json"
+        shutil.copyfile(sheet_path, original_path)
         batch_dir = temp / "batches"
+
+        # Real v3 split: four read-only evidence packets and four compact answers.
         python_script("batch_sheet.py", [
-            "split", "--sheet", str(sheet_path), "--outdir", str(batch_dir), "--batch-size", "4",
+            "split", "--sheet", str(original_path), "--outdir", str(batch_dir), "--batch-size", "4",
         ])
         manifest = read_json(batch_dir / "manifest.json")
         if manifest["record_count"] != 14 or manifest["batch_count"] != 4:
             raise AssertionError("Synthetic split did not produce four batches over 14 units")
-        merged_path = temp / "merged.json"
+        if manifest["schema_version"] != "3.0" or manifest["original_sheet_sha256"] != original_sheet_hash:
+            raise AssertionError("v3 manifest schema or original sheet hash is incorrect")
+        packet_hashes = {
+            descriptor["packet_path"]: digest(batch_dir / descriptor["packet_path"])
+            for descriptor in manifest["batches"]
+        }
+        for descriptor in manifest["batches"]:
+            packet = read_sheet(batch_dir / descriptor["packet_path"])
+            answers = read_sheet(batch_dir / descriptor["answers_path"])
+            if any(set(row) != {"unit_id", "page", "kind", "source"} for row in packet):
+                raise AssertionError("A packet contains fields beyond read-only translation evidence")
+            if any(set(row) != {"unit_id", "translation", "status", "rationale"} for row in answers):
+                raise AssertionError("Default answers do not contain exactly the four compact fields")
+            if [row["unit_id"] for row in packet] != descriptor["unit_ids"] or [row["unit_id"] for row in answers] != descriptor["unit_ids"]:
+                raise AssertionError("Packet/answers unit sequence differs from its manifest")
+
+        merged_path = temp / "unedited_roundtrip.json"
         python_script("batch_sheet.py", [
-            "merge", "--sheet", str(sheet_path), "--manifest", str(batch_dir / "manifest.json"),
+            "merge", "--sheet", str(original_path), "--manifest", str(batch_dir / "manifest.json"),
             "--output", str(merged_path),
         ])
-        batch_byte_identical = merged_path.read_bytes() == sheet_path.read_bytes()
+        batch_byte_identical = merged_path.read_bytes() == original_path.read_bytes()
         if not batch_byte_identical:
-            raise AssertionError("Unedited split/merge roundtrip was not byte-identical")
+            raise AssertionError("Unedited v3 split/merge roundtrip was not byte-identical")
 
+        # The synthetic translator reads packet evidence and edits answers only.
+        for descriptor in manifest["batches"]:
+            packet = read_sheet(batch_dir / descriptor["packet_path"])
+            answers_path = batch_dir / descriptor["answers_path"]
+            answers = read_sheet(answers_path)
+            for evidence, answer in zip(packet, answers):
+                mapped = mapping.get(evidence["source"])
+                if mapped is None:
+                    raise ValueError(f"No synthetic translation supplied for {evidence['unit_id']}: {evidence['source']}")
+                answer["translation"] = mapped["translation"]
+                answer["status"] = "translated"
+                answer["rationale"] = mapped["rationale"]
+            write_sheet(answers_path, answers)
+
+        answers_paths = [batch_dir / descriptor["answers_path"] for descriptor in manifest["batches"]]
+        all_answers_characters = sum(len(path.read_text(encoding="utf-8")) for path in answers_paths)
+        python_script("batch_sheet.py", [
+            "merge", "--sheet", str(original_path), "--manifest", str(batch_dir / "manifest.json"),
+            "--output", str(sheet_path),
+        ])
+        rows = read_sheet(sheet_path)
+        original_rows = read_sheet(original_path)
+        final_full_sheet_characters = len(sheet_path.read_text(encoding="utf-8"))
+        if len(rows) != len(original_rows):
+            raise AssertionError("Merged final sheet changed the original unit count")
+        immutable_fields = set(original_rows[0]) - {"translation", "status", "rationale", "notes"}
+        for original_row, final_row in zip(original_rows, rows):
+            if set(final_row) != set(original_row) or final_row["unit_id"] != original_row["unit_id"]:
+                raise AssertionError("Final merge changed original field identity or order")
+            changed_immutable = [field for field in immutable_fields if final_row[field] != original_row[field]]
+            if changed_immutable:
+                raise AssertionError(f"Final merge failed to restore immutable fields: {changed_immutable}")
+        if digest(original_path) != original_sheet_hash:
+            raise AssertionError("The preserved original sheet changed during answers/merge")
+        if any(digest(batch_dir / name) != value for name, value in packet_hashes.items()):
+            raise AssertionError("A read-only packet changed during translation or merge")
+        reduction_characters = final_full_sheet_characters - all_answers_characters
+        protocol_efficiency = {
+            "measurement_unit": "characters",
+            "measurement_method": "Python len() of each UTF-8-decoded JSON file, including JSON whitespace and newlines; all four answers files are summed.",
+            "final_full_sheet_json_characters": final_full_sheet_characters,
+            "all_answers_json_characters": all_answers_characters,
+            "reduction_characters": reduction_characters,
+            "reduction_ratio": round(reduction_characters / final_full_sheet_characters, 6),
+            "reduction_percent": round(100 * reduction_characters / final_full_sheet_characters, 2),
+            "answers_file_count": len(answers_paths),
+            "scope": "Synthetic serialized-character comparison only; not tokens, elapsed time, formal efficiency, or official score.",
+        }
+
+        # Every rejection uses a fresh output and proves no file is written.
         batch_rejections: Dict[str, str] = {}
-        for name in ("missing", "reordered", "tampered"):
+        for name in ("missing", "reordered", "duplicate", "unknown", "invalid_status", "tampered", "packet_tampered"):
             clone = temp / f"batch_{name}"
             shutil.copytree(batch_dir, clone)
-            first_path = clone / "batch_001.json"
-            target_path = clone / "batch_004.json" if name == "missing" else first_path
-            changed = read_sheet(target_path)
-            if name == "missing":
-                changed.pop()
-            elif name == "reordered":
-                changed[0], changed[1] = changed[1], changed[0]
+            clone_manifest = read_json(clone / "manifest.json")
+            if name == "packet_tampered":
+                target_path = clone / clone_manifest["batches"][0]["packet_path"]
+                changed_packet = read_sheet(target_path)
+                changed_packet[0]["source"] += " TAMPERED"
+                write_sheet(target_path, changed_packet)
             else:
-                changed[0]["source"] += " TAMPERED"
-            write_sheet(target_path, changed)
+                descriptor = clone_manifest["batches"][3] if name == "missing" else clone_manifest["batches"][0]
+                target_path = clone / descriptor["answers_path"]
+                changed = read_sheet(target_path)
+                if name == "missing":
+                    changed.pop()
+                elif name == "reordered":
+                    changed[0], changed[1] = changed[1], changed[0]
+                elif name == "duplicate":
+                    changed[1] = copy.deepcopy(changed[0])
+                elif name == "unknown":
+                    changed[0]["unit_id"] = "unknown-synthetic-unit"
+                elif name == "invalid_status":
+                    changed[0]["status"] = "done"
+                else:
+                    changed[0]["source"] = "ATTEMPTED SOURCE OVERRIDE"
+                write_sheet(target_path, changed)
             rejected_output = temp / f"batch_{name}_merged.json"
-            completed = python_script("batch_sheet.py", [
-                "merge", "--sheet", str(sheet_path), "--manifest", str(clone / "manifest.json"),
+            python_script("batch_sheet.py", [
+                "merge", "--sheet", str(original_path), "--manifest", str(clone / "manifest.json"),
                 "--output", str(rejected_output),
             ], expected=2)
             if rejected_output.exists():
                 raise AssertionError(f"Batch {name} negative test wrote a merged output")
-            batch_rejections[name] = "rejected_returncode_2"
+            batch_rejections[name] = "rejected_returncode_2_no_output"
 
         # Final audit uses the actual synthetic glossary and blocks on every QA class.
         audit(ledger_path, sheet_path, output)
@@ -222,9 +292,8 @@ def main() -> int:
             if forbidden in clean_text:
                 raise AssertionError(f"Clean translation leaked metadata: {forbidden}")
 
-        # Naive synthetic baseline: exactly three controlled mutations on the
-        # same final translation: omit one unit, use a forbidden header variant,
-        # and delete one citation. It is NOT a baseline-Agent/platform result.
+        # Naive synthetic baseline: omit one unit, use a forbidden header variant,
+        # and delete one citation on the same merged final translation.
         baseline_rows = copy.deepcopy(rows)
         omitted = baseline_rows.pop()
         header = baseline_rows[0]
@@ -250,7 +319,7 @@ def main() -> int:
             raise AssertionError("Naive baseline anchor error is not exactly one citation difference")
         write_json(output / "baseline_coverage_report.json", baseline_coverage)
         comparison = {
-            "schema_version": "2.0",
+            "schema_version": "3.0",
             "synthetic": True,
             "notice": "COMPLETELY SYNTHETIC controlled fixture comparison; not a formal case, foundational Agent, platform whiteboard, or platform-gain measurement.",
             "baseline_type": "naive_synthetic_baseline",
@@ -273,7 +342,8 @@ def main() -> int:
                 "glossary_violations": final_metrics["glossary_violations"] - baseline_metrics["glossary_violations"],
                 "anchor_errors": final_metrics["anchor_errors"] - baseline_metrics["anchor_errors"],
             },
-            "scope": "Only deterministic synthetic-code behavior is measured; no semantic-quality or official-score improvement is claimed.",
+            "protocol_efficiency": protocol_efficiency,
+            "scope": "Only deterministic synthetic-code behavior and serialized characters are measured; no semantic-quality, runtime, token, official-score, or formal-efficiency improvement is claimed.",
         }
         write_json(output / "comparison_report.json", comparison)
 
@@ -310,8 +380,6 @@ def main() -> int:
 
         glossary_rows = copy.deepcopy(rows)
         glossary_header = glossary_rows[0]
-        if glossary_header["kind"] != "header":
-            raise AssertionError("First synthetic row is no longer the running header")
         glossary_header["translation"] = "合成布局台账"
         glossary_sheet = temp / "glossary_failure.json"
         write_sheet(glossary_sheet, glossary_rows)
@@ -337,8 +405,6 @@ def main() -> int:
         if case_failure["status"] != "partial" or "FORBIDDEN_VARIANT_PRESENT" not in case_failure["glossary"]["errors"][0]["codes"]:
             raise AssertionError("Default case-insensitive forbidden-variant matching failed")
 
-        # Each new anchor class is independently exercised on an otherwise final
-        # sheet. Unit and formula tests also verify no generic-number duplicate.
         anchor_negative_categories: Dict[str, str] = {}
         anchor_mutations = {
             "doi": ("[1] A. Example", "10.1234/synthetic.2026.01", "10.1234/synthetic.2026.99"),
@@ -374,7 +440,6 @@ def main() -> int:
             raise AssertionError("Formula whitespace normalization did not preserve a valid formula")
         negative_results["formula_whitespace_equivalence"] = "complete"
 
-    # TemporaryDirectory removed all child artifacts; remove the empty fixed work.
     work.rmdir()
 
     intake = read_json(output / "intake_report.json")
@@ -391,11 +456,12 @@ def main() -> int:
         raise AssertionError("A synthetic unit lacks required provenance/translation fields")
     if any(hashlib.sha256(unit["source"].encode("utf-8")).hexdigest() != unit["source_sha256"] for unit in units):
         raise AssertionError("A source SHA-256 does not match its source")
-    if digest(ledger_path) != ledger_hash_after_extract or digest(sheet_path) != original_sheet_hash:
-        raise AssertionError("An audit or baseline operation changed the final ledger or sheet")
-    if ledger.get("schema_version") != "2.0" or intake.get("schema_version") != "2.0" or coverage.get("schema_version") != "2.0":
-        raise AssertionError("Generated artifacts do not all use schema version 2.0")
-    if coverage["ledger_file_sha256"] != ledger_hash_after_extract or coverage["sheet_file_sha256"] != original_sheet_hash:
+    final_sheet_hash = digest(sheet_path)
+    if digest(ledger_path) != ledger_hash_after_extract:
+        raise AssertionError("An audit or baseline operation changed the final ledger")
+    if ledger.get("schema_version") != "3.0" or intake.get("schema_version") != "3.0" or coverage.get("schema_version") != "3.0":
+        raise AssertionError("Generated artifacts do not all use schema version 3.0")
+    if coverage["ledger_file_sha256"] != ledger_hash_after_extract or coverage["sheet_file_sha256"] != final_sheet_hash:
         raise AssertionError("Coverage report file hashes do not match audited inputs")
     if ledger["document_sha256"] != digest(SKILL_ROOT / INPUT_REL) or intake["document_sha256"] != ledger["document_sha256"]:
         raise AssertionError("Document hashes do not match the synthetic source bytes")
@@ -407,11 +473,12 @@ def main() -> int:
     result = copy.deepcopy(contract)
     result.update({
         "case_id": case_id, "status": "complete",
-        "summary": "COMPLETELY SYNTHETIC 14-unit example: final coverage, terminology, anchors and batch roundtrip passed; no formal-case or platform-performance claim.",
+        "summary": "COMPLETELY SYNTHETIC 14-unit v3 example: packet/answers merge, coverage, terminology, anchors and byte roundtrip passed; no formal-case or platform-performance claim.",
         "primary_result": {
             "unit_count": len(units), "fully_translated": coverage["counts"]["fully_translated"],
             "coverage_ratio": coverage["coverage_ratio"], "glossary_errors": 0, "anchor_errors": 0,
             "batch_roundtrip_byte_identical": batch_byte_identical,
+            "protocol_efficiency": protocol_efficiency,
             "naive_synthetic_baseline": baseline_metrics, "final_synthetic_metrics": final_metrics,
             "cross_page_candidates": page_candidates,
             "evidence_locators": [{"unit_id": unit["unit_id"], "source_sha256": unit["source_sha256"], "locator": unit["locator"]} for unit in units],
@@ -443,9 +510,9 @@ def main() -> int:
         "change_records": [
             {"sequence": 0, "action": "early partial result written before extraction"},
             {"sequence": 1, "action": "coordinate-first immutable ledger and blank sheet extracted"},
-            {"sequence": 2, "action": "all synthetic translations and rationales applied in mutable sheet fields only"},
-            {"sequence": 3, "action": "split/merge roundtrip and missing/reordered/tampered batch rejection executed"},
-            {"sequence": 4, "action": "glossary, anchor, clean-output, negative and controlled baseline audits executed"},
+            {"sequence": 2, "action": "original blank sheet preserved and split into four packet/answers pairs"},
+            {"sequence": 3, "action": "answers filled from packet evidence and translation_map; merge restored full original metadata"},
+            {"sequence": 4, "action": "roundtrip, packet tamper, answer omission/order/source-field rejection and all QA audits executed"},
             {"sequence": 5, "action": "final complete status assigned only after all synthetic QA checks reached zero"},
         ],
     })
@@ -454,11 +521,19 @@ def main() -> int:
     write_json(output / "result.json", result)
 
     checks = {
-        "synthetic": True, "all_passed": True, "schema_version": "2.0",
+        "synthetic": True, "all_passed": True, "schema_version": "3.0",
         "translation_sheet_format": "standard_json_array", "unit_count": len(units),
         "coverage_status": coverage["status"], "coverage_ratio": coverage["coverage_ratio"],
         "glossary_status": coverage["glossary"]["status"], "glossary_error_count": 0,
         "preservation_error_count": 0, "glossary_evidence_kinds": evidence_kinds,
+        "compact_protocol": {
+            "packet_fields": ["unit_id", "page", "kind", "source"],
+            "answer_required_fields": ["unit_id", "translation", "status", "rationale"],
+            "answer_optional_fields": ["notes"],
+            "final_source_provenance_restored_from_original": True,
+            "packets_byte_unchanged": True,
+        },
+        "protocol_efficiency": protocol_efficiency,
         "batch_roundtrip": {"byte_identical": batch_byte_identical, "batch_count": 4, "batch_sizes": [4, 4, 4, 2]},
         "batch_negative_tests": batch_rejections,
         "page_count": intake["page_count"], "columns_by_page": intake["column_count_by_page"],
@@ -475,7 +550,7 @@ def main() -> int:
         "comparison_report": str(OUTPUT_REL / "comparison_report.json"),
         "work_directory_removed": not work.exists(),
         "utf8_output_files": sorted(EXPECTED_OUTPUTS),
-        "scope": "Only this completely synthetic fixture and its controlled naive synthetic baseline were measured; no Agent/platform comparison, formal-case result, or score gain is claimed.",
+        "scope": "Only this completely synthetic fixture and its controlled naive synthetic baseline were measured; character counts are not tokens/time/formal efficiency; no Agent/platform comparison, formal-case result, or score gain is claimed.",
     }
     write_json(output / "example_checks.json", checks)
 
@@ -494,7 +569,9 @@ def main() -> int:
     print(json.dumps({
         "synthetic_example": "PASS", "units": len(units), "coverage": coverage["status"],
         "glossary_errors": 0, "anchor_errors": 0, "batch_byte_identical": batch_byte_identical,
+        "protocol_efficiency": protocol_efficiency,
         "naive_synthetic_baseline": baseline_metrics["coverage_text"], "negative_tests": negative_results,
+        "batch_negative_tests": batch_rejections,
     }, ensure_ascii=False))
     return 0
 
