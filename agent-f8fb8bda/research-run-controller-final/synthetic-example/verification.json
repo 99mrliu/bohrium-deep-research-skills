@@ -1,0 +1,114 @@
+{
+  "answer_audit": {
+    "artifact_errors": [],
+    "counts": {
+      "claims": 4,
+      "conflicts": 1,
+      "gaps": 2,
+      "ledger_eligible": 2,
+      "ledger_excluded": 1,
+      "ledger_records": 3,
+      "matrix_records": 3
+    },
+    "errors": [],
+    "valid": true,
+    "warnings": []
+  },
+  "case_id": "synthetic-rrc-001",
+  "contract_fields_preserved": [
+    "change_records",
+    "research_output",
+    "review_scope",
+    "sources",
+    "uncertainty"
+  ],
+  "determinism": {
+    "audit.json": {
+      "byte_identical": true,
+      "sha256": "b1c8ff7c65e35c8d3cb0ccd1e0fa6ffefa565a6d880574d2092ac1b79f551546"
+    },
+    "result.json": {
+      "byte_identical": true,
+      "sha256": "1051e965b2b229134f22bcc78c35a9686ac0b7422b986a041274bdfea94cd87c"
+    },
+    "run_report.md": {
+      "byte_identical": true,
+      "sha256": "7727cfec19dc2ac8bbd139484ab621b135b9f56ae75639bc71297d97848643e3"
+    },
+    "work/events.jsonl": {
+      "byte_identical": true,
+      "sha256": "31fb72835cc48dc4d0ae9e1799e735fb4f4c2f2c2c431489d0ebbea8b2df3257"
+    }
+  },
+  "flow": [
+    "init:partial",
+    "validate",
+    "record:success",
+    "record:success",
+    "record:rate_limited",
+    "status:backoff",
+    "record:retry_success",
+    "record:cache_hit",
+    "record:success",
+    "status:ledger_replay",
+    "finalize:closure_audit"
+  ],
+  "metrics": {
+    "cache_hits": 1,
+    "calls": 5,
+    "failures": 1,
+    "new_eligible": 2,
+    "unique_queries": 4
+  },
+  "negative_tests": {
+    "changed_input": {
+      "exit_code": 2,
+      "expected_diagnostic": "输入 case/task/materials 指纹",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "dangling_claim": {
+      "exit_code": 2,
+      "expected_diagnostic": "dangling evidence_ref",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "invalid_plan": {
+      "codes": [
+        "DAG_CYCLE",
+        "MISSING_DEPENDENCY"
+      ],
+      "exit_code": 2,
+      "partial_preserved": true
+    },
+    "missing_answer": {
+      "exit_code": 2,
+      "expected_diagnostic": "research_output must be an object",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "missing_conflict_dimension": {
+      "exit_code": 2,
+      "expected_diagnostic": "requires comparability/comparison for method",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "omitted_excluded_record": {
+      "exit_code": 2,
+      "expected_diagnostic": "ledger record not accounted for",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "tampered_artifact": {
+      "exit_code": 2,
+      "expected_diagnostic": "artifact_errors",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    }
+  },
+  "network_used": false,
+  "note": "仅本合成例实测；无平台基线、正式案例或效率提升声明。",
+  "status": "success",
+  "synthetic": true,
+  "temporary_directory_cleaned": true
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "synthetic-rrc-001",
+  "status": "success",
+  "review_scope": "仅两条 2024—2025 synthetic 记录；比较 live calls，能耗保持未测。",
+  "research_output": {
+    "summary": "在各自 synthetic 记录的 10 次相同请求中，R1 报告 10 次实时调用，R2 报告规范化缓存后的 4 次实时调用；观察值不一致，且两条记录的缓存配置与测量场景未完全可比。两者没有能耗测量，因此只能提出前瞻能耗协议，不能声称节能或完成实验。",
+    "evidence_matrix": [
+      {"sq_id": "sq-baseline", "record_id": "R1", "source": "synthetic_catalog", "locator": "catalog.json#records/0", "decision": "include", "fields": {"requests": 10, "live_calls": 10, "energy": "not measured"}, "inclusion_reason": "无缓存基线，负载明确", "supports": ["C1", "C2", "C3", "C4"]},
+      {"sq_id": "sq-comparison", "record_id": "R2", "source": "synthetic_index", "locator": "catalog.json#records/1", "decision": "include", "fields": {"requests": 10, "live_calls": 4, "energy": "not measured"}, "inclusion_reason": "规范缓存对照，负载与能耗边界明确", "supports": ["C1", "C2", "C3", "C4"]},
+      {"sq_id": "sq-comparison", "record_id": "R3", "source": "synthetic_catalog", "locator": "catalog.json#records/2", "decision": "exclude", "fields": {}, "inclusion_reason": "只讨论缓存动机，未报告请求数、实时调用或能耗结局，不能作为比较证据；保留排除记录而非静默丢弃。", "supports": []}
+    ],
+    "synthesis": [
+      {"claim_id": "C1", "statement": "两条 synthetic 记录分别观察 10 与 4 次实时调用；这是材料事实，不是平台效率对照。", "record_ids": ["R1", "R2"], "evidence_refs": [{"record_id": "R1", "locator": "catalog.json#records/0"}, {"record_id": "R2", "locator": "catalog.json#records/1"}], "fact_or_inference": "material_fact"},
+      {"claim_id": "C2", "statement": "缓存是否降低能耗无法由当前记录确定。", "record_ids": ["R1", "R2"], "evidence_refs": [{"record_id": "R1", "locator": "catalog.json#records/0"}, {"record_id": "R2", "locator": "catalog.json#records/1"}], "fact_or_inference": "inference", "premises": ["R1 与 R2 的 energy 字段均为 not measured", "调用数不是能耗指标"]},
+      {"claim_id": "C3", "statement": "R1 与 R2 对实时调用数的观察方向不一致，但材料不足以判定哪条更接近真实负载。", "record_ids": ["R1", "R2"], "evidence_refs": [{"record_id": "R1", "locator": "catalog.json#records/0"}, {"record_id": "R2", "locator": "catalog.json#records/1"}], "fact_or_inference": "material_fact"},
+      {"claim_id": "C4", "statement": "只有在相同负载、硬件、缓存策略和测量口径下，调用数差异才可能归因于缓存。", "record_ids": ["R1", "R2"], "evidence_refs": [{"record_id": "R1", "locator": "catalog.json#records/0"}, {"record_id": "R2", "locator": "catalog.json#records/1"}], "fact_or_inference": "inference", "premises": ["两条记录的请求数相同但工具实现、硬件与配置未完全记录", "观察值本身不能识别因果效应"]}
+    ],
+    "conflicts": [
+      {
+        "conflict_id": "X1",
+        "claim_ids": ["C1", "C3"],
+        "evidence_refs": [{"record_id": "R1", "locator": "catalog.json#records/0"}, {"record_id": "R2", "locator": "catalog.json#records/1"}],
+        "dimensions": {
+          "population": {"comparability": "partly_comparable", "comparison": "均为 synthetic 请求，未记录真实用户分布"},
+          "intervention": {"comparability": "not_comparable", "comparison": "R1 无缓存，R2 使用规范化缓存，策略实现不同"},
+          "comparator": {"comparability": "partly_comparable", "comparison": "均比较实时调用，但对照条件未标准化"},
+          "outcome": {"comparability": "comparable", "comparison": "均为 10 次请求的 live_calls"},
+          "followup": {"comparability": "not_comparable", "comparison": "两条记录均未提供重复测量或随访"},
+          "method": {"comparability": "not_comparable", "comparison": "缓存实现、硬件、并发和埋点未完整对齐"}
+        },
+        "disposition": "conditional_synthesis",
+        "bounded_conclusion": "保留 10 与 4 次两种观察；仅在各自 synthetic 配置内成立，不能按研究数投票或用一条记录否定另一条。需同口径复测才能判断差异来源。"
+      }
+    ],
+    "research_gaps": [
+      {"gap_id": "G1", "type": "evidence-limitation", "basis": "R1/R2 的 energy=not measured", "statement": "两条记录均无能耗测量，不能评价节能。", "claim_ids": ["C2"]},
+      {"gap_id": "G2", "type": "search-gap", "basis": "合成计划仅覆盖 local_catalog/cross_source/trend_scan/constraint_scan，且未访问外部数据库", "statement": "synthetic 计划未覆盖真实系统或外部研究，不能外推全局趋势。", "claim_ids": ["C4"]}
+    ],
+    "protocol_or_recommendations": [
+      {"type": "prospective_protocol", "statement": "拟在相同请求轨迹、硬件和并发下随机交叉测试无缓存与规范缓存；预注册 live calls、能耗、p95 延迟和准确率，拟重复测量并报告置信区间。该协议尚未执行。"},
+      {"type": "constrained_recommendation", "statement": "若后续实验受能耗上限约束，可优先验证缓存，但立项以实测能耗和不降低答案质量为前提；当前不声称全局新颖性。"}
+    ]
+  },
+  "sources": [
+    {"record_id": "R1", "source": "synthetic_catalog", "title": "Synthetic baseline: repeated live lookup", "locator": "catalog.json#records/0", "access": "synthetic local artifact"},
+    {"record_id": "R2", "source": "synthetic_index", "title": "Synthetic comparator: normalized query cache", "locator": "catalog.json#records/1", "access": "synthetic local artifact"},
+    {"record_id": "R3", "source": "synthetic_catalog", "title": "Synthetic adjacent note: cache motivation without outcomes", "locator": "catalog.json#records/2", "access": "synthetic local artifact"}
+  ],
+  "uncertainty": [
+    {"type": "cannot_determine", "statement": "能耗、统计波动、真实工作负载泛化均无法确定。", "limits": ["只有两条虚构记录", "没有实验执行或平台基线"]}
+  ],
+  "change_records": [
+    {"timestamp": "RUNTIME", "change": "a-trend 限流后按指数退避重试成功；a-reuse 规范化命中缓存", "reason": "保留失败与复用事实，不增加虚假新证据"}
+  ]
+}
