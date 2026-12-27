@@ -1,0 +1,88 @@
+{
+  "findings": [
+    {
+      "finding_id": "F001",
+      "facet": "reasoning",
+      "type": "evidence_gap",
+      "status": "confirmed",
+      "severity": "major",
+      "location": {
+        "block_id": "S001-B00005",
+        "quote": "The treatment reduced systemic inflammation and prevents disease in all adults."
+      },
+      "reason": "方法只有单中心观察性暴露和12周CRP，未收集疾病终点；结果CI跨零。由样本内biomarker到因果、临床预防及全成人存在三重跨越，局限章节也明确不承认这些强结论。",
+      "claim_ids": ["C001"],
+      "evidence_link_ids": ["L001", "L002", "L003"],
+      "promise_ids": [],
+      "severity_rationale": {
+        "conclusion_impact": "high",
+        "reasoning_break": "high",
+        "repairability": "easy",
+        "explanation": "该句是摘要核心结论且包含因果、预防和普遍外推，断裂高；可通过删除未支撑强结论并回到实际biomarker结果修复，无需把新数据伪装成已有数据。"
+      },
+      "revision": {
+        "target_quote": "The treatment reduced systemic inflammation and prevents disease in all adults.",
+        "action": "downscope：将因果/预防/全成人结论改为观察性样本内CRP描述并保留不确定性。",
+        "replacement_text": "Among treated participants aged 60–65 years, mean CRP changed by -0.4 mg/L (95% CI -0.9 to 0.1) over 12 weeks; this observational biomarker study did not evaluate disease prevention.",
+        "required_evidence": "若要保留疾病预防或全成人结论，需相应临床终点、因果设计和外部效度证据；当前材料未提供。",
+        "completion_test": "替换句明确60–65岁治疗组、12周、CRP和CI，不再声称显著降低、因果、预防或全成人，并与结果B19及方法B16一致。"
+      }
+    },
+    {
+      "finding_id": "F002",
+      "facet": "method_design",
+      "type": "evidence_gap",
+      "status": "confirmed",
+      "severity": "major",
+      "location": {
+        "block_id": "S001-B00009",
+        "quote": "We will analyze adherence as a predictor of CRP change."
+      },
+      "reason": "承诺矩阵P001要求method和result；全部已读方法块只说明暴露、CRP及变化计算，结果只交付CRP变化，均未出现adherence测量、预测模型或结果，因此承诺未交付。",
+      "claim_ids": [],
+      "evidence_link_ids": [],
+      "promise_ids": ["P001"],
+      "severity_rationale": {
+        "conclusion_impact": "medium",
+        "reasoning_break": "high",
+        "repairability": "hard",
+        "explanation": "缺失的是明确承诺的完整分析链，影响研究问题完整性；若保留该承诺，需已有或可获得的adherence数据及方法、结果双重交付，不能靠措辞假装完成。"
+      },
+      "revision": {
+        "target_quote": "We will analyze adherence as a predictor of CRP change.",
+        "action": "二选一：补充adherence测量与预测方法及对应结果；若没有数据，删除该分析承诺并把它列为未测试问题。",
+        "replacement_text": "Adherence was not analyzed in this study; its relationship with CRP change remains untested.",
+        "required_evidence": "若保留原承诺，需给出adherence定义和测量、缺失处理、预测模型及带不确定性的CRP变化结果。",
+        "completion_test": "承诺矩阵P001的method与result均有有效块交付，或引言不再承诺该分析且正文明确其未测试；不得只在讨论中重复承诺。"
+      }
+    },
+    {
+      "finding_id": "F003",
+      "facet": "fact_check",
+      "type": "fact_error",
+      "status": "confirmed",
+      "severity": "major",
+      "location": {
+        "block_id": "S001-B00024",
+        "quote": "CRP increased significantly during treatment."
+      },
+      "reason": "结果和Table 1均报告5.0降至4.6 mg/L、变化-0.4 mg/L，95% CI -0.9到0.1；讨论句把下降写成上升，并把跨零区间写成显著，与本文结果直接冲突。",
+      "claim_ids": ["C006"],
+      "evidence_link_ids": ["L006"],
+      "promise_ids": [],
+      "severity_rationale": {
+        "conclusion_impact": "high",
+        "reasoning_break": "high",
+        "repairability": "easy",
+        "explanation": "讨论对主要终点的方向和统计含义均作相反陈述，直接影响结果解释；已有结果足以逐句纠正，因此不是critical。"
+      },
+      "revision": {
+        "target_quote": "CRP increased significantly during treatment.",
+        "action": "按结果纠正变化方向，并删除与跨零CI冲突的显著性断言。",
+        "replacement_text": "Mean CRP decreased from 5.0 to 4.6 mg/L, but the 95% CI for the within-person change (-0.9 to 0.1 mg/L) included zero.",
+        "required_evidence": "",
+        "completion_test": "讨论与B18、B19及Table 1的数值方向一致，且不再把包含零的95% CI称为显著升高。"
+      }
+    }
+  ]
+}
