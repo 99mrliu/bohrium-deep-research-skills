@@ -1,0 +1,35 @@
+合成示例：篡改后的预期失败审计；不是正式案例答案。
+FAIL: cleaned row hash mismatch: S001::csv_table:row:1
+FAIL: numeric mismatch descriptive.response_mg.mean: artifact=12.364, recomputed=np.float64(40011.92)
+FAIL: numeric mismatch descriptive.response_mg.median: artifact=12.0, recomputed=np.float64(12.1)
+FAIL: numeric mismatch descriptive.response_mg.max: artifact=28.0, recomputed=np.float64(999999.0)
+FAIL: numeric mismatch descriptive.response_mg.sd: artifact=3.456621664766529, recomputed=np.float64(199997.30836264812)
+FAIL: numeric mismatch hypothesis_test.t: artifact=-0.5022372726565699, recomputed=np.float64(0.9999932830927889)
+FAIL: numeric mismatch hypothesis_test.p_value: artifact=0.6243561702731761, recomputed=np.float64(0.3370521777032095)
+FAIL: numeric mismatch hypothesis_test.df: artifact=12.320719712266216, recomputed=np.float64(12.000000000097613)
+FAIL: numeric mismatch hypothesis_test.mean_difference: artifact=-0.6782051282051285, recomputed=76921.54487179487
+FAIL: numeric mismatch confidence_interval.lower: artifact=-3.6119322618266194, recomputed=np.float64(-90677.2297176685)
+FAIL: numeric mismatch confidence_interval.upper: artifact=2.2555220054163625, recomputed=np.float64(244520.31946125824)
+FAIL: numeric mismatch effect_size.Hedges_g: artifact=-0.18666627211122913, recomputed=0.3712894890232338
+FAIL: numeric mismatch effect_size.ci.lower: artifact=-0.9731319402197899, recomputed=np.float64(-0.42062637907509215)
+FAIL: numeric mismatch effect_size.ci.upper: artifact=0.5997993959973317, recomputed=np.float64(1.1632053571215597)
+FAIL: numeric mismatch Shapiro W control: artifact=0.43154594161244253, recomputed=np.float64(0.3110160563222041)
+FAIL: numeric mismatch Shapiro p control: artifact=3.1934777666100615e-06, recomputed=np.float64(5.04527096152948e-07)
+FAIL: numeric mismatch Brown-Forsythe statistic: artifact=1.020002536719007, recomputed=np.float64(0.9200350832315835)
+FAIL: numeric mismatch Brown-Forsythe p: artifact=0.3230260120448062, recomputed=np.float64(0.3474411858561445)
+FAIL: numeric mismatch Mann-Whitney U: artifact=13.0, recomputed=np.float64(25.0)
+FAIL: numeric mismatch Mann-Whitney p: artifact=0.00040590572173701035, recomputed=np.float64(0.0039343938248615675)
+FAIL: numeric mismatch rank-biserial r: artifact=-0.8333333333333334, recomputed=np.float64(-0.6794871794871795)
+FAIL: report does not bind recomputed Welch number 76921.54487179487
+FAIL: report does not bind recomputed Welch number 0.3370521777032095
+PASS: case_id matches result and manifest
+PASS: all 12 dynamically declared contract fields exist
+PASS: case.json SHA-256 verified
+PASS: task.md SHA-256 verified
+PASS: S001: original and immutable snapshot SHA-256 agree
+PASS: S002: original and immutable snapshot SHA-256 agree
+PASS: SVG is text-readable and complete
+PASS: all 26 cleaned rows trace to independently hashed raw snapshot rows
+PASS: all 10 ledger events map to cleaned rows and hashes
+AUDIT FAIL: 9 passed, 23 failed
+EXPECTED FAILURE OBSERVED: checker exit=1; cleaned row tampering rejected.

@@ -1,0 +1,371 @@
+{
+  "case_id": "synthetic-regression",
+  "status": "completed",
+  "run_status": "ok",
+  "cleaning": {
+    "status": "ok",
+    "selected_table": "S001::csv_table",
+    "rows_in": 12,
+    "rows_out": 12,
+    "rows_deleted": 0,
+    "numeric_columns": [
+      "dose",
+      "response"
+    ],
+    "units": {
+      "dose": {
+        "unit": null,
+        "source": "not stated; no unit inferred"
+      },
+      "response": {
+        "unit": null,
+        "source": "not stated; no unit inferred"
+      }
+    },
+    "missing": {
+      "dose": {
+        "missing_n": 0,
+        "observed_tokens": {},
+        "valid_n_after_numeric_coercion": 12
+      },
+      "response": {
+        "missing_n": 0,
+        "observed_tokens": {},
+        "valid_n_after_numeric_coercion": 12
+      }
+    },
+    "missing_policy": "exact tokens only; variable-wise valid n; no zero filling",
+    "duplicates": {
+      "exact_duplicate_groups": 0,
+      "exact_duplicate_rows": 0,
+      "key_duplicate_groups": 0,
+      "key_columns": [],
+      "key_missing_rows_excluded_from_key_duplicate_test": 0,
+      "policy": "mark only when no explicit deletion policy; exact and key duplicates are distinct"
+    },
+    "outliers": {
+      "dose": {
+        "status": "assessed",
+        "q1": 3.75,
+        "q3": 9.25,
+        "iqr": 5.5,
+        "lower_fence": -4.5,
+        "upper_fence": 17.5,
+        "flagged_n": 0,
+        "flagged_source_rows": [],
+        "policy": "IQR flag only; no deletion or winsorization"
+      },
+      "response": {
+        "status": "assessed",
+        "q1": 8.55,
+        "q3": 19.65,
+        "iqr": 11.099999999999998,
+        "lower_fence": -8.099999999999998,
+        "upper_fence": 36.3,
+        "flagged_n": 0,
+        "flagged_source_rows": [],
+        "policy": "IQR flag only; no deletion or winsorization"
+      }
+    },
+    "cross_source_consistency": [],
+    "cleaned_file": "cleaned.csv",
+    "ledger_file": "change_ledger.csv"
+  },
+  "descriptive": {
+    "numeric": {
+      "dose": {
+        "n": 12,
+        "valid_n": 12,
+        "missing_n": 0,
+        "unit": null,
+        "unit_source": "not stated; no unit inferred",
+        "missing_rule": "variable-wise valid n; missing values are not zero-filled",
+        "outlier_iqr": {
+          "status": "assessed",
+          "q1": 3.75,
+          "q3": 9.25,
+          "iqr": 5.5,
+          "lower_fence": -4.5,
+          "upper_fence": 17.5,
+          "flagged_n": 0,
+          "flagged_source_rows": [],
+          "policy": "IQR flag only; no deletion or winsorization"
+        },
+        "min": 1.0,
+        "max": 12.0,
+        "mean": 6.5,
+        "median": 6.5,
+        "q1": 3.75,
+        "q3": 9.25,
+        "iqr": 5.5,
+        "sd": 3.605551275463989,
+        "se_mean": 1.0408329997330663,
+        "mean_ci_95": [
+          4.209142013462901,
+          8.790857986537098
+        ],
+        "skewness": 0.0
+      },
+      "response": {
+        "n": 12,
+        "valid_n": 12,
+        "missing_n": 0,
+        "unit": null,
+        "unit_source": "not stated; no unit inferred",
+        "missing_rule": "variable-wise valid n; missing values are not zero-filled",
+        "outlier_iqr": {
+          "status": "assessed",
+          "q1": 8.55,
+          "q3": 19.65,
+          "iqr": 11.099999999999998,
+          "lower_fence": -8.099999999999998,
+          "upper_fence": 36.3,
+          "flagged_n": 0,
+          "flagged_source_rows": [],
+          "policy": "IQR flag only; no deletion or winsorization"
+        },
+        "min": 3.2,
+        "max": 25.0,
+        "mean": 14.100000000000001,
+        "median": 14.1,
+        "q1": 8.55,
+        "q3": 19.65,
+        "iqr": 11.099999999999998,
+        "sd": 7.196716422975639,
+        "se_mean": 2.077513082043193,
+        "mean_ci_95": [
+          9.527424536544745,
+          18.67257546345526
+        ],
+        "skewness": -9.316517584076686e-16
+      }
+    },
+    "categorical": {},
+    "alpha_for_mean_ci": 0.05,
+    "missing_tokens": [
+      "",
+      "NA",
+      "N/A",
+      "NaN",
+      "nan",
+      "null",
+      "NULL",
+      "None",
+      "."
+    ],
+    "calculation": "numpy/pandas/scipy; sample SD uses ddof=1; percentiles use linear interpolation"
+  },
+  "hypothesis_test": {
+    "method": "Ordinary least squares with HC3 robust slope interval",
+    "alpha": 0.05,
+    "status": "ok",
+    "n": 12,
+    "df": 10,
+    "slope": 1.9958041958041957,
+    "intercept": 1.1272727272727288,
+    "slope_se_ols": 0.009063973004766218,
+    "slope_ci": [
+      1.9756084053991148,
+      2.015999986209277
+    ],
+    "slope_se_hc3": 0.010339741728231846,
+    "slope_ci_hc3": [
+      1.9727658155402392,
+      2.018842576068152
+    ],
+    "confidence_level": 0.95,
+    "intercept_se_ols": 0.06670903506412193,
+    "r_squared": 0.9997937890235861,
+    "residual_sd": 0.1083893525594267,
+    "residual_shapiro_p": 0.004945548425857263,
+    "max_leverage": 0.2948717948717949,
+    "exact_fit_zero_residual_variance": false,
+    "interpretation": "Slope is expected y change per one x unit in the observed range; HC3 protects only against heteroskedasticity, not confounding, nonlinearity or dependence.",
+    "analysis_plan": {
+      "table_id": "S001::csv_table",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__final/skill/examples/e2e_output/inputs/regression/data.csv",
+      "group_column": null,
+      "outcome_column": null,
+      "role_origin": {
+        "group": null,
+        "outcome": null
+      },
+      "key_columns": [],
+      "alpha": 0.05,
+      "design": "simple_linear_regression",
+      "x_column": "dose",
+      "y_column": "response",
+      "outcome_unit": null,
+      "inference_population": "selected table only; no automatic pooling across sources",
+      "complete_pairs_n": 12,
+      "excluded_for_this_test_n": 0,
+      "x_unit": null,
+      "y_unit": null
+    }
+  },
+  "effect_size": {
+    "status": "ok",
+    "name": "OLS slope with HC3 robust interval",
+    "value": 1.9958041958041957,
+    "ci": [
+      1.9727658155402392,
+      2.018842576068152
+    ],
+    "ci_conventional": [
+      1.9756084053991148,
+      2.015999986209277
+    ],
+    "confidence_level": 0.95,
+    "unit": "y unit unknown/x unit unknown",
+    "r_squared": 0.9997937890235861,
+    "interpretation": "Slope is conditional linear association, not a causal intervention effect."
+  },
+  "confidence_interval": {
+    "status": "ok",
+    "estimand": "OLS slope per one x unit",
+    "ci": [
+      1.9727658155402392,
+      2.018842576068152
+    ],
+    "ci_conventional": [
+      1.9756084053991148,
+      2.015999986209277
+    ],
+    "confidence_level": 0.95,
+    "method": "OLS with HC3 heteroskedasticity-robust covariance"
+  },
+  "interpretation": "response 对 dose 的 OLS 斜率=1.9958，HC3 95% CI [1.97277, 2.01884]；截距=1.12727，R²=0.999794。斜率解释限于观测 x 范围；HC3 不解决混杂、非线性、自相关或观测不独立，截距在 x=0 无实际意义时不应作物理解释。",
+  "limitations": [
+    "IQR 标记不是测量错误判定；重复行在无明确删除政策时仍参与统计，解释时需考虑独立性。",
+    "横断面组间关联不提供因果识别；缺失机制与实际意义阈值需领域确认。"
+  ],
+  "sources": [
+    {
+      "source_id": "S001",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__final/skill/examples/e2e_output/inputs/regression/data.csv",
+      "snapshot": "source_snapshots/S001_data.csv",
+      "sha256": "782837ae00599fb8948c2baa349a52247d85788e4d636a3e3b78b9278b5aea6d",
+      "snapshot_sha256": "782837ae00599fb8948c2baa349a52247d85788e4d636a3e3b78b9278b5aea6d",
+      "size_bytes": 97,
+      "reference_metadata": {
+        "discovery": "directory"
+      },
+      "parse_status": "ok",
+      "tables": [
+        {
+          "table_id": "S001::csv_table",
+          "table": "csv_table",
+          "rows": 12,
+          "columns": [
+            "dose",
+            "response"
+          ],
+          "encoding": "utf-8-sig",
+          "delimiter": ",",
+          "header_detected": true,
+          "header_detection_method": "conservative_header_default",
+          "schema_assignment": {
+            "source": "input_header",
+            "columns": [
+              "dose",
+              "response"
+            ]
+          },
+          "dialect_note": "all cells initially read as text; blank lines retained"
+        }
+      ]
+    }
+  ],
+  "uncertainty": [
+    {
+      "type": "unit_unknown",
+      "column": "dose",
+      "message": "dose 的单位未明确；保留原数值，不猜测、不换算。"
+    },
+    {
+      "type": "unit_unknown",
+      "column": "response",
+      "message": "response 的单位未明确；保留原数值，不猜测、不换算。"
+    },
+    {
+      "type": "key_not_specified",
+      "message": "未明确主键；未猜测键重复，完全重复仍按整行审计。"
+    }
+  ],
+  "change_records": {
+    "event_counts": {},
+    "events_total": 0,
+    "changed_or_flagged_rows": 0,
+    "ledger_file": "change_ledger.csv",
+    "cleaned_file": "cleaned.csv",
+    "row_policy": "one ledger record per row/action; all source rows retained",
+    "events_preview": []
+  },
+  "output_contract_required_fields": [
+    "case_id",
+    "status",
+    "cleaning",
+    "descriptive",
+    "hypothesis_test",
+    "effect_size",
+    "confidence_interval",
+    "interpretation",
+    "limitations",
+    "sources",
+    "uncertainty",
+    "change_records"
+  ],
+  "analysis_plan": {
+    "table_id": "S001::csv_table",
+    "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__final/skill/examples/e2e_output/inputs/regression/data.csv",
+    "group_column": null,
+    "outcome_column": null,
+    "role_origin": {
+      "group": null,
+      "outcome": null
+    },
+    "key_columns": [],
+    "alpha": 0.05,
+    "design": "simple_linear_regression",
+    "x_column": "dose",
+    "y_column": "response",
+    "outcome_unit": null,
+    "inference_population": "selected table only; no automatic pooling across sources",
+    "complete_pairs_n": 12,
+    "excluded_for_this_test_n": 0,
+    "x_unit": null,
+    "y_unit": null
+  },
+  "lineage_summary": {
+    "raw_snapshot_directory": "source_snapshots",
+    "source_manifest": "source_manifest.json",
+    "selected_table": "S001::csv_table",
+    "input_rows": 12,
+    "output_rows": 12,
+    "sha256_verified_at_snapshot": true
+  },
+  "artifacts": {
+    "result": "result.json",
+    "report": "report.md",
+    "cleaned": "cleaned.csv",
+    "ledger": "change_ledger.csv",
+    "manifest": "source_manifest.json",
+    "plot": "distribution.svg"
+  },
+  "run": {
+    "pipeline_version": "1.1.0",
+    "started_at": "2026-12-27T08:24:59.281453+00:00",
+    "finished_at": "2026-12-27T08:25:05.525396+00:00",
+    "command": "python3 '/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__final/skill/scripts/lineage_pipeline.py' --case '/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__final/skill/examples/e2e_output/inputs/regression/case.json' --task '/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__final/skill/examples/e2e_output/inputs/regression/task.md' --work '/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__final/skill/examples/e2e_output/regression/work' --output '/Users/liuhengshen/Desktop/bhr_product/5th/analysis/c0e1e220__final/skill/examples/e2e_output/regression/output' --seed 20261225",
+    "seed": 20261225,
+    "software": {
+      "python": "3.12.8 (v3.12.8:2dc476bcb91, Dec  3 2024, 14:43:19) [Clang 13.0.0 (clang-1300.0.29.30)]",
+      "platform": "macOS-15.7.4-arm64-arm-64bit",
+      "numpy": "2.2.3",
+      "pandas": "2.2.3",
+      "scipy": "1.15.2",
+      "matplotlib": "3.10.1"
+    }
+  },
+  "example_notice": "合成示例，仅用于演示；不是正式案例答案。"
+}
