@@ -1,0 +1,88 @@
+{
+  "case_id": "synthetic-asset-ledger-001",
+  "synthetic_example": true,
+  "svg_required": true,
+  "require_object_editable_svg": true,
+  "legend_order": ["reactor", "sensor", "cell"],
+  "style_contract": {
+    "font_family": "sans-serif",
+    "require_font_match": true,
+    "font_sizes": [44, 24, 28, 22, 20],
+    "font_weights": ["700", "600", "400"],
+    "palette": ["#F7FAFC", "#17324D", "#52677A", "#168C96", "#D9822B", "#67A05B"],
+    "stroke_widths": [4, 1.8],
+    "typography_roles": {
+      "title": {"font_family": "sans-serif", "font_size": 44, "font_weight": 700},
+      "subtitle": {"font_family": "sans-serif", "font_size": 24, "font_weight": 400},
+      "label": {"font_family": "sans-serif", "font_size": 28, "font_weight": 600},
+      "legend": {"font_family": "sans-serif", "font_size": 22, "font_weight": 400},
+      "caption": {"font_family": "sans-serif", "font_size": 20, "font_weight": 400}
+    },
+    "asset_symbol_sha256": {
+      "asset-reactor": "627324a549b91dcb61d2366be342c5494ff347e84e1f579fabea72c20d2086b0",
+      "asset-sensor": "092d6085213ebe212c24cd00d61fa09beaeca0aae786604163d1ee964ab4983d",
+      "asset-cell": "ce05553e49eaeaf7927056599dd5338c6afdbcc18e08f9c224264b90f51dfc31"
+    }
+  },
+  "assets": [
+    {"asset_id": "reactor", "source": "assets/reactor.svg", "role": "synthetic canonical reactor", "sha256": "96e3d421972e06e8a58f9ce7884335ebb7d57725c20f3daecc89389f569d6c02"},
+    {"asset_id": "sensor", "source": "assets/sensor.svg", "role": "synthetic canonical sensor", "sha256": "d41d56644205cc04310fbb2172078bd82e27329f9fca931d8f09b79df26b6f91"},
+    {"asset_id": "cell", "source": "assets/cell.svg", "role": "synthetic canonical cell", "sha256": "7674689fb1a89d7661f1d3fe43711cf04def79de62839144a0d43792b4dde10c"}
+  ],
+  "figures": [
+    {
+      "figure_id": "overview",
+      "source_figure": "source/overview.svg",
+      "output_png": "figures/overview.png",
+      "output_svg": "figures/overview.svg",
+      "orientation": {"expected": "landscape", "observed": "landscape"},
+      "node_count": {"expected": 3, "observed": 3},
+      "required_assets": {"reactor": 1, "sensor": 1, "cell": 1},
+      "observed_asset_counts": {"reactor": 1, "sensor": 1, "cell": 1},
+      "text_checks": [
+        {"text": "Synthetic overview", "preserved": true},
+        {"text": "Reactor", "preserved": true},
+        {"text": "Sensor", "preserved": true},
+        {"text": "Cell", "preserved": true}
+      ],
+      "layout_preserved": true,
+      "visual_inspection": {"inspected": true, "passed": true, "notes": "Fixture declaration: three shared symbols, left-to-right topology, frozen typography, palette and legend order; inspect regenerated PNG before relying on this record."}
+    },
+    {
+      "figure_id": "detail",
+      "source_figure": "source/detail.svg",
+      "output_png": "figures/detail.png",
+      "output_svg": "figures/detail.svg",
+      "orientation": {"expected": "landscape", "observed": "landscape"},
+      "node_count": {"expected": 3, "observed": 3},
+      "required_assets": {"reactor": 1, "sensor": 1, "cell": 1},
+      "observed_asset_counts": {"reactor": 1, "sensor": 1, "cell": 1},
+      "text_checks": [
+        {"text": "Synthetic detail", "preserved": true},
+        {"text": "Reactor", "preserved": true},
+        {"text": "Sensor", "preserved": true},
+        {"text": "Cell", "preserved": true}
+      ],
+      "layout_preserved": true,
+      "visual_inspection": {"inspected": true, "passed": true, "notes": "Fixture declaration: three shared symbols, left-to-right topology, frozen typography, palette and legend order; inspect regenerated PNG before relying on this record."}
+    },
+    {
+      "figure_id": "replication_added",
+      "source_figure": "source/replication_added.svg",
+      "output_png": "figures/replication_added.png",
+      "output_svg": "figures/replication_added.svg",
+      "orientation": {"expected": "landscape", "observed": "landscape"},
+      "node_count": {"expected": 3, "observed": 3},
+      "required_assets": {"reactor": 1, "sensor": 1, "cell": 1},
+      "observed_asset_counts": {"reactor": 1, "sensor": 1, "cell": 1},
+      "text_checks": [
+        {"text": "Synthetic replication added", "preserved": true},
+        {"text": "Reactor", "preserved": true},
+        {"text": "Sensor", "preserved": true},
+        {"text": "Cell", "preserved": true}
+      ],
+      "layout_preserved": true,
+      "visual_inspection": {"inspected": true, "passed": true, "notes": "Fixture declaration: added panel reuses the same three symbols and frozen style hash; inspect regenerated PNG before relying on this record."}
+    }
+  ]
+}
