@@ -1,0 +1,1192 @@
+{
+  "engine_version": "1.1.0",
+  "case_id": "synthetic-ad3e9357-001",
+  "synthetic_example": true,
+  "query_date": "2026-01-15",
+  "queries": [
+    {
+      "query_id": "Q1",
+      "track": "topic_keyword",
+      "coverage_ids": [
+        "COV1",
+        "COV2"
+      ],
+      "blocks": [
+        [
+          "porous ceramic coating"
+        ],
+        [
+          "heat transfer",
+          "thermal management"
+        ]
+      ],
+      "fields": [
+        "title",
+        "abstract",
+        "claim"
+      ],
+      "filters": {
+        "document_kind": [
+          "patent",
+          "paper"
+        ]
+      },
+      "database": "SYNTHETIC-CORPUS-v1",
+      "exact_query": "(\"porous ceramic coating\") AND (\"heat transfer\" OR \"thermal management\") IN title,abstract,claim",
+      "query_date": "2026-01-15",
+      "outcome": "hits",
+      "hit_count": 3,
+      "candidate_ids": [
+        "C001",
+        "C004"
+      ],
+      "evidence_ids": [
+        "E-Q1-C001-01",
+        "E-Q1-C004-02",
+        "E-Q1-C001-03"
+      ],
+      "coverage_limit": "仅覆盖实际提供或获准抽取的本地文本，不代表全球数据库穷尽。",
+      "access_class": "green",
+      "source_version": "synthetic-v1"
+    },
+    {
+      "query_id": "Q2",
+      "track": "topic_phrase",
+      "coverage_ids": [
+        "COV1",
+        "COV2"
+      ],
+      "terms": [
+        "interconnected channels"
+      ],
+      "fields": [
+        "title",
+        "abstract",
+        "claim"
+      ],
+      "database": "SYNTHETIC-CORPUS-v1",
+      "exact_query": "\"interconnected channels\" IN title,abstract,claim",
+      "query_date": "2026-01-15",
+      "filters": {},
+      "outcome": "hits",
+      "hit_count": 2,
+      "candidate_ids": [
+        "C001",
+        "C004"
+      ],
+      "evidence_ids": [
+        "E-Q2-C001-01",
+        "E-Q2-C004-02"
+      ],
+      "coverage_limit": "仅覆盖实际提供或获准抽取的本地文本，不代表全球数据库穷尽。",
+      "access_class": "green",
+      "source_version": "synthetic-v1"
+    },
+    {
+      "query_id": "Q3",
+      "track": "number",
+      "coverage_ids": [
+        "COV3"
+      ],
+      "identifiers": [
+        {
+          "raw": "US 2024/0123456 A1",
+          "role": "publication"
+        }
+      ],
+      "fields": [
+        "all"
+      ],
+      "database": "SYNTHETIC-CORPUS-v1",
+      "exact_query": "IDENTIFIERS=[{\"raw\": \"US 2024/0123456 A1\", \"role\": \"publication\"}] IN all",
+      "query_date": "2026-01-15",
+      "filters": {},
+      "outcome": "hits",
+      "hit_count": 2,
+      "candidate_ids": [
+        "C001"
+      ],
+      "evidence_ids": [
+        "E-Q3-C001-01",
+        "E-Q3-C001-02"
+      ],
+      "coverage_limit": "仅覆盖实际提供或获准抽取的本地文本，不代表全球数据库穷尽。",
+      "access_class": "green",
+      "source_version": "synthetic-v1"
+    },
+    {
+      "query_id": "Q4",
+      "track": "classification",
+      "coverage_ids": [
+        "COV4"
+      ],
+      "terms": [
+        "C04B"
+      ],
+      "fields": [
+        "metadata.ipc",
+        "metadata.cpc"
+      ],
+      "filters": {
+        "document_kind": [
+          "patent"
+        ]
+      },
+      "database": "SYNTHETIC-CORPUS-v1",
+      "exact_query": "\"C04B\" IN metadata.ipc,metadata.cpc",
+      "query_date": "2026-01-15",
+      "outcome": "hits",
+      "hit_count": 2,
+      "candidate_ids": [
+        "C001"
+      ],
+      "evidence_ids": [
+        "E-Q4-C001-01",
+        "E-Q4-C001-02"
+      ],
+      "coverage_limit": "仅覆盖实际提供或获准抽取的本地文本，不代表全球数据库穷尽。",
+      "access_class": "green",
+      "source_version": "synthetic-v1"
+    },
+    {
+      "query_id": "Q5",
+      "track": "citation",
+      "coverage_ids": [
+        "COV5"
+      ],
+      "blocks": [
+        [
+          "P2"
+        ]
+      ],
+      "fields": [
+        "references",
+        "citations"
+      ],
+      "database": "SYNTHETIC-CORPUS-v1",
+      "exact_query": "(\"P2\") IN references,citations",
+      "query_date": "2026-01-15",
+      "filters": {},
+      "outcome": "hits",
+      "hit_count": 3,
+      "candidate_ids": [
+        "C001",
+        "C002"
+      ],
+      "evidence_ids": [
+        "E-Q5-C001-01",
+        "E-Q5-C002-02",
+        "E-Q5-C002-03"
+      ],
+      "coverage_limit": "仅覆盖实际提供或获准抽取的本地文本，不代表全球数据库穷尽。",
+      "access_class": "green",
+      "source_version": "synthetic-v1"
+    },
+    {
+      "query_id": "Q6",
+      "track": "synonym_probe",
+      "coverage_ids": [
+        "COV6"
+      ],
+      "terms": [
+        "aerogel"
+      ],
+      "fields": [
+        "title",
+        "abstract",
+        "claim"
+      ],
+      "coverage_limit": "可选合成同义词探针零命中；不改变必需覆盖结论。",
+      "database": "SYNTHETIC-CORPUS-v1",
+      "exact_query": "\"aerogel\" IN title,abstract,claim",
+      "query_date": "2026-01-15",
+      "filters": {},
+      "outcome": "empty",
+      "hit_count": 0,
+      "candidate_ids": [],
+      "evidence_ids": [],
+      "access_class": "green",
+      "source_version": "synthetic-v1"
+    },
+    {
+      "query_id": "Q7",
+      "track": "broad_screening",
+      "coverage_ids": [
+        "COV7"
+      ],
+      "terms": [
+        "composition"
+      ],
+      "fields": [
+        "title",
+        "abstract"
+      ],
+      "database": "SYNTHETIC-CORPUS-v1",
+      "exact_query": "\"composition\" IN title,abstract",
+      "query_date": "2026-01-15",
+      "filters": {},
+      "outcome": "hits",
+      "hit_count": 1,
+      "candidate_ids": [
+        "C003"
+      ],
+      "evidence_ids": [
+        "E-Q7-C003-01"
+      ],
+      "coverage_limit": "仅覆盖实际提供或获准抽取的本地文本，不代表全球数据库穷尽。",
+      "access_class": "green",
+      "source_version": "synthetic-v1"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "C001",
+      "document_id": "P1",
+      "document_kind": "patent",
+      "title": "Porous ceramic coating for thermal management",
+      "identifiers": [
+        {
+          "raw": "US 2024/0123456 A1",
+          "normalized": "US2024/0123456A1",
+          "role": "publication",
+          "kind_code": "A1",
+          "existence_verified": false,
+          "warnings": [
+            "Normalization does not establish existence, ownership, family membership, or legal status."
+          ]
+        },
+        {
+          "raw": "US20240123456A1",
+          "normalized": "US20240123456A1",
+          "role": "publication",
+          "kind_code": "A1",
+          "existence_verified": false,
+          "warnings": [
+            "Normalization does not establish existence, ownership, family membership, or legal status."
+          ]
+        }
+      ],
+      "metadata": {
+        "ipc": [
+          "C04B 41/00"
+        ],
+        "cpc": [
+          "C04B 41/00"
+        ]
+      },
+      "relevance": {
+        "matched_concepts": [
+          "porous ceramic coating",
+          "heat transfer",
+          "thermal management",
+          "interconnected channels",
+          "all_records",
+          "C04B",
+          "P2"
+        ],
+        "rationale": "标题、摘要和权利要求覆盖多孔陶瓷涂层、传热与连通通道。",
+        "ranking_factors": []
+      },
+      "screening": {
+        "decision": "include",
+        "reason": "技术对象和用途均匹配合成研究问题。"
+      },
+      "matched_query_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "evidence_ids": [
+        "E-Q1-C001-01",
+        "E-Q1-C001-03",
+        "E-Q2-C001-01",
+        "E-Q3-C001-01",
+        "E-Q3-C001-02",
+        "E-Q4-C001-01",
+        "E-Q4-C001-02",
+        "E-Q5-C001-01"
+      ],
+      "provenance": [
+        {
+          "source_path": "materials/corpus.txt",
+          "char_start": 47,
+          "char_end": 429,
+          "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+          "bytes": 1027,
+          "source_role": "official_facsimile",
+          "source_version": "synthetic-publication-v1",
+          "access_class": "green",
+          "license_note": ""
+        },
+        {
+          "source_path": "materials/classifications.txt",
+          "char_start": 51,
+          "char_end": 124,
+          "sha256": "6eb62067aaa9ff70f0358bea3f4e7938a91e77679516bac111b3307e56f9a503",
+          "bytes": 197,
+          "source_role": "index",
+          "source_version": "synthetic-index-v1",
+          "access_class": "green",
+          "license_note": ""
+        }
+      ],
+      "duplicate_of": null,
+      "duplicate_group": "patent:us20240123456a1",
+      "missing_metadata": [],
+      "ranking_factors": [
+        {
+          "factor": "query_coverage",
+          "value": 5
+        },
+        {
+          "factor": "independent_sources",
+          "value": 2
+        }
+      ],
+      "rank": null
+    },
+    {
+      "candidate_id": "C002",
+      "document_id": "P2",
+      "document_kind": "patent",
+      "title": "Ceramic coating with interconnected cooling channels",
+      "identifiers": [
+        {
+          "raw": "US 2024/0765432 A1",
+          "normalized": "US2024/0765432A1",
+          "role": "publication",
+          "kind_code": "A1",
+          "existence_verified": false,
+          "warnings": [
+            "Normalization does not establish existence, ownership, family membership, or legal status."
+          ]
+        },
+        {
+          "raw": "US20240765432A1",
+          "normalized": "US20240765432A1",
+          "role": "publication",
+          "kind_code": "A1",
+          "existence_verified": false,
+          "warnings": [
+            "Normalization does not establish existence, ownership, family membership, or legal status."
+          ]
+        }
+      ],
+      "metadata": {
+        "ipc": [
+          "F28F 1/00"
+        ],
+        "cpc": [
+          "F28F 1/00"
+        ]
+      },
+      "relevance": {
+        "matched_concepts": [
+          "P2"
+        ],
+        "rationale": "标题直接涉及陶瓷涂层与连通冷却通道。",
+        "ranking_factors": []
+      },
+      "screening": {
+        "decision": "include",
+        "reason": "技术对象与传热结构相关；不据此推断完整族。"
+      },
+      "matched_query_ids": [
+        "Q5"
+      ],
+      "evidence_ids": [
+        "E-Q5-C002-02",
+        "E-Q5-C002-03"
+      ],
+      "provenance": [
+        {
+          "source_path": "materials/corpus.txt",
+          "char_start": 429,
+          "char_end": 680,
+          "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+          "bytes": 1027,
+          "source_role": "official_facsimile",
+          "source_version": "synthetic-publication-v1",
+          "access_class": "green",
+          "license_note": ""
+        },
+        {
+          "source_path": "materials/classifications.txt",
+          "char_start": 124,
+          "char_end": 195,
+          "sha256": "6eb62067aaa9ff70f0358bea3f4e7938a91e77679516bac111b3307e56f9a503",
+          "bytes": 197,
+          "source_role": "index",
+          "source_version": "synthetic-index-v1",
+          "access_class": "green",
+          "license_note": ""
+        }
+      ],
+      "duplicate_of": null,
+      "duplicate_group": "patent:us20240765432a1",
+      "missing_metadata": [],
+      "ranking_factors": [
+        {
+          "factor": "query_coverage",
+          "value": 1
+        },
+        {
+          "factor": "independent_sources",
+          "value": 2
+        }
+      ],
+      "rank": null
+    },
+    {
+      "candidate_id": "C003",
+      "document_id": "N1",
+      "document_kind": "patent",
+      "title": "Dense cosmetic pigment composition",
+      "identifiers": [],
+      "metadata": {},
+      "relevance": {
+        "matched_concepts": [
+          "composition"
+        ],
+        "rationale": "仅属于广义组合物，摘要明确不具有热管理功能。",
+        "ranking_factors": []
+      },
+      "screening": {
+        "decision": "exclude",
+        "reason": "用途和结构均不满足目标技术概念。"
+      },
+      "matched_query_ids": [
+        "Q7"
+      ],
+      "evidence_ids": [
+        "E-Q7-C003-01"
+      ],
+      "provenance": [
+        {
+          "source_path": "materials/corpus.txt",
+          "char_start": 680,
+          "char_end": 826,
+          "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+          "bytes": 1027,
+          "source_role": "user_material",
+          "source_version": null,
+          "access_class": "green",
+          "license_note": ""
+        }
+      ],
+      "duplicate_of": null,
+      "duplicate_group": "record:materials/corpus.txt:680",
+      "missing_metadata": [],
+      "ranking_factors": [
+        {
+          "factor": "query_coverage",
+          "value": 1
+        },
+        {
+          "factor": "independent_sources",
+          "value": 1
+        }
+      ],
+      "rank": null
+    },
+    {
+      "candidate_id": "C004",
+      "document_id": "L1",
+      "document_kind": "paper",
+      "title": "Heat transfer in porous ceramic coatings",
+      "identifiers": [],
+      "metadata": {
+        "doi": "10.0000/synthetic.thermal.001"
+      },
+      "relevance": {
+        "matched_concepts": [
+          "porous ceramic coating",
+          "heat transfer",
+          "interconnected channels"
+        ],
+        "rationale": "合成摘要同时覆盖传热、多孔陶瓷涂层与连通通道。",
+        "ranking_factors": []
+      },
+      "screening": {
+        "decision": "include",
+        "reason": "作为同主题非专利技术文献纳入。"
+      },
+      "matched_query_ids": [
+        "Q1",
+        "Q2"
+      ],
+      "evidence_ids": [
+        "E-Q1-C004-02",
+        "E-Q2-C004-02"
+      ],
+      "provenance": [
+        {
+          "source_path": "materials/corpus.txt",
+          "char_start": 826,
+          "char_end": 1025,
+          "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+          "bytes": 1027,
+          "source_role": "publisher",
+          "source_version": "synthetic-paper-v1",
+          "access_class": "green",
+          "license_note": ""
+        }
+      ],
+      "duplicate_of": null,
+      "duplicate_group": "doi:10.0000/synthetic.thermal.001",
+      "missing_metadata": [],
+      "ranking_factors": [
+        {
+          "factor": "query_coverage",
+          "value": 2
+        },
+        {
+          "factor": "independent_sources",
+          "value": 1
+        }
+      ],
+      "rank": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E-Q1-C001-01",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "retrieval_hit:topic_keyword",
+      "quote": "RECORD P1\nPublication: US 2024/0123456 A1\nTitle: Porous ceramic coating for thermal management\nAbstract: A porous cerami",
+      "locator": {
+        "char_start": 47,
+        "char_end": 167,
+        "page": null
+      },
+      "source_role": "official_facsimile",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-publication-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q1",
+      "candidate_id": "C001",
+      "matched_term": "record"
+    },
+    {
+      "evidence_id": "E-Q1-C004-02",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "retrieval_hit:topic_keyword",
+      "quote": "PAPER L1\nTitle: Heat transfer in porous ceramic coatings\nDOI: 10.0000/synthetic.thermal.001\nAbstract: A synthetic study ",
+      "locator": {
+        "char_start": 826,
+        "char_end": 946,
+        "page": null
+      },
+      "source_role": "publisher",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-paper-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q1",
+      "candidate_id": "C004",
+      "matched_term": "record"
+    },
+    {
+      "evidence_id": "E-Q1-C001-03",
+      "source_path": "materials/classifications.txt",
+      "sha256": "6eb62067aaa9ff70f0358bea3f4e7938a91e77679516bac111b3307e56f9a503",
+      "field": "retrieval_hit:topic_keyword",
+      "quote": "P1 | Publication: US 2024/0123456 A1 | IPC: C04B 41/00 | CPC: C04B 41/00\n",
+      "locator": {
+        "char_start": 51,
+        "char_end": 124,
+        "page": null
+      },
+      "source_role": "index",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-index-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q1",
+      "candidate_id": "C001",
+      "matched_term": "record"
+    },
+    {
+      "evidence_id": "E-Q2-C001-01",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "retrieval_hit:topic_phrase",
+      "quote": "RECORD P1\nPublication: US 2024/0123456 A1\nTitle: Porous ceramic coating for thermal management\nAbstract: A porous cerami",
+      "locator": {
+        "char_start": 47,
+        "char_end": 167,
+        "page": null
+      },
+      "source_role": "official_facsimile",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-publication-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q2",
+      "candidate_id": "C001",
+      "matched_term": "record"
+    },
+    {
+      "evidence_id": "E-Q2-C004-02",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "retrieval_hit:topic_phrase",
+      "quote": "PAPER L1\nTitle: Heat transfer in porous ceramic coatings\nDOI: 10.0000/synthetic.thermal.001\nAbstract: A synthetic study ",
+      "locator": {
+        "char_start": 826,
+        "char_end": 946,
+        "page": null
+      },
+      "source_role": "publisher",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-paper-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q2",
+      "candidate_id": "C004",
+      "matched_term": "record"
+    },
+    {
+      "evidence_id": "E-Q3-C001-01",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "retrieval_hit:number",
+      "quote": "RECORD P1\nPublication: US 2024/0123456 A1\nTitle: Porous ceramic coating for thermal management\nAbstract: A porous cerami",
+      "locator": {
+        "char_start": 47,
+        "char_end": 167,
+        "page": null
+      },
+      "source_role": "official_facsimile",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-publication-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q3",
+      "candidate_id": "C001",
+      "matched_term": "record"
+    },
+    {
+      "evidence_id": "E-Q3-C001-02",
+      "source_path": "materials/classifications.txt",
+      "sha256": "6eb62067aaa9ff70f0358bea3f4e7938a91e77679516bac111b3307e56f9a503",
+      "field": "retrieval_hit:number",
+      "quote": "P1 | Publication: US 2024/0123456 A1 | IPC: C04B 41/00 | CPC: C04B 41/00\n",
+      "locator": {
+        "char_start": 51,
+        "char_end": 124,
+        "page": null
+      },
+      "source_role": "index",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-index-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q3",
+      "candidate_id": "C001",
+      "matched_term": "record"
+    },
+    {
+      "evidence_id": "E-Q4-C001-01",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "retrieval_hit:classification",
+      "quote": "RECORD P1\nPublication: US 2024/0123456 A1\nTitle: Porous ceramic coating for thermal management\nAbstract: A porous cerami",
+      "locator": {
+        "char_start": 47,
+        "char_end": 167,
+        "page": null
+      },
+      "source_role": "official_facsimile",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-publication-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q4",
+      "candidate_id": "C001",
+      "matched_term": "record"
+    },
+    {
+      "evidence_id": "E-Q4-C001-02",
+      "source_path": "materials/classifications.txt",
+      "sha256": "6eb62067aaa9ff70f0358bea3f4e7938a91e77679516bac111b3307e56f9a503",
+      "field": "retrieval_hit:classification",
+      "quote": "C04B ",
+      "locator": {
+        "char_start": 95,
+        "char_end": 100,
+        "page": null
+      },
+      "source_role": "index",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-index-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q4",
+      "candidate_id": "C001",
+      "matched_term": "C04B"
+    },
+    {
+      "evidence_id": "E-Q5-C001-01",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "retrieval_hit:citation",
+      "quote": "P2;",
+      "locator": {
+        "char_start": 381,
+        "char_end": 384,
+        "page": null
+      },
+      "source_role": "official_facsimile",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-publication-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q5",
+      "candidate_id": "C001",
+      "matched_term": "P2"
+    },
+    {
+      "evidence_id": "E-Q5-C002-02",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "retrieval_hit:citation",
+      "quote": "P2\n",
+      "locator": {
+        "char_start": 436,
+        "char_end": 439,
+        "page": null
+      },
+      "source_role": "official_facsimile",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-publication-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q5",
+      "candidate_id": "C002",
+      "matched_term": "P2"
+    },
+    {
+      "evidence_id": "E-Q5-C002-03",
+      "source_path": "materials/classifications.txt",
+      "sha256": "6eb62067aaa9ff70f0358bea3f4e7938a91e77679516bac111b3307e56f9a503",
+      "field": "retrieval_hit:citation",
+      "quote": "P2 ",
+      "locator": {
+        "char_start": 124,
+        "char_end": 127,
+        "page": null
+      },
+      "source_role": "index",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-index-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q5",
+      "candidate_id": "C002",
+      "matched_term": "P2"
+    },
+    {
+      "evidence_id": "E-Q7-C003-01",
+      "source_path": "materials/corpus.txt",
+      "sha256": "71064f75e144ce99b4267c19369e40aa88d1cd7dbcb14c96f0eb57f6f741d02e",
+      "field": "retrieval_hit:broad_screening",
+      "quote": "composition\n",
+      "locator": {
+        "char_start": 720,
+        "char_end": 732,
+        "page": null
+      },
+      "source_role": "user_material",
+      "retrieved_at": "2026-01-15",
+      "source_version": "synthetic-v1",
+      "access_class": "green",
+      "license_note": "",
+      "extraction": {
+        "method": "provided_text",
+        "text_path": null
+      },
+      "raw_response_path": null,
+      "source_base": "input",
+      "query_id": "Q7",
+      "candidate_id": "C003",
+      "matched_term": "composition"
+    }
+  ],
+  "dedup_report": [
+    {
+      "group_id": "patent:us20240123456a1",
+      "basis": "normalized_publication",
+      "kept_candidate_id": "C001",
+      "source_document_ids": [
+        "P1",
+        "P1-CLASS"
+      ],
+      "source_paths": [
+        "materials/corpus.txt",
+        "materials/classifications.txt"
+      ],
+      "decision": "merged",
+      "reason": "稳定标识或精确规范标题一致；未按相似标题或共同关键词合并。",
+      "conflicts": []
+    },
+    {
+      "group_id": "patent:us20240765432a1",
+      "basis": "normalized_publication",
+      "kept_candidate_id": "C002",
+      "source_document_ids": [
+        "P2",
+        "P2-CLASS"
+      ],
+      "source_paths": [
+        "materials/corpus.txt",
+        "materials/classifications.txt"
+      ],
+      "decision": "merged",
+      "reason": "稳定标识或精确规范标题一致；未按相似标题或共同关键词合并。",
+      "conflicts": []
+    }
+  ],
+  "coverage_requirements": [
+    {
+      "coverage_id": "COV1",
+      "requirement": "主题关键词检索专利",
+      "required": true
+    },
+    {
+      "coverage_id": "COV2",
+      "requirement": "主题关键词检索非专利技术文献",
+      "required": true
+    },
+    {
+      "coverage_id": "COV3",
+      "requirement": "目标公开号精确定位",
+      "required": true
+    },
+    {
+      "coverage_id": "COV4",
+      "requirement": "IPC/CPC 分类路径",
+      "required": true
+    },
+    {
+      "coverage_id": "COV5",
+      "requirement": "引证关系发现",
+      "required": true
+    },
+    {
+      "coverage_id": "COV6",
+      "requirement": "可选同义词召回探针",
+      "required": false
+    },
+    {
+      "coverage_id": "COV7",
+      "requirement": "广泛候选与排除留痕",
+      "required": true
+    }
+  ],
+  "coverage_matrix": [
+    {
+      "coverage_id": "COV1",
+      "requirement": "主题关键词检索专利",
+      "required": true,
+      "query_ids": [
+        "Q1",
+        "Q2"
+      ],
+      "successful_query_ids": [
+        "Q1",
+        "Q2"
+      ],
+      "candidate_ids": [
+        "C001",
+        "C004"
+      ],
+      "evidence_ids": [
+        "E-Q1-C001-01",
+        "E-Q1-C004-02",
+        "E-Q1-C001-03",
+        "E-Q2-C001-01",
+        "E-Q2-C004-02"
+      ],
+      "included_candidate_ids": [
+        "C001",
+        "C004"
+      ],
+      "excluded_candidate_ids": [],
+      "pending_candidate_ids": [],
+      "omission_ids": [],
+      "status": "covered",
+      "gaps": [],
+      "next_action": "保留现有检索与筛选依据"
+    },
+    {
+      "coverage_id": "COV2",
+      "requirement": "主题关键词检索非专利技术文献",
+      "required": true,
+      "query_ids": [
+        "Q1",
+        "Q2"
+      ],
+      "successful_query_ids": [
+        "Q1",
+        "Q2"
+      ],
+      "candidate_ids": [
+        "C001",
+        "C004"
+      ],
+      "evidence_ids": [
+        "E-Q1-C001-01",
+        "E-Q1-C004-02",
+        "E-Q1-C001-03",
+        "E-Q2-C001-01",
+        "E-Q2-C004-02"
+      ],
+      "included_candidate_ids": [
+        "C001",
+        "C004"
+      ],
+      "excluded_candidate_ids": [],
+      "pending_candidate_ids": [],
+      "omission_ids": [],
+      "status": "covered",
+      "gaps": [],
+      "next_action": "保留现有检索与筛选依据"
+    },
+    {
+      "coverage_id": "COV3",
+      "requirement": "目标公开号精确定位",
+      "required": true,
+      "query_ids": [
+        "Q3"
+      ],
+      "successful_query_ids": [
+        "Q3"
+      ],
+      "candidate_ids": [
+        "C001"
+      ],
+      "evidence_ids": [
+        "E-Q3-C001-01",
+        "E-Q3-C001-02"
+      ],
+      "included_candidate_ids": [
+        "C001"
+      ],
+      "excluded_candidate_ids": [],
+      "pending_candidate_ids": [],
+      "omission_ids": [],
+      "status": "covered",
+      "gaps": [],
+      "next_action": "保留现有检索与筛选依据"
+    },
+    {
+      "coverage_id": "COV4",
+      "requirement": "IPC/CPC 分类路径",
+      "required": true,
+      "query_ids": [
+        "Q4"
+      ],
+      "successful_query_ids": [
+        "Q4"
+      ],
+      "candidate_ids": [
+        "C001"
+      ],
+      "evidence_ids": [
+        "E-Q4-C001-01",
+        "E-Q4-C001-02"
+      ],
+      "included_candidate_ids": [
+        "C001"
+      ],
+      "excluded_candidate_ids": [],
+      "pending_candidate_ids": [],
+      "omission_ids": [],
+      "status": "covered",
+      "gaps": [],
+      "next_action": "保留现有检索与筛选依据"
+    },
+    {
+      "coverage_id": "COV5",
+      "requirement": "引证关系发现",
+      "required": true,
+      "query_ids": [
+        "Q5"
+      ],
+      "successful_query_ids": [
+        "Q5"
+      ],
+      "candidate_ids": [
+        "C001",
+        "C002"
+      ],
+      "evidence_ids": [
+        "E-Q5-C001-01",
+        "E-Q5-C002-02",
+        "E-Q5-C002-03"
+      ],
+      "included_candidate_ids": [
+        "C001",
+        "C002"
+      ],
+      "excluded_candidate_ids": [],
+      "pending_candidate_ids": [],
+      "omission_ids": [],
+      "status": "covered",
+      "gaps": [],
+      "next_action": "保留现有检索与筛选依据"
+    },
+    {
+      "coverage_id": "COV6",
+      "requirement": "可选同义词召回探针",
+      "required": false,
+      "query_ids": [
+        "Q6"
+      ],
+      "successful_query_ids": [
+        "Q6"
+      ],
+      "candidate_ids": [],
+      "evidence_ids": [],
+      "included_candidate_ids": [],
+      "excluded_candidate_ids": [],
+      "pending_candidate_ids": [],
+      "omission_ids": [
+        "O-EMPTY-Q6"
+      ],
+      "status": "partial",
+      "gaps": [
+        "已执行但零命中；需确认同义词、分类号、引证或来源覆盖"
+      ],
+      "next_action": "补充查询、筛选或证据"
+    },
+    {
+      "coverage_id": "COV7",
+      "requirement": "广泛候选与排除留痕",
+      "required": true,
+      "query_ids": [
+        "Q7"
+      ],
+      "successful_query_ids": [
+        "Q7"
+      ],
+      "candidate_ids": [
+        "C003"
+      ],
+      "evidence_ids": [
+        "E-Q7-C003-01"
+      ],
+      "included_candidate_ids": [],
+      "excluded_candidate_ids": [
+        "C003"
+      ],
+      "pending_candidate_ids": [],
+      "omission_ids": [],
+      "status": "covered",
+      "gaps": [],
+      "next_action": "保留现有检索与筛选依据"
+    }
+  ],
+  "omissions": [
+    {
+      "omission_id": "O-EMPTY-Q6",
+      "coverage_ids": [
+        "COV6"
+      ],
+      "area": "recall",
+      "description": "Q6 零命中；仅表示本地语料、字段和检索式未命中。",
+      "impact": "不能推断相关文献不存在；应检查同义词、分类号、引证和未覆盖来源。",
+      "status": "accepted_empty",
+      "resolution": "可选合成同义词探针零命中；不改变必需覆盖结论。",
+      "followup_query_ids": []
+    }
+  ],
+  "summary": {
+    "record_count": 6,
+    "query_count": 7,
+    "candidate_count": 4,
+    "evidence_count": 13,
+    "merged_source_records": 2,
+    "empty_query_ids": [
+      "Q6"
+    ]
+  }
+}
