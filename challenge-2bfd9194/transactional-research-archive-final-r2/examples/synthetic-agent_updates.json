@@ -1,0 +1,46 @@
+{
+  "qa": [
+    {
+      "question": "哪一份报告明确替代了 project-A/report v1.txt？异名同内容文件是否因此成为另一个版本？",
+      "answer": "project-A/report v2 final.txt 明确替代旧报告，证据为 project-A/admin notes.md 第4行 supersedes: project-A/report v1.txt。report v2 copy.txt 与新版哈希相同，仅是 exact_alias，不构成另一个版本。",
+      "evidence": [
+        "input://project-A/admin notes.md#line-4",
+        "input://project-A/report v2 final.txt",
+        "input://project-A/report v2 copy.txt"
+      ]
+    }
+  ],
+  "contract_values": {
+    "archive_package": {"value": "handoff.zip", "evidence": ["audit.json:package"]},
+    "manifest": {"value": "manifest.jsonl", "evidence": ["manifest.jsonl"]},
+    "recovery_instructions": {"value": "RESTORE.md", "evidence": ["RESTORE.md"]},
+    "source_hash": {
+      "value": {
+        "source_path": "project-A/report v2 final.txt",
+        "sha256": "36843bd4f531e9286ded53d1e5b8f4667b27de283d8dffa1721de45be3a19c41"
+      },
+      "evidence": ["input://project-A/report v2 final.txt", "manifest.jsonl"]
+    },
+    "archive_audit": {"value": "audit.json", "evidence": ["audit.json"]},
+    "version_relation": {
+      "value": {
+        "old_source_path": "project-A/report v1.txt",
+        "new_source_path": "project-A/report v2 final.txt",
+        "evidence_source": "project-A/admin notes.md",
+        "locator": "line 4",
+        "verbatim": "supersedes: project-A/report v1.txt"
+      },
+      "evidence": ["input://project-A/admin notes.md#line-4"]
+    },
+    "query_answer": {
+      "value": "project-A/report v2 final.txt 明确替代project-A/report v1.txt；project-A/report v2 copy.txt 是 exact_alias，不是另一个版本。",
+      "evidence": ["input://project-A/admin notes.md#line-4", "manifest.jsonl:exact_alias"]
+    }
+  },
+  "uncertainties": [
+    "这是合成测试；未测试真实云上传、长期保存或跨平台权限恢复。"
+  ],
+  "change_records": [
+    {"action": "synthetic_human_review", "detail": "查询回答仅依据行政备注第4行及同内容哈希，不按文件名推断。"}
+  ]
+}
