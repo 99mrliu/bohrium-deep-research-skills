@@ -1,0 +1,70 @@
+{
+  "claims": [
+    {
+      "claim_id": "claim-control-summary",
+      "conflict_ids": [],
+      "observation_ids": [
+        "obs-control-mean",
+        "obs-control-sd",
+        "obs-control-n"
+      ],
+      "statement": "Control mean is 8.0 mg/L with SD 0.6 mg/L and n=3, all directly reported in Table 1.",
+      "strength": "direct",
+      "uncertainty_ids": [],
+      "value": {
+        "kind": "number",
+        "unit": "mg/L",
+        "value": 8.0
+      }
+    },
+    {
+      "claim_id": "claim-panelb-estimate",
+      "conflict_ids": [],
+      "observation_ids": [
+        "obs-panelb-treated"
+      ],
+      "statement": "Panel B Treated bar height is approximately 12.5 mg/L, with explicit visual-reading uncertainty.",
+      "strength": "estimate",
+      "uncertainty_ids": [
+        "unc-panelb-reading"
+      ],
+      "value": {
+        "kind": "number",
+        "unit": "mg/L",
+        "value": 12.5
+      }
+    },
+    {
+      "claim_id": "claim-treated-comparison",
+      "conflict_ids": [],
+      "observation_ids": [
+        "obs-control-mean",
+        "obs-treated-mean"
+      ],
+      "statement": "Subtracting the two directly reported Table 1 means gives a 4.0 mg/L higher Treated mean; this arithmetic comparison is an inference, not a significance finding.",
+      "strength": "inference",
+      "uncertainty_ids": [],
+      "value": {
+        "kind": "number",
+        "unit": "mg/L",
+        "value": 4.0
+      }
+    },
+    {
+      "claim_id": "claim-figure2-not-determinable",
+      "conflict_ids": [],
+      "observation_ids": [
+        "obs-figure2-gap"
+      ],
+      "statement": "No Figure 2 pathway claim can be made from caption-only material.",
+      "strength": "not_determinable",
+      "uncertainty_ids": [
+        "unc-figure2-missing"
+      ],
+      "value": {
+        "kind": "not_determinable"
+      }
+    }
+  ],
+  "conflicts": []
+}
