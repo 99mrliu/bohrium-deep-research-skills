@@ -1,0 +1,1431 @@
+{
+  "case_id": "SYNTH-OPS-001",
+  "status": "complete",
+  "experimental_plan": {
+    "path": "plan.json",
+    "status": "generated"
+  },
+  "candidate_assessment": {
+    "status": "complete",
+    "expected_canonical_plan_count": 3,
+    "audited_plan_count": 3,
+    "plans": [
+      {
+        "plan_id": "CAND-A",
+        "version": "CAND-A",
+        "source_ref": "$.candidate_plans[0]",
+        "audit_status": "pass",
+        "failed_check_count": 0,
+        "unknown_check_count": 0,
+        "checks": [
+          {
+            "check_id": "domain:matrix:enum",
+            "status": "pass",
+            "expected": [
+              "buffer_A",
+              "buffer_B"
+            ],
+            "observed": "buffer_A",
+            "message": "Candidate value must belong to the canonical values/allowed_values enum. Unit: category.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:replicates:min",
+            "status": "pass",
+            "expected": ">= 2",
+            "observed": "2",
+            "message": "Inclusive lower-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:replicates:max",
+            "status": "pass",
+            "expected": "<= 6",
+            "observed": "2",
+            "message": "Inclusive upper-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:replicates:step",
+            "status": "pass",
+            "expected": "(value - 2) / 1 is an integer",
+            "observed": "2",
+            "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:temperature_C:min",
+            "status": "pass",
+            "expected": ">= 15",
+            "observed": "20",
+            "message": "Inclusive lower-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:temperature_C:max",
+            "status": "pass",
+            "expected": "<= 25",
+            "observed": "20",
+            "message": "Inclusive upper-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:temperature_C:step",
+            "status": "pass",
+            "expected": "(value - 15) / 5 is an integer",
+            "observed": "20",
+            "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "cost:0:multiplication",
+            "status": "pass",
+            "expected": "80 * 1",
+            "observed": "80",
+            "message": "Exact rational/Decimal multiplication; context precision is not used.",
+            "source_ref": "$.cost_items[0]"
+          },
+          {
+            "check_id": "cost:0:subtotal",
+            "status": "pass",
+            "expected": "80",
+            "observed": "80",
+            "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+            "source_ref": "$.cost_items[0]"
+          },
+          {
+            "check_id": "cost:1:multiplication",
+            "status": "pass",
+            "expected": "44 * 2",
+            "observed": "88",
+            "message": "Exact rational/Decimal multiplication; context precision is not used.",
+            "source_ref": "$.cost_items[1]"
+          },
+          {
+            "check_id": "cost:1:subtotal",
+            "status": "pass",
+            "expected": "88",
+            "observed": "88",
+            "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+            "source_ref": "$.cost_items[1]"
+          },
+          {
+            "check_id": "cost:total",
+            "status": "pass",
+            "expected": "168",
+            "observed": "168",
+            "message": "Total must equal the exact sum of unit_price * quantity line values.",
+            "source_ref": null
+          },
+          {
+            "check_id": "cost:budget",
+            "status": "pass",
+            "expected": "exact total <= 200",
+            "observed": "168",
+            "message": "Exact recomputed candidate cost must not exceed resource_contract.budget_cap.",
+            "source_ref": "$.resource_contract.budget_cap"
+          },
+          {
+            "check_id": "calendar:est_days",
+            "status": "pass",
+            "expected": "est_days <= 1",
+            "observed": "0.5",
+            "message": "Calendar-day comparison only; task scheduling uses explicit duration_minutes.",
+            "source_ref": null
+          }
+        ],
+        "note": "Audit only; no candidate value has been repaired or selected automatically."
+      },
+      {
+        "plan_id": "CAND-B",
+        "version": "CAND-B",
+        "source_ref": "$.candidate_plans[1]",
+        "audit_status": "pass",
+        "failed_check_count": 0,
+        "unknown_check_count": 0,
+        "checks": [
+          {
+            "check_id": "domain:matrix:enum",
+            "status": "pass",
+            "expected": [
+              "buffer_A",
+              "buffer_B"
+            ],
+            "observed": "buffer_B",
+            "message": "Candidate value must belong to the canonical values/allowed_values enum. Unit: category.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:replicates:min",
+            "status": "pass",
+            "expected": ">= 2",
+            "observed": "3",
+            "message": "Inclusive lower-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:replicates:max",
+            "status": "pass",
+            "expected": "<= 6",
+            "observed": "3",
+            "message": "Inclusive upper-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:replicates:step",
+            "status": "pass",
+            "expected": "(value - 2) / 1 is an integer",
+            "observed": "3",
+            "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:temperature_C:min",
+            "status": "pass",
+            "expected": ">= 15",
+            "observed": "20",
+            "message": "Inclusive lower-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:temperature_C:max",
+            "status": "pass",
+            "expected": "<= 25",
+            "observed": "20",
+            "message": "Inclusive upper-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:temperature_C:step",
+            "status": "pass",
+            "expected": "(value - 15) / 5 is an integer",
+            "observed": "20",
+            "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "cost:0:multiplication",
+            "status": "pass",
+            "expected": "80 * 1",
+            "observed": "80",
+            "message": "Exact rational/Decimal multiplication; context precision is not used.",
+            "source_ref": "$.cost_items[0]"
+          },
+          {
+            "check_id": "cost:0:subtotal",
+            "status": "pass",
+            "expected": "80",
+            "observed": "80",
+            "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+            "source_ref": "$.cost_items[0]"
+          },
+          {
+            "check_id": "cost:1:multiplication",
+            "status": "pass",
+            "expected": "12 * 2",
+            "observed": "24",
+            "message": "Exact rational/Decimal multiplication; context precision is not used.",
+            "source_ref": "$.cost_items[1]"
+          },
+          {
+            "check_id": "cost:1:subtotal",
+            "status": "pass",
+            "expected": "24",
+            "observed": "24",
+            "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+            "source_ref": "$.cost_items[1]"
+          },
+          {
+            "check_id": "cost:2:multiplication",
+            "status": "pass",
+            "expected": "18 * 2",
+            "observed": "36",
+            "message": "Exact rational/Decimal multiplication; context precision is not used.",
+            "source_ref": "$.cost_items[2]"
+          },
+          {
+            "check_id": "cost:2:subtotal",
+            "status": "pass",
+            "expected": "36",
+            "observed": "36",
+            "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+            "source_ref": "$.cost_items[2]"
+          },
+          {
+            "check_id": "cost:3:multiplication",
+            "status": "pass",
+            "expected": "36 * 1",
+            "observed": "36",
+            "message": "Exact rational/Decimal multiplication; context precision is not used.",
+            "source_ref": "$.cost_items[3]"
+          },
+          {
+            "check_id": "cost:3:subtotal",
+            "status": "pass",
+            "expected": "36",
+            "observed": "36",
+            "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+            "source_ref": "$.cost_items[3]"
+          },
+          {
+            "check_id": "cost:total",
+            "status": "pass",
+            "expected": "176",
+            "observed": "176",
+            "message": "Total must equal the exact sum of unit_price * quantity line values.",
+            "source_ref": null
+          },
+          {
+            "check_id": "cost:budget",
+            "status": "pass",
+            "expected": "exact total <= 200",
+            "observed": "176",
+            "message": "Exact recomputed candidate cost must not exceed resource_contract.budget_cap.",
+            "source_ref": "$.resource_contract.budget_cap"
+          },
+          {
+            "check_id": "calendar:est_days",
+            "status": "pass",
+            "expected": "est_days <= 1",
+            "observed": "0.5",
+            "message": "Calendar-day comparison only; task scheduling uses explicit duration_minutes.",
+            "source_ref": null
+          }
+        ],
+        "note": "Audit only; no candidate value has been repaired or selected automatically."
+      },
+      {
+        "plan_id": "CAND-C-DELIBERATELY-INVALID",
+        "version": "CAND-C-DELIBERATELY-INVALID",
+        "source_ref": "$.candidate_plans[2]",
+        "audit_status": "fail",
+        "failed_check_count": 6,
+        "unknown_check_count": 0,
+        "checks": [
+          {
+            "check_id": "domain:matrix:enum",
+            "status": "fail",
+            "expected": [
+              "buffer_A",
+              "buffer_B"
+            ],
+            "observed": "unlisted_matrix",
+            "message": "Candidate value must belong to the canonical values/allowed_values enum. Unit: category.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:replicates:min",
+            "status": "fail",
+            "expected": ">= 2",
+            "observed": "1",
+            "message": "Inclusive lower-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:replicates:max",
+            "status": "pass",
+            "expected": "<= 6",
+            "observed": "1",
+            "message": "Inclusive upper-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:replicates:step",
+            "status": "pass",
+            "expected": "(value - 2) / 1 is an integer",
+            "observed": "1",
+            "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:temperature_C:min",
+            "status": "pass",
+            "expected": ">= 15",
+            "observed": "30",
+            "message": "Inclusive lower-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:temperature_C:max",
+            "status": "fail",
+            "expected": "<= 25",
+            "observed": "30",
+            "message": "Inclusive upper-bound check.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "domain:temperature_C:step",
+            "status": "pass",
+            "expected": "(value - 15) / 5 is an integer",
+            "observed": "30",
+            "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+            "source_ref": "$.parameter_domains"
+          },
+          {
+            "check_id": "cost:0:multiplication",
+            "status": "pass",
+            "expected": "10 * 3",
+            "observed": "30",
+            "message": "Exact rational/Decimal multiplication; context precision is not used.",
+            "source_ref": "$.cost_items[0]"
+          },
+          {
+            "check_id": "cost:0:subtotal",
+            "status": "fail",
+            "expected": "30",
+            "observed": "35",
+            "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+            "source_ref": "$.cost_items[0]"
+          },
+          {
+            "check_id": "cost:total",
+            "status": "fail",
+            "expected": "30",
+            "observed": "40",
+            "message": "Total must equal the exact sum of unit_price * quantity line values.",
+            "source_ref": null
+          },
+          {
+            "check_id": "cost:budget",
+            "status": "pass",
+            "expected": "exact total <= 200",
+            "observed": "30",
+            "message": "Exact recomputed candidate cost must not exceed resource_contract.budget_cap.",
+            "source_ref": "$.resource_contract.budget_cap"
+          },
+          {
+            "check_id": "calendar:est_days",
+            "status": "fail",
+            "expected": "est_days <= 1",
+            "observed": "2",
+            "message": "Calendar-day comparison only; task scheduling uses explicit duration_minutes.",
+            "source_ref": null
+          }
+        ],
+        "note": "Audit only; no candidate value has been repaired or selected automatically."
+      }
+    ],
+    "limitations": [],
+    "arithmetic": "Exact rational arithmetic converted back to finite Decimals; displayed currency is separately rounded only for presentation.",
+    "resource_limits": {
+      "deadline_days": "1",
+      "budget_cap": "200.00",
+      "currency": "SYNTHETIC_CURRENCY_UNITS",
+      "source": "resource_contract"
+    }
+  },
+  "schedule": {
+    "path": "schedule.json",
+    "status": "generated"
+  },
+  "booking_sheet": {
+    "path": "booking_sheet.md",
+    "status": "generated"
+  },
+  "validation": {
+    "path": "validation.json",
+    "status": "generated"
+  },
+  "comparison": {
+    "svg": "comparison.svg",
+    "png": "comparison.png",
+    "scenarios": [
+      {
+        "scenario_id": "reader_downtime",
+        "makespan_delta_minutes": "90",
+        "baseline_makespan_minutes": "480",
+        "scenario_makespan_minutes": "570",
+        "baseline_cost": "176.00",
+        "scenario_cost": "176.00",
+        "cost_delta": "0.00",
+        "cost_delta_exact": "0",
+        "task_changes": [
+          {
+            "task_id": "ANALYZE",
+            "baseline_start_minute": "390",
+            "scenario_start_minute": "480",
+            "baseline_end_minute": "435",
+            "scenario_end_minute": "525",
+            "start_delta_minutes": "90",
+            "baseline_status": "scheduled",
+            "scenario_status": "scheduled"
+          },
+          {
+            "task_id": "CONDITION-CONTROL",
+            "baseline_start_minute": "60",
+            "scenario_start_minute": "60",
+            "baseline_end_minute": "90",
+            "scenario_end_minute": "90",
+            "start_delta_minutes": "0",
+            "baseline_status": "scheduled",
+            "scenario_status": "scheduled"
+          },
+          {
+            "task_id": "CONDITION-TREATED",
+            "baseline_start_minute": "120",
+            "scenario_start_minute": "120",
+            "baseline_end_minute": "150",
+            "scenario_end_minute": "150",
+            "start_delta_minutes": "0",
+            "baseline_status": "scheduled",
+            "scenario_status": "scheduled"
+          },
+          {
+            "task_id": "PREP-CONTROL",
+            "baseline_start_minute": "0",
+            "scenario_start_minute": "0",
+            "baseline_end_minute": "60",
+            "scenario_end_minute": "60",
+            "start_delta_minutes": "0",
+            "baseline_status": "scheduled",
+            "scenario_status": "scheduled"
+          },
+          {
+            "task_id": "PREP-TREATED",
+            "baseline_start_minute": "60",
+            "scenario_start_minute": "60",
+            "baseline_end_minute": "120",
+            "scenario_end_minute": "120",
+            "start_delta_minutes": "0",
+            "baseline_status": "scheduled",
+            "scenario_status": "scheduled"
+          },
+          {
+            "task_id": "QC-PREP",
+            "baseline_start_minute": "120",
+            "scenario_start_minute": "120",
+            "baseline_end_minute": "180",
+            "scenario_end_minute": "180",
+            "start_delta_minutes": "0",
+            "baseline_status": "scheduled",
+            "scenario_status": "scheduled"
+          },
+          {
+            "task_id": "READ-CONTROL",
+            "baseline_start_minute": "120",
+            "scenario_start_minute": "300",
+            "baseline_end_minute": "210",
+            "scenario_end_minute": "390",
+            "start_delta_minutes": "180",
+            "baseline_status": "scheduled",
+            "scenario_status": "scheduled"
+          },
+          {
+            "task_id": "READ-TREATED",
+            "baseline_start_minute": "300",
+            "scenario_start_minute": "390",
+            "baseline_end_minute": "390",
+            "scenario_end_minute": "480",
+            "start_delta_minutes": "90",
+            "baseline_status": "scheduled",
+            "scenario_status": "scheduled"
+          },
+          {
+            "task_id": "REPORT",
+            "baseline_start_minute": "450",
+            "scenario_start_minute": "540",
+            "baseline_end_minute": "480",
+            "scenario_end_minute": "570",
+            "start_delta_minutes": "90",
+            "baseline_status": "scheduled",
+            "scenario_status": "scheduled"
+          }
+        ],
+        "interpretation": "Prospective deterministic what-if rescheduling only; not measured laboratory performance or a real booking change."
+      }
+    ],
+    "claim": "what-if planning comparison only"
+  },
+  "sources": [
+    {
+      "path": "examples/case.json",
+      "kind": "case_json",
+      "status": "read",
+      "bytes": 5165,
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9"
+    },
+    {
+      "path": "examples/task.md",
+      "kind": "task_markdown",
+      "status": "read",
+      "bytes": 477,
+      "sha256": "fc9f4bcb7498fee71dc145f48bd68c54e3ab33ec465e57d8e04f8f8abc0560c9"
+    },
+    {
+      "path": "examples/materials/synthetic_notes.txt",
+      "status": "text_read",
+      "kind": "txt",
+      "sha256": "77b9b907f4338b149d840f17e697de5b087199a5369e921ca0e02c157e9c0bfa",
+      "bytes": 579,
+      "text_extract": "/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/operations-risk-example.SDsDX5/work/material_text/material_000.txt",
+      "truncated": false,
+      "text_preview": "SYNTHETIC MATERIAL — NOT AN EXPERIMENTAL PROTOCOL OR RESULT\n\nThis note supplies definitions only for the scheduling software example. The signal_index is an invented unitless planning observable, not a measured biological, chemical or physical endpoint. Durations and costs are authored synthetic values. Candidate C deliberately violates domains and arithmetic so the audit can be exercised. EQ-READ first becomes available at relative minute 120. Its bookable gap from 240 to 300 and prospective downtime from 180 to 240 are intentionally constructed to change the schedule.\n"
+    }
+  ],
+  "uncertainty": [
+    {
+      "item": "All scientific-sounding values and signal_index behavior are invented for software demonstration only.",
+      "status": "synthetic_boundary"
+    },
+    {
+      "item": "Task durations are authored synthetic assumptions, not estimates derived from candidate est_days.",
+      "status": "synthetic_boundary"
+    },
+    {
+      "item": "Parameter choices are traceable to synthetic candidate/domain evidence but are not claimed optimal; real use requires scientific confirmation.",
+      "status": "open"
+    },
+    {
+      "item": "Consumable stock is synthetic planning data and must be physically confirmed before execution.",
+      "status": "open"
+    },
+    {
+      "item": "PNG renderer is ASCII-only for bitmap text; SVG/JSON preserve Unicode.",
+      "affected_artifact": "comparison.png"
+    }
+  ],
+  "change_log": [
+    {
+      "version": "synthetic-v1",
+      "change": "Authored nine-task DAG with shared EQ-PREP/EQ-READ and OP-A/OP-B, reader availability/booking gaps, a 15-minute analysis-to-report handoff, and reader downtime."
+    },
+    {
+      "version": "synthetic-v2-deep",
+      "change": "Added executable task procedures, parameter rationale, exact evidence backlinks, consumable inventory, risk ownership and deterministic optimization probes."
+    },
+    {
+      "event": "compile",
+      "detail": "Validated scientific sections and DAG; computed baseline and independent what-if schedules using exact Decimal arithmetic; rendered SVG/PNG."
+    }
+  ],
+  "confirmation_items": [
+    {
+      "item": "A real execution would require resource-owner, scientific, safety and ethics review as applicable.",
+      "status": "open",
+      "reason": "This example is synthetic planning only."
+    }
+  ],
+  "custom_unmapped_field": {
+    "status": "partial",
+    "value": null,
+    "reason": "No source-grounded mapping is available for organizer-required field 'custom_unmapped_field'."
+  },
+  "quality_report": {
+    "path": "quality_report.json",
+    "status": "generated"
+  },
+  "parameter_decisions": [
+    {
+      "parameter": "temperature_C",
+      "selected_value": "20",
+      "unit": "degree_C",
+      "rationale": "CAND-B states 20 degree_C, which lies on the canonical 15 + n*5 grid; the synthetic material supplies no evidence that another allowed value performs better.",
+      "basis_type": "source_backed",
+      "evidence_refs": [
+        "EV-CASE-DOMAINS",
+        "EV-CASE-CAND-B"
+      ],
+      "alternatives_considered": [
+        "15 degree_C",
+        "25 degree_C"
+      ],
+      "tradeoff": "15 and 25 remain domain-valid but have no supplied synthetic performance evidence; changing temperature would require a new validated procedure.",
+      "failure_mode": "An off-grid or out-of-range value invalidates the plan; a domain-valid change can still invalidate method comparability.",
+      "confirmation_status": "synthetic_only_confirm_before_real_use"
+    },
+    {
+      "parameter": "matrix",
+      "selected_value": "buffer_B",
+      "unit": "category",
+      "rationale": "CAND-B selects buffer_B from the canonical enum and its line items include synthetic buffer; this is a traceable planning choice, not proof of assay superiority.",
+      "basis_type": "source_backed",
+      "evidence_refs": [
+        "EV-CASE-DOMAINS",
+        "EV-CASE-CAND-B"
+      ],
+      "alternatives_considered": [
+        "buffer_A"
+      ],
+      "tradeoff": "buffer_A is allowed and used by CAND-A, but switching matrix may change background, compatibility and cost; no head-to-head synthetic evidence is supplied.",
+      "failure_mode": "An unlisted matrix is invalid; a listed substitute can still introduce unmeasured matrix effects.",
+      "confirmation_status": "synthetic_only_confirm_compatibility_before_real_use"
+    },
+    {
+      "parameter": "replicates",
+      "selected_value": 3,
+      "unit": "count",
+      "rationale": "CAND-B uses 3 replicates, within the canonical 2..6 range, providing one more replicate than CAND-A while remaining inside the authored synthetic budget and schedule.",
+      "basis_type": "source_backed",
+      "evidence_refs": [
+        "EV-CASE-DOMAINS",
+        "EV-CASE-CAND-B"
+      ],
+      "alternatives_considered": [
+        "2 replicates",
+        "4 replicates",
+        "6 replicates"
+      ],
+      "tradeoff": "More replicates may improve precision but increase consumable use and reader occupancy; the example does not claim a power calculation.",
+      "failure_mode": "Too few replicates can make the comparison uninterpretable; too many can exceed inventory, budget or reader capacity.",
+      "confirmation_status": "synthetic_only_confirm_power_and_resources_before_real_use"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-CASE-GOAL",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/research_goal"
+      },
+      "quote": "Synthetic demonstration of planning a two-condition measurement with controls and resource disruptions; no real experiment is represented.",
+      "claim_refs": [
+        "H1",
+        "V-TREAT",
+        "V-BATCH",
+        "CTRL-BLANK"
+      ],
+      "evidence_type": "synthetic_case",
+      "limitations": "Invented planning scenario; not a scientific protocol or result."
+    },
+    {
+      "id": "EV-CASE-DOMAINS",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/parameter_domains"
+      },
+      "quote": "\"temperature_C\"",
+      "claim_refs": [
+        "PD:temperature_C",
+        "PD:matrix",
+        "PD:replicates"
+      ],
+      "evidence_type": "synthetic_contract",
+      "limitations": "Defines allowed values only; does not establish an optimal scientific setting."
+    },
+    {
+      "id": "EV-CASE-CAND-B",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/candidate_plans/1"
+      },
+      "quote": "\"CAND-B\"",
+      "claim_refs": [
+        "PD:temperature_C",
+        "PD:matrix",
+        "PD:replicates",
+        "PREP-CONTROL",
+        "PREP-TREATED"
+      ],
+      "evidence_type": "synthetic_candidate",
+      "limitations": "Candidate values are audited inputs, not automatic scientific authorization."
+    },
+    {
+      "id": "EV-CASE-RESOURCES",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/resource_contract"
+      },
+      "quote": "\"EQ-READ\"",
+      "claim_refs": [
+        "READ-CONTROL",
+        "READ-TREATED",
+        "RISK-DOWNTIME"
+      ],
+      "evidence_type": "synthetic_resource_contract",
+      "limitations": "Prospective planning contract; not a real reservation, quote or stock count."
+    },
+    {
+      "id": "EV-NOTES-DEFINITIONS",
+      "source_path": "examples/materials/synthetic_notes.txt",
+      "sha256": "77b9b907f4338b149d840f17e697de5b087199a5369e921ca0e02c157e9c0bfa",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "The signal_index is an invented unitless planning observable, not a measured biological, chemical or physical endpoint.",
+      "claim_refs": [
+        "H1",
+        "V-SIGNAL",
+        "ACC-SIGNAL"
+      ],
+      "evidence_type": "synthetic_material",
+      "limitations": "Definition-only synthetic note; no measured endpoint exists."
+    },
+    {
+      "id": "EV-NOTES-SYNTH",
+      "source_path": "examples/materials/synthetic_notes.txt",
+      "sha256": "77b9b907f4338b149d840f17e697de5b087199a5369e921ca0e02c157e9c0bfa",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "Durations and costs are authored synthetic values.",
+      "claim_refs": [
+        "RISK-READER",
+        "PREP-CONTROL",
+        "PREP-TREATED",
+        "CONDITION-CONTROL",
+        "CONDITION-TREATED",
+        "READ-CONTROL",
+        "READ-TREATED",
+        "QC-PREP",
+        "ANALYZE",
+        "REPORT"
+      ],
+      "evidence_type": "synthetic_material",
+      "limitations": "Durations and costs demonstrate software behavior only."
+    },
+    {
+      "id": "EV-NOTES-SCHED",
+      "source_path": "examples/materials/synthetic_notes.txt",
+      "sha256": "77b9b907f4338b149d840f17e697de5b087199a5369e921ca0e02c157e9c0bfa",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "EQ-READ first becomes available at relative minute 120.",
+      "claim_refs": [
+        "READ-CONTROL",
+        "READ-TREATED",
+        "RISK-DOWNTIME"
+      ],
+      "evidence_type": "synthetic_material",
+      "limitations": "Relative-minute calendar constructed for the example."
+    },
+    {
+      "id": "EV-TASK-REQ",
+      "source_path": "examples/task.md",
+      "sha256": "fc9f4bcb7498fee71dc145f48bd68c54e3ab33ec465e57d8e04f8f8abc0560c9",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "Show equipment/operator exclusivity, relative-time availability and booking windows, a dependency handoff, exact incremental cost, and a prospective EQ-READ downtime scenario.",
+      "claim_refs": [
+        "V-OPERATOR",
+        "CTRL-BALANCED",
+        "ACC-QC",
+        "PREP-CONTROL",
+        "PREP-TREATED",
+        "CONDITION-CONTROL",
+        "CONDITION-TREATED",
+        "READ-CONTROL",
+        "READ-TREATED",
+        "QC-PREP",
+        "ANALYZE",
+        "REPORT"
+      ],
+      "evidence_type": "synthetic_task",
+      "limitations": "Task requirement, not experimental evidence."
+    }
+  ],
+  "inventory": [
+    {
+      "resource_id": "MAT-SYNTHETIC-KIT",
+      "available_quantity": "2",
+      "unit": "synthetic_kit",
+      "reorder_point": "1",
+      "lead_time_minutes": "0",
+      "confirmation_status": "synthetic",
+      "evidence_refs": [
+        "EV-CASE-RESOURCES"
+      ],
+      "note": "Synthetic planning stock only; not a physical count or compatibility approval."
+    }
+  ],
+  "optimization_report": {
+    "path": "optimization_report.json",
+    "status": "generated"
+  },
+  "execution_checklist": {
+    "path": "execution_checklist.md",
+    "status": "generated"
+  },
+  "artifact_status_semantics": "complete denotes planning/schedule artifact completeness only; it is not a reservation, scientific validation, safety review, ethics approval, or measured performance claim.",
+  "artifacts": {
+    "plan": {
+      "path": "plan.json",
+      "status": "generated"
+    },
+    "runbook": {
+      "path": "runbook.md",
+      "status": "generated"
+    },
+    "schedule": {
+      "path": "schedule.json",
+      "status": "generated"
+    },
+    "booking_sheet": {
+      "path": "booking_sheet.md",
+      "status": "generated"
+    },
+    "validation": {
+      "path": "validation.json",
+      "status": "generated"
+    },
+    "comparison": {
+      "svg": "comparison.svg",
+      "png": "comparison.png",
+      "scenarios": [
+        {
+          "scenario_id": "reader_downtime",
+          "makespan_delta_minutes": "90",
+          "baseline_makespan_minutes": "480",
+          "scenario_makespan_minutes": "570",
+          "baseline_cost": "176.00",
+          "scenario_cost": "176.00",
+          "cost_delta": "0.00",
+          "cost_delta_exact": "0",
+          "task_changes": [
+            {
+              "task_id": "ANALYZE",
+              "baseline_start_minute": "390",
+              "scenario_start_minute": "480",
+              "baseline_end_minute": "435",
+              "scenario_end_minute": "525",
+              "start_delta_minutes": "90",
+              "baseline_status": "scheduled",
+              "scenario_status": "scheduled"
+            },
+            {
+              "task_id": "CONDITION-CONTROL",
+              "baseline_start_minute": "60",
+              "scenario_start_minute": "60",
+              "baseline_end_minute": "90",
+              "scenario_end_minute": "90",
+              "start_delta_minutes": "0",
+              "baseline_status": "scheduled",
+              "scenario_status": "scheduled"
+            },
+            {
+              "task_id": "CONDITION-TREATED",
+              "baseline_start_minute": "120",
+              "scenario_start_minute": "120",
+              "baseline_end_minute": "150",
+              "scenario_end_minute": "150",
+              "start_delta_minutes": "0",
+              "baseline_status": "scheduled",
+              "scenario_status": "scheduled"
+            },
+            {
+              "task_id": "PREP-CONTROL",
+              "baseline_start_minute": "0",
+              "scenario_start_minute": "0",
+              "baseline_end_minute": "60",
+              "scenario_end_minute": "60",
+              "start_delta_minutes": "0",
+              "baseline_status": "scheduled",
+              "scenario_status": "scheduled"
+            },
+            {
+              "task_id": "PREP-TREATED",
+              "baseline_start_minute": "60",
+              "scenario_start_minute": "60",
+              "baseline_end_minute": "120",
+              "scenario_end_minute": "120",
+              "start_delta_minutes": "0",
+              "baseline_status": "scheduled",
+              "scenario_status": "scheduled"
+            },
+            {
+              "task_id": "QC-PREP",
+              "baseline_start_minute": "120",
+              "scenario_start_minute": "120",
+              "baseline_end_minute": "180",
+              "scenario_end_minute": "180",
+              "start_delta_minutes": "0",
+              "baseline_status": "scheduled",
+              "scenario_status": "scheduled"
+            },
+            {
+              "task_id": "READ-CONTROL",
+              "baseline_start_minute": "120",
+              "scenario_start_minute": "300",
+              "baseline_end_minute": "210",
+              "scenario_end_minute": "390",
+              "start_delta_minutes": "180",
+              "baseline_status": "scheduled",
+              "scenario_status": "scheduled"
+            },
+            {
+              "task_id": "READ-TREATED",
+              "baseline_start_minute": "300",
+              "scenario_start_minute": "390",
+              "baseline_end_minute": "390",
+              "scenario_end_minute": "480",
+              "start_delta_minutes": "90",
+              "baseline_status": "scheduled",
+              "scenario_status": "scheduled"
+            },
+            {
+              "task_id": "REPORT",
+              "baseline_start_minute": "450",
+              "scenario_start_minute": "540",
+              "baseline_end_minute": "480",
+              "scenario_end_minute": "570",
+              "start_delta_minutes": "90",
+              "baseline_status": "scheduled",
+              "scenario_status": "scheduled"
+            }
+          ],
+          "interpretation": "Prospective deterministic what-if rescheduling only; not measured laboratory performance or a real booking change."
+        }
+      ],
+      "claim": "what-if planning comparison only"
+    },
+    "candidate_assessment": {
+      "status": "complete",
+      "expected_canonical_plan_count": 3,
+      "audited_plan_count": 3,
+      "plans": [
+        {
+          "plan_id": "CAND-A",
+          "version": "CAND-A",
+          "source_ref": "$.candidate_plans[0]",
+          "audit_status": "pass",
+          "failed_check_count": 0,
+          "unknown_check_count": 0,
+          "checks": [
+            {
+              "check_id": "domain:matrix:enum",
+              "status": "pass",
+              "expected": [
+                "buffer_A",
+                "buffer_B"
+              ],
+              "observed": "buffer_A",
+              "message": "Candidate value must belong to the canonical values/allowed_values enum. Unit: category.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:replicates:min",
+              "status": "pass",
+              "expected": ">= 2",
+              "observed": "2",
+              "message": "Inclusive lower-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:replicates:max",
+              "status": "pass",
+              "expected": "<= 6",
+              "observed": "2",
+              "message": "Inclusive upper-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:replicates:step",
+              "status": "pass",
+              "expected": "(value - 2) / 1 is an integer",
+              "observed": "2",
+              "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:temperature_C:min",
+              "status": "pass",
+              "expected": ">= 15",
+              "observed": "20",
+              "message": "Inclusive lower-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:temperature_C:max",
+              "status": "pass",
+              "expected": "<= 25",
+              "observed": "20",
+              "message": "Inclusive upper-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:temperature_C:step",
+              "status": "pass",
+              "expected": "(value - 15) / 5 is an integer",
+              "observed": "20",
+              "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "cost:0:multiplication",
+              "status": "pass",
+              "expected": "80 * 1",
+              "observed": "80",
+              "message": "Exact rational/Decimal multiplication; context precision is not used.",
+              "source_ref": "$.cost_items[0]"
+            },
+            {
+              "check_id": "cost:0:subtotal",
+              "status": "pass",
+              "expected": "80",
+              "observed": "80",
+              "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+              "source_ref": "$.cost_items[0]"
+            },
+            {
+              "check_id": "cost:1:multiplication",
+              "status": "pass",
+              "expected": "44 * 2",
+              "observed": "88",
+              "message": "Exact rational/Decimal multiplication; context precision is not used.",
+              "source_ref": "$.cost_items[1]"
+            },
+            {
+              "check_id": "cost:1:subtotal",
+              "status": "pass",
+              "expected": "88",
+              "observed": "88",
+              "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+              "source_ref": "$.cost_items[1]"
+            },
+            {
+              "check_id": "cost:total",
+              "status": "pass",
+              "expected": "168",
+              "observed": "168",
+              "message": "Total must equal the exact sum of unit_price * quantity line values.",
+              "source_ref": null
+            },
+            {
+              "check_id": "cost:budget",
+              "status": "pass",
+              "expected": "exact total <= 200",
+              "observed": "168",
+              "message": "Exact recomputed candidate cost must not exceed resource_contract.budget_cap.",
+              "source_ref": "$.resource_contract.budget_cap"
+            },
+            {
+              "check_id": "calendar:est_days",
+              "status": "pass",
+              "expected": "est_days <= 1",
+              "observed": "0.5",
+              "message": "Calendar-day comparison only; task scheduling uses explicit duration_minutes.",
+              "source_ref": null
+            }
+          ],
+          "note": "Audit only; no candidate value has been repaired or selected automatically."
+        },
+        {
+          "plan_id": "CAND-B",
+          "version": "CAND-B",
+          "source_ref": "$.candidate_plans[1]",
+          "audit_status": "pass",
+          "failed_check_count": 0,
+          "unknown_check_count": 0,
+          "checks": [
+            {
+              "check_id": "domain:matrix:enum",
+              "status": "pass",
+              "expected": [
+                "buffer_A",
+                "buffer_B"
+              ],
+              "observed": "buffer_B",
+              "message": "Candidate value must belong to the canonical values/allowed_values enum. Unit: category.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:replicates:min",
+              "status": "pass",
+              "expected": ">= 2",
+              "observed": "3",
+              "message": "Inclusive lower-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:replicates:max",
+              "status": "pass",
+              "expected": "<= 6",
+              "observed": "3",
+              "message": "Inclusive upper-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:replicates:step",
+              "status": "pass",
+              "expected": "(value - 2) / 1 is an integer",
+              "observed": "3",
+              "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:temperature_C:min",
+              "status": "pass",
+              "expected": ">= 15",
+              "observed": "20",
+              "message": "Inclusive lower-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:temperature_C:max",
+              "status": "pass",
+              "expected": "<= 25",
+              "observed": "20",
+              "message": "Inclusive upper-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:temperature_C:step",
+              "status": "pass",
+              "expected": "(value - 15) / 5 is an integer",
+              "observed": "20",
+              "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "cost:0:multiplication",
+              "status": "pass",
+              "expected": "80 * 1",
+              "observed": "80",
+              "message": "Exact rational/Decimal multiplication; context precision is not used.",
+              "source_ref": "$.cost_items[0]"
+            },
+            {
+              "check_id": "cost:0:subtotal",
+              "status": "pass",
+              "expected": "80",
+              "observed": "80",
+              "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+              "source_ref": "$.cost_items[0]"
+            },
+            {
+              "check_id": "cost:1:multiplication",
+              "status": "pass",
+              "expected": "12 * 2",
+              "observed": "24",
+              "message": "Exact rational/Decimal multiplication; context precision is not used.",
+              "source_ref": "$.cost_items[1]"
+            },
+            {
+              "check_id": "cost:1:subtotal",
+              "status": "pass",
+              "expected": "24",
+              "observed": "24",
+              "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+              "source_ref": "$.cost_items[1]"
+            },
+            {
+              "check_id": "cost:2:multiplication",
+              "status": "pass",
+              "expected": "18 * 2",
+              "observed": "36",
+              "message": "Exact rational/Decimal multiplication; context precision is not used.",
+              "source_ref": "$.cost_items[2]"
+            },
+            {
+              "check_id": "cost:2:subtotal",
+              "status": "pass",
+              "expected": "36",
+              "observed": "36",
+              "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+              "source_ref": "$.cost_items[2]"
+            },
+            {
+              "check_id": "cost:3:multiplication",
+              "status": "pass",
+              "expected": "36 * 1",
+              "observed": "36",
+              "message": "Exact rational/Decimal multiplication; context precision is not used.",
+              "source_ref": "$.cost_items[3]"
+            },
+            {
+              "check_id": "cost:3:subtotal",
+              "status": "pass",
+              "expected": "36",
+              "observed": "36",
+              "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+              "source_ref": "$.cost_items[3]"
+            },
+            {
+              "check_id": "cost:total",
+              "status": "pass",
+              "expected": "176",
+              "observed": "176",
+              "message": "Total must equal the exact sum of unit_price * quantity line values.",
+              "source_ref": null
+            },
+            {
+              "check_id": "cost:budget",
+              "status": "pass",
+              "expected": "exact total <= 200",
+              "observed": "176",
+              "message": "Exact recomputed candidate cost must not exceed resource_contract.budget_cap.",
+              "source_ref": "$.resource_contract.budget_cap"
+            },
+            {
+              "check_id": "calendar:est_days",
+              "status": "pass",
+              "expected": "est_days <= 1",
+              "observed": "0.5",
+              "message": "Calendar-day comparison only; task scheduling uses explicit duration_minutes.",
+              "source_ref": null
+            }
+          ],
+          "note": "Audit only; no candidate value has been repaired or selected automatically."
+        },
+        {
+          "plan_id": "CAND-C-DELIBERATELY-INVALID",
+          "version": "CAND-C-DELIBERATELY-INVALID",
+          "source_ref": "$.candidate_plans[2]",
+          "audit_status": "fail",
+          "failed_check_count": 6,
+          "unknown_check_count": 0,
+          "checks": [
+            {
+              "check_id": "domain:matrix:enum",
+              "status": "fail",
+              "expected": [
+                "buffer_A",
+                "buffer_B"
+              ],
+              "observed": "unlisted_matrix",
+              "message": "Candidate value must belong to the canonical values/allowed_values enum. Unit: category.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:replicates:min",
+              "status": "fail",
+              "expected": ">= 2",
+              "observed": "1",
+              "message": "Inclusive lower-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:replicates:max",
+              "status": "pass",
+              "expected": "<= 6",
+              "observed": "1",
+              "message": "Inclusive upper-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:replicates:step",
+              "status": "pass",
+              "expected": "(value - 2) / 1 is an integer",
+              "observed": "1",
+              "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:temperature_C:min",
+              "status": "pass",
+              "expected": ">= 15",
+              "observed": "30",
+              "message": "Inclusive lower-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:temperature_C:max",
+              "status": "fail",
+              "expected": "<= 25",
+              "observed": "30",
+              "message": "Inclusive upper-bound check.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "domain:temperature_C:step",
+              "status": "pass",
+              "expected": "(value - 15) / 5 is an integer",
+              "observed": "30",
+              "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+              "source_ref": "$.parameter_domains"
+            },
+            {
+              "check_id": "cost:0:multiplication",
+              "status": "pass",
+              "expected": "10 * 3",
+              "observed": "30",
+              "message": "Exact rational/Decimal multiplication; context precision is not used.",
+              "source_ref": "$.cost_items[0]"
+            },
+            {
+              "check_id": "cost:0:subtotal",
+              "status": "fail",
+              "expected": "30",
+              "observed": "35",
+              "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+              "source_ref": "$.cost_items[0]"
+            },
+            {
+              "check_id": "cost:total",
+              "status": "fail",
+              "expected": "30",
+              "observed": "40",
+              "message": "Total must equal the exact sum of unit_price * quantity line values.",
+              "source_ref": null
+            },
+            {
+              "check_id": "cost:budget",
+              "status": "pass",
+              "expected": "exact total <= 200",
+              "observed": "30",
+              "message": "Exact recomputed candidate cost must not exceed resource_contract.budget_cap.",
+              "source_ref": "$.resource_contract.budget_cap"
+            },
+            {
+              "check_id": "calendar:est_days",
+              "status": "fail",
+              "expected": "est_days <= 1",
+              "observed": "2",
+              "message": "Calendar-day comparison only; task scheduling uses explicit duration_minutes.",
+              "source_ref": null
+            }
+          ],
+          "note": "Audit only; no candidate value has been repaired or selected automatically."
+        }
+      ],
+      "limitations": [],
+      "arithmetic": "Exact rational arithmetic converted back to finite Decimals; displayed currency is separately rounded only for presentation.",
+      "resource_limits": {
+        "deadline_days": "1",
+        "budget_cap": "200.00",
+        "currency": "SYNTHETIC_CURRENCY_UNITS",
+        "source": "resource_contract"
+      }
+    },
+    "quality_report": {
+      "path": "quality_report.json",
+      "status": "generated"
+    },
+    "parameter_decisions": {
+      "path": "parameter_decisions.json",
+      "status": "generated"
+    },
+    "evidence_ledger": {
+      "path": "evidence_ledger.json",
+      "status": "generated"
+    },
+    "optimization_report": {
+      "path": "optimization_report.json",
+      "status": "generated"
+    },
+    "optimization": {
+      "path": "optimization.md",
+      "status": "generated"
+    },
+    "execution_checklist": {
+      "path": "execution_checklist.md",
+      "status": "generated"
+    }
+  },
+  "unmapped_required_fields": [
+    "custom_unmapped_field"
+  ],
+  "schedule_summary": {
+    "baseline_makespan_minutes": "480",
+    "baseline_total_incremental_cost": "176.00",
+    "scenario_ids": [
+      "reader_downtime"
+    ],
+    "reservation_status": "not_reserved_planning_only"
+  },
+  "output_contract_check": {
+    "required_fields": 19,
+    "unmapped_fields": [
+      "custom_unmapped_field"
+    ]
+  }
+}

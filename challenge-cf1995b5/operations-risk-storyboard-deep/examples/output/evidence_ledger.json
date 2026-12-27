@@ -1,0 +1,156 @@
+{
+  "case_id": "SYNTH-OPS-001",
+  "evidence": [
+    {
+      "id": "EV-CASE-GOAL",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/research_goal"
+      },
+      "quote": "Synthetic demonstration of planning a two-condition measurement with controls and resource disruptions; no real experiment is represented.",
+      "claim_refs": [
+        "H1",
+        "V-TREAT",
+        "V-BATCH",
+        "CTRL-BLANK"
+      ],
+      "evidence_type": "synthetic_case",
+      "limitations": "Invented planning scenario; not a scientific protocol or result."
+    },
+    {
+      "id": "EV-CASE-DOMAINS",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/parameter_domains"
+      },
+      "quote": "\"temperature_C\"",
+      "claim_refs": [
+        "PD:temperature_C",
+        "PD:matrix",
+        "PD:replicates"
+      ],
+      "evidence_type": "synthetic_contract",
+      "limitations": "Defines allowed values only; does not establish an optimal scientific setting."
+    },
+    {
+      "id": "EV-CASE-CAND-B",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/candidate_plans/1"
+      },
+      "quote": "\"CAND-B\"",
+      "claim_refs": [
+        "PD:temperature_C",
+        "PD:matrix",
+        "PD:replicates",
+        "PREP-CONTROL",
+        "PREP-TREATED"
+      ],
+      "evidence_type": "synthetic_candidate",
+      "limitations": "Candidate values are audited inputs, not automatic scientific authorization."
+    },
+    {
+      "id": "EV-CASE-RESOURCES",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/resource_contract"
+      },
+      "quote": "\"EQ-READ\"",
+      "claim_refs": [
+        "READ-CONTROL",
+        "READ-TREATED",
+        "RISK-DOWNTIME"
+      ],
+      "evidence_type": "synthetic_resource_contract",
+      "limitations": "Prospective planning contract; not a real reservation, quote or stock count."
+    },
+    {
+      "id": "EV-NOTES-DEFINITIONS",
+      "source_path": "examples/materials/synthetic_notes.txt",
+      "sha256": "77b9b907f4338b149d840f17e697de5b087199a5369e921ca0e02c157e9c0bfa",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "The signal_index is an invented unitless planning observable, not a measured biological, chemical or physical endpoint.",
+      "claim_refs": [
+        "H1",
+        "V-SIGNAL",
+        "ACC-SIGNAL"
+      ],
+      "evidence_type": "synthetic_material",
+      "limitations": "Definition-only synthetic note; no measured endpoint exists."
+    },
+    {
+      "id": "EV-NOTES-SYNTH",
+      "source_path": "examples/materials/synthetic_notes.txt",
+      "sha256": "77b9b907f4338b149d840f17e697de5b087199a5369e921ca0e02c157e9c0bfa",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "Durations and costs are authored synthetic values.",
+      "claim_refs": [
+        "RISK-READER",
+        "PREP-CONTROL",
+        "PREP-TREATED",
+        "CONDITION-CONTROL",
+        "CONDITION-TREATED",
+        "READ-CONTROL",
+        "READ-TREATED",
+        "QC-PREP",
+        "ANALYZE",
+        "REPORT"
+      ],
+      "evidence_type": "synthetic_material",
+      "limitations": "Durations and costs demonstrate software behavior only."
+    },
+    {
+      "id": "EV-NOTES-SCHED",
+      "source_path": "examples/materials/synthetic_notes.txt",
+      "sha256": "77b9b907f4338b149d840f17e697de5b087199a5369e921ca0e02c157e9c0bfa",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "EQ-READ first becomes available at relative minute 120.",
+      "claim_refs": [
+        "READ-CONTROL",
+        "READ-TREATED",
+        "RISK-DOWNTIME"
+      ],
+      "evidence_type": "synthetic_material",
+      "limitations": "Relative-minute calendar constructed for the example."
+    },
+    {
+      "id": "EV-TASK-REQ",
+      "source_path": "examples/task.md",
+      "sha256": "fc9f4bcb7498fee71dc145f48bd68c54e3ab33ec465e57d8e04f8f8abc0560c9",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "Show equipment/operator exclusivity, relative-time availability and booking windows, a dependency handoff, exact incremental cost, and a prospective EQ-READ downtime scenario.",
+      "claim_refs": [
+        "V-OPERATOR",
+        "CTRL-BALANCED",
+        "ACC-QC",
+        "PREP-CONTROL",
+        "PREP-TREATED",
+        "CONDITION-CONTROL",
+        "CONDITION-TREATED",
+        "READ-CONTROL",
+        "READ-TREATED",
+        "QC-PREP",
+        "ANALYZE",
+        "REPORT"
+      ],
+      "evidence_type": "synthetic_task",
+      "limitations": "Task requirement, not experimental evidence."
+    }
+  ]
+}

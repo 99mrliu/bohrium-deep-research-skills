@@ -1,0 +1,1077 @@
+{
+  "spec_version": "operations-risk-storyboard/2.0",
+  "case_id": "SYNTH-OPS-001",
+  "plan_label": "SMALL SYNTHETIC EXAMPLE — NO REAL EXPERIMENTAL CLAIM",
+  "candidate_selection": "CAND-B",
+  "selected_parameters": {
+    "temperature_C": "20",
+    "matrix": "buffer_B",
+    "replicates": 3
+  },
+  "planning": {
+    "time_origin": "relative_minute_0_not_a_date_or_reservation",
+    "deadline_days": "1",
+    "budget_cap": "200.00",
+    "currency": "SYNTHETIC_CURRENCY_UNITS",
+    "availability_windows": [
+      [
+        0,
+        720
+      ]
+    ],
+    "availability_note": "All values are synthetic relative planning data."
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "In this invented planning system, treated samples would have a higher synthetic signal_index than controls under identical reading parameters.",
+      "falsification_criterion": "The synthetic treated-minus-control signal_index difference is <= 0 or its prespecified synthetic QC criteria fail; no real-world inference is made.",
+      "evidence_refs": [
+        "EV-CASE-GOAL",
+        "EV-NOTES-DEFINITIONS"
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "id": "V-TREAT",
+      "name": "treatment_level",
+      "role": "independent",
+      "operational_definition": "Assign synthetic preparation records to control or treated condition.",
+      "measurement": "Synthetic record label",
+      "unit": "categorical",
+      "range_or_enum": [
+        "control",
+        "treated"
+      ],
+      "evidence_refs": [
+        "EV-CASE-GOAL"
+      ]
+    },
+    {
+      "id": "V-SIGNAL",
+      "name": "signal_index",
+      "role": "dependent",
+      "operational_definition": "An invented numeric reader output used only to demonstrate acceptance fields.",
+      "measurement": "Synthetic reader output record",
+      "unit": "synthetic_index_unit",
+      "range_or_enum": {
+        "min": 0,
+        "max": 100
+      },
+      "evidence_refs": [
+        "EV-NOTES-DEFINITIONS"
+      ]
+    },
+    {
+      "id": "V-BATCH",
+      "name": "batch_drift",
+      "role": "confounder",
+      "operational_definition": "A synthetic shift between preparation batches that could mimic a condition effect.",
+      "measurement": "Control-minus-reference synthetic index",
+      "unit": "synthetic_index_unit",
+      "range_or_enum": {
+        "min": -100,
+        "max": 100
+      },
+      "evidence_refs": [
+        "EV-CASE-GOAL"
+      ]
+    },
+    {
+      "id": "V-OPERATOR",
+      "name": "operator_effect",
+      "role": "confounder",
+      "operational_definition": "A synthetic difference associated with operator role assignments.",
+      "measurement": "Run sheet resource assignment and synthetic QC flag",
+      "unit": "categorical",
+      "range_or_enum": [
+        "OP-A",
+        "OP-B"
+      ],
+      "evidence_refs": [
+        "EV-TASK-REQ"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "CTRL-BLANK",
+      "type": "blank_control",
+      "purpose": "Expose synthetic background and batch drift without making a real assay claim.",
+      "confounders": [
+        "V-BATCH"
+      ],
+      "evidence_refs": [
+        "EV-CASE-GOAL"
+      ]
+    },
+    {
+      "id": "CTRL-BALANCED",
+      "type": "procedural_control",
+      "purpose": "Use recorded operator assignments to expose synthetic operator effects.",
+      "confounders": [
+        "V-OPERATOR"
+      ],
+      "evidence_refs": [
+        "EV-TASK-REQ"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "EQ-PREP",
+      "kind": "equipment",
+      "name": "Synthetic preparation station",
+      "model": "SYNTHETIC-NO-REAL-MODEL",
+      "availability_windows": [
+        [
+          0,
+          720
+        ]
+      ],
+      "booking_slots": [
+        [
+          0,
+          180
+        ],
+        [
+          240,
+          720
+        ]
+      ],
+      "provenance": {
+        "origin": "resource_contract",
+        "source_ref": "$.resource_contract.equipment[0]",
+        "label": "synthetic_contract_planning_only"
+      },
+      "criticality": "high",
+      "substitute_ids": [],
+      "qualification_required": true
+    },
+    {
+      "id": "EQ-READ",
+      "kind": "equipment",
+      "name": "Synthetic reader",
+      "model": "SYNTHETIC-NO-REAL-MODEL",
+      "availability_windows": [
+        [
+          120,
+          720
+        ]
+      ],
+      "booking_slots": [
+        [
+          120,
+          240
+        ],
+        [
+          300,
+          720
+        ]
+      ],
+      "provenance": {
+        "origin": "resource_contract",
+        "source_ref": "$.resource_contract.equipment[1]",
+        "label": "synthetic_contract_planning_only"
+      },
+      "criticality": "high",
+      "substitute_ids": [],
+      "qualification_required": true
+    },
+    {
+      "id": "OP-A",
+      "kind": "operator",
+      "name": "Synthetic operator role A",
+      "model": null,
+      "availability_windows": [
+        [
+          0,
+          720
+        ]
+      ],
+      "booking_slots": [],
+      "provenance": {
+        "origin": "resource_contract",
+        "source_ref": "$.resource_contract.resources[0]",
+        "label": "synthetic_contract_planning_only"
+      },
+      "criticality": "medium",
+      "substitute_ids": [],
+      "qualification_required": true
+    },
+    {
+      "id": "OP-B",
+      "kind": "operator",
+      "name": "Synthetic operator role B",
+      "model": null,
+      "availability_windows": [
+        [
+          0,
+          720
+        ]
+      ],
+      "booking_slots": [],
+      "provenance": {
+        "origin": "resource_contract",
+        "source_ref": "$.resource_contract.resources[1]",
+        "label": "synthetic_contract_planning_only"
+      },
+      "criticality": "medium",
+      "substitute_ids": [],
+      "qualification_required": true
+    },
+    {
+      "id": "MAT-SYNTHETIC-KIT",
+      "kind": "reagent",
+      "name": "Synthetic planning kit",
+      "model": null,
+      "spec": "Synthetic only; no vendor, real price, stock, safety or availability claim",
+      "unit": "synthetic_kit",
+      "unit_price": "80.00",
+      "pack_size": "1",
+      "stock_quantity": "2",
+      "availability_windows": [],
+      "booking_slots": [],
+      "substitute_ids": [],
+      "criticality": "high",
+      "qualification_required": false,
+      "provenance": {
+        "origin": "resource_contract",
+        "source_ref": "$.resource_contract.reagents[0]",
+        "label": "synthetic_contract_planning_only"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "PREP-CONTROL",
+      "name": "Prepare synthetic control",
+      "dependencies": [],
+      "duration_minutes": 60,
+      "time_mode": "working",
+      "equipment_id": "EQ-PREP",
+      "operator_id": "OP-A",
+      "resource_ids": [],
+      "incremental_cost": "20.00",
+      "parameters": {
+        "temperature_C": "20",
+        "matrix": "buffer_A",
+        "replicates": 3,
+        "source": "synthetic CAND-B domain"
+      },
+      "records": [
+        "synthetic_prep_log_control",
+        "synthetic_blank_control_id"
+      ],
+      "handoff_minutes": "0",
+      "handoff": {
+        "artifact": "control_preparation_record",
+        "recipient": "CONDITION-CONTROL and QC-PREP",
+        "acceptance": "synthetic record id present"
+      },
+      "evidence_refs": [
+        "EV-NOTES-SYNTH",
+        "EV-TASK-REQ",
+        "EV-CASE-CAND-B"
+      ],
+      "owner_role": "preparation operator",
+      "duration_basis": "60 minutes is an authored synthetic value, not derived from est_days.",
+      "preconditions": [
+        "Synthetic kit and preparation station are available.",
+        "Control identity and CAND-B parameter record are present."
+      ],
+      "procedure": [
+        "Verify control label and kit unit.",
+        "Record temperature_C=20, matrix=buffer_A and replicates=3.",
+        "Capture preparation and blank-control identifiers."
+      ],
+      "safety_controls": [
+        "No unlabeled synthetic control is released.",
+        "Stop on identity or kit-unit mismatch."
+      ],
+      "postconditions": [
+        "Control preparation record and blank identifier exist.",
+        "Handoff record is accepted by CONDITION-CONTROL and QC-PREP."
+      ],
+      "consumptions": [
+        {
+          "resource_id": "MAT-SYNTHETIC-KIT",
+          "quantity": "1",
+          "unit": "synthetic_kit"
+        }
+      ]
+    },
+    {
+      "id": "PREP-TREATED",
+      "name": "Prepare synthetic treated condition",
+      "dependencies": [],
+      "duration_minutes": 60,
+      "time_mode": "working",
+      "equipment_id": "EQ-PREP",
+      "operator_id": "OP-A",
+      "resource_ids": [],
+      "incremental_cost": "25.00",
+      "parameters": {
+        "temperature_C": "20",
+        "matrix": "buffer_B",
+        "replicates": 3,
+        "source": "synthetic CAND-B domain"
+      },
+      "records": [
+        "synthetic_prep_log_treated"
+      ],
+      "handoff_minutes": "0",
+      "handoff": {
+        "artifact": "treated_preparation_record",
+        "recipient": "CONDITION-TREATED",
+        "acceptance": "synthetic record id present"
+      },
+      "evidence_refs": [
+        "EV-NOTES-SYNTH",
+        "EV-TASK-REQ",
+        "EV-CASE-CAND-B"
+      ],
+      "owner_role": "preparation operator",
+      "duration_basis": "60 minutes is an authored synthetic value, not derived from est_days.",
+      "preconditions": [
+        "Synthetic kit and preparation station are available.",
+        "Treated identity and CAND-B parameter record are present."
+      ],
+      "procedure": [
+        "Verify treated label and kit unit.",
+        "Record temperature_C=20, matrix=buffer_B and replicates=3.",
+        "Capture treated preparation identifier."
+      ],
+      "safety_controls": [
+        "No unlabeled synthetic treated sample is released.",
+        "Stop on identity or kit-unit mismatch."
+      ],
+      "postconditions": [
+        "Treated preparation record exists.",
+        "Handoff record is accepted by CONDITION-TREATED."
+      ],
+      "consumptions": [
+        {
+          "resource_id": "MAT-SYNTHETIC-KIT",
+          "quantity": "1",
+          "unit": "synthetic_kit"
+        }
+      ]
+    },
+    {
+      "id": "CONDITION-CONTROL",
+      "name": "Unattended synthetic control conditioning",
+      "dependencies": [
+        "PREP-CONTROL"
+      ],
+      "duration_minutes": 30,
+      "time_mode": "elapsed",
+      "equipment_id": null,
+      "operator_id": null,
+      "resource_ids": [],
+      "incremental_cost": "3.00",
+      "parameters": {
+        "temperature_C": "20",
+        "mode": "continuous_elapsed",
+        "source": "synthetic authored assumption"
+      },
+      "records": [
+        "synthetic_conditioning_log_control"
+      ],
+      "handoff_minutes": "0",
+      "handoff": {
+        "artifact": "conditioned_control_record",
+        "recipient": "READ-CONTROL",
+        "acceptance": "synthetic elapsed log closed"
+      },
+      "evidence_refs": [
+        "EV-NOTES-SYNTH",
+        "EV-TASK-REQ"
+      ],
+      "owner_role": "unattended process owner",
+      "duration_basis": "30 minutes is an authored synthetic elapsed duration.",
+      "preconditions": [
+        "PREP-CONTROL record is accepted.",
+        "Continuous elapsed mode is appropriate for the synthetic process."
+      ],
+      "procedure": [
+        "Start the synthetic conditioning timer.",
+        "Log start/end and any interruption.",
+        "Close the conditioning record."
+      ],
+      "safety_controls": [
+        "Do not convert an interrupted elapsed process into a working-window process.",
+        "Escalate any unlogged interruption."
+      ],
+      "postconditions": [
+        "Closed conditioning log exists.",
+        "READ-CONTROL can verify the record identifier."
+      ],
+      "consumptions": []
+    },
+    {
+      "id": "CONDITION-TREATED",
+      "name": "Unattended synthetic treated conditioning",
+      "dependencies": [
+        "PREP-TREATED"
+      ],
+      "duration_minutes": 30,
+      "time_mode": "elapsed",
+      "equipment_id": null,
+      "operator_id": null,
+      "resource_ids": [],
+      "incremental_cost": "3.00",
+      "parameters": {
+        "temperature_C": "20",
+        "mode": "continuous_elapsed",
+        "source": "synthetic authored assumption"
+      },
+      "records": [
+        "synthetic_conditioning_log_treated"
+      ],
+      "handoff_minutes": "0",
+      "handoff": {
+        "artifact": "conditioned_treated_record",
+        "recipient": "READ-TREATED",
+        "acceptance": "synthetic elapsed log closed"
+      },
+      "evidence_refs": [
+        "EV-NOTES-SYNTH",
+        "EV-TASK-REQ"
+      ],
+      "owner_role": "unattended process owner",
+      "duration_basis": "30 minutes is an authored synthetic elapsed duration.",
+      "preconditions": [
+        "PREP-TREATED record is accepted.",
+        "Continuous elapsed mode is appropriate for the synthetic process."
+      ],
+      "procedure": [
+        "Start the synthetic conditioning timer.",
+        "Log start/end and any interruption.",
+        "Close the conditioning record."
+      ],
+      "safety_controls": [
+        "Do not convert an interrupted elapsed process into a working-window process.",
+        "Escalate any unlogged interruption."
+      ],
+      "postconditions": [
+        "Closed conditioning log exists.",
+        "READ-TREATED can verify the record identifier."
+      ],
+      "consumptions": []
+    },
+    {
+      "id": "READ-CONTROL",
+      "name": "Read synthetic control",
+      "dependencies": [
+        "CONDITION-CONTROL"
+      ],
+      "duration_minutes": 90,
+      "time_mode": "working",
+      "equipment_id": "EQ-READ",
+      "operator_id": "OP-B",
+      "resource_ids": [],
+      "incremental_cost": "45.00",
+      "parameters": {
+        "reader_setting": "SYNTHETIC-SETTING-1",
+        "signal_variable": "V-SIGNAL",
+        "source": "synthetic authored assumption"
+      },
+      "records": [
+        "synthetic_signal_control",
+        "synthetic_reader_qc_control"
+      ],
+      "handoff_minutes": "0",
+      "handoff": {
+        "artifact": "control_signal_table",
+        "recipient": "ANALYZE",
+        "acceptance": "synthetic QC field present"
+      },
+      "evidence_refs": [
+        "EV-NOTES-SYNTH",
+        "EV-TASK-REQ",
+        "EV-NOTES-SCHED",
+        "EV-CASE-RESOURCES"
+      ],
+      "owner_role": "reader operator",
+      "duration_basis": "90 minutes is an authored synthetic reader occupancy.",
+      "preconditions": [
+        "CONDITION-CONTROL log is closed.",
+        "EQ-READ and OP-B are inside their relative calendars."
+      ],
+      "procedure": [
+        "Verify control identity and reader setting.",
+        "Acquire the synthetic control signal and reader QC flag.",
+        "Export raw control output and QC record."
+      ],
+      "safety_controls": [
+        "Stop if reader QC is absent or not PASS.",
+        "Do not release an incomplete signal table."
+      ],
+      "postconditions": [
+        "Control signal and reader QC records exist.",
+        "ANALYZE receives a complete control table."
+      ],
+      "consumptions": []
+    },
+    {
+      "id": "READ-TREATED",
+      "name": "Read synthetic treated condition",
+      "dependencies": [
+        "CONDITION-TREATED"
+      ],
+      "duration_minutes": 90,
+      "time_mode": "working",
+      "equipment_id": "EQ-READ",
+      "operator_id": "OP-B",
+      "resource_ids": [],
+      "incremental_cost": "45.00",
+      "parameters": {
+        "reader_setting": "SYNTHETIC-SETTING-1",
+        "signal_variable": "V-SIGNAL",
+        "source": "synthetic authored assumption"
+      },
+      "records": [
+        "synthetic_signal_treated",
+        "synthetic_reader_qc_treated"
+      ],
+      "handoff_minutes": "0",
+      "handoff": {
+        "artifact": "treated_signal_table",
+        "recipient": "ANALYZE",
+        "acceptance": "synthetic QC field present"
+      },
+      "evidence_refs": [
+        "EV-NOTES-SYNTH",
+        "EV-TASK-REQ",
+        "EV-NOTES-SCHED",
+        "EV-CASE-RESOURCES"
+      ],
+      "owner_role": "reader operator",
+      "duration_basis": "90 minutes is an authored synthetic reader occupancy.",
+      "preconditions": [
+        "CONDITION-TREATED log is closed.",
+        "EQ-READ and OP-B are inside their relative calendars."
+      ],
+      "procedure": [
+        "Verify treated identity and reader setting.",
+        "Acquire the synthetic treated signal and reader QC flag.",
+        "Export raw treated output and QC record."
+      ],
+      "safety_controls": [
+        "Stop if reader QC is absent or not PASS.",
+        "Do not release an incomplete signal table."
+      ],
+      "postconditions": [
+        "Treated signal and reader QC records exist.",
+        "ANALYZE receives a complete treated table."
+      ],
+      "consumptions": []
+    },
+    {
+      "id": "QC-PREP",
+      "name": "Synthetic preparation QC branch",
+      "dependencies": [
+        "PREP-CONTROL"
+      ],
+      "duration_minutes": 60,
+      "time_mode": "working",
+      "equipment_id": "EQ-PREP",
+      "operator_id": "OP-A",
+      "resource_ids": [],
+      "incremental_cost": "12.00",
+      "parameters": {
+        "qc_type": "synthetic blank and operator record check",
+        "confounders": [
+          "V-BATCH",
+          "V-OPERATOR"
+        ]
+      },
+      "records": [
+        "synthetic_prep_qc_flag",
+        "synthetic_batch_drift_check"
+      ],
+      "handoff_minutes": "0",
+      "handoff": {
+        "artifact": "prep_qc_decision_record",
+        "recipient": "ANALYZE",
+        "acceptance": "synthetic flag is PASS or REVIEW"
+      },
+      "evidence_refs": [
+        "EV-NOTES-SYNTH",
+        "EV-TASK-REQ"
+      ],
+      "owner_role": "preparation QC owner",
+      "duration_basis": "60 minutes is an authored synthetic QC occupancy.",
+      "preconditions": [
+        "PREP-CONTROL record exists.",
+        "QC checklist and operator assignment are available."
+      ],
+      "procedure": [
+        "Check blank-control and batch-drift records.",
+        "Check operator assignment consistency.",
+        "Emit PASS or REVIEW with reasons."
+      ],
+      "safety_controls": [
+        "Do not mark PASS when a required record is missing.",
+        "Escalate REVIEW before analysis release."
+      ],
+      "postconditions": [
+        "Preparation QC flag and batch-drift check exist.",
+        "ANALYZE can trace the QC decision."
+      ],
+      "consumptions": []
+    },
+    {
+      "id": "ANALYZE",
+      "name": "Join synthetic outputs",
+      "dependencies": [
+        "READ-CONTROL",
+        "READ-TREATED",
+        "QC-PREP"
+      ],
+      "duration_minutes": 45,
+      "time_mode": "working",
+      "equipment_id": null,
+      "operator_id": "OP-A",
+      "resource_ids": [],
+      "incremental_cost": "18.00",
+      "parameters": {
+        "contrast": "treated_minus_control",
+        "hypothesis": "H1",
+        "missing_data_rule": "stop and mark incomplete"
+      },
+      "records": [
+        "synthetic_analysis_table",
+        "synthetic_missingness_log"
+      ],
+      "handoff_minutes": 15,
+      "handoff": {
+        "artifact": "reviewed_synthetic_analysis_table",
+        "recipient": "REPORT",
+        "acceptance": "synthetic QC flag reviewed before report release"
+      },
+      "evidence_refs": [
+        "EV-NOTES-SYNTH",
+        "EV-TASK-REQ"
+      ],
+      "owner_role": "analysis owner",
+      "duration_basis": "45 minutes is an authored synthetic analysis duration.",
+      "preconditions": [
+        "Both reader tables and QC-PREP are complete.",
+        "Contrast and missing-data rule are prespecified."
+      ],
+      "procedure": [
+        "Join control and treated records.",
+        "Compute the synthetic treated-minus-control contrast.",
+        "Record missingness and QC review outcome."
+      ],
+      "safety_controls": [
+        "Stop on missing or unreviewed QC data.",
+        "Do not impute or fabricate synthetic values."
+      ],
+      "postconditions": [
+        "Analysis table and missingness log exist.",
+        "Reviewed table is ready for the 15-minute report handoff."
+      ],
+      "consumptions": []
+    },
+    {
+      "id": "REPORT",
+      "name": "Write synthetic run summary",
+      "dependencies": [
+        "ANALYZE"
+      ],
+      "duration_minutes": 30,
+      "time_mode": "working",
+      "equipment_id": null,
+      "operator_id": "OP-B",
+      "resource_ids": [],
+      "incremental_cost": "5.00",
+      "parameters": {
+        "output_record": "synthetic_run_summary",
+        "source": "synthetic authored assumption"
+      },
+      "incremental_cost_note": "Synthetic planning units only.",
+      "records": [
+        "synthetic_final_run_summary"
+      ],
+      "handoff_minutes": "0",
+      "handoff": {
+        "artifact": "synthetic_summary",
+        "recipient": "researcher",
+        "acceptance": "all synthetic task record ids present"
+      },
+      "evidence_refs": [
+        "EV-NOTES-SYNTH",
+        "EV-TASK-REQ"
+      ],
+      "owner_role": "report owner",
+      "duration_basis": "30 minutes is an authored synthetic reporting duration.",
+      "preconditions": [
+        "ANALYZE handoff and QC review are accepted.",
+        "All required task record identifiers are present."
+      ],
+      "procedure": [
+        "Summarize schedule, records and limitations.",
+        "List open confirmations and changes.",
+        "Release the synthetic run summary."
+      ],
+      "safety_controls": [
+        "Do not release a complete-looking report with missing records.",
+        "Keep synthetic boundaries explicit."
+      ],
+      "postconditions": [
+        "Final synthetic run summary exists.",
+        "All task record identifiers are traceable."
+      ],
+      "consumptions": []
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ACC-QC",
+      "observable": "synthetic reader and preparation QC flags",
+      "comparator": "==",
+      "threshold": "PASS",
+      "unit": "categorical",
+      "evidence_refs": [
+        "EV-TASK-REQ"
+      ]
+    },
+    {
+      "id": "ACC-SIGNAL",
+      "observable": "synthetic signal_index",
+      "comparator": "between",
+      "threshold": [
+        0,
+        100
+      ],
+      "unit": "synthetic_index_unit",
+      "evidence_refs": [
+        "EV-NOTES-DEFINITIONS"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "RISK-READER",
+      "observable_trigger": "Synthetic reader QC flag is absent or not PASS at READ task closeout.",
+      "stop_rule": "Do not release the affected synthetic signal table to ANALYZE; mark its record incomplete.",
+      "contingency": "Review the synthetic reader log and author a new reviewed runbook version; no automatic retry is simulated.",
+      "evidence_refs": [
+        "EV-NOTES-SYNTH"
+      ],
+      "owner": "reader operator",
+      "detection_stage": "READ task closeout",
+      "severity": "high",
+      "recovery_time_minutes": "30",
+      "escalation": "Stop affected analysis and request method-owner review; author a new runbook version."
+    },
+    {
+      "id": "RISK-DOWNTIME",
+      "observable_trigger": "Resource owner declares EQ-READ unavailable for a relative-minute interval.",
+      "stop_rule": "Do not treat baseline booking bars as valid during the declared interval.",
+      "contingency": "Compile the reader_downtime what-if and obtain a new confirmed calendar before any real action.",
+      "evidence_refs": [
+        "EV-NOTES-SCHED",
+        "EV-CASE-RESOURCES"
+      ],
+      "owner": "resource scheduler",
+      "detection_stage": "before baseline release and on calendar change",
+      "severity": "medium",
+      "recovery_time_minutes": "90",
+      "escalation": "Recompile the downtime scenario and obtain resource-owner confirmation; do not treat baseline bars as valid."
+    }
+  ],
+  "disruptions": [
+    {
+      "id": "reader_downtime",
+      "description": "SYNTHETIC WHAT-IF: EQ-READ unavailable during [180, 240) relative minutes; not measured performance.",
+      "resource_unavailable": [
+        {
+          "resource_id": "EQ-READ",
+          "start_minute": 180,
+          "end_minute": 240
+        }
+      ],
+      "task_delays": []
+    }
+  ],
+  "sources": [
+    {
+      "path": "examples/case.json",
+      "kind": "case_json",
+      "status": "read"
+    },
+    {
+      "path": "examples/task.md",
+      "kind": "task_markdown",
+      "status": "read"
+    },
+    {
+      "path": "examples/materials/synthetic_notes.txt",
+      "kind": "txt",
+      "status": "text_read"
+    }
+  ],
+  "uncertainty": [
+    {
+      "item": "All scientific-sounding values and signal_index behavior are invented for software demonstration only.",
+      "status": "synthetic_boundary"
+    },
+    {
+      "item": "Task durations are authored synthetic assumptions, not estimates derived from candidate est_days.",
+      "status": "synthetic_boundary"
+    },
+    {
+      "item": "Parameter choices are traceable to synthetic candidate/domain evidence but are not claimed optimal; real use requires scientific confirmation.",
+      "status": "open"
+    },
+    {
+      "item": "Consumable stock is synthetic planning data and must be physically confirmed before execution.",
+      "status": "open"
+    }
+  ],
+  "change_log": [
+    {
+      "version": "synthetic-v1",
+      "change": "Authored nine-task DAG with shared EQ-PREP/EQ-READ and OP-A/OP-B, reader availability/booking gaps, a 15-minute analysis-to-report handoff, and reader downtime."
+    },
+    {
+      "version": "synthetic-v2-deep",
+      "change": "Added executable task procedures, parameter rationale, exact evidence backlinks, consumable inventory, risk ownership and deterministic optimization probes."
+    }
+  ],
+  "confirmation_items": [
+    {
+      "item": "A real execution would require resource-owner, scientific, safety and ethics review as applicable.",
+      "status": "open",
+      "reason": "This example is synthetic planning only."
+    }
+  ],
+  "inventory": [
+    {
+      "resource_id": "MAT-SYNTHETIC-KIT",
+      "available_quantity": "2",
+      "unit": "synthetic_kit",
+      "reorder_point": "1",
+      "lead_time_minutes": "0",
+      "confirmation_status": "synthetic",
+      "evidence_refs": [
+        "EV-CASE-RESOURCES"
+      ],
+      "note": "Synthetic planning stock only; not a physical count or compatibility approval."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-CASE-GOAL",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/research_goal"
+      },
+      "quote": "Synthetic demonstration of planning a two-condition measurement with controls and resource disruptions; no real experiment is represented.",
+      "claim_refs": [
+        "H1",
+        "V-TREAT",
+        "V-BATCH",
+        "CTRL-BLANK"
+      ],
+      "evidence_type": "synthetic_case",
+      "limitations": "Invented planning scenario; not a scientific protocol or result."
+    },
+    {
+      "id": "EV-CASE-DOMAINS",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/parameter_domains"
+      },
+      "quote": "\"temperature_C\"",
+      "claim_refs": [
+        "PD:temperature_C",
+        "PD:matrix",
+        "PD:replicates"
+      ],
+      "evidence_type": "synthetic_contract",
+      "limitations": "Defines allowed values only; does not establish an optimal scientific setting."
+    },
+    {
+      "id": "EV-CASE-CAND-B",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/candidate_plans/1"
+      },
+      "quote": "\"CAND-B\"",
+      "claim_refs": [
+        "PD:temperature_C",
+        "PD:matrix",
+        "PD:replicates",
+        "PREP-CONTROL",
+        "PREP-TREATED"
+      ],
+      "evidence_type": "synthetic_candidate",
+      "limitations": "Candidate values are audited inputs, not automatic scientific authorization."
+    },
+    {
+      "id": "EV-CASE-RESOURCES",
+      "source_path": "examples/case.json",
+      "sha256": "d6dd6ac89ec3cba17e14f62a980fb4f4f320b4417b6bc51aaa215c87d4c437c9",
+      "locator": {
+        "json_pointer": "/resource_contract"
+      },
+      "quote": "\"EQ-READ\"",
+      "claim_refs": [
+        "READ-CONTROL",
+        "READ-TREATED",
+        "RISK-DOWNTIME"
+      ],
+      "evidence_type": "synthetic_resource_contract",
+      "limitations": "Prospective planning contract; not a real reservation, quote or stock count."
+    },
+    {
+      "id": "EV-NOTES-DEFINITIONS",
+      "source_path": "examples/materials/synthetic_notes.txt",
+      "sha256": "77b9b907f4338b149d840f17e697de5b087199a5369e921ca0e02c157e9c0bfa",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "The signal_index is an invented unitless planning observable, not a measured biological, chemical or physical endpoint.",
+      "claim_refs": [
+        "H1",
+        "V-SIGNAL",
+        "ACC-SIGNAL"
+      ],
+      "evidence_type": "synthetic_material",
+      "limitations": "Definition-only synthetic note; no measured endpoint exists."
+    },
+    {
+      "id": "EV-NOTES-SYNTH",
+      "source_path": "examples/materials/synthetic_notes.txt",
+      "sha256": "77b9b907f4338b149d840f17e697de5b087199a5369e921ca0e02c157e9c0bfa",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "Durations and costs are authored synthetic values.",
+      "claim_refs": [
+        "RISK-READER",
+        "PREP-CONTROL",
+        "PREP-TREATED",
+        "CONDITION-CONTROL",
+        "CONDITION-TREATED",
+        "READ-CONTROL",
+        "READ-TREATED",
+        "QC-PREP",
+        "ANALYZE",
+        "REPORT"
+      ],
+      "evidence_type": "synthetic_material",
+      "limitations": "Durations and costs demonstrate software behavior only."
+    },
+    {
+      "id": "EV-NOTES-SCHED",
+      "source_path": "examples/materials/synthetic_notes.txt",
+      "sha256": "77b9b907f4338b149d840f17e697de5b087199a5369e921ca0e02c157e9c0bfa",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "EQ-READ first becomes available at relative minute 120.",
+      "claim_refs": [
+        "READ-CONTROL",
+        "READ-TREATED",
+        "RISK-DOWNTIME"
+      ],
+      "evidence_type": "synthetic_material",
+      "limitations": "Relative-minute calendar constructed for the example."
+    },
+    {
+      "id": "EV-TASK-REQ",
+      "source_path": "examples/task.md",
+      "sha256": "fc9f4bcb7498fee71dc145f48bd68c54e3ab33ec465e57d8e04f8f8abc0560c9",
+      "locator": {
+        "line_start": 3,
+        "line_end": 3
+      },
+      "quote": "Show equipment/operator exclusivity, relative-time availability and booking windows, a dependency handoff, exact incremental cost, and a prospective EQ-READ downtime scenario.",
+      "claim_refs": [
+        "V-OPERATOR",
+        "CTRL-BALANCED",
+        "ACC-QC",
+        "PREP-CONTROL",
+        "PREP-TREATED",
+        "CONDITION-CONTROL",
+        "CONDITION-TREATED",
+        "READ-CONTROL",
+        "READ-TREATED",
+        "QC-PREP",
+        "ANALYZE",
+        "REPORT"
+      ],
+      "evidence_type": "synthetic_task",
+      "limitations": "Task requirement, not experimental evidence."
+    }
+  ],
+  "parameter_decisions": [
+    {
+      "parameter": "temperature_C",
+      "selected_value": "20",
+      "unit": "degree_C",
+      "rationale": "CAND-B states 20 degree_C, which lies on the canonical 15 + n*5 grid; the synthetic material supplies no evidence that another allowed value performs better.",
+      "basis_type": "source_backed",
+      "evidence_refs": [
+        "EV-CASE-DOMAINS",
+        "EV-CASE-CAND-B"
+      ],
+      "alternatives_considered": [
+        "15 degree_C",
+        "25 degree_C"
+      ],
+      "tradeoff": "15 and 25 remain domain-valid but have no supplied synthetic performance evidence; changing temperature would require a new validated procedure.",
+      "failure_mode": "An off-grid or out-of-range value invalidates the plan; a domain-valid change can still invalidate method comparability.",
+      "confirmation_status": "synthetic_only_confirm_before_real_use"
+    },
+    {
+      "parameter": "matrix",
+      "selected_value": "buffer_B",
+      "unit": "category",
+      "rationale": "CAND-B selects buffer_B from the canonical enum and its line items include synthetic buffer; this is a traceable planning choice, not proof of assay superiority.",
+      "basis_type": "source_backed",
+      "evidence_refs": [
+        "EV-CASE-DOMAINS",
+        "EV-CASE-CAND-B"
+      ],
+      "alternatives_considered": [
+        "buffer_A"
+      ],
+      "tradeoff": "buffer_A is allowed and used by CAND-A, but switching matrix may change background, compatibility and cost; no head-to-head synthetic evidence is supplied.",
+      "failure_mode": "An unlisted matrix is invalid; a listed substitute can still introduce unmeasured matrix effects.",
+      "confirmation_status": "synthetic_only_confirm_compatibility_before_real_use"
+    },
+    {
+      "parameter": "replicates",
+      "selected_value": 3,
+      "unit": "count",
+      "rationale": "CAND-B uses 3 replicates, within the canonical 2..6 range, providing one more replicate than CAND-A while remaining inside the authored synthetic budget and schedule.",
+      "basis_type": "source_backed",
+      "evidence_refs": [
+        "EV-CASE-DOMAINS",
+        "EV-CASE-CAND-B"
+      ],
+      "alternatives_considered": [
+        "2 replicates",
+        "4 replicates",
+        "6 replicates"
+      ],
+      "tradeoff": "More replicates may improve precision but increase consumable use and reader occupancy; the example does not claim a power calculation.",
+      "failure_mode": "Too few replicates can make the comparison uninterpretable; too many can exceed inventory, budget or reader capacity.",
+      "confirmation_status": "synthetic_only_confirm_power_and_resources_before_real_use"
+    }
+  ]
+}

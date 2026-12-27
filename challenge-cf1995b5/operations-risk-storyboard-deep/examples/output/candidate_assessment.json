@@ -1,0 +1,409 @@
+{
+  "status": "complete",
+  "expected_canonical_plan_count": 3,
+  "audited_plan_count": 3,
+  "plans": [
+    {
+      "plan_id": "CAND-A",
+      "version": "CAND-A",
+      "source_ref": "$.candidate_plans[0]",
+      "audit_status": "pass",
+      "failed_check_count": 0,
+      "unknown_check_count": 0,
+      "checks": [
+        {
+          "check_id": "domain:matrix:enum",
+          "status": "pass",
+          "expected": [
+            "buffer_A",
+            "buffer_B"
+          ],
+          "observed": "buffer_A",
+          "message": "Candidate value must belong to the canonical values/allowed_values enum. Unit: category.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:replicates:min",
+          "status": "pass",
+          "expected": ">= 2",
+          "observed": "2",
+          "message": "Inclusive lower-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:replicates:max",
+          "status": "pass",
+          "expected": "<= 6",
+          "observed": "2",
+          "message": "Inclusive upper-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:replicates:step",
+          "status": "pass",
+          "expected": "(value - 2) / 1 is an integer",
+          "observed": "2",
+          "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:temperature_C:min",
+          "status": "pass",
+          "expected": ">= 15",
+          "observed": "20",
+          "message": "Inclusive lower-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:temperature_C:max",
+          "status": "pass",
+          "expected": "<= 25",
+          "observed": "20",
+          "message": "Inclusive upper-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:temperature_C:step",
+          "status": "pass",
+          "expected": "(value - 15) / 5 is an integer",
+          "observed": "20",
+          "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "cost:0:multiplication",
+          "status": "pass",
+          "expected": "80 * 1",
+          "observed": "80",
+          "message": "Exact rational/Decimal multiplication; context precision is not used.",
+          "source_ref": "$.cost_items[0]"
+        },
+        {
+          "check_id": "cost:0:subtotal",
+          "status": "pass",
+          "expected": "80",
+          "observed": "80",
+          "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+          "source_ref": "$.cost_items[0]"
+        },
+        {
+          "check_id": "cost:1:multiplication",
+          "status": "pass",
+          "expected": "44 * 2",
+          "observed": "88",
+          "message": "Exact rational/Decimal multiplication; context precision is not used.",
+          "source_ref": "$.cost_items[1]"
+        },
+        {
+          "check_id": "cost:1:subtotal",
+          "status": "pass",
+          "expected": "88",
+          "observed": "88",
+          "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+          "source_ref": "$.cost_items[1]"
+        },
+        {
+          "check_id": "cost:total",
+          "status": "pass",
+          "expected": "168",
+          "observed": "168",
+          "message": "Total must equal the exact sum of unit_price * quantity line values.",
+          "source_ref": null
+        },
+        {
+          "check_id": "cost:budget",
+          "status": "pass",
+          "expected": "exact total <= 200",
+          "observed": "168",
+          "message": "Exact recomputed candidate cost must not exceed resource_contract.budget_cap.",
+          "source_ref": "$.resource_contract.budget_cap"
+        },
+        {
+          "check_id": "calendar:est_days",
+          "status": "pass",
+          "expected": "est_days <= 1",
+          "observed": "0.5",
+          "message": "Calendar-day comparison only; task scheduling uses explicit duration_minutes.",
+          "source_ref": null
+        }
+      ],
+      "note": "Audit only; no candidate value has been repaired or selected automatically."
+    },
+    {
+      "plan_id": "CAND-B",
+      "version": "CAND-B",
+      "source_ref": "$.candidate_plans[1]",
+      "audit_status": "pass",
+      "failed_check_count": 0,
+      "unknown_check_count": 0,
+      "checks": [
+        {
+          "check_id": "domain:matrix:enum",
+          "status": "pass",
+          "expected": [
+            "buffer_A",
+            "buffer_B"
+          ],
+          "observed": "buffer_B",
+          "message": "Candidate value must belong to the canonical values/allowed_values enum. Unit: category.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:replicates:min",
+          "status": "pass",
+          "expected": ">= 2",
+          "observed": "3",
+          "message": "Inclusive lower-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:replicates:max",
+          "status": "pass",
+          "expected": "<= 6",
+          "observed": "3",
+          "message": "Inclusive upper-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:replicates:step",
+          "status": "pass",
+          "expected": "(value - 2) / 1 is an integer",
+          "observed": "3",
+          "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:temperature_C:min",
+          "status": "pass",
+          "expected": ">= 15",
+          "observed": "20",
+          "message": "Inclusive lower-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:temperature_C:max",
+          "status": "pass",
+          "expected": "<= 25",
+          "observed": "20",
+          "message": "Inclusive upper-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:temperature_C:step",
+          "status": "pass",
+          "expected": "(value - 15) / 5 is an integer",
+          "observed": "20",
+          "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "cost:0:multiplication",
+          "status": "pass",
+          "expected": "80 * 1",
+          "observed": "80",
+          "message": "Exact rational/Decimal multiplication; context precision is not used.",
+          "source_ref": "$.cost_items[0]"
+        },
+        {
+          "check_id": "cost:0:subtotal",
+          "status": "pass",
+          "expected": "80",
+          "observed": "80",
+          "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+          "source_ref": "$.cost_items[0]"
+        },
+        {
+          "check_id": "cost:1:multiplication",
+          "status": "pass",
+          "expected": "12 * 2",
+          "observed": "24",
+          "message": "Exact rational/Decimal multiplication; context precision is not used.",
+          "source_ref": "$.cost_items[1]"
+        },
+        {
+          "check_id": "cost:1:subtotal",
+          "status": "pass",
+          "expected": "24",
+          "observed": "24",
+          "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+          "source_ref": "$.cost_items[1]"
+        },
+        {
+          "check_id": "cost:2:multiplication",
+          "status": "pass",
+          "expected": "18 * 2",
+          "observed": "36",
+          "message": "Exact rational/Decimal multiplication; context precision is not used.",
+          "source_ref": "$.cost_items[2]"
+        },
+        {
+          "check_id": "cost:2:subtotal",
+          "status": "pass",
+          "expected": "36",
+          "observed": "36",
+          "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+          "source_ref": "$.cost_items[2]"
+        },
+        {
+          "check_id": "cost:3:multiplication",
+          "status": "pass",
+          "expected": "36 * 1",
+          "observed": "36",
+          "message": "Exact rational/Decimal multiplication; context precision is not used.",
+          "source_ref": "$.cost_items[3]"
+        },
+        {
+          "check_id": "cost:3:subtotal",
+          "status": "pass",
+          "expected": "36",
+          "observed": "36",
+          "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+          "source_ref": "$.cost_items[3]"
+        },
+        {
+          "check_id": "cost:total",
+          "status": "pass",
+          "expected": "176",
+          "observed": "176",
+          "message": "Total must equal the exact sum of unit_price * quantity line values.",
+          "source_ref": null
+        },
+        {
+          "check_id": "cost:budget",
+          "status": "pass",
+          "expected": "exact total <= 200",
+          "observed": "176",
+          "message": "Exact recomputed candidate cost must not exceed resource_contract.budget_cap.",
+          "source_ref": "$.resource_contract.budget_cap"
+        },
+        {
+          "check_id": "calendar:est_days",
+          "status": "pass",
+          "expected": "est_days <= 1",
+          "observed": "0.5",
+          "message": "Calendar-day comparison only; task scheduling uses explicit duration_minutes.",
+          "source_ref": null
+        }
+      ],
+      "note": "Audit only; no candidate value has been repaired or selected automatically."
+    },
+    {
+      "plan_id": "CAND-C-DELIBERATELY-INVALID",
+      "version": "CAND-C-DELIBERATELY-INVALID",
+      "source_ref": "$.candidate_plans[2]",
+      "audit_status": "fail",
+      "failed_check_count": 6,
+      "unknown_check_count": 0,
+      "checks": [
+        {
+          "check_id": "domain:matrix:enum",
+          "status": "fail",
+          "expected": [
+            "buffer_A",
+            "buffer_B"
+          ],
+          "observed": "unlisted_matrix",
+          "message": "Candidate value must belong to the canonical values/allowed_values enum. Unit: category.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:replicates:min",
+          "status": "fail",
+          "expected": ">= 2",
+          "observed": "1",
+          "message": "Inclusive lower-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:replicates:max",
+          "status": "pass",
+          "expected": "<= 6",
+          "observed": "1",
+          "message": "Inclusive upper-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:replicates:step",
+          "status": "pass",
+          "expected": "(value - 2) / 1 is an integer",
+          "observed": "1",
+          "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:temperature_C:min",
+          "status": "pass",
+          "expected": ">= 15",
+          "observed": "30",
+          "message": "Inclusive lower-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:temperature_C:max",
+          "status": "fail",
+          "expected": "<= 25",
+          "observed": "30",
+          "message": "Inclusive upper-bound check.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "domain:temperature_C:step",
+          "status": "pass",
+          "expected": "(value - 15) / 5 is an integer",
+          "observed": "30",
+          "message": "Exact rational grid check; Decimal context precision cannot hide an off-grid value.",
+          "source_ref": "$.parameter_domains"
+        },
+        {
+          "check_id": "cost:0:multiplication",
+          "status": "pass",
+          "expected": "10 * 3",
+          "observed": "30",
+          "message": "Exact rational/Decimal multiplication; context precision is not used.",
+          "source_ref": "$.cost_items[0]"
+        },
+        {
+          "check_id": "cost:0:subtotal",
+          "status": "fail",
+          "expected": "30",
+          "observed": "35",
+          "message": "Declared subtotal is required and must exactly equal unit_price * quantity.",
+          "source_ref": "$.cost_items[0]"
+        },
+        {
+          "check_id": "cost:total",
+          "status": "fail",
+          "expected": "30",
+          "observed": "40",
+          "message": "Total must equal the exact sum of unit_price * quantity line values.",
+          "source_ref": null
+        },
+        {
+          "check_id": "cost:budget",
+          "status": "pass",
+          "expected": "exact total <= 200",
+          "observed": "30",
+          "message": "Exact recomputed candidate cost must not exceed resource_contract.budget_cap.",
+          "source_ref": "$.resource_contract.budget_cap"
+        },
+        {
+          "check_id": "calendar:est_days",
+          "status": "fail",
+          "expected": "est_days <= 1",
+          "observed": "2",
+          "message": "Calendar-day comparison only; task scheduling uses explicit duration_minutes.",
+          "source_ref": null
+        }
+      ],
+      "note": "Audit only; no candidate value has been repaired or selected automatically."
+    }
+  ],
+  "limitations": [],
+  "arithmetic": "Exact rational arithmetic converted back to finite Decimals; displayed currency is separately rounded only for presentation.",
+  "resource_limits": {
+    "deadline_days": "1",
+    "budget_cap": "200.00",
+    "currency": "SYNTHETIC_CURRENCY_UNITS",
+    "source": "resource_contract"
+  }
+}
