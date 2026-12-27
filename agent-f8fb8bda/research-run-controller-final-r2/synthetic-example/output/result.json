@@ -1,0 +1,530 @@
+{
+  "answer_audit": {
+    "artifact_errors": [],
+    "counts": {
+      "claims": 4,
+      "conflicts": 1,
+      "gaps": 2,
+      "ledger_eligible": 2,
+      "ledger_excluded": 1,
+      "ledger_records": 3,
+      "matrix_records": 3
+    },
+    "errors": [],
+    "reproducibility_errors": [],
+    "valid": true,
+    "warnings": []
+  },
+  "case_id": "synthetic-rrc-001",
+  "change_records": [
+    {
+      "change": "a-trend 限流后按指数退避重试成功；a-reuse 规范化命中缓存",
+      "reason": "保留失败与复用事实，不增加虚假新证据",
+      "timestamp": "2026-12-27T12:35:03.119094Z"
+    },
+    {
+      "change": "finalized_from_replayed_ledger",
+      "event_count": 6,
+      "metrics": {
+        "cache_hits": 1,
+        "calls": 5,
+        "failures": 1,
+        "new_eligible": 2,
+        "unique_queries": 4
+      },
+      "status": "success",
+      "timestamp": "2026-12-27T12:35:03.156859Z"
+    }
+  ],
+  "coverage": {
+    "sq-baseline": {
+      "attempted_query_families": [
+        "constraint_scan",
+        "cross_source",
+        "local_catalog",
+        "trend_scan"
+      ],
+      "blocking_reasons": [],
+      "critical_roles_covered": true,
+      "missing_query_families": [],
+      "recent_queries": [
+        {
+          "cache_key": "c7ba4f5533cf4f796bbe8daa12571cc90a0b9c21c5bebeea3ddcb7e5338aecc1",
+          "event_id": "evt-004-trend-retry",
+          "new_eligible": 0,
+          "query_family": "trend_scan"
+        },
+        {
+          "cache_key": "39ef359807d25325b70e9da06c5a5344f448ba8d85ac8285c9d0dff3bc3d9cbe",
+          "event_id": "evt-006-constraint",
+          "new_eligible": 0,
+          "query_family": "constraint_scan"
+        }
+      ],
+      "roles": {
+        "problem_context": {
+          "covered": true,
+          "distinct_sources": [
+            "synthetic_catalog"
+          ],
+          "evidence": [
+            {
+              "event_id": "evt-001-local",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            },
+            {
+              "event_id": "evt-005-cache-hit",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            },
+            {
+              "event_id": "evt-006-constraint",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            }
+          ],
+          "required_sources": 1
+        }
+      },
+      "saturated": true,
+      "zero_gain_window_met": true
+    },
+    "sq-comparison": {
+      "attempted_query_families": [
+        "constraint_scan",
+        "cross_source",
+        "local_catalog",
+        "trend_scan"
+      ],
+      "blocking_reasons": [],
+      "critical_roles_covered": true,
+      "missing_query_families": [],
+      "recent_queries": [
+        {
+          "cache_key": "c7ba4f5533cf4f796bbe8daa12571cc90a0b9c21c5bebeea3ddcb7e5338aecc1",
+          "event_id": "evt-004-trend-retry",
+          "new_eligible": 0,
+          "query_family": "trend_scan"
+        },
+        {
+          "cache_key": "39ef359807d25325b70e9da06c5a5344f448ba8d85ac8285c9d0dff3bc3d9cbe",
+          "event_id": "evt-006-constraint",
+          "new_eligible": 0,
+          "query_family": "constraint_scan"
+        }
+      ],
+      "roles": {
+        "comparator_outcome": {
+          "covered": true,
+          "distinct_sources": [
+            "synthetic_index"
+          ],
+          "evidence": [
+            {
+              "event_id": "evt-002-cross",
+              "locator": "catalog.json#records/1",
+              "record_id": "R2",
+              "source": "synthetic_index"
+            },
+            {
+              "event_id": "evt-004-trend-retry",
+              "locator": "catalog.json#records/1",
+              "record_id": "R2",
+              "source": "synthetic_index"
+            }
+          ],
+          "required_sources": 1
+        },
+        "method_baseline": {
+          "covered": true,
+          "distinct_sources": [
+            "synthetic_catalog"
+          ],
+          "evidence": [
+            {
+              "event_id": "evt-001-local",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            },
+            {
+              "event_id": "evt-005-cache-hit",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            },
+            {
+              "event_id": "evt-006-constraint",
+              "locator": "catalog.json#records/0",
+              "record_id": "R1",
+              "source": "synthetic_catalog"
+            }
+          ],
+          "required_sources": 1
+        }
+      },
+      "saturated": true,
+      "zero_gain_window_met": true
+    }
+  },
+  "input_fingerprint": {
+    "current": {
+      "clock": "wall",
+      "controller_sha256": "20fa90fdeda3ada42ccbf90e4d983e1bafb26f67583867e0e1439aeb39d13708",
+      "manifest": [
+        {
+          "bytes": 357,
+          "path": "case.json",
+          "sha256": "99a341b428a7721e00a272632485f309d9638853adfa3e2df8eca825886e70a8"
+        },
+        {
+          "bytes": 474,
+          "path": "task.md",
+          "sha256": "2c726a0724683e92e3678ff106ca4904dbe5c4b6a55765384ae9bddea5cece54"
+        },
+        {
+          "bytes": 995,
+          "path": "catalog.json",
+          "sha256": "edeb4ed4e69710080ccc119947beae711a3f6ff7ad2fdc67272a3363191594b6"
+        }
+      ],
+      "platform": "darwin",
+      "python": "3.14.7",
+      "sha256": "064ac52f82f315fdee53b49dfe6128b2609ef817ec2a171b067e7d3c82978a2a"
+    },
+    "matches": true,
+    "recorded": {
+      "clock": "wall",
+      "controller_sha256": "20fa90fdeda3ada42ccbf90e4d983e1bafb26f67583867e0e1439aeb39d13708",
+      "manifest": [
+        {
+          "bytes": 357,
+          "path": "case.json",
+          "sha256": "99a341b428a7721e00a272632485f309d9638853adfa3e2df8eca825886e70a8"
+        },
+        {
+          "bytes": 474,
+          "path": "task.md",
+          "sha256": "2c726a0724683e92e3678ff106ca4904dbe5c4b6a55765384ae9bddea5cece54"
+        },
+        {
+          "bytes": 995,
+          "path": "catalog.json",
+          "sha256": "edeb4ed4e69710080ccc119947beae711a3f6ff7ad2fdc67272a3363191594b6"
+        }
+      ],
+      "platform": "darwin",
+      "python": "3.14.7",
+      "sha256": "064ac52f82f315fdee53b49dfe6128b2609ef817ec2a171b067e7d3c82978a2a"
+    }
+  },
+  "next_actions": [],
+  "output_contract": {
+    "change_records": {
+      "type": "array"
+    },
+    "research_output": {
+      "description": "合成综述、证据矩阵、前瞻协议与约束建议",
+      "type": "object"
+    },
+    "review_scope": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array"
+    },
+    "uncertainty": {
+      "type": "array"
+    }
+  },
+  "reproducibility": {
+    "answer_sha256": "1249b01a524bd08aed8eb420168edfa9e304154ba777e8d20ab35e9b8b995010",
+    "file_count": 8,
+    "ledger_sha256": "8f4367b1d24bb2f5491fce6828e1facca3bdd550e0d74f5efe499ff86abe69d3",
+    "path": "reproducibility.json",
+    "sha256": "3c05a21e835f1ff047ce338383ce1964f72116a6ebc03ab1b0ab6f237e1ee9a9"
+  },
+  "research_output": {
+    "conflicts": [
+      {
+        "bounded_conclusion": "保留 10 与 4 次两种观察；仅在各自 synthetic 配置内成立，不能按研究数投票或用一条记录否定另一条。需同口径复测才能判断差异来源。",
+        "claim_ids": [
+          "C1",
+          "C3"
+        ],
+        "conflict_id": "X1",
+        "dimensions": {
+          "comparator": {
+            "comparability": "partly_comparable",
+            "comparison": "均比较实时调用，但对照条件未标准化"
+          },
+          "followup": {
+            "comparability": "not_comparable",
+            "comparison": "两条记录均未提供重复测量或随访"
+          },
+          "intervention": {
+            "comparability": "not_comparable",
+            "comparison": "R1 无缓存，R2 使用规范化缓存，策略实现不同"
+          },
+          "method": {
+            "comparability": "not_comparable",
+            "comparison": "缓存实现、硬件、并发和埋点未完整对齐"
+          },
+          "outcome": {
+            "comparability": "comparable",
+            "comparison": "均为 10 次请求的 live_calls"
+          },
+          "population": {
+            "comparability": "partly_comparable",
+            "comparison": "均为 synthetic 请求，未记录真实用户分布"
+          }
+        },
+        "disposition": "conditional_synthesis",
+        "evidence_refs": [
+          {
+            "locator": "catalog.json#records/0",
+            "record_id": "R1"
+          },
+          {
+            "locator": "catalog.json#records/1",
+            "record_id": "R2"
+          }
+        ]
+      }
+    ],
+    "evidence_matrix": [
+      {
+        "decision": "include",
+        "fields": {
+          "energy": "not measured",
+          "live_calls": 10,
+          "requests": 10
+        },
+        "inclusion_reason": "无缓存基线，负载明确",
+        "locator": "catalog.json#records/0",
+        "record_id": "R1",
+        "source": "synthetic_catalog",
+        "sq_id": "sq-baseline",
+        "supports": [
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ]
+      },
+      {
+        "decision": "include",
+        "fields": {
+          "energy": "not measured",
+          "live_calls": 4,
+          "requests": 10
+        },
+        "inclusion_reason": "规范缓存对照，负载与能耗边界明确",
+        "locator": "catalog.json#records/1",
+        "record_id": "R2",
+        "source": "synthetic_index",
+        "sq_id": "sq-comparison",
+        "supports": [
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ]
+      },
+      {
+        "decision": "exclude",
+        "fields": {},
+        "inclusion_reason": "只讨论缓存动机，未报告请求数、实时调用或能耗结局，不能作为比较证据；保留排除记录而非静默丢弃。",
+        "locator": "catalog.json#records/2",
+        "record_id": "R3",
+        "source": "synthetic_catalog",
+        "sq_id": "sq-comparison",
+        "supports": []
+      }
+    ],
+    "protocol_or_recommendations": [
+      {
+        "statement": "拟在相同请求轨迹、硬件和并发下随机交叉测试无缓存与规范缓存；预注册 live calls、能耗、p95 延迟和准确率，拟重复测量并报告置信区间。该协议尚未执行。",
+        "type": "prospective_protocol"
+      },
+      {
+        "statement": "若后续实验受能耗上限约束，可优先验证缓存，但立项以实测能耗和不降低答案质量为前提；当前不声称全局新颖性。",
+        "type": "constrained_recommendation"
+      }
+    ],
+    "research_gaps": [
+      {
+        "basis": "R1/R2 的 energy=not measured",
+        "basis_refs": [
+          {
+            "kind": "record",
+            "locator": "catalog.json#records/0",
+            "record_id": "R1"
+          },
+          {
+            "kind": "record",
+            "locator": "catalog.json#records/1",
+            "record_id": "R2"
+          }
+        ],
+        "claim_ids": [
+          "C2"
+        ],
+        "gap_id": "G1",
+        "sq_id": "sq-comparison",
+        "statement": "两条记录均无能耗测量，不能评价节能。",
+        "type": "evidence-limitation"
+      },
+      {
+        "basis": "evt-006-constraint 完成 constraint_scan 查询，但合成计划未覆盖真实系统或外部数据库",
+        "basis_refs": [
+          {
+            "action_id": "a-adjacent",
+            "event_id": "evt-006-constraint",
+            "kind": "event"
+          }
+        ],
+        "claim_ids": [
+          "C4"
+        ],
+        "gap_id": "G2",
+        "sq_id": "sq-comparison",
+        "statement": "synthetic 计划未覆盖真实系统或外部研究，不能外推全局趋势。",
+        "type": "search-gap"
+      }
+    ],
+    "summary": "在各自 synthetic 记录的 10 次相同请求中，R1 报告 10 次实时调用，R2 报告规范化缓存后的 4 次实时调用；观察值不一致，且两条记录的缓存配置与测量场景未完全可比。两者没有能耗测量，因此只能提出前瞻能耗协议，不能声称节能或完成实验。",
+    "synthesis": [
+      {
+        "claim_id": "C1",
+        "evidence_refs": [
+          {
+            "locator": "catalog.json#records/0",
+            "record_id": "R1"
+          },
+          {
+            "locator": "catalog.json#records/1",
+            "record_id": "R2"
+          }
+        ],
+        "fact_or_inference": "material_fact",
+        "record_ids": [
+          "R1",
+          "R2"
+        ],
+        "statement": "两条 synthetic 记录分别观察 10 与 4 次实时调用；这是材料事实，不是平台效率对照。"
+      },
+      {
+        "claim_id": "C2",
+        "evidence_refs": [
+          {
+            "locator": "catalog.json#records/0",
+            "record_id": "R1"
+          },
+          {
+            "locator": "catalog.json#records/1",
+            "record_id": "R2"
+          }
+        ],
+        "fact_or_inference": "inference",
+        "premises": [
+          "R1 与 R2 的 energy 字段均为 not measured",
+          "调用数不是能耗指标"
+        ],
+        "record_ids": [
+          "R1",
+          "R2"
+        ],
+        "statement": "缓存是否降低能耗无法由当前记录确定。"
+      },
+      {
+        "claim_id": "C3",
+        "evidence_refs": [
+          {
+            "locator": "catalog.json#records/0",
+            "record_id": "R1"
+          },
+          {
+            "locator": "catalog.json#records/1",
+            "record_id": "R2"
+          }
+        ],
+        "fact_or_inference": "material_fact",
+        "record_ids": [
+          "R1",
+          "R2"
+        ],
+        "statement": "R1 与 R2 对实时调用数的观察方向不一致，但材料不足以判定哪条更接近真实负载。"
+      },
+      {
+        "claim_id": "C4",
+        "evidence_refs": [
+          {
+            "locator": "catalog.json#records/0",
+            "record_id": "R1"
+          },
+          {
+            "locator": "catalog.json#records/1",
+            "record_id": "R2"
+          }
+        ],
+        "fact_or_inference": "inference",
+        "premises": [
+          "两条记录的请求数相同但工具实现、硬件与配置未完全记录",
+          "观察值本身不能识别因果效应"
+        ],
+        "record_ids": [
+          "R1",
+          "R2"
+        ],
+        "statement": "只有在相同负载、硬件、缓存策略和测量口径下，调用数差异才可能归因于缓存。"
+      }
+    ]
+  },
+  "review_scope": "仅两条 2024—2025 synthetic 记录；比较 live calls，能耗保持未测。",
+  "run_metrics": {
+    "cache_hits": 1,
+    "calls": 5,
+    "failures": 1,
+    "new_eligible": 2,
+    "unique_queries": 4
+  },
+  "sources": [
+    {
+      "access": "synthetic local artifact",
+      "locator": "catalog.json#records/0",
+      "record_id": "R1",
+      "source": "synthetic_catalog",
+      "title": "Synthetic baseline: repeated live lookup"
+    },
+    {
+      "access": "synthetic local artifact",
+      "locator": "catalog.json#records/1",
+      "record_id": "R2",
+      "source": "synthetic_index",
+      "title": "Synthetic comparator: normalized query cache"
+    },
+    {
+      "access": "synthetic local artifact",
+      "locator": "catalog.json#records/2",
+      "record_id": "R3",
+      "source": "synthetic_catalog",
+      "title": "Synthetic adjacent note: cache motivation without outcomes"
+    }
+  ],
+  "status": "success",
+  "uncertainty": [
+    {
+      "limits": [
+        "只有两条虚构记录",
+        "没有实验执行或平台基线"
+      ],
+      "statement": "能耗、统计波动、真实工作负载泛化均无法确定。",
+      "type": "cannot_determine"
+    }
+  ]
+}

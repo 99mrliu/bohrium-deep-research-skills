@@ -1,0 +1,137 @@
+{
+  "answer_audit": {
+    "artifact_errors": [],
+    "counts": {
+      "claims": 4,
+      "conflicts": 1,
+      "gaps": 2,
+      "ledger_eligible": 2,
+      "ledger_excluded": 1,
+      "ledger_records": 3,
+      "matrix_records": 3
+    },
+    "errors": [],
+    "reproducibility_errors": [],
+    "valid": true,
+    "warnings": []
+  },
+  "case_id": "synthetic-rrc-001",
+  "contract_fields_preserved": [
+    "change_records",
+    "research_output",
+    "review_scope",
+    "sources",
+    "uncertainty"
+  ],
+  "determinism": {
+    "audit.json": {
+      "byte_identical": true,
+      "sha256": "44d50ba76a68492caed37b15f11d6416c8e84af2618cc9bbcb1ca5c5452f8500"
+    },
+    "reproducibility.json": {
+      "byte_identical": true,
+      "sha256": "a272a5ffc3ad7383b4d66d8035e26ddb8aa6720e2e80afb6522b65832fbbd301"
+    },
+    "result.json": {
+      "byte_identical": true,
+      "sha256": "9e990845b274056f4749b58b51e66eb1808d610a349b80d4f75c6860d7dce844"
+    },
+    "run_report.md": {
+      "byte_identical": true,
+      "sha256": "7727cfec19dc2ac8bbd139484ab621b135b9f56ae75639bc71297d97848643e3"
+    },
+    "work/events.jsonl": {
+      "byte_identical": true,
+      "sha256": "31fb72835cc48dc4d0ae9e1799e735fb4f4c2f2c2c431489d0ebbea8b2df3257"
+    }
+  },
+  "flow": [
+    "init:partial",
+    "validate",
+    "record:success",
+    "record:success",
+    "record:rate_limited",
+    "status:backoff",
+    "record:retry_success",
+    "record:cache_hit",
+    "record:success",
+    "status:ledger_replay",
+    "finalize:closure_audit"
+  ],
+  "metrics": {
+    "cache_hits": 1,
+    "calls": 5,
+    "failures": 1,
+    "new_eligible": 2,
+    "unique_queries": 4
+  },
+  "negative_tests": {
+    "changed_input": {
+      "exit_code": 2,
+      "expected_diagnostic": "输入 case/task/materials 指纹",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "dangling_claim": {
+      "exit_code": 2,
+      "expected_diagnostic": "dangling evidence_ref",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "fabricated_gap_basis": {
+      "exit_code": 2,
+      "expected_diagnostic": "dangling basis record",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "gap_event_wrong_sq": {
+      "exit_code": 2,
+      "expected_diagnostic": "basis event is not mapped to gap sq_id",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "invalid_plan": {
+      "codes": [
+        "DAG_CYCLE",
+        "MISSING_DEPENDENCY"
+      ],
+      "exit_code": 2,
+      "partial_preserved": true
+    },
+    "missing_answer": {
+      "exit_code": 2,
+      "expected_diagnostic": "research_output must be an object",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "missing_conflict_dimension": {
+      "exit_code": 2,
+      "expected_diagnostic": "requires comparability/comparison for method",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "missing_gap_basis_refs": {
+      "exit_code": 2,
+      "expected_diagnostic": "requires non-empty basis_refs",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "omitted_excluded_record": {
+      "exit_code": 2,
+      "expected_diagnostic": "ledger record not accounted for",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    },
+    "tampered_artifact": {
+      "exit_code": 2,
+      "expected_diagnostic": "artifact_errors",
+      "partial_and_audit_preserved": true,
+      "status": "partial"
+    }
+  },
+  "network_used": false,
+  "note": "仅本合成例实测；无平台基线、正式案例或效率提升声明。",
+  "status": "success",
+  "synthetic": true,
+  "temporary_directory_cleaned": true
+}

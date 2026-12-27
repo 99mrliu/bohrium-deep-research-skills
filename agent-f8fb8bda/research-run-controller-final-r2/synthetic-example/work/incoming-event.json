@@ -1,0 +1,56 @@
+{
+  "action_id": "a-adjacent",
+  "attempt": 1,
+  "eligible_records": [
+    {
+      "locator": "catalog.json#records/0",
+      "mappings": [
+        {
+          "roles": [
+            "problem_context"
+          ],
+          "sq_id": "sq-baseline"
+        },
+        {
+          "roles": [
+            "method_baseline"
+          ],
+          "sq_id": "sq-comparison"
+        }
+      ],
+      "record_id": "R1",
+      "source": "synthetic_catalog",
+      "title": "Synthetic baseline: repeated live lookup"
+    }
+  ],
+  "error": null,
+  "event_id": "evt-006-constraint",
+  "occurred_at": "2026-12-27T12:35:03.034011Z",
+  "parameters": {
+    "limit": 10,
+    "query": "retrieval cache constraints energy",
+    "query_family": "constraint_scan",
+    "source": "synthetic_catalog"
+  },
+  "result": {
+    "artifact_path": "artifacts/a-adjacent.json",
+    "record_count": 1,
+    "sha256": "5af19ebf610b3244564da7b7b158dd95cbee51048eaebcc3b613a6b78699a6f1"
+  },
+  "screened_out_records": [
+    {
+      "exclusion_reason": "只讨论缓存动机，未报告请求数、实时调用或能耗结局，不能作为比较证据；保留排除记录而非静默丢弃。",
+      "locator": "catalog.json#records/2",
+      "record_id": "R3",
+      "source": "synthetic_catalog",
+      "title": "Synthetic adjacent note: cache motivation without outcomes"
+    }
+  ],
+  "sq_ids": [
+    "sq-baseline",
+    "sq-comparison"
+  ],
+  "status": "success",
+  "synthetic": true,
+  "tool": "synthetic_local_catalog"
+}

@@ -1,0 +1,18 @@
+{
+  "event_id": "evt-005-cache-hit",
+  "action_id": "a-reuse",
+  "occurred_at": "RUNTIME",
+  "tool": "synthetic_local_catalog",
+  "status": "cache_hit",
+  "parameters": {"query": "LOCAL   CACHE RETRIEVAL", "source": "synthetic_catalog", "query_family": "local_catalog", "limit": 10},
+  "attempt": 0,
+  "cache_reuse": true,
+  "reused_event_id": "evt-001-local",
+  "sq_ids": ["sq-baseline", "sq-comparison"],
+  "result": {"artifact_path": "artifacts/a-local.json", "sha256": "RUNTIME", "record_count": 1},
+  "eligible_records": [
+    {"record_id": "R1", "source": "synthetic_catalog", "title": "Synthetic baseline: repeated live lookup", "locator": "catalog.json#records/0", "mappings": [{"sq_id": "sq-baseline", "roles": ["problem_context"]}, {"sq_id": "sq-comparison", "roles": ["method_baseline"]}]}
+  ],
+  "error": null,
+  "synthetic": true
+}
