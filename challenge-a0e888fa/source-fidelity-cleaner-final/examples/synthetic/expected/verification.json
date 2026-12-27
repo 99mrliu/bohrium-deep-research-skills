@@ -24,23 +24,55 @@
       }
     },
     {
-      "check": "row_conservation",
+      "check": "contract_fields_non_null",
       "pass": true,
       "detail": {
-        "cleaned": 10,
-        "archive": 1,
-        "input": 11
+        "status": "str",
+        "cleaned_table": "str",
+        "quality_report": "dict",
+        "cell_ledger": "str",
+        "analysis_readiness": "dict",
+        "chart_spec": "dict",
+        "provenance": "dict",
+        "uncertainties": "list",
+        "changes": "list"
       }
+    },
+    {
+      "check": "provenance_integrity",
+      "pass": true,
+      "detail": "provenance/summary/searchable evidence"
     },
     {
       "check": "source_cell_count",
       "pass": true,
-      "detail": 99
+      "detail": {
+        "cells": 108,
+        "rows": 12,
+        "columns": 9
+      }
     },
     {
       "check": "source_cells_unique",
       "pass": true,
-      "detail": 99
+      "detail": 108
+    },
+    {
+      "check": "source_row_unique_nonempty",
+      "pass": true,
+      "detail": {
+        "emitted": 12,
+        "source": 12
+      }
+    },
+    {
+      "check": "row_conservation",
+      "pass": true,
+      "detail": {
+        "cleaned": 11,
+        "archive": 1,
+        "input": 12
+      }
     },
     {
       "check": "quarantine_is_subset",
@@ -50,10 +82,48 @@
     {
       "check": "original_columns_unchanged",
       "pass": true,
-      "detail": "all emitted original columns equal source_cells"
+      "detail": "cleaned/archive/quarantine original columns equal source_cells"
+    },
+    {
+      "check": "original_header_order_preserved",
+      "pass": true,
+      "detail": {
+        "expected": [
+          "sample_id",
+          "analyte",
+          "value",
+          "unit",
+          "temp",
+          "temp_unit",
+          "temp_range",
+          "temp_error",
+          "group"
+        ],
+        "cleaned": [
+          "sample_id",
+          "analyte",
+          "value",
+          "unit",
+          "temp",
+          "temp_unit",
+          "temp_range",
+          "temp_error",
+          "group"
+        ]
+      }
     },
     {
       "check": "affine_arithmetic_and_qc_recomputed",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "lod_semantics_recomputed",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "unit_and_type_consistency",
       "pass": true,
       "detail": []
     },
@@ -62,7 +132,7 @@
       "pass": true,
       "detail": {
         "sample_id": {
-          "ledger_cells": 11,
+          "ledger_cells": 12,
           "missing": 0,
           "lod": 0,
           "invalid": 0,
@@ -71,7 +141,7 @@
           "converted": 0
         },
         "analyte": {
-          "ledger_cells": 11,
+          "ledger_cells": 12,
           "missing": 0,
           "lod": 0,
           "invalid": 0,
@@ -80,40 +150,40 @@
           "converted": 0
         },
         "value": {
-          "ledger_cells": 11,
+          "ledger_cells": 12,
           "missing": 2,
-          "lod": 1,
+          "lod": 2,
           "invalid": 0,
           "qc": 2,
           "review": 0,
           "converted": 1
         },
         "temp": {
-          "ledger_cells": 11,
+          "ledger_cells": 12,
           "missing": 0,
           "lod": 0,
           "invalid": 0,
           "qc": 0,
           "review": 0,
-          "converted": 11
+          "converted": 12
         },
         "temp_range": {
-          "ledger_cells": 11,
+          "ledger_cells": 12,
           "missing": 0,
           "lod": 0,
           "invalid": 0,
           "qc": 0,
           "review": 0,
-          "converted": 11
+          "converted": 12
         },
         "temp_error": {
-          "ledger_cells": 11,
+          "ledger_cells": 12,
           "missing": 0,
           "lod": 0,
           "invalid": 0,
           "qc": 0,
           "review": 0,
-          "converted": 11
+          "converted": 12
         }
       }
     },
@@ -121,22 +191,61 @@
       "check": "ledger_covers_configured_source_cells",
       "pass": true,
       "detail": {
-        "ledger": 66,
-        "configured": 66
+        "ledger": 72,
+        "configured": 72
       }
     },
     {
       "check": "derived_columns_match_ledger",
       "pass": true,
-      "detail": "cleaned and archive rows"
+      "detail": []
     },
     {
       "check": "duplicate_dispositions_recomputed",
       "pass": true,
       "detail": {
         "archive": 1,
-        "groups": 9
+        "groups": 10
       }
+    },
+    {
+      "check": "quality_totals_recomputed",
+      "pass": true,
+      "detail": {
+        "duplicate_groups": 2,
+        "conflict_groups": 1,
+        "missing_key_rows": 0,
+        "normalized_groups": 0
+      }
+    },
+    {
+      "check": "markdown_report_matches_quality",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "analysis_and_chart_readiness_consistent",
+      "pass": true,
+      "detail": {
+        "usable": {
+          "value": 7,
+          "temp": 11,
+          "temp_range": 11,
+          "temp_error": 11
+        },
+        "rows_qc": 2,
+        "rows_review": 0
+      }
+    },
+    {
+      "check": "changes_match_ledger",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "duplicate_equivalence_recomputed_with_rules",
+      "pass": true,
+      "detail": []
     },
     {
       "check": "artifact_hashes",
@@ -151,7 +260,7 @@
     {
       "check": "input_bytes_match_manifest",
       "pass": true,
-      "detail": "b5e0a1e42d5367bfa1ba4e541514c829a2ac0ce093d76cef37de293e5983aacc"
+      "detail": "97a98e906355b8eebf5982f022713cb04719e4a17bd8176800973311f6b39f92"
     },
     {
       "check": "rules_bytes_match_manifest",

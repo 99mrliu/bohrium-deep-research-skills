@@ -24,6 +24,149 @@ CONTROL = {"type", "properties", "required", "items", "additionalProperties", "$
 MANAGED_OUTPUTS = ["result.json", "cleaned.csv", "duplicate_archive.csv", "quarantine.csv", "dedupe_report.json", "source_cells.jsonl", "cell_ledger.jsonl", "quality.json", "quality_report.md", "analysis_readiness.json", "chart_spec.json", "run_manifest.json", "verification.json"]
 NUM_RE = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$")
 GROUP_RE = re.compile(r"^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d*)?(?:[eE][+-]?\d+)?$")
+TOP_KEYS = {"case_id", "input_sha256", "encoding", "allow_legacy_decode", "delimiter", "decimal_precision", "columns", "dedupe"}
+FIELD_KEYS = {"kind", "unit_column", "unit", "target_unit", "data_type", "unit_required", "unit_missing_tokens", "unit_normalize", "quantity_kind", "missing_tokens", "blank_missing", "lod_prefixes", "thousands_separators", "decimal_separator", "conversions", "qc", "normalize", "strip"}
+CONVERSION_KEYS = {"from", "scale", "offset"}
+DEDUPE_KEYS = {"key", "compare", "compare_normalized", "near_duplicates"}
+NEAR_KEYS = {"column", "absolute_tolerance", "relative_tolerance"}
+QC_KEYS = {"min", "max"}
+NORMALIZERS = {"nfkc", "strip", "collapse_whitespace", "casefold"}
+REVIEWABLE_QUANTITY_KINDS = {"absolute", "pm", "interval", "difference", "delta"}
+ANNOTATION_KEYS = {"comment", "comments", "note", "notes", "description", "evidence", "source", "sources", "source_ref", "rationale", "reasoning", "workorder_quote", "quote", "table", "table_path", "input_table", "workorder", "workorder_ref", "dictionary", "data_dictionary", "case", "title", "label", "version", "rule_version", "author", "created", "updated", "reference", "references", "source_file"}
+STAGE = {"name": "init"}
+
+
+class RuleError(ValueError):
+    """A rules.json structural problem, reported before any cleaning."""
+
+
+def reject_unknown(obj, allowed, where):
+    if not isinstance(obj, dict):
+        raise RuleError(f"{where} must be a JSON object")
+    for key in obj:
+        if key in allowed or key in ANNOTATION_KEYS or str(key).startswith("_"):
+            continue
+        raise RuleError(f"unknown rule key at {where}: {key!r}")
+
+
+def _as_string_list(value, where):
+    if not isinstance(value, list) or any(not isinstance(x, str) for x in value):
+        raise RuleError(f"{where} must be a list of strings")
+    return value
+
+
+def validate_rules(rules):
+    """Fail closed on typo'd or ill-typed rules instead of silently ignoring them."""
+    reject_unknown(rules, TOP_KEYS, "rules")
+    if not isinstance(rules.get("columns", {}), dict):
+        raise RuleError("rules.columns must be a JSON object")
+    for name, field in rules.get("columns", {}).items():
+        where = f"columns.{name}"
+        reject_unknown(field, FIELD_KEYS, where)
+        kind = field.get("kind", "decimal")
+        if kind not in {"text", "decimal"}:
+            raise RuleError(f"{where}.kind must be 'text' or 'decimal'")
+        if kind == "text":
+            if field.get("data_type", "text") not in {"text", "string"}:
+                raise RuleError(f"{where}.data_type is incompatible with kind=text")
+            ops = field.get("normalize", [])
+            if not isinstance(ops, list) or any(op not in NORMALIZERS for op in ops):
+                raise RuleError(f"{where}.normalize uses an unknown operation")
+            continue
+        if field.get("data_type", "number") not in {"number", "integer", "float"}:
+            raise RuleError(f"{where}.data_type is incompatible with kind=decimal")
+        if field.get("quantity_kind", "absolute") not in REVIEWABLE_QUANTITY_KINDS:
+            raise RuleError(f"{where}.quantity_kind is not supported")
+        for key in ("missing_tokens",):
+            if not isinstance(field.get(key, {}), dict) or any(not isinstance(v, str) for v in field.get(key, {}).values()):
+                raise RuleError(f"{where}.{key} must map token strings to reason strings")
+        for key in ("lod_prefixes", "thousands_separators", "unit_missing_tokens"):
+            _as_string_list(field.get(key, []), f"{where}.{key}")
+        if "unit_column" in field and (not isinstance(field["unit_column"], str) or not field["unit_column"]):
+            raise RuleError(f"{where}.unit_column must be a non-empty string")
+        ops = field.get("unit_normalize", ["strip", "nfkc"])
+        if not isinstance(ops, list) or any(op not in NORMALIZERS for op in ops):
+            raise RuleError(f"{where}.unit_normalize uses an unknown operation")
+        if field.get("decimal_separator", ".") not in {".", ","}:
+            raise RuleError(f"{where}.decimal_separator must be '.' or ','")
+        conversions = conversion_map(field)
+        if not isinstance(conversions, dict):
+            raise RuleError(f"{where}.conversions must be an object or list")
+        for unit, item in conversions.items():
+            if not isinstance(unit, str):
+                raise RuleError(f"{where}.conversions keys must be unit strings")
+            if isinstance(item, str):
+                item = {"scale": item}
+            reject_unknown(item, CONVERSION_KEYS, f"{where}.conversions.{unit}")
+            try:
+                scale = Decimal(str(item.get("scale", "1")))
+                offset = Decimal(str(item.get("offset", "0")))
+            except (InvalidOperation, ValueError) as exc:
+                raise RuleError(f"{where}.conversions.{unit} has an invalid number") from exc
+            if not scale.is_finite() or not offset.is_finite() or scale == 0:
+                raise RuleError(f"{where}.conversions.{unit} has a non-finite factor or zero scale")
+        qc = field.get("qc", {})
+        reject_unknown(qc, QC_KEYS, f"{where}.qc")
+        try:
+            qc_min = Decimal(str(qc["min"])) if "min" in qc else None
+            qc_max = Decimal(str(qc["max"])) if "max" in qc else None
+        except (InvalidOperation, ValueError) as exc:
+            raise RuleError(f"{where}.qc bounds must be Decimal strings") from exc
+        if (qc_min is not None and not qc_min.is_finite()) or (qc_max is not None and not qc_max.is_finite()):
+            raise RuleError(f"{where}.qc bounds must be finite")
+        if qc_min is not None and qc_max is not None and qc_min > qc_max:
+            raise RuleError(f"{where}.qc.min is greater than qc.max")
+    dedupe = rules.get("dedupe", {})
+    reject_unknown(dedupe, DEDUPE_KEYS, "dedupe")
+    for key in ("key", "compare"):
+        if key in dedupe:
+            _as_string_list(dedupe[key], f"dedupe.{key}")
+    near_duplicates = dedupe.get("near_duplicates", [])
+    if not isinstance(near_duplicates, list):
+        raise RuleError("dedupe.near_duplicates must be a list")
+    for index, tolerance in enumerate(near_duplicates):
+        where = f"dedupe.near_duplicates[{index}]"
+        reject_unknown(tolerance, NEAR_KEYS, where)
+        if not isinstance(tolerance.get("column"), str):
+            raise RuleError(f"{where}.column must be a string")
+        try:
+            absolute = Decimal(str(tolerance.get("absolute_tolerance", "0")))
+            relative = Decimal(str(tolerance.get("relative_tolerance", "0")))
+        except (InvalidOperation, ValueError) as exc:
+            raise RuleError(f"{where} has an invalid tolerance") from exc
+        if absolute < 0 or relative < 0 or not absolute.is_finite() or not relative.is_finite():
+            raise RuleError(f"{where} tolerances must be finite and nonnegative")
+
+
+def validate_rules_columns(rules, headers):
+    columns = rules.get("columns", {})
+    for name, field in columns.items():
+        if name not in headers:
+            raise RuleError("rule references missing column: " + name)
+        unit_column = field.get("unit_column")
+        if unit_column and unit_column not in headers:
+            raise RuleError(f"columns.{name}.unit_column does not exist in the table: {unit_column!r}")
+    dedupe = rules.get("dedupe", {})
+    for key in dedupe.get("key", []):
+        if key not in headers:
+            raise RuleError("dedupe key is not a source column: " + key)
+    compare = dedupe.get("compare", headers)
+    if not isinstance(compare, list) or any(column not in headers for column in compare):
+        raise RuleError("dedupe.compare must list existing source columns")
+    for tolerance in dedupe.get("near_duplicates", []):
+        if tolerance.get("column") not in compare:
+            raise RuleError("near-duplicate tolerance column is not compared")
+
+
+def canonical_decimal(value):
+    """Canonical text for comparing derived numeric quantities only."""
+    try:
+        number = Decimal(value)
+    except (InvalidOperation, ValueError, TypeError):
+        return value
+    if number == 0:
+        return "0"
+    return format(number.normalize(), "f")
 
 
 def sha256(data):
@@ -251,9 +394,13 @@ def get_conversion(field, unit):
 
 
 def convert_quantity(number, field, scale, offset, component="absolute"):
-    # Offsets belong to absolute quantities, never to an interval width or pm.
+    # Offsets belong to absolute quantities and to interval endpoints (both are
+    # absolute values).  They never belong to a pm/difference/width component.
+    # A field declared quantity_kind "pm" is an uncertainty column, so even a
+    # bare scalar in it is a width and is scale-only.  Declare "difference"
+    # (or "delta") for a scale-only span.
     kind = field.get("quantity_kind", "absolute")
-    affine = component == "absolute" and kind == "absolute"
+    affine = component != "pm" and kind not in {"difference", "delta", "pm"}
     value = number * scale + offset if affine else number * scale
     return value, {"offset_applied": bool(affine and offset), "offset_ignored_for_interval_or_pm": bool(not affine and offset)}
 
@@ -269,7 +416,7 @@ def split_quantity(raw, field):
         if separator in value:
             parts = value.split(separator, 1)
             return {"low": parts[0], "high": parts[1]}
-    match = re.match(r"^\s*(\d+(?:\.\d+)?)\s+to\s+(\d+(?:\.\d+)?)\s*$", value, re.I)
+    match = re.match(r"^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s+to\s+([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*$", value, re.I)
     if match:
         return {"low": match.group(1), "high": match.group(2)}
     return {"center": value}
@@ -293,47 +440,54 @@ def artifact_hashes(output, names):
     return {name: sha256((Path(output) / name).read_bytes()) for name in names if (Path(output) / name).is_file()}
 
 
-def field_value(name, quality, artifacts, analysis, chart, result):
+def field_value(name, quality, artifacts, analysis, chart, result, summary=None):
     low = name.lower()
     if name == "case_id":
         return result["case_id"]
     if low == "status":
         return result["status"]
-    if low in {"source", "sources", "provenance", "input_provenance"}:
+    if low in {"source", "sources", "provenance", "input_provenance", "source_refs", "input_sources"}:
         return result.get("provenance", {})
-    if low in {"uncertainty", "uncertainties", "limitations"}:
+    if low in {"uncertainty", "uncertainties", "limitations"} or "uncertain" in low:
         return result.get("uncertainties", [])
-    if low in {"changes", "change_log", "changelog"}:
+    if low in {"changes", "change_log", "changelog"} or "change" in low:
         return result.get("changes", [])
-    if low in {"quality", "quality_summary", "quality_report", "quality_json"}:
+    if "dedup" in low or "duplicate" in low:
+        return "dedupe_report.json"
+    if low in {"quality", "quality_summary", "quality_report", "quality_json", "missing_report", "anomaly_report", "qc_report", "qc_summary", "qc", "anomalies", "missing"} or low.endswith("_quality"):
         return quality
     if low in {"outputs", "artifacts", "files", "output_files"}:
         return {name: name for name in artifacts}
+    if low in {"summary", "conclusion", "conclusions", "findings", "key_findings"}:
+        return summary if summary is not None else {
+            "status": result.get("status"),
+            "input_rows": quality.get("input_rows"),
+            "cleaned_rows": quality.get("cleaned_rows"),
+            "archived_rows": quality.get("archived_exact_duplicate_rows"),
+            "conflict_groups": quality.get("conflict_groups"),
+            "review_cells": sum(x.get("review_cells", 0) for x in quality.get("fields", {}).values()),
+        }
     if "chart" in low or "figure" in low or "visual" in low:
         return chart
     if any(x in low for x in ("analysis", "statistic", "assumption", "readiness")):
         return analysis
-    if any(x in low for x in ("ledger", "cell", "audit", "reconciliation")):
+    if any(x in low for x in ("ledger", "cell", "audit", "reconciliation", "trace")):
         return "cell_ledger.jsonl"
     if "report" in low:
         return "quality_report.md"
-    if any(x in low for x in ("clean", "table", "data", "output")):
+    if any(x in low for x in ("clean", "table", "data")):
         return "cleaned.csv"
     if "code" in low or "script" in low:
         return "fidelity_clean.py"
-    if "dedup" in low or "duplicate" in low:
-        return "dedupe_report.json"
+    if "output" in low:
+        return "cleaned.csv"
     return None
 
 
 def run(args):
+    STAGE["name"] = "init"
     # Precision is explicit and overflow/rounding is never silently accepted.
     # A rule can request more precision, but cannot disable the inexact guard.
-    getcontext().prec = max(50, int(rules_precision(args)))
-    getcontext().Emax = MAX_EMAX
-    getcontext().Emin = MIN_EMIN
-    case = read_json(args.case)
-    rules = read_json(args.rules)
     output = Path(args.output)
     work = Path(args.work)
     output.mkdir(parents=True, exist_ok=True)
@@ -341,13 +495,23 @@ def run(args):
     protected = {Path(args.table).resolve(), Path(args.case).resolve(), Path(args.rules).resolve()}
     if any((output / name).resolve() in protected for name in MANAGED_OUTPUTS):
         raise ValueError("an input path collides with a managed output artifact")
-    # Never leave a previous successful table beside a new failed result.
+    # Never leave a previous successful table beside a new failed result.  This
+    # runs before reading case/rules so malformed inputs also clear stale files.
     for name in MANAGED_OUTPUTS:
         path = output / name
         if path.is_file():
             path.unlink()
+    STAGE["name"] = "read_case_rules"
+    getcontext().prec = max(50, int(rules_precision(args)))
+    getcontext().Emax = MAX_EMAX
+    getcontext().Emin = MIN_EMIN
+    case = read_json(args.case)
+    rules = read_json(args.rules)
     result = initial_result(case)
     write_json(output / "result.json", result)
+    STAGE["name"] = "validate_rules"
+    validate_rules(rules)
+    STAGE["name"] = "read_table"
     raw = Path(args.table).read_bytes()
     raw_hash = sha256(raw)
     if rules.get("input_sha256") and rules["input_sha256"] != raw_hash:
@@ -356,22 +520,21 @@ def run(args):
         raise ValueError("rules.case_id does not match case_id")
     text, decode_evidence = decode_input(raw, rules)
     delimiter, delimiter_evidence = choose_delimiter(text, rules.get("delimiter"))
-    rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter))
-    rows = [row for row in rows if row and any(cell != "" for cell in row)]
-    if not rows:
+    raw_records = list(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter))
+    indexed_records = [(index, row) for index, row in enumerate(raw_records, 1) if row and any(cell != "" for cell in row)]
+    blank_records_skipped = len(raw_records) - len(indexed_records)
+    if not indexed_records:
         raise ValueError("empty table")
-    headers = rows[0]
+    header_index, headers = indexed_records[0]
     if any(not h for h in headers) or len(set(headers)) != len(headers):
         raise ValueError("empty or duplicate header")
-    body = rows[1:]
+    body = indexed_records[1:]
     if not body:
         raise ValueError("table has no data rows")
-    if any(len(row) != len(headers) for row in body):
+    if any(len(row) != len(headers) for _, row in body):
         raise ValueError("ragged rows are not silently repaired")
+    validate_rules_columns(rules, headers)
     columns = rules.get("columns", {})
-    for name in columns:
-        if name not in headers:
-            raise ValueError("rule references missing column: " + name)
     generated = []
     for name, field in columns.items():
         if field.get("kind", "decimal") == "text":
@@ -382,12 +545,17 @@ def run(args):
     collisions = set(headers) & set(generated)
     if collisions:
         raise ValueError("derived/source column collision: " + repr(sorted(collisions)))
+    unit_columns = {
+        field["unit_column"]
+        for field in columns.values()
+        if field.get("kind", "decimal") != "text" and field.get("unit_column")
+    }
     source_cells = []
     cell_ledger = []
     states = []
     reviews = []
     changes = []
-    for row_number, values in enumerate(body, 2):
+    for row_number, values in body:
         raw_row = OrderedDict(zip(headers, values))
         derived = OrderedDict(raw_row)
         derived["__source_row"] = str(row_number)
@@ -398,8 +566,6 @@ def run(args):
             raw_value = raw_row[column]
             entry = {"source_row": row_number, "column": column, "raw": raw_value, "action": "preserved_source"}
             if field.get("kind", "decimal") == "text":
-                if field.get("data_type", "text") not in {"text", "string"}:
-                    raise ValueError("text field declares incompatible data_type")
                 normalized = normalize_text(raw_value, field.get("normalize", []))
                 derived[column + "__normalized"] = normalized
                 entry["normalized"] = normalized
@@ -414,46 +580,76 @@ def run(args):
                 reason = missing[token]
                 derived[column + "__status"] = "missing:" + str(reason)
                 entry.update(action="classified_missing", reason=reason)
-                state["fields"][column] = {"status": "missing", "reason": reason}
+                state["fields"][column] = {"status": "missing", "reason": reason, "missing": True}
                 cell_ledger.append(entry)
                 continue
             if token == "" and field.get("blank_missing", False):
                 derived[column + "__status"] = "missing:blank"
                 entry.update(action="classified_missing", reason="blank")
-                state["fields"][column] = {"status": "missing", "reason": "blank"}
+                state["fields"][column] = {"status": "missing", "reason": "blank", "missing": True}
                 cell_ledger.append(entry)
                 continue
             lod_prefixes = field.get("lod_prefixes", [])
             lod_prefix = next((p for p in lod_prefixes if token.startswith(p)), None)
-            lod_limit = None
-            if lod_prefix is not None:
-                token_for_parse = token[len(lod_prefix):].strip()
-                lod_limit = token_for_parse
-                derived[column + "__lod_limit"] = lod_limit
-            else:
-                token_for_parse = token
+            lod_limit_raw = token[len(lod_prefix):].strip() if lod_prefix is not None else None
+            token_for_parse = lod_limit_raw if lod_prefix is not None else token
             try:
                 getcontext().clear_flags()
-                components = split_quantity(token_for_parse, field)
-                parsed = {key: parse_decimal(value, field) for key, value in components.items()}
-                expected_type = field.get("data_type", "number")
-                if expected_type not in {"number", "integer", "float"}:
-                    raise ValueError("decimal field declares incompatible data_type")
-                if expected_type == "integer" and any(number != number.to_integral_value() for number, _ in parsed.values()):
-                    raise ValueError("non-integral value for integer field")
-                unit = raw_row.get(field.get("unit_column", ""), field.get("unit", field.get("target_unit", "")))
-                unit = normalize_text(str(unit), field.get("unit_normalize", ["strip", "nfkc"]))
-                unit_missing_tokens = field.get("unit_missing_tokens", [])
+                unit_column = field.get("unit_column")
+                raw_unit = raw_row[unit_column] if unit_column else field.get("unit", field.get("target_unit", ""))
+                unit_ops = field.get("unit_normalize", ["strip", "nfkc"])
+                unit = normalize_text(str(raw_unit), unit_ops)
+                unit_missing_tokens = [normalize_text(str(x), unit_ops) for x in field.get("unit_missing_tokens", [])]
                 if not unit or unit in unit_missing_tokens:
                     raise ValueError("missing or sentinel unit; value is not treated as target-unit zero")
                 target, scale, offset, conversion = get_conversion(field, unit)
                 if field.get("unit_required", True) and not target:
                     raise ValueError("no target unit declared for required unit conversion")
+                expected_type = field.get("data_type", "number")
+                if lod_prefix is not None:
+                    if lod_limit_raw == "":
+                        raise ValueError("empty LOD limit literal")
+                    try:
+                        lod_number, lod_meta = parse_decimal(lod_limit_raw, field)
+                    except ValueError:
+                        if re.match(r"^[+\-.\d]", lod_limit_raw):
+                            raise
+                        # Symbolic LOD (for example <LOD): classify it explicitly,
+                        # keep the literal as the limit description and never
+                        # invent a numeric value or a LOD/2 estimate.
+                        derived[column + "__status"] = "below_lod"
+                        derived[column + "__unit"] = target
+                        derived[column + "__scale"] = decimal_text(scale)
+                        derived[column + "__offset"] = decimal_text(offset)
+                        derived[column + "__lod_limit"] = lod_limit_raw
+                        entry.update(action="classified_lod", raw_unit=raw_unit, unit=unit, target_unit=target, scale=decimal_text(scale), offset=decimal_text(offset), lod=True, lod_limit_raw=lod_limit_raw, lod_limit=lod_limit_raw, lod_limit_numeric=False, qc_flags=[], qc_limits=field.get("qc", {}), metadata={})
+                        state["fields"][column] = {"status": "below_lod", "value": "", "unit": target, "lod_limit": lod_limit_raw, "qc": [], "review": "", "missing": False}
+                        changes.append({"source_row": row_number, "column": column, "raw": raw_value, "action": "below_lod", "unit": unit, "target_unit": target, "scale": decimal_text(scale), "offset": decimal_text(offset), "lod_limit": lod_limit_raw})
+                        cell_ledger.append(entry)
+                        continue
+                    if expected_type == "integer" and lod_number != lod_number.to_integral_value():
+                        raise ValueError("non-integral value for integer field")
+                    lod_value, lod_affine = convert_quantity(lod_number, field, scale, offset, "absolute")
+                    if getcontext().flags[Inexact] or getcontext().flags[Rounded]:
+                        raise ValueError("decimal conversion would lose precision; increase decimal_precision")
+                    derived[column + "__status"] = "below_lod"
+                    derived[column + "__unit"] = target
+                    derived[column + "__scale"] = decimal_text(scale)
+                    derived[column + "__offset"] = decimal_text(offset)
+                    derived[column + "__lod_limit"] = decimal_text(lod_value)
+                    entry.update(action="classified_lod", raw_unit=raw_unit, unit=unit, target_unit=target, scale=decimal_text(scale), offset=decimal_text(offset), lod=True, lod_limit_raw=lod_limit_raw, lod_limit=decimal_text(lod_value), lod_limit_numeric=True, source_components={"lod": decimal_text(lod_number)}, converted_components={"lod": decimal_text(lod_value)}, metadata={"lod": {**lod_meta, **lod_affine}}, qc_flags=[], qc_limits=field.get("qc", {}), affine_note="")
+                    state["fields"][column] = {"status": "below_lod", "value": "", "unit": target, "lod_limit": decimal_text(lod_value), "qc": [], "review": "", "missing": False}
+                    changes.append({"source_row": row_number, "column": column, "raw": raw_value, "action": "below_lod", "unit": unit, "target_unit": target, "scale": decimal_text(scale), "offset": decimal_text(offset), "lod_limit": decimal_text(lod_value)})
+                    cell_ledger.append(entry)
+                    continue
+                components = split_quantity(token_for_parse, field)
+                parsed = {key: parse_decimal(value, field) for key, value in components.items()}
+                if expected_type == "integer" and any(number != number.to_integral_value() for number, _ in parsed.values()):
+                    raise ValueError("non-integral value for integer field")
                 converted = {}
                 metadata = {}
                 for component, (number, meta) in parsed.items():
-                    kind = "pm" if component == "pm" else ("interval" if component in ("low", "high") and field.get("quantity_kind") == "interval" else "absolute")
-                    value, affine_info = convert_quantity(number, field, scale, offset, kind)
+                    value, affine_info = convert_quantity(number, field, scale, offset, component)
                     converted[component] = value
                     metadata[component] = {**meta, **affine_info}
                 if getcontext().flags[Inexact] or getcontext().flags[Rounded]:
@@ -463,11 +659,11 @@ def run(args):
                 if "pm" in converted and converted["pm"] < 0:
                     raise ValueError("negative plus-minus uncertainty")
                 center = converted.get("center")
-                derived[column + "__value"] = decimal_text(center) if center is not None and lod_prefix is None else ""
+                derived[column + "__value"] = decimal_text(center) if center is not None else ""
                 derived[column + "__unit"] = target
                 derived[column + "__scale"] = decimal_text(scale)
                 derived[column + "__offset"] = decimal_text(offset)
-                derived[column + "__status"] = "below_lod" if lod_prefix is not None else "observed"
+                derived[column + "__status"] = "observed"
                 if "pm" in converted:
                     derived[column + "__pm"] = decimal_text(converted["pm"])
                 if "low" in converted:
@@ -481,26 +677,25 @@ def run(args):
                 qc_flags = []
                 qc = field.get("qc", {})
                 qc_values = [converted[k] for k in ("center", "low", "high") if k in converted]
-                if qc_values and lod_prefix is None:
+                if qc_values:
                     if "min" in qc and any(value < Decimal(str(qc["min"])) for value in qc_values):
                         qc_flags.append("below_min")
                     if "max" in qc and any(value > Decimal(str(qc["max"])) for value in qc_values):
                         qc_flags.append("above_max")
                 derived[column + "__qc"] = ";".join(qc_flags)
                 affine_note = "offset_not_applied_to_interval_or_pm" if any(x.get("offset_ignored_for_interval_or_pm") for x in metadata.values()) else ""
-                review = ""
-                derived[column + "__review"] = review
-                entry.update(action="converted" if conversion != "identity" else "parsed", raw_unit=raw_row.get(field.get("unit_column", ""), field.get("unit", field.get("target_unit", ""))), unit=unit, target_unit=target, normalized=derived[column + "__value"], source_components={key: decimal_text(number) for key, (number, _) in parsed.items()}, converted_components={key: decimal_text(value) for key, value in converted.items()}, scale=decimal_text(scale), offset=decimal_text(offset), qc_flags=qc_flags, qc_limits=qc, lod=lod_prefix is not None, affine_note=affine_note, metadata=metadata)
-                state["fields"][column] = {"status": "below_lod" if lod_prefix is not None else "observed", "value": derived[column + "__value"], "qc": qc_flags, "review": review, "missing": False}
+                derived[column + "__review"] = ""
+                entry.update(action="converted" if conversion != "identity" else "parsed", raw_unit=raw_unit, unit=unit, target_unit=target, normalized=derived[column + "__value"], source_components={key: decimal_text(number) for key, (number, _) in parsed.items()}, converted_components={key: decimal_text(value) for key, value in converted.items()}, scale=decimal_text(scale), offset=decimal_text(offset), qc_flags=qc_flags, qc_limits=qc, lod=False, affine_note=affine_note, metadata=metadata)
+                state["fields"][column] = {"status": "observed", "value": derived[column + "__value"], "unit": target, "qc": qc_flags, "review": "", "missing": False}
                 if conversion != "identity":
                     changes.append({"source_row": row_number, "column": column, "raw": raw_value, "unit": unit, "target_unit": target, "scale": decimal_text(scale), "offset": decimal_text(offset), "value": derived[column + "__value"]})
-                if review:
-                    reviews.append({"source_row": row_number, "column": column, "raw": raw_value, "issue": review})
             except (ValueError, InvalidOperation) as exc:
                 issue = str(exc)
                 derived[column + "__status"] = "invalid_or_unresolved"
                 derived[column + "__review"] = issue
                 entry.update(action="quarantined_value", issue=issue)
+                if lod_prefix is not None:
+                    entry.update(lod=True, lod_limit_raw=lod_limit_raw)
                 state["fields"][column] = {"status": "review", "review": issue, "missing": False}
                 reviews.append({"source_row": row_number, "column": column, "raw": raw_value, "issue": issue})
             cell_ledger.append(entry)
@@ -522,15 +717,22 @@ def run(args):
         if Decimal(str(tolerance.get("absolute_tolerance", "0"))) < 0 or Decimal(str(tolerance.get("relative_tolerance", "0"))) < 0:
             raise ValueError("near-duplicate tolerances must be nonnegative")
     groups = defaultdict(list)
-    for state in states:
-        raw_row = state["raw"]
-        key_values = []
-        for key in key_columns:
-            field = columns.get(key, {})
-            key_values.append(normalize_text(raw_row[key], field.get("normalize", ["strip", "nfkc", "casefold"])))
-        key_literal = json.dumps(key_values, ensure_ascii=False, separators=(",", ":"))
-        state["key"] = key_literal
-        groups[key_literal].append(state)
+    if key_columns:
+        for state in states:
+            raw_row = state["raw"]
+            key_values = []
+            for key in key_columns:
+                field = columns.get(key, {})
+                key_values.append(normalize_text(raw_row[key], field.get("normalize", ["strip", "nfkc", "casefold"])))
+            key_literal = json.dumps(key_values, ensure_ascii=False, separators=(",", ":"))
+            state["key"] = key_literal
+            groups[key_literal].append(state)
+    else:
+        # No declared primary key means duplicate detection was not requested:
+        # do not lump all rows into one artificial group or quarantine them.
+        for state in states:
+            state["derived"]["__duplicate_group"] = ""
+            state["derived"]["__duplicate_status"] = "not_checked"
     duplicate_groups = 0
     conflict_groups = 0
     normalized_duplicate_groups = 0
@@ -543,46 +745,62 @@ def run(args):
         if not dedupe.get("compare_normalized"):
             return raw
         field = columns.get(column, {})
-        if column not in columns:
-            dependent_targets = sorted({state["derived"].get(name + "__unit", "") for name, spec in columns.items() if spec.get("unit_column") == column})
-            if dependent_targets:
-                return dependent_targets
+        # A unit column participates through the target units of the decimal
+        # fields it feeds, even when the unit column itself is configured as
+        # text.  Thus 1000 ug/L and 1 mg/L normalize to the same quantity
+        # instead of conflicting on the raw unit spelling.
+        if column in unit_columns:
+            dependent = [
+                [name, state["derived"].get(name + "__unit", ""), state["derived"].get(name + "__status", "")]
+                for name, spec in columns.items()
+                if spec.get("kind", "decimal") != "text" and spec.get("unit_column") == column
+            ]
+            if dependent:
+                return ["units", sorted(dependent)]
         if field.get("kind", "decimal") == "text":
             return state["derived"].get(column + "__normalized", raw)
-        value = state["derived"].get(column + "__value", "")
-        if value:
-            return [value, state["derived"].get(column + "__unit", ""),
-                    state["derived"].get(column + "__pm", ""),
-                    state["derived"].get(column + "__interval_low", ""),
-                    state["derived"].get(column + "__interval_high", "")]
-        return [state["derived"].get(column + "__status", ""),
-                state["derived"].get(column + "__lod_limit", ""), raw]
+        status = state["derived"].get(column + "__status", "")
+        if status == "observed":
+            return ["observed", canonical_decimal(state["derived"].get(column + "__value", "")),
+                    state["derived"].get(column + "__unit", ""),
+                    canonical_decimal(state["derived"].get(column + "__pm", "")) if state["derived"].get(column + "__pm", "") else "",
+                    canonical_decimal(state["derived"].get(column + "__interval_low", "")) if state["derived"].get(column + "__interval_low", "") else "",
+                    canonical_decimal(state["derived"].get(column + "__interval_high", "")) if state["derived"].get(column + "__interval_high", "") else ""]
+        if status == "below_lod":
+            limit = state["derived"].get(column + "__lod_limit", "")
+            return ["below_lod", canonical_decimal(limit) if re.match(r"^[+\-.\d]", limit) else limit]
+        if status.startswith("missing:"):
+            return [status]
+        return [status, raw, state["derived"].get(column + "__review", "")]
 
     def near_equivalent(members):
         """Return (equivalent, differing_columns) using explicit tolerances only."""
         tolerances = {x["column"]: x for x in dedupe.get("near_duplicates", [])}
-        if not tolerances:
-            return False, []
         differing = []
+        hard = []
         for column in compare_columns:
             values = [comparison_payload(s, column) for s in members]
             if all(value == values[0] for value in values[1:]):
                 continue
+            differing.append(column)
+            if not tolerances:
+                hard.append(column)
+                continue
             tolerance = tolerances.get(column)
-            if tolerance is None or not all(isinstance(v, list) and len(v) == 5 and v[0] for v in values):
-                differing.append(column)
+            if tolerance is None or not all(isinstance(v, list) and len(v) == 6 and v[0] == "observed" and v[1] for v in values):
+                hard.append(column)
                 continue
             try:
-                numbers = [Decimal(v[0]) for v in values]
+                numbers = [Decimal(v[1]) for v in values]
                 absolute = Decimal(str(tolerance.get("absolute_tolerance", "0")))
                 relative = Decimal(str(tolerance.get("relative_tolerance", "0")))
             except (InvalidOperation, ValueError):
-                differing.append(column)
+                hard.append(column)
                 continue
             largest = max(abs(number) for number in numbers)
             if max(numbers) - min(numbers) > max(absolute, relative * largest):
-                differing.append(column)
-        return not differing, differing
+                hard.append(column)
+        return not hard, differing
 
     for key_literal, members in groups.items():
         group_id = sha256(key_literal.encode("utf-8"))[:16] if key_columns else ""
@@ -610,7 +828,7 @@ def run(args):
         conflict = not equivalent
         if conflict:
             conflict_groups += 1
-            if not dedupe.get("compare_normalized"):
+            if not differing:
                 differing = [column for column in compare_columns if len({json.dumps(payloads[s["source_row"]][compare_columns.index(column)], ensure_ascii=False, separators=(",", ":")) for s in members}) > 1]
             reviews.append({"issue": "conflicting_duplicate_group", "group_id": group_id, "source_rows": [s["source_row"] for s in members]})
             for state in members:
@@ -631,7 +849,7 @@ def run(args):
                 state["derived"]["__duplicate_status"] = status if index else status.replace("archived", "kept")
                 if index:
                     archived.append(state)
-            dedupe_report.append({"group_id": group_id, "source_rows": [s["source_row"] for s in ordered], "kept_source_row": ordered[0]["source_row"], "decision": "archive_redundant", "reason": "explicit_normalized_equivalence" if normalized_duplicate else "exact_payload_equality", "differing_columns": differing, "tolerances": dedupe.get("near_duplicates", []) if differing or normalized_duplicate else []})
+            dedupe_report.append({"group_id": group_id, "source_rows": [s["source_row"] for s in ordered], "kept_source_row": ordered[0]["source_row"], "kept_payload_sha256": representative_key(ordered[0]), "decision": "archive_redundant", "reason": "explicit_normalized_equivalence" if normalized_duplicate else "exact_payload_equality", "differing_columns": differing, "tolerances": dedupe.get("near_duplicates", []) if differing or normalized_duplicate else [], "equivalence_basis": "raw_payload_equality" if not normalized_duplicate else "derived_key_equality_with_explicit_tolerances"})
         else:
             for state in members:
                 state["derived"]["__duplicate_status"] = "unique" if key_columns else "not_checked"
@@ -654,33 +872,44 @@ def run(args):
             "missing_cells": sum(x.get("status") == "missing" for x in entries),
             "observed_cells": sum(x.get("status") == "observed" for x in entries),
             "lod_cells": sum(x.get("status") == "below_lod" for x in entries),
+            "lod_numeric_limit_cells": sum(x.get("status") == "below_lod" and bool(x.get("lod_limit")) and re.match(r"^[+\-.\d]", str(x.get("lod_limit"))) is not None for x in entries),
+            "lod_symbolic_limit_cells": sum(x.get("status") == "below_lod" and not (bool(x.get("lod_limit")) and re.match(r"^[+\-.\d]", str(x.get("lod_limit"))) is not None) for x in entries),
             "invalid_cells": sum(x.get("status") == "review" for x in entries),
             "qc_flagged_cells": sum(bool(x.get("qc")) for x in entries),
             "review_cells": sum(bool(x.get("review")) or x.get("status") == "review" for x in entries),
-            "converted_cells": sum(c["column"] == column for c in changes),
+            "converted_cells": sum(item.get("action") == "converted" for item in cell_ledger if item["column"] == column),
             "derived_type": "text" if field.get("kind", "decimal") == "text" else field.get("data_type", "number"),
         }
+        if field.get("kind", "decimal") != "text":
+            field_quality[column]["target_units"] = sorted({x.get("unit") for x in entries if x.get("unit")})
+            field_quality[column]["raw_units"] = sorted({item.get("unit") for item in cell_ledger if item["column"] == column and item.get("unit")})
     quality = {
         "status": "partial" if reviews else "success",
         "input_rows": len(states),
         "input_columns": len(headers),
+        "blank_records_skipped": blank_records_skipped,
         "cleaned_rows": len(cleaned_states),
         "archived_exact_duplicate_rows": len(archived),
         "quarantine_rows_subset": len(quarantine),
-            "duplicate_groups": duplicate_groups,
-            "normalized_duplicate_groups": normalized_duplicate_groups,
-            "conflict_groups": conflict_groups,
-            "missing_key_rows": sum(s["derived"]["__duplicate_status"] == "missing_key_retained" for s in states),
+        "duplicate_groups": duplicate_groups,
+        "normalized_duplicate_groups": normalized_duplicate_groups,
+        "conflict_groups": conflict_groups,
+        "missing_key_rows": sum(s["derived"]["__duplicate_status"] == "missing_key_retained" for s in states),
         "row_conservation": len(cleaned_states) + len(archived) == len(states),
         "fields": field_quality,
         "review_items": reviews,
+        "unconfigured_columns": [column for column in headers if column not in columns],
         "denominator_note": "Field counts use all original rows; quarantine is a non-additive subset of cleaned rows.",
+        "row_number_note": "source_row is the 1-based CSV record ordinal including the header; completely empty records are skipped and counted in blank_records_skipped.",
     }
     analysis = {
         "dataset_kind": "published aggregate transcription; not individual-level observations",
         "imputation": "none",
         "population_inference": "not performed",
         "usable_numeric_cells": {c: sum(bool(s["derived"].get(c + "__value") or s["derived"].get(c + "__interval_low")) for s in cleaned_states) for c, f in columns.items() if f.get("kind", "decimal") != "text"},
+        "target_units": {c: f.get("target_unit", "") for c, f in columns.items() if f.get("kind", "decimal") != "text"},
+        "rows_with_qc_flags": sum(any(s["fields"].get(c, {}).get("qc") for c in columns if columns[c].get("kind", "decimal") != "text") for s in cleaned_states),
+        "rows_with_any_review": sum(any(s["fields"].get(c, {}).get("status") == "review" for c in columns if columns[c].get("kind", "decimal") != "text") for s in states),
         "assumptions": ["Only explicitly configured rules were applied.", "QC flags and conflicting keys remain visible.", "A statistical test or distribution plot requires an appropriate observational unit and is not inferred here."],
     }
     chart = {
@@ -692,29 +921,68 @@ def run(args):
     write_json(output / "quality.json", quality)
     write_json(output / "analysis_readiness.json", analysis)
     write_json(output / "chart_spec.json", chart)
-    report_lines = ["# Source-fidelity quality report", "", "Synthetic/local status is determined by the input case; this report is computed from emitted artifacts.", "", f"- Input rows: {len(states)}", f"- Cleaned rows: {len(cleaned_states)}", f"- Redundant duplicate rows archived: {len(archived)}", f"- Normalized duplicate groups: {normalized_duplicate_groups}", f"- Conflict groups retained for review: {conflict_groups}", f"- Rows retained for missing dedupe key: {quality['missing_key_rows']}", f"- Unresolved cell/group reviews: {len(reviews)}", "", "| Field | Missing | LOD | Invalid | QC flagged | Converted | Review |", "|---|---:|---:|---:|---:|---:|---:|"]
+    report_lines = ["# Source-fidelity quality report", "", "Status and counts are computed from the emitted artifacts of this run, not typed by hand.", "", f"- Status: {quality['status']}", f"- Input rows: {len(states)}", f"- Blank records skipped (all cells empty): {blank_records_skipped}", f"- Cleaned rows: {len(cleaned_states)}", f"- Redundant duplicate rows archived: {len(archived)}", f"- Normalized duplicate groups: {normalized_duplicate_groups}", f"- Conflict groups retained for review: {conflict_groups}", f"- Rows retained for missing dedupe key: {quality['missing_key_rows']}", f"- Unresolved cell/group reviews: {len(reviews)}", f"- Unconfigured source columns preserved verbatim: {len(quality['unconfigured_columns'])}", "", "| Field | Missing | LOD | Invalid | QC flagged | Converted | Review |", "|---|---:|---:|---:|---:|---:|---:|"]
     for column, item in field_quality.items():
         report_lines.append(f"| {column} | {item['missing_cells']} | {item['lod_cells']} | {item['invalid_cells']} | {item['qc_flagged_cells']} | {item['converted_cells']} | {item['review_cells']} |")
     report_lines += ["", "No missing or invalid source value was imputed. Original columns and source_cells.jsonl retain the literal inputs.", "QC flags are annotations, not automatic deletion or capping."]
     (output / "quality_report.md").write_text("\n".join(report_lines) + "\n", encoding="utf-8")
-    manifest = {"input": {"path": str(Path(args.table).resolve()), "sha256": raw_hash, "bytes": len(raw)}, "rules_path": str(Path(args.rules).resolve()), "case_sha256": sha256(Path(args.case).read_bytes()), "rules_sha256": sha256(Path(args.rules).read_bytes()), "decode": decode_evidence, "delimiter": delimiter_evidence, "source_snapshot": str(work / "source_cells.snapshot.jsonl"), "runtime": {"python": sys.version.split()[0], "dependencies": "Python standard library only", "random_seed": None, "decimal_precision": getcontext().prec, "inexact_conversion_guard": True}}
+    manifest = {
+        "input": {"path": str(Path(args.table).resolve()), "sha256": raw_hash, "bytes": len(raw), "first16_hex": raw[:16].hex()},
+        "case_path": str(Path(args.case).resolve()),
+        "rules_path": str(Path(args.rules).resolve()),
+        "case_sha256": sha256(Path(args.case).read_bytes()),
+        "rules_sha256": sha256(Path(args.rules).read_bytes()),
+        "script_path": str(Path(__file__).resolve()),
+        "script_sha256": sha256(Path(__file__).read_bytes()),
+        "skill_revision": "r2",
+        "decode": decode_evidence,
+        "delimiter": delimiter_evidence,
+        "line_endings": {"crlf": text.count("\r\n"), "lf": text.count("\n") - text.count("\r\n"), "cr": text.count("\r") - text.count("\r\n")},
+        "header_record_index": header_index,
+        "blank_records_skipped": blank_records_skipped,
+        "record_ordinal_convention": "1-based CSV record ordinal including the header (header=1); empty records are skipped, data order is preserved",
+        "unconfigured_columns": [column for column in headers if column not in columns],
+        "rule_annotations": {key: rules[key] for key in rules if key in ANNOTATION_KEYS or str(key).startswith("_")},
+        "source_snapshot": str(work / "source_cells.snapshot.jsonl"),
+        "runtime": {"python": sys.version.split()[0], "dependencies": "Python standard library only", "random_seed": None, "decimal_precision": getcontext().prec, "inexact_conversion_guard": True},
+    }
     write_json(output / "run_manifest.json", manifest)
     artifacts = artifact_hashes(output, ["cleaned.csv", "duplicate_archive.csv", "quarantine.csv", "dedupe_report.json", "source_cells.jsonl", "cell_ledger.jsonl", "quality.json", "quality_report.md", "analysis_readiness.json", "chart_spec.json", "run_manifest.json"])
-    result["status"] = "partial" if reviews else "success"
-    result["provenance"] = {"case_id": result["case_id"], "input_sha256": raw_hash, "rules_sha256": manifest["rules_sha256"], "decode": decode_evidence, "delimiter": delimiter_evidence, "manifest": "run_manifest.json"}
+    unresolved_contract = [name for name in contract_fields(case.get("output_contract", {})) if field_value(name, quality, artifacts, analysis, chart, result, None) is None]
+    result["status"] = "partial" if reviews or unresolved_contract else "success"
+    summary = {
+        "status": result["status"],
+        "input_rows": len(states),
+        "cleaned_rows": len(cleaned_states),
+        "archived_rows": len(archived),
+        "quarantine_rows": len(quarantine),
+        "conflict_groups": conflict_groups,
+        "review_cells": sum(x.get("review_cells", 0) for x in field_quality.values()),
+        "unresolved_contract_fields": unresolved_contract,
+        "headline": "Explicit-rule cleaning completed; no imputation or population inference was performed.",
+    }
+    result["summary"] = summary
+    result["provenance"] = {"case_id": result["case_id"], "input_sha256": raw_hash, "input_bytes": len(raw), "rules_sha256": manifest["rules_sha256"], "case_sha256": manifest["case_sha256"], "script_sha256": manifest["script_sha256"], "decode": decode_evidence, "delimiter": delimiter_evidence, "manifest": "run_manifest.json", "source_row_convention": manifest["record_ordinal_convention"]}
     result["sources"] = [{"path": str(Path(args.table).resolve()), "sha256": raw_hash, "role": "original table"}, {"path": str(Path(args.rules).resolve()), "sha256": manifest["rules_sha256"], "role": "explicit field rules"}]
-    result["uncertainties"] = reviews + (["Output contract contains fields without a generic artifact mapping."] if any(field_value(name, quality, artifacts, analysis, chart, result) is None for name in contract_fields(case.get("output_contract", {}))) else [])
-    result["changes"] = changes + [{"action": "deduplicate", "duplicate_groups": duplicate_groups, "archived_rows": len(archived), "conflict_groups": conflict_groups}, {"action": "not_performed", "operation": "imputation/population inference"}]
+    result["uncertainties"] = reviews + (["Output contract fields without a generic artifact mapping were left null: " + ", ".join(unresolved_contract)] if unresolved_contract else [])
+    result["changes"] = changes + [
+        {"action": "classify_missing", "cells": sum(x.get("missing_cells", 0) for x in field_quality.values())},
+        {"action": "classify_lod", "cells": sum(x.get("lod_cells", 0) for x in field_quality.values()), "symbolic_limits": sum(x.get("lod_symbolic_limit_cells", 0) for x in field_quality.values())},
+        {"action": "flag_qc", "cells": sum(x.get("qc_flagged_cells", 0) for x in field_quality.values())},
+        {"action": "deduplicate", "duplicate_groups": duplicate_groups, "archived_rows": len(archived), "conflict_groups": conflict_groups},
+        {"action": "not_performed", "operation": "imputation/population inference"},
+    ]
     result["quality_summary"] = quality
     result["analysis_readiness"] = analysis
     result["artifacts"] = artifacts
     result["output_files"] = sorted(artifacts)
-    result["run"] = {"decode_evidence": decode_evidence, "delimiter_evidence": delimiter_evidence, "review_count": len(reviews)}
+    result["run"] = {"decode_evidence": decode_evidence, "delimiter_evidence": delimiter_evidence, "review_count": len(reviews), "blank_records_skipped": blank_records_skipped, "record_ordinal_convention": manifest["record_ordinal_convention"], "skill_revision": "r2"}
+    result["scripts"] = {"cleaner": str(Path(__file__).resolve()), "verifier": str(Path(__file__).with_name("verify_fidelity.py").resolve())}
     for name in contract_fields(case.get("output_contract", {})):
-        value = field_value(name, quality, artifacts, analysis, chart, result)
+        value = field_value(name, quality, artifacts, analysis, chart, result, summary)
         if name not in {"status", "provenance", "sources", "uncertainties", "changes", "quality_summary", "analysis_readiness"}:
             result[name] = value
-    if any(result.get(name) is None for name in contract_fields(case.get("output_contract", {}))):
+    if unresolved_contract:
         result["status"] = "partial"
     result["uncertainty"] = result["uncertainties"]
     write_json(output / "result.json", result)
@@ -735,16 +1003,29 @@ def main():
     except Exception as exc:
         # Preserve a machine-readable failed result even for a precondition or
         # decoding error.  The original input is never overwritten.
+        output = Path(args.output)
+        protected = {Path(args.table).resolve(), Path(args.case).resolve(), Path(args.rules).resolve()}
+        if (output / "result.json").resolve() in protected:
+            print("error: refusing to overwrite an input with result.json", file=sys.stderr)
+            return 2
         try:
-            protected = {Path(args.table).resolve(), Path(args.case).resolve(), Path(args.rules).resolve()}
-            if (Path(args.output) / "result.json").resolve() in protected:
-                raise ValueError("refusing to overwrite an input with result.json")
             case = read_json(args.case)
             result = initial_result(case)
-            result["status"] = "failed"
-            result["uncertainties"] = [str(exc)]
-            result["errors"] = [str(exc)]
-            write_json(Path(args.output) / "result.json", result)
+        except Exception:
+            result = initial_result({"case_id": "unknown-case", "output_contract": {}})
+            result["uncertainties"] = ["case.json could not be read; result.json is a minimal failure record."]
+        result["status"] = "failed"
+        result["stage"] = STAGE["name"]
+        result["error_type"] = type(exc).__name__
+        result["uncertainties"] = [str(exc)]
+        result["uncertainty"] = result["uncertainties"]
+        result["errors"] = [str(exc)]
+        for name in ("cleaned.csv", "duplicate_archive.csv", "quarantine.csv", "dedupe_report.json", "source_cells.jsonl", "cell_ledger.jsonl", "quality.json", "quality_report.md", "analysis_readiness.json", "chart_spec.json", "run_manifest.json", "verification.json"):
+            stale = output / name
+            if stale.is_file():
+                stale.unlink()
+        try:
+            write_json(output / "result.json", result)
         except Exception:
             pass
         print("error: " + str(exc), file=sys.stderr)

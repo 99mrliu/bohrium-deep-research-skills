@@ -1,8 +1,9 @@
 {
   "status": "partial",
-  "input_rows": 11,
+  "input_rows": 12,
   "input_columns": 9,
-  "cleaned_rows": 10,
+  "blank_records_skipped": 0,
+  "cleaned_rows": 11,
   "archived_exact_duplicate_rows": 1,
   "quarantine_rows_subset": 2,
   "duplicate_groups": 2,
@@ -12,10 +13,12 @@
   "row_conservation": true,
   "fields": {
     "sample_id": {
-      "input_cells": 11,
+      "input_cells": 12,
       "missing_cells": 0,
       "observed_cells": 0,
       "lod_cells": 0,
+      "lod_numeric_limit_cells": 0,
+      "lod_symbolic_limit_cells": 0,
       "invalid_cells": 0,
       "qc_flagged_cells": 0,
       "review_cells": 0,
@@ -23,10 +26,12 @@
       "derived_type": "text"
     },
     "analyte": {
-      "input_cells": 11,
+      "input_cells": 12,
       "missing_cells": 0,
       "observed_cells": 0,
       "lod_cells": 0,
+      "lod_numeric_limit_cells": 0,
+      "lod_symbolic_limit_cells": 0,
       "invalid_cells": 0,
       "qc_flagged_cells": 0,
       "review_cells": 0,
@@ -34,48 +39,81 @@
       "derived_type": "text"
     },
     "value": {
-      "input_cells": 11,
+      "input_cells": 12,
       "missing_cells": 2,
       "observed_cells": 8,
-      "lod_cells": 1,
+      "lod_cells": 2,
+      "lod_numeric_limit_cells": 1,
+      "lod_symbolic_limit_cells": 1,
       "invalid_cells": 0,
       "qc_flagged_cells": 2,
       "review_cells": 0,
       "converted_cells": 1,
-      "derived_type": "number"
+      "derived_type": "number",
+      "target_units": [
+        "mg/L"
+      ],
+      "raw_units": [
+        "mg/L",
+        "ug/L"
+      ]
     },
     "temp": {
-      "input_cells": 11,
+      "input_cells": 12,
       "missing_cells": 0,
-      "observed_cells": 11,
+      "observed_cells": 12,
       "lod_cells": 0,
+      "lod_numeric_limit_cells": 0,
+      "lod_symbolic_limit_cells": 0,
       "invalid_cells": 0,
       "qc_flagged_cells": 0,
       "review_cells": 0,
-      "converted_cells": 11,
-      "derived_type": "number"
+      "converted_cells": 12,
+      "derived_type": "number",
+      "target_units": [
+        "K"
+      ],
+      "raw_units": [
+        "degC"
+      ]
     },
     "temp_range": {
-      "input_cells": 11,
+      "input_cells": 12,
       "missing_cells": 0,
-      "observed_cells": 11,
+      "observed_cells": 12,
       "lod_cells": 0,
+      "lod_numeric_limit_cells": 0,
+      "lod_symbolic_limit_cells": 0,
       "invalid_cells": 0,
       "qc_flagged_cells": 0,
       "review_cells": 0,
-      "converted_cells": 11,
-      "derived_type": "number"
+      "converted_cells": 12,
+      "derived_type": "number",
+      "target_units": [
+        "K"
+      ],
+      "raw_units": [
+        "degC"
+      ]
     },
     "temp_error": {
-      "input_cells": 11,
+      "input_cells": 12,
       "missing_cells": 0,
-      "observed_cells": 11,
+      "observed_cells": 12,
       "lod_cells": 0,
+      "lod_numeric_limit_cells": 0,
+      "lod_symbolic_limit_cells": 0,
       "invalid_cells": 0,
       "qc_flagged_cells": 0,
       "review_cells": 0,
-      "converted_cells": 11,
-      "derived_type": "number"
+      "converted_cells": 12,
+      "derived_type": "number",
+      "target_units": [
+        "K"
+      ],
+      "raw_units": [
+        "degC"
+      ]
     }
   },
   "review_items": [
@@ -88,5 +126,11 @@
       ]
     }
   ],
-  "denominator_note": "Field counts use all original rows; quarantine is a non-additive subset of cleaned rows."
+  "unconfigured_columns": [
+    "unit",
+    "temp_unit",
+    "group"
+  ],
+  "denominator_note": "Field counts use all original rows; quarantine is a non-additive subset of cleaned rows.",
+  "row_number_note": "source_row is the 1-based CSV record ordinal including the header; completely empty records are skipped and counted in blank_records_skipped."
 }
