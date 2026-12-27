@@ -1,0 +1,182 @@
+{
+  "synthetic": true,
+  "all_passed": true,
+  "passed": 13,
+  "total": 13,
+  "cases": [
+    {
+      "name": "sentence_omission",
+      "passed": true,
+      "expected": "partial with SOURCE_SENTENCE_NOT_MAPPED",
+      "actual": {
+        "status": "partial",
+        "alignment_errors": [
+          {
+            "code": "SOURCE_SENTENCE_NOT_MAPPED",
+            "unit_id": "p0001-b0001-608dde0a34",
+            "sentence_ids": [
+              "p0001-b0001-608dde0a34:s02"
+            ],
+            "manual_action": "Map every source sentence explicitly; do not silently omit sentence content."
+          }
+        ]
+      }
+    },
+    {
+      "name": "sentence_split_valid",
+      "passed": true,
+      "expected": "complete for explicit one-to-two sentence mapping",
+      "actual": {
+        "status": "complete",
+        "alignment_errors": []
+      }
+    },
+    {
+      "name": "forbidden_without_source",
+      "passed": true,
+      "expected": "partial with FORBIDDEN_VARIANT_PRESENT_WITHOUT_SOURCE",
+      "actual": {
+        "status": "partial",
+        "glossary_codes": [
+          "FORBIDDEN_VARIANT_PRESENT_WITHOUT_SOURCE"
+        ]
+      }
+    },
+    {
+      "name": "numeric_relation_flip",
+      "passed": true,
+      "expected": "partial with numeric_relation",
+      "actual": {
+        "status": "partial",
+        "categories": [
+          "numeric_relation"
+        ]
+      }
+    },
+    {
+      "name": "inline_formula_change",
+      "passed": true,
+      "expected": "partial with inline_formula",
+      "actual": {
+        "status": "partial",
+        "categories": [
+          "inline_formula"
+        ]
+      }
+    },
+    {
+      "name": "formula_typographic_equivalence",
+      "passed": true,
+      "expected": "complete for equivalent superscript/minus typography",
+      "actual": {
+        "status": "complete",
+        "categories": []
+      }
+    },
+    {
+      "name": "thousands_unit_equivalence",
+      "passed": true,
+      "expected": "complete for equivalent thousands separator and compound unit",
+      "actual": {
+        "status": "complete",
+        "categories": []
+      }
+    },
+    {
+      "name": "citation_spacing_equivalence",
+      "passed": true,
+      "expected": "complete for equivalent citation spacing",
+      "actual": {
+        "status": "complete",
+        "categories": []
+      }
+    },
+    {
+      "name": "numeric_range_flip",
+      "passed": true,
+      "expected": "partial with numeric_range",
+      "actual": {
+        "status": "partial",
+        "categories": [
+          "numeric_range"
+        ]
+      }
+    },
+    {
+      "name": "numeric_range_typographic_equivalence",
+      "passed": true,
+      "expected": "complete for equivalent range dash/to/至 typography",
+      "actual": {
+        "status": "complete",
+        "categories": []
+      }
+    },
+    {
+      "name": "target_sentence_orphan",
+      "passed": true,
+      "expected": "partial with TARGET_SENTENCE_NOT_MAPPED",
+      "actual": {
+        "status": "partial",
+        "alignment_errors": [
+          {
+            "code": "TARGET_SENTENCE_NOT_MAPPED",
+            "unit_id": "p0001-b0001-4516f117fe",
+            "sentence_indexes": [
+              2
+            ],
+            "manual_action": "Map every target sentence explicitly so no translated sentence is orphaned."
+          }
+        ]
+      }
+    },
+    {
+      "name": "source_sentence_tampering",
+      "passed": true,
+      "expected": "invalid with SOURCE_OR_PROVENANCE_TAMPERING",
+      "actual": {
+        "status": "invalid",
+        "integrity_errors": [
+          {
+            "code": "SOURCE_OR_PROVENANCE_TAMPERING",
+            "line": 1,
+            "unit_id": "p0001-b0001-10c4dfb620",
+            "fields": [
+              "source_sentences"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sentence_alignment_malformed",
+      "passed": true,
+      "expected": "partial with SENTENCE_ALIGNMENT_INVALID and no crash",
+      "actual": {
+        "status": "partial",
+        "alignment_errors": [
+          {
+            "code": "SENTENCE_ALIGNMENT_INVALID",
+            "unit_id": "p0001-b0001-8b611b8fd7",
+            "manual_action": "Each mapping needs non-empty source_sentence_ids and positive target_sentence_indexes."
+          },
+          {
+            "code": "TARGET_SENTENCE_NOT_MAPPED",
+            "unit_id": "p0001-b0001-8b611b8fd7",
+            "sentence_indexes": [
+              1
+            ],
+            "manual_action": "Map every target sentence explicitly so no translated sentence is orphaned."
+          },
+          {
+            "code": "TARGET_SENTENCE_UNKNOWN",
+            "unit_id": "p0001-b0001-8b611b8fd7",
+            "sentence_indexes": [
+              99
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "COMPLETELY SYNTHETIC deterministic auditor regressions; not formal-case or platform-score evidence."
+}
