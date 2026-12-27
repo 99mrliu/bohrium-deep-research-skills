@@ -1,0 +1,17 @@
+{
+  "case_id": "synthetic-G02-local-repair",
+  "synthetic": true,
+  "source_image": "synthetic_source.svg",
+  "target": {"orientation": "portrait", "aspect_ratio": "3:4"},
+  "allowed_changes": ["reverse e1", "vertical node order", "canvas orientation"],
+  "locks": ["exact labels Receptor, Kinase, Response", "node colors", "no additional relations"],
+  "nodes": [
+    {"id": "receptor", "label": "Receptor", "bbox": [0.061, 0.403, 0.300, 0.625]},
+    {"id": "kinase", "label": "Kinase", "bbox": [0.380, 0.403, 0.619, 0.625]},
+    {"id": "response", "label": "Response", "bbox": [0.700, 0.403, 0.939, 0.625]}
+  ],
+  "edges": [
+    {"id": "e1", "source": "receptor", "target": "kinase", "kind": "activation", "label": "", "observed_fault": "reversed"},
+    {"id": "e2", "source": "kinase", "target": "response", "kind": "activation", "label": "", "observed_fault": "none"}
+  ]
+}
