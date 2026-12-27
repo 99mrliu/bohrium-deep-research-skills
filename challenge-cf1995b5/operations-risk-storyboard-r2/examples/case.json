@@ -1,0 +1,121 @@
+{
+  "case_id": "SYNTH-OPS-001",
+  "synthetic": true,
+  "research_goal": "Synthetic demonstration of planning a two-condition measurement with controls and resource disruptions; no real experiment is represented.",
+  "currency": "SYNTHETIC_CURRENCY_UNITS",
+  "deadline_days": "1",
+  "budget_cap": "200.00",
+  "planning": {
+    "deadline_days": "1",
+    "budget_cap": "200.00",
+    "availability_windows": [[0, 720]]
+  },
+  "parameter_domains": {
+    "temperature_C": {"type": "range", "min": "15", "max": "25", "step": "5", "unit": "degree_C"},
+    "matrix": {"type": "enum", "values": ["buffer_A", "buffer_B"], "unit": "category"},
+    "replicates": {"type": "range", "min": 2, "max": 6, "step": 1, "unit": "count"}
+  },
+  "resource_contract": {
+    "currency": "SYNTHETIC_CURRENCY_UNITS",
+    "budget_cap": "200.00",
+    "deadline_days": "1",
+    "planning_only": true,
+    "equipment": [
+      {
+        "id": "EQ-PREP",
+        "kind": "equipment",
+        "name": "Synthetic preparation station",
+        "model": "SYNTHETIC-NO-REAL-MODEL",
+        "availability_windows": [[0, 720]],
+        "booking_slots": [[0, 180], [240, 720]]
+      },
+      {
+        "id": "EQ-READ",
+        "kind": "equipment",
+        "name": "Synthetic reader",
+        "model": "SYNTHETIC-NO-REAL-MODEL",
+        "availability_windows": [[120, 720]],
+        "booking_slots": [[120, 240], [300, 720]]
+      }
+    ],
+    "reagents": [
+      {
+        "id": "MAT-SYNTHETIC-KIT",
+        "name": "Synthetic planning kit",
+        "spec": "Synthetic only; no vendor, real price, stock, safety or availability claim",
+        "unit_price": "80.00",
+        "unit": "synthetic_kit",
+        "pack_size": "1"
+      }
+    ],
+    "resources": [
+      {
+        "resource_id": "OP-A",
+        "kind": "operator",
+        "name": "Synthetic operator role A",
+        "model": null,
+        "availability_windows": [[0, 720]],
+        "booking_slots": []
+      },
+      {
+        "resource_id": "OP-B",
+        "kind": "operator",
+        "name": "Synthetic operator role B",
+        "model": null,
+        "availability_windows": [[0, 720]],
+        "booking_slots": []
+      }
+    ]
+  },
+  "candidate_plans": [
+    {
+      "version": "CAND-A",
+      "parameters": {"temperature_C": "20", "matrix": "buffer_A", "replicates": 2},
+      "cost_items": [
+        {"item": "synthetic kit", "unit_price": "80.00", "quantity": "1", "subtotal": "80.00"},
+        {"item": "synthetic consumables", "unit_price": "44.00", "quantity": "2", "subtotal": "88.00"}
+      ],
+      "total_cost": "168.00",
+      "est_days": "0.5"
+    },
+    {
+      "version": "CAND-B",
+      "parameters": {"temperature_C": "20", "matrix": "buffer_B", "replicates": 3},
+      "cost_items": [
+        {"item": "synthetic kit", "unit_price": "80.00", "quantity": "1", "subtotal": "80.00"},
+        {"item": "synthetic tips", "unit_price": "12.00", "quantity": "2", "subtotal": "24.00"},
+        {"item": "synthetic buffer", "unit_price": "18.00", "quantity": "2", "subtotal": "36.00"},
+        {"item": "synthetic reader allocation", "unit_price": "36.00", "quantity": "1", "subtotal": "36.00"}
+      ],
+      "total_cost": "176.00",
+      "est_days": "0.5"
+    },
+    {
+      "version": "CAND-C-DELIBERATELY-INVALID",
+      "parameters": {"temperature_C": "30", "matrix": "unlisted_matrix", "replicates": 1},
+      "cost_items": [
+        {"item": "synthetic bad arithmetic line", "unit_price": "10.00", "quantity": "3", "subtotal": "35.00"}
+      ],
+      "total_cost": "40.00",
+      "est_days": "2"
+    }
+  ],
+  "materials": [{"path": "examples/materials/synthetic_notes.txt"}],
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "experimental_plan",
+      "candidate_assessment",
+      "schedule",
+      "booking_sheet",
+      "validation",
+      "comparison",
+      "sources",
+      "uncertainty",
+      "change_log",
+      "confirmation_items",
+      "status",
+      "custom_unmapped_field"
+    ]
+  }
+}
