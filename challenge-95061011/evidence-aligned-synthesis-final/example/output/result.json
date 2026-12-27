@@ -1,0 +1,2036 @@
+{
+  "case_id": "synthetic-estimand-case-001",
+  "comparison_matrix": "comparison-matrix.md",
+  "comparison_operations": "comparison-operations.md",
+  "status": "success",
+  "sources": [
+    {
+      "source_document_id": "paper-a",
+      "path": "corpus/paper-a.md",
+      "text_sha256": "dd72d6f2abe66f27f3c9273f623a6b3fc03277deb881ae18a4300ef26331f4cc",
+      "paragraph_ids": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "estimand_ids": [
+        "a-decolorization"
+      ],
+      "coverage": "read_in_full"
+    },
+    {
+      "source_document_id": "paper-b",
+      "path": "corpus/paper-b.md",
+      "text_sha256": "11391f4efcbcb55209ebc0b8dce63b7e93860a661ef31cde0264e18a39ed4594",
+      "paragraph_ids": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "estimand_ids": [
+        "b-adsorption"
+      ],
+      "coverage": "read_in_full"
+    },
+    {
+      "source_document_id": "paper-c",
+      "path": "corpus/paper-c.md",
+      "text_sha256": "01474c63cace9b585aa7f0611e739bd3712eb1cf8c0f0d74512e53812c331e0c",
+      "paragraph_ids": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "estimand_ids": [
+        "c-decolorization-hours"
+      ],
+      "coverage": "read_in_full"
+    }
+  ],
+  "uncertainty": [
+    {
+      "code": "NOT_REPORTED",
+      "estimand_id": "b-adsorption",
+      "field": "budget.value",
+      "value": "not_reported"
+    },
+    {
+      "code": "NOT_REPORTED",
+      "estimand_id": "b-adsorption",
+      "field": "budget.unit",
+      "value": "not_reported"
+    },
+    {
+      "code": "OPERATION_BLOCKED",
+      "operation_id": "rank-a-b",
+      "operation": "RANK",
+      "reasons": [
+        "ESTIMAND_MISMATCH:budget,intervention,material,metric,outcome,pollutant,population",
+        "UNKNOWN:b-adsorption:budget.unit",
+        "UNKNOWN:b-adsorption:budget.value"
+      ],
+      "impact": "No result is produced for this operation; its gate evaluation and the overall comparison are complete."
+    },
+    {
+      "code": "OPERATION_BLOCKED",
+      "operation_id": "pool-a-b",
+      "operation": "POOL",
+      "reasons": [
+        "ESTIMAND_MISMATCH:budget,intervention,material,metric,outcome,pollutant,population",
+        "POOL_EXCHANGEABILITY_NOT_JUSTIFIED",
+        "UNKNOWN:b-adsorption:budget.unit",
+        "UNKNOWN:b-adsorption:budget.value"
+      ],
+      "impact": "No result is produced for this operation; its gate evaluation and the overall comparison are complete."
+    }
+  ],
+  "change_records": [
+    {
+      "sequence": 1,
+      "path": "comparison-matrix.md",
+      "action": "rendered",
+      "sha256": "14e5d6cb9a13b1a65344a5eaaaeb9e01d4c1754a74aba2474963a556d5e414a9"
+    },
+    {
+      "sequence": 2,
+      "path": "comparison-operations.md",
+      "action": "rendered",
+      "sha256": "f0ff936238b4a57aa1c7a24f2f3f4413bfc09e2fca62beaa6dd9c7e46d0c4655"
+    },
+    {
+      "sequence": 3,
+      "path": "synthesis-report.md",
+      "action": "rendered",
+      "sha256": "5813a5c28f1a7ff95b59304fee219215a21039fdd5ad1a6bb59104b020031770"
+    },
+    {
+      "sequence": 4,
+      "path": "evidence-cards.jsonl",
+      "action": "rendered",
+      "sha256": "ab80d002b7313146f338cf6283f25ce10bbf6d7ab79ef592ced66ce3afd8061e"
+    },
+    {
+      "sequence": 5,
+      "path": "result.json",
+      "action": "rendered",
+      "detail": "case_id and original output_contract keys rendered dynamically; source records were not edited"
+    }
+  ],
+  "strata": {
+    "d7bf440a3b00a4ed1a2e6b1e6a8f3ca88a6863190fa9a6e9ab6c9d4eb7ab999c": {
+      "canonical_key": "{\"budget\":{\"unit\":\"min\",\"value\":\"90\"},\"condition\":\"batch; room temperature\",\"intervention\":\"UV/H2O2 treatment\",\"material\":\"synthetic textile wastewater\",\"metric\":{\"definition\":\"percentage reduction in baseline-corrected UV-vis absorbance at the dye peak\",\"name\":\"decolorization_efficiency\"},\"outcome\":\"decolorization of dye from synthetic textile wastewater\",\"pollutant\":\"Reactive Red 195\",\"population\":\"batch photocatalytic test specimens\",\"scale\":\"percentage points on closed interval [0,100]\",\"task_id\":\"synthetic-decolorization-comparison-v1\",\"time\":{\"unit\":\"min\",\"value\":\"90\"},\"unit\":\"%\"}",
+      "estimand_ids": [
+        "a-decolorization"
+      ]
+    },
+    "e83713de09e51270f2783b20c8caaaad867afabf9b8d356d1c9395037c0a2de1": {
+      "canonical_key": "{\"budget\":{\"unit\":\"not_reported\",\"value\":\"not_reported\"},\"condition\":\"batch; room temperature\",\"intervention\":\"activated carbon adsorption\",\"material\":\"synthetic aqueous dye solution\",\"metric\":{\"definition\":\"percentage reduction in measured aqueous Methylene Blue concentration from initial concentration\",\"name\":\"adsorption_removal_fraction\"},\"outcome\":\"removal of dye from aqueous solution\",\"pollutant\":\"Methylene Blue\",\"population\":\"batch adsorption test specimens\",\"scale\":\"percentage points on closed interval [0,100]\",\"task_id\":\"synthetic-decolorization-comparison-v1\",\"time\":{\"unit\":\"min\",\"value\":\"90\"},\"unit\":\"%\"}",
+      "estimand_ids": [
+        "b-adsorption"
+      ]
+    },
+    "9acabc05254a4514a7453f0176adf8433e414a2e2e5ca6aeb834abb91a16b08c": {
+      "canonical_key": "{\"budget\":{\"unit\":\"h\",\"value\":\"1.5\"},\"condition\":\"batch; room temperature\",\"intervention\":\"UV/H2O2 treatment\",\"material\":\"synthetic textile wastewater\",\"metric\":{\"definition\":\"percentage reduction in baseline-corrected UV-vis absorbance at the dye peak\",\"name\":\"decolorization_efficiency\"},\"outcome\":\"decolorization of dye from synthetic textile wastewater\",\"pollutant\":\"Reactive Red 195\",\"population\":\"batch photocatalytic test specimens\",\"scale\":\"percentage points on closed interval [0,100]\",\"task_id\":\"synthetic-decolorization-comparison-v1\",\"time\":{\"unit\":\"h\",\"value\":\"1.5\"},\"unit\":\"%\"}",
+      "estimand_ids": [
+        "c-decolorization-hours"
+      ]
+    }
+  },
+  "operation_results": [
+    {
+      "operation_id": "describe-all",
+      "operation": "DESCRIBE",
+      "estimand_ids": [
+        "a-decolorization",
+        "b-adsorption",
+        "c-decolorization-hours"
+      ],
+      "allowed": true,
+      "comparability": "noncomparable",
+      "blocking_reasons": [],
+      "caveats": [
+        "Side-by-side description retains unlike dimensions: budget, intervention, material, metric, outcome, pollutant, population, time",
+        "Not-reported cells remain explicit: b-adsorption:budget.unit, b-adsorption:budget.value"
+      ],
+      "raw_stratum_fingerprints": [
+        "d7bf440a3b00a4ed1a2e6b1e6a8f3ca88a6863190fa9a6e9ab6c9d4eb7ab999c",
+        "e83713de09e51270f2783b20c8caaaad867afabf9b8d356d1c9395037c0a2de1",
+        "9acabc05254a4514a7453f0176adf8433e414a2e2e5ca6aeb834abb91a16b08c"
+      ],
+      "gated_stratum_fingerprints": [
+        "d7bf440a3b00a4ed1a2e6b1e6a8f3ca88a6863190fa9a6e9ab6c9d4eb7ab999c",
+        "e83713de09e51270f2783b20c8caaaad867afabf9b8d356d1c9395037c0a2de1",
+        "9acabc05254a4514a7453f0176adf8433e414a2e2e5ca6aeb834abb91a16b08c"
+      ],
+      "mismatches_after_requested_transforms": [
+        "budget",
+        "intervention",
+        "material",
+        "metric",
+        "outcome",
+        "pollutant",
+        "population",
+        "time"
+      ],
+      "transform_audit": [],
+      "rationale": "DESCRIBE permits unlike measures and unknown cells; no numeric synthesis is implied."
+    },
+    {
+      "operation_id": "direction-a-b",
+      "operation": "DIRECTION",
+      "estimand_ids": [
+        "a-decolorization",
+        "b-adsorption"
+      ],
+      "allowed": true,
+      "comparability": "noncomparable",
+      "blocking_reasons": [],
+      "caveats": [
+        "A decrease is qualitative only: absorbance-based decolorization of Reactive Red 195 and adsorption-based removal of Methylene Blue have different meanings and must not be ranked by effect size.",
+        "The unreported adsorbent-mass budget remains a limitation even for qualitative comparison.",
+        "Directions are qualitative only across dimensions: budget, intervention, material, metric, outcome, pollutant, population",
+        "Qualitative direction does not repair missing values: b-adsorption:budget.unit, b-adsorption:budget.value"
+      ],
+      "raw_stratum_fingerprints": [
+        "d7bf440a3b00a4ed1a2e6b1e6a8f3ca88a6863190fa9a6e9ab6c9d4eb7ab999c",
+        "e83713de09e51270f2783b20c8caaaad867afabf9b8d356d1c9395037c0a2de1"
+      ],
+      "gated_stratum_fingerprints": [
+        "d7bf440a3b00a4ed1a2e6b1e6a8f3ca88a6863190fa9a6e9ab6c9d4eb7ab999c",
+        "e83713de09e51270f2783b20c8caaaad867afabf9b8d356d1c9395037c0a2de1"
+      ],
+      "mismatches_after_requested_transforms": [
+        "budget",
+        "intervention",
+        "material",
+        "metric",
+        "outcome",
+        "pollutant",
+        "population"
+      ],
+      "transform_audit": [],
+      "rationale": "DIRECTION is gateable with explicit caveats and reported directions; effect sizes are not ranked.",
+      "directions": [
+        {
+          "estimand_id": "a-decolorization",
+          "direction": "decrease"
+        },
+        {
+          "estimand_id": "b-adsorption",
+          "direction": "decrease"
+        }
+      ]
+    },
+    {
+      "operation_id": "rank-a-b",
+      "operation": "RANK",
+      "estimand_ids": [
+        "a-decolorization",
+        "b-adsorption"
+      ],
+      "allowed": false,
+      "comparability": "noncomparable",
+      "blocking_reasons": [
+        "ESTIMAND_MISMATCH:budget,intervention,material,metric,outcome,pollutant,population",
+        "UNKNOWN:b-adsorption:budget.unit",
+        "UNKNOWN:b-adsorption:budget.value"
+      ],
+      "caveats": [],
+      "raw_stratum_fingerprints": [
+        "d7bf440a3b00a4ed1a2e6b1e6a8f3ca88a6863190fa9a6e9ab6c9d4eb7ab999c",
+        "e83713de09e51270f2783b20c8caaaad867afabf9b8d356d1c9395037c0a2de1"
+      ],
+      "gated_stratum_fingerprints": [
+        "d7bf440a3b00a4ed1a2e6b1e6a8f3ca88a6863190fa9a6e9ab6c9d4eb7ab999c",
+        "e83713de09e51270f2783b20c8caaaad867afabf9b8d356d1c9395037c0a2de1"
+      ],
+      "mismatches_after_requested_transforms": [
+        "budget",
+        "intervention",
+        "material",
+        "metric",
+        "outcome",
+        "pollutant",
+        "population"
+      ],
+      "transform_audit": [],
+      "rationale": "RANK requires one known estimand and compatible estimate scale after any requested exact transforms."
+    },
+    {
+      "operation_id": "pool-a-b",
+      "operation": "POOL",
+      "estimand_ids": [
+        "a-decolorization",
+        "b-adsorption"
+      ],
+      "allowed": false,
+      "comparability": "noncomparable",
+      "blocking_reasons": [
+        "ESTIMAND_MISMATCH:budget,intervention,material,metric,outcome,pollutant,population",
+        "POOL_EXCHANGEABILITY_NOT_JUSTIFIED",
+        "UNKNOWN:b-adsorption:budget.unit",
+        "UNKNOWN:b-adsorption:budget.value"
+      ],
+      "caveats": [
+        "Tiny paper set: exchangeability is not inferred from numerical similarity; pooling is normally inappropriate."
+      ],
+      "raw_stratum_fingerprints": [
+        "d7bf440a3b00a4ed1a2e6b1e6a8f3ca88a6863190fa9a6e9ab6c9d4eb7ab999c",
+        "e83713de09e51270f2783b20c8caaaad867afabf9b8d356d1c9395037c0a2de1"
+      ],
+      "gated_stratum_fingerprints": [
+        "d7bf440a3b00a4ed1a2e6b1e6a8f3ca88a6863190fa9a6e9ab6c9d4eb7ab999c",
+        "e83713de09e51270f2783b20c8caaaad867afabf9b8d356d1c9395037c0a2de1"
+      ],
+      "mismatches_after_requested_transforms": [
+        "budget",
+        "intervention",
+        "material",
+        "metric",
+        "outcome",
+        "pollutant",
+        "population"
+      ],
+      "transform_audit": [],
+      "rationale": "POOL is only a gate; no pooled estimate or heterogeneity statistic is calculated.",
+      "numeric_synthesis": "not_performed"
+    },
+    {
+      "operation_id": "transform-a-c",
+      "operation": "TRANSFORM",
+      "estimand_ids": [
+        "a-decolorization",
+        "c-decolorization-hours"
+      ],
+      "allowed": true,
+      "comparability": "noncomparable",
+      "blocking_reasons": [],
+      "caveats": [],
+      "raw_stratum_fingerprints": [
+        "d7bf440a3b00a4ed1a2e6b1e6a8f3ca88a6863190fa9a6e9ab6c9d4eb7ab999c",
+        "9acabc05254a4514a7453f0176adf8433e414a2e2e5ca6aeb834abb91a16b08c"
+      ],
+      "gated_stratum_fingerprints": [
+        "9acabc05254a4514a7453f0176adf8433e414a2e2e5ca6aeb834abb91a16b08c",
+        "9acabc05254a4514a7453f0176adf8433e414a2e2e5ca6aeb834abb91a16b08c"
+      ],
+      "mismatches_after_requested_transforms": [],
+      "transform_audit": [
+        {
+          "estimand_id": "a-decolorization",
+          "field": "time",
+          "conversion": "min_to_h",
+          "definition": "1 min = 1/60 h (exact)",
+          "reason": "Convert the 90 min observation horizon to the common 1.5 h horizon using the exact definition 1 min = 1/60 h.",
+          "before": {
+            "value": 90,
+            "unit": "min"
+          },
+          "after": {
+            "value": 1.5,
+            "unit": "h"
+          }
+        },
+        {
+          "estimand_id": "a-decolorization",
+          "field": "budget",
+          "conversion": "min_to_h",
+          "definition": "1 min = 1/60 h (exact)",
+          "reason": "Convert the 90 min exposure budget to the common 1.5 h exposure budget using the exact definition 1 min = 1/60 h.",
+          "before": {
+            "value": 90,
+            "unit": "min"
+          },
+          "after": {
+            "value": 1.5,
+            "unit": "h"
+          }
+        }
+      ],
+      "rationale": "TRANSFORM permits only documented exact conversions and requires post-conversion stratum identity."
+    },
+    {
+      "operation_id": "rank-a-c-after-transform",
+      "operation": "RANK",
+      "estimand_ids": [
+        "a-decolorization",
+        "c-decolorization-hours"
+      ],
+      "allowed": true,
+      "comparability": "noncomparable",
+      "blocking_reasons": [],
+      "caveats": [],
+      "raw_stratum_fingerprints": [
+        "d7bf440a3b00a4ed1a2e6b1e6a8f3ca88a6863190fa9a6e9ab6c9d4eb7ab999c",
+        "9acabc05254a4514a7453f0176adf8433e414a2e2e5ca6aeb834abb91a16b08c"
+      ],
+      "gated_stratum_fingerprints": [
+        "9acabc05254a4514a7453f0176adf8433e414a2e2e5ca6aeb834abb91a16b08c",
+        "9acabc05254a4514a7453f0176adf8433e414a2e2e5ca6aeb834abb91a16b08c"
+      ],
+      "mismatches_after_requested_transforms": [],
+      "transform_audit": [
+        {
+          "estimand_id": "a-decolorization",
+          "field": "time",
+          "conversion": "min_to_h",
+          "definition": "1 min = 1/60 h (exact)",
+          "reason": "Match the observation horizon exactly before ranking.",
+          "before": {
+            "value": 90,
+            "unit": "min"
+          },
+          "after": {
+            "value": 1.5,
+            "unit": "h"
+          }
+        },
+        {
+          "estimand_id": "a-decolorization",
+          "field": "budget",
+          "conversion": "min_to_h",
+          "definition": "1 min = 1/60 h (exact)",
+          "reason": "Match the exposure budget exactly before ranking.",
+          "before": {
+            "value": 90,
+            "unit": "min"
+          },
+          "after": {
+            "value": 1.5,
+            "unit": "h"
+          }
+        }
+      ],
+      "rationale": "RANK requires one known estimand and compatible estimate scale after any requested exact transforms."
+    }
+  ],
+  "estimand_register": [
+    {
+      "estimand_id": "a-decolorization",
+      "source_document_id": "paper-a",
+      "task_id": "synthetic-decolorization-comparison-v1",
+      "outcome": "decolorization of dye from synthetic textile wastewater",
+      "metric": {
+        "name": "decolorization_efficiency",
+        "definition": "percentage reduction in baseline-corrected UV-vis absorbance at the dye peak"
+      },
+      "population": "batch photocatalytic test specimens",
+      "material": "synthetic textile wastewater",
+      "pollutant": "Reactive Red 195",
+      "intervention": "UV/H2O2 treatment",
+      "condition": "batch; room temperature",
+      "budget": {
+        "value": 90,
+        "unit": "min"
+      },
+      "time": {
+        "value": 90,
+        "unit": "min"
+      },
+      "unit": "%",
+      "scale": "percentage points on closed interval [0,100]",
+      "estimate": {
+        "value": 92,
+        "unit": "%",
+        "direction": "decrease"
+      },
+      "evidence": [
+        {
+          "source_document_id": "paper-a",
+          "paragraph_id": "p2",
+          "quote": "In a batch test at room temperature, synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment; after a 90 min observation horizon with a 90 min exposure budget, the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak, was 92%.",
+          "fields": [
+            "outcome",
+            "metric",
+            "population",
+            "material",
+            "pollutant",
+            "intervention",
+            "condition",
+            "budget",
+            "time",
+            "unit",
+            "scale",
+            "estimate"
+          ]
+        },
+        {
+          "source_document_id": "paper-a",
+          "paragraph_id": "p3",
+          "quote": "The authors reported no inferential pooling and treated a decrease in absorbance as the qualitative direction.",
+          "fields": [
+            "estimate.direction"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "limitation_id": "a-synthetic-fixture",
+          "statement": "This is synthetic fixture text, not a real publication or empirical estimate.",
+          "evidence": [
+            {
+              "source_document_id": "paper-a",
+              "paragraph_id": "p1",
+              "quote": "Synthetic Paper A reports a photocatalytic textile-wastewater experiment; it is fixture text, not a real publication."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "estimand_id": "b-adsorption",
+      "source_document_id": "paper-b",
+      "task_id": "synthetic-decolorization-comparison-v1",
+      "outcome": "removal of dye from aqueous solution",
+      "metric": {
+        "name": "adsorption_removal_fraction",
+        "definition": "percentage reduction in measured aqueous Methylene Blue concentration from initial concentration"
+      },
+      "population": "batch adsorption test specimens",
+      "material": "synthetic aqueous dye solution",
+      "pollutant": "Methylene Blue",
+      "intervention": "activated carbon adsorption",
+      "condition": "batch; room temperature",
+      "budget": {
+        "value": "not_reported",
+        "unit": "not_reported"
+      },
+      "time": {
+        "value": 90,
+        "unit": "min"
+      },
+      "unit": "%",
+      "scale": "percentage points on closed interval [0,100]",
+      "estimate": {
+        "value": 92,
+        "unit": "%",
+        "direction": "decrease"
+      },
+      "evidence": [
+        {
+          "source_document_id": "paper-b",
+          "paragraph_id": "p2",
+          "quote": "In a batch test at room temperature, synthetic aqueous dye solution containing Methylene Blue contacted activated carbon; at a fixed 90 min observation horizon, the adsorption removal fraction, defined as the percentage reduction in measured aqueous Methylene Blue concentration from initial concentration, was 92%.",
+          "fields": [
+            "outcome",
+            "metric",
+            "population",
+            "material",
+            "pollutant",
+            "intervention",
+            "condition",
+            "time",
+            "unit",
+            "scale",
+            "estimate"
+          ]
+        },
+        {
+          "source_document_id": "paper-b",
+          "paragraph_id": "p3",
+          "quote": "The adsorbent-mass budget was not reported; a decrease in aqueous dye concentration was the qualitative direction.",
+          "fields": [
+            "budget",
+            "estimate.direction"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "limitation_id": "b-budget-not-reported",
+          "statement": "The adsorbent-mass budget is not reported, so quantitative ranking or pooling cannot be justified.",
+          "evidence": [
+            {
+              "source_document_id": "paper-b",
+              "paragraph_id": "p3",
+              "quote": "The adsorbent-mass budget was not reported; a decrease in aqueous dye concentration was the qualitative direction."
+            }
+          ]
+        },
+        {
+          "limitation_id": "b-synthetic-fixture",
+          "statement": "This is synthetic fixture text, not a real publication or empirical estimate.",
+          "evidence": [
+            {
+              "source_document_id": "paper-b",
+              "paragraph_id": "p1",
+              "quote": "Synthetic Paper B reports an adsorption experiment on a different dye; it is fixture text, not a real publication."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "estimand_id": "c-decolorization-hours",
+      "source_document_id": "paper-c",
+      "task_id": "synthetic-decolorization-comparison-v1",
+      "outcome": "decolorization of dye from synthetic textile wastewater",
+      "metric": {
+        "name": "decolorization_efficiency",
+        "definition": "percentage reduction in baseline-corrected UV-vis absorbance at the dye peak"
+      },
+      "population": "batch photocatalytic test specimens",
+      "material": "synthetic textile wastewater",
+      "pollutant": "Reactive Red 195",
+      "intervention": "UV/H2O2 treatment",
+      "condition": "batch; room temperature",
+      "budget": {
+        "value": 1.5,
+        "unit": "h"
+      },
+      "time": {
+        "value": 1.5,
+        "unit": "h"
+      },
+      "unit": "%",
+      "scale": "percentage points on closed interval [0,100]",
+      "estimate": {
+        "value": 92,
+        "unit": "%",
+        "direction": "decrease"
+      },
+      "evidence": [
+        {
+          "source_document_id": "paper-c",
+          "paragraph_id": "p2",
+          "quote": "In a batch test at room temperature, synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment; after a 1.5 h observation horizon with a 1.5 h exposure budget, the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak, was 92%.",
+          "fields": [
+            "outcome",
+            "metric",
+            "population",
+            "material",
+            "pollutant",
+            "intervention",
+            "condition",
+            "budget",
+            "time",
+            "unit",
+            "scale",
+            "estimate"
+          ]
+        },
+        {
+          "source_document_id": "paper-c",
+          "paragraph_id": "p3",
+          "quote": "The time and exposure-budget conversions use 1 h = 60 min exactly, and a decrease in absorbance was the qualitative direction.",
+          "fields": [
+            "estimate.direction"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "limitation_id": "c-synthetic-fixture",
+          "statement": "This is synthetic fixture text, not a real publication or empirical estimate.",
+          "evidence": [
+            {
+              "source_document_id": "paper-c",
+              "paragraph_id": "p1",
+              "quote": "Synthetic Paper C independently repeats the same normalized estimand as Paper A with hours rather than minutes; it is fixture text, not a real publication."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "synthesis": {
+    "topics": [
+      {
+        "topic_id": "dye-removal-direction",
+        "question": "Do the reported interventions decrease the dye-related outcome?",
+        "scope": "directional_only",
+        "alignment_dimensions": [
+          "estimate.direction"
+        ],
+        "claims": [
+          {
+            "claim_id": "a-direction-claim",
+            "estimand_id": "a-decolorization",
+            "source_document_id": "paper-a",
+            "polarity": "supports",
+            "direction": "decrease",
+            "strength": "quantitative",
+            "statement": "Paper A reports 92% decolorization, a decrease in the absorbance-based outcome.",
+            "evidence": [
+              {
+                "source_document_id": "paper-a",
+                "paragraph_id": "p2",
+                "quote": "In a batch test at room temperature, synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment; after a 90 min observation horizon with a 90 min exposure budget, the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak, was 92%.",
+                "fields": [
+                  "estimate",
+                  "outcome",
+                  "metric"
+                ]
+              }
+            ]
+          },
+          {
+            "claim_id": "b-direction-claim",
+            "estimand_id": "b-adsorption",
+            "source_document_id": "paper-b",
+            "polarity": "supports",
+            "direction": "decrease",
+            "strength": "quantitative",
+            "statement": "Paper B reports 92% adsorption removal, a decrease in the concentration-based outcome.",
+            "evidence": [
+              {
+                "source_document_id": "paper-b",
+                "paragraph_id": "p2",
+                "quote": "In a batch test at room temperature, synthetic aqueous dye solution containing Methylene Blue contacted activated carbon; at a fixed 90 min observation horizon, the adsorption removal fraction, defined as the percentage reduction in measured aqueous Methylene Blue concentration from initial concentration, was 92%.",
+                "fields": [
+                  "estimate",
+                  "outcome",
+                  "metric"
+                ]
+              }
+            ]
+          },
+          {
+            "claim_id": "c-direction-claim",
+            "estimand_id": "c-decolorization-hours",
+            "source_document_id": "paper-c",
+            "polarity": "supports",
+            "direction": "decrease",
+            "strength": "quantitative",
+            "statement": "Paper C reports 92% decolorization, a decrease in the same absorbance-based outcome as Paper A.",
+            "evidence": [
+              {
+                "source_document_id": "paper-c",
+                "paragraph_id": "p2",
+                "quote": "In a batch test at room temperature, synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment; after a 1.5 h observation horizon with a 1.5 h exposure budget, the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak, was 92%.",
+                "fields": [
+                  "estimate",
+                  "outcome",
+                  "metric"
+                ]
+              }
+            ]
+          }
+        ],
+        "synthesis": {
+          "consensus_statement": "All three papers report a decrease in their respective dye-related outcomes.",
+          "divergence_statement": "The agreement is directional only: Paper B uses a different metric, pollutant, material, and intervention, and its budget is unreported, so the equal 92% values are not a cross-paper effect-size consensus.",
+          "limitations": [
+            "The corpus is synthetic and cannot support empirical generalization.",
+            "Directional consensus does not establish exchangeability or justify pooling."
+          ]
+        },
+        "explanations": [
+          {
+            "explanation_id": "budget-reporting-difference",
+            "category": "budget",
+            "dimensions": [
+              "budget"
+            ],
+            "statement": "Paper B does not report its adsorbent-mass budget, while Papers A and C report exposure budgets that become exactly equal after the requested min-to-hour conversion.",
+            "status": "supported",
+            "evidence": [
+              {
+                "source_document_id": "paper-b",
+                "paragraph_id": "p3",
+                "quote": "The adsorbent-mass budget was not reported"
+              },
+              {
+                "source_document_id": "paper-a",
+                "paragraph_id": "p2",
+                "quote": "after a 90 min observation horizon with a 90 min exposure budget"
+              },
+              {
+                "source_document_id": "paper-c",
+                "paragraph_id": "p2",
+                "quote": "after a 1.5 h observation horizon with a 1.5 h exposure budget"
+              },
+              {
+                "source_document_id": "paper-c",
+                "paragraph_id": "p3",
+                "quote": "The time and exposure-budget conversions use 1 h = 60 min exactly"
+              }
+            ]
+          },
+          {
+            "explanation_id": "metric-target-method-difference",
+            "category": "metric",
+            "dimensions": [
+              "metric",
+              "pollutant",
+              "material",
+              "intervention"
+            ],
+            "statement": "Papers A and C measure absorbance-based decolorization of Reactive Red 195 under UV/H2O2, whereas Paper B measures concentration-based Methylene Blue removal by activated-carbon adsorption.",
+            "status": "supported",
+            "evidence": [
+              {
+                "source_document_id": "paper-a",
+                "paragraph_id": "p2",
+                "quote": "synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment"
+              },
+              {
+                "source_document_id": "paper-a",
+                "paragraph_id": "p2",
+                "quote": "the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak"
+              },
+              {
+                "source_document_id": "paper-b",
+                "paragraph_id": "p2",
+                "quote": "synthetic aqueous dye solution containing Methylene Blue contacted activated carbon"
+              },
+              {
+                "source_document_id": "paper-b",
+                "paragraph_id": "p2",
+                "quote": "the adsorption removal fraction, defined as the percentage reduction in measured aqueous Methylene Blue concentration from initial concentration"
+              }
+            ]
+          }
+        ],
+        "classification": "consensus",
+        "classification_reason": "All supplied claims agree in polarity, direction, and strength within the stated topic scope.",
+        "source_coverage": [
+          "paper-a",
+          "paper-b",
+          "paper-c"
+        ],
+        "claim_count": 3,
+        "alignment": [
+          {
+            "dimension": "estimate.direction",
+            "state": "aligned",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": "decrease"
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": "decrease"
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": "decrease"
+              }
+            ]
+          }
+        ],
+        "divergence_dimensions": [
+          "outcome",
+          "metric",
+          "population",
+          "material",
+          "pollutant",
+          "intervention",
+          "budget",
+          "time"
+        ],
+        "quantitative_scope_state": "not_applicable"
+      },
+      {
+        "topic_id": "quantitative-comparability",
+        "question": "Which papers can enter the same quantitative estimand stratum?",
+        "scope": "quantitative_after_exact_transform",
+        "alignment_dimensions": [
+          "task_id",
+          "metric",
+          "population",
+          "material",
+          "pollutant",
+          "intervention",
+          "condition",
+          "budget",
+          "time",
+          "unit",
+          "scale"
+        ],
+        "claims": [
+          {
+            "claim_id": "a-stratum-claim",
+            "estimand_id": "a-decolorization",
+            "source_document_id": "paper-a",
+            "polarity": "supports",
+            "direction": "not_reported",
+            "strength": "quantitative",
+            "statement": "Paper A defines the 90 min Reactive Red 195 UV/H2O2 estimand.",
+            "evidence": [
+              {
+                "source_document_id": "paper-a",
+                "paragraph_id": "p2",
+                "quote": "In a batch test at room temperature, synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment; after a 90 min observation horizon with a 90 min exposure budget, the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak, was 92%.",
+                "fields": [
+                  "metric",
+                  "material",
+                  "pollutant",
+                  "intervention",
+                  "condition",
+                  "budget",
+                  "time"
+                ]
+              }
+            ]
+          },
+          {
+            "claim_id": "b-stratum-claim",
+            "estimand_id": "b-adsorption",
+            "source_document_id": "paper-b",
+            "polarity": "mixed",
+            "direction": "not_reported",
+            "strength": "quantitative",
+            "statement": "Paper B reports a numeric removal fraction but lacks the budget and uses a different metric and pollutant.",
+            "evidence": [
+              {
+                "source_document_id": "paper-b",
+                "paragraph_id": "p2",
+                "quote": "the adsorption removal fraction, defined as the percentage reduction in measured aqueous Methylene Blue concentration from initial concentration, was 92%.",
+                "fields": [
+                  "metric",
+                  "pollutant",
+                  "estimate"
+                ]
+              },
+              {
+                "source_document_id": "paper-b",
+                "paragraph_id": "p3",
+                "quote": "The adsorbent-mass budget was not reported",
+                "fields": [
+                  "budget"
+                ]
+              }
+            ]
+          },
+          {
+            "claim_id": "c-stratum-claim",
+            "estimand_id": "c-decolorization-hours",
+            "source_document_id": "paper-c",
+            "polarity": "supports",
+            "direction": "not_reported",
+            "strength": "quantitative",
+            "statement": "Paper C defines the same Reactive Red 195 UV/H2O2 estimand as Paper A after exact 90 min to 1.5 h conversion.",
+            "evidence": [
+              {
+                "source_document_id": "paper-c",
+                "paragraph_id": "p2",
+                "quote": "In a batch test at room temperature, synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment; after a 1.5 h observation horizon with a 1.5 h exposure budget, the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak, was 92%.",
+                "fields": [
+                  "metric",
+                  "material",
+                  "pollutant",
+                  "intervention",
+                  "condition",
+                  "budget",
+                  "time"
+                ]
+              },
+              {
+                "source_document_id": "paper-c",
+                "paragraph_id": "p3",
+                "quote": "The time and exposure-budget conversions use 1 h = 60 min exactly",
+                "fields": [
+                  "time",
+                  "budget"
+                ]
+              }
+            ]
+          }
+        ],
+        "synthesis": {
+          "consensus_statement": "Papers A and C enter one quantitative stratum only after the explicitly audited 90 min to 1.5 h time and budget conversion.",
+          "divergence_statement": "Paper B remains outside that stratum because its metric, pollutant, material, intervention, and budget do not align; its numeric 92% is descriptive only.",
+          "limitations": [
+            "Stratum identity is necessary but not sufficient for inferential pooling.",
+            "No pooled effect or heterogeneity statistic is computed."
+          ]
+        },
+        "explanations": [
+          {
+            "explanation_id": "a-c-exact-time-alignment",
+            "category": "condition",
+            "dimensions": [
+              "time",
+              "budget"
+            ],
+            "statement": "Paper A reports 90 min and Paper C reports 1.5 h; the exact identity 1 h = 60 min aligns both observation horizon and exposure budget without rounding.",
+            "status": "supported",
+            "evidence": [
+              {
+                "source_document_id": "paper-a",
+                "paragraph_id": "p2",
+                "quote": "after a 90 min observation horizon with a 90 min exposure budget"
+              },
+              {
+                "source_document_id": "paper-c",
+                "paragraph_id": "p2",
+                "quote": "after a 1.5 h observation horizon with a 1.5 h exposure budget"
+              },
+              {
+                "source_document_id": "paper-c",
+                "paragraph_id": "p3",
+                "quote": "The time and exposure-budget conversions use 1 h = 60 min exactly"
+              }
+            ]
+          },
+          {
+            "explanation_id": "b-outside-stratum",
+            "category": "metric",
+            "dimensions": [
+              "metric",
+              "pollutant",
+              "material",
+              "intervention",
+              "budget"
+            ],
+            "statement": "Paper B uses a different measurement construct and dye, and its adsorbent-mass budget is absent, so no exact unit transform can bring it into the A/C stratum.",
+            "status": "supported",
+            "evidence": [
+              {
+                "source_document_id": "paper-b",
+                "paragraph_id": "p2",
+                "quote": "synthetic aqueous dye solution containing Methylene Blue contacted activated carbon"
+              },
+              {
+                "source_document_id": "paper-b",
+                "paragraph_id": "p2",
+                "quote": "the adsorption removal fraction, defined as the percentage reduction in measured aqueous Methylene Blue concentration from initial concentration"
+              },
+              {
+                "source_document_id": "paper-b",
+                "paragraph_id": "p3",
+                "quote": "The adsorbent-mass budget was not reported"
+              }
+            ]
+          }
+        ],
+        "classification": "partial_consensus",
+        "classification_reason": "Claims share a direction/polarity, but coverage or strength is not fully aligned.",
+        "source_coverage": [
+          "paper-a",
+          "paper-b",
+          "paper-c"
+        ],
+        "claim_count": 3,
+        "alignment": [
+          {
+            "dimension": "task_id",
+            "state": "aligned",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": "synthetic-decolorization-comparison-v1"
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": "synthetic-decolorization-comparison-v1"
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": "synthetic-decolorization-comparison-v1"
+              }
+            ]
+          },
+          {
+            "dimension": "metric",
+            "state": "divergent",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": {
+                  "name": "decolorization_efficiency",
+                  "definition": "percentage reduction in baseline-corrected UV-vis absorbance at the dye peak"
+                }
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": {
+                  "name": "adsorption_removal_fraction",
+                  "definition": "percentage reduction in measured aqueous Methylene Blue concentration from initial concentration"
+                }
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": {
+                  "name": "decolorization_efficiency",
+                  "definition": "percentage reduction in baseline-corrected UV-vis absorbance at the dye peak"
+                }
+              }
+            ]
+          },
+          {
+            "dimension": "population",
+            "state": "divergent",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": "batch photocatalytic test specimens"
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": "batch adsorption test specimens"
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": "batch photocatalytic test specimens"
+              }
+            ]
+          },
+          {
+            "dimension": "material",
+            "state": "divergent",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": "synthetic textile wastewater"
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": "synthetic aqueous dye solution"
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": "synthetic textile wastewater"
+              }
+            ]
+          },
+          {
+            "dimension": "pollutant",
+            "state": "divergent",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": "Reactive Red 195"
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": "Methylene Blue"
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": "Reactive Red 195"
+              }
+            ]
+          },
+          {
+            "dimension": "intervention",
+            "state": "divergent",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": "UV/H2O2 treatment"
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": "activated carbon adsorption"
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": "UV/H2O2 treatment"
+              }
+            ]
+          },
+          {
+            "dimension": "condition",
+            "state": "aligned",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": "batch; room temperature"
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": "batch; room temperature"
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": "batch; room temperature"
+              }
+            ]
+          },
+          {
+            "dimension": "budget",
+            "state": "unknown",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": {
+                  "value": 90,
+                  "unit": "min"
+                }
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": {
+                  "value": "not_reported",
+                  "unit": "not_reported"
+                }
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": {
+                  "value": 1.5,
+                  "unit": "h"
+                }
+              }
+            ]
+          },
+          {
+            "dimension": "time",
+            "state": "divergent",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": {
+                  "value": 90,
+                  "unit": "min"
+                }
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": {
+                  "value": 90,
+                  "unit": "min"
+                }
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": {
+                  "value": 1.5,
+                  "unit": "h"
+                }
+              }
+            ]
+          },
+          {
+            "dimension": "unit",
+            "state": "aligned",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": "%"
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": "%"
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": "%"
+              }
+            ]
+          },
+          {
+            "dimension": "scale",
+            "state": "aligned",
+            "values": [
+              {
+                "estimand_id": "a-decolorization",
+                "value": "percentage points on closed interval [0,100]"
+              },
+              {
+                "estimand_id": "b-adsorption",
+                "value": "percentage points on closed interval [0,100]"
+              },
+              {
+                "estimand_id": "c-decolorization-hours",
+                "value": "percentage points on closed interval [0,100]"
+              }
+            ]
+          }
+        ],
+        "divergence_dimensions": [
+          "outcome",
+          "metric",
+          "population",
+          "material",
+          "pollutant",
+          "intervention",
+          "budget",
+          "time"
+        ],
+        "quantitative_scope_state": "not_established"
+      }
+    ],
+    "summary": {
+      "topic_count": 2,
+      "claim_count": 6,
+      "classification_counts": {
+        "consensus": 1,
+        "partial_consensus": 1,
+        "disagreement": 0,
+        "insufficient_evidence": 0
+      },
+      "limitation_card_count": 4
+    }
+  },
+  "evidence_alignment": [
+    {
+      "topic_id": "dye-removal-direction",
+      "classification": "consensus",
+      "alignment": [
+        {
+          "dimension": "estimate.direction",
+          "state": "aligned",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": "decrease"
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": "decrease"
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": "decrease"
+            }
+          ]
+        }
+      ],
+      "divergence_dimensions": [
+        "outcome",
+        "metric",
+        "population",
+        "material",
+        "pollutant",
+        "intervention",
+        "budget",
+        "time"
+      ],
+      "quantitative_scope_state": "not_applicable"
+    },
+    {
+      "topic_id": "quantitative-comparability",
+      "classification": "partial_consensus",
+      "alignment": [
+        {
+          "dimension": "task_id",
+          "state": "aligned",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": "synthetic-decolorization-comparison-v1"
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": "synthetic-decolorization-comparison-v1"
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": "synthetic-decolorization-comparison-v1"
+            }
+          ]
+        },
+        {
+          "dimension": "metric",
+          "state": "divergent",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": {
+                "name": "decolorization_efficiency",
+                "definition": "percentage reduction in baseline-corrected UV-vis absorbance at the dye peak"
+              }
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": {
+                "name": "adsorption_removal_fraction",
+                "definition": "percentage reduction in measured aqueous Methylene Blue concentration from initial concentration"
+              }
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": {
+                "name": "decolorization_efficiency",
+                "definition": "percentage reduction in baseline-corrected UV-vis absorbance at the dye peak"
+              }
+            }
+          ]
+        },
+        {
+          "dimension": "population",
+          "state": "divergent",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": "batch photocatalytic test specimens"
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": "batch adsorption test specimens"
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": "batch photocatalytic test specimens"
+            }
+          ]
+        },
+        {
+          "dimension": "material",
+          "state": "divergent",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": "synthetic textile wastewater"
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": "synthetic aqueous dye solution"
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": "synthetic textile wastewater"
+            }
+          ]
+        },
+        {
+          "dimension": "pollutant",
+          "state": "divergent",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": "Reactive Red 195"
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": "Methylene Blue"
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": "Reactive Red 195"
+            }
+          ]
+        },
+        {
+          "dimension": "intervention",
+          "state": "divergent",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": "UV/H2O2 treatment"
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": "activated carbon adsorption"
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": "UV/H2O2 treatment"
+            }
+          ]
+        },
+        {
+          "dimension": "condition",
+          "state": "aligned",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": "batch; room temperature"
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": "batch; room temperature"
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": "batch; room temperature"
+            }
+          ]
+        },
+        {
+          "dimension": "budget",
+          "state": "unknown",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": {
+                "value": 90,
+                "unit": "min"
+              }
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": {
+                "value": "not_reported",
+                "unit": "not_reported"
+              }
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": {
+                "value": 1.5,
+                "unit": "h"
+              }
+            }
+          ]
+        },
+        {
+          "dimension": "time",
+          "state": "divergent",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": {
+                "value": 90,
+                "unit": "min"
+              }
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": {
+                "value": 90,
+                "unit": "min"
+              }
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": {
+                "value": 1.5,
+                "unit": "h"
+              }
+            }
+          ]
+        },
+        {
+          "dimension": "unit",
+          "state": "aligned",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": "%"
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": "%"
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": "%"
+            }
+          ]
+        },
+        {
+          "dimension": "scale",
+          "state": "aligned",
+          "values": [
+            {
+              "estimand_id": "a-decolorization",
+              "value": "percentage points on closed interval [0,100]"
+            },
+            {
+              "estimand_id": "b-adsorption",
+              "value": "percentage points on closed interval [0,100]"
+            },
+            {
+              "estimand_id": "c-decolorization-hours",
+              "value": "percentage points on closed interval [0,100]"
+            }
+          ]
+        }
+      ],
+      "divergence_dimensions": [
+        "outcome",
+        "metric",
+        "population",
+        "material",
+        "pollutant",
+        "intervention",
+        "budget",
+        "time"
+      ],
+      "quantitative_scope_state": "not_established"
+    }
+  ],
+  "evidence_cards": [
+    {
+      "card_type": "claim",
+      "claim_id": "a-direction-claim",
+      "direction": "decrease",
+      "estimand_id": "a-decolorization",
+      "evidence": [
+        {
+          "fields": [
+            "estimate",
+            "outcome",
+            "metric"
+          ],
+          "paragraph_id": "p2",
+          "quote": "In a batch test at room temperature, synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment; after a 90 min observation horizon with a 90 min exposure budget, the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak, was 92%.",
+          "source_document_id": "paper-a"
+        }
+      ],
+      "polarity": "supports",
+      "source_document_id": "paper-a",
+      "statement": "Paper A reports 92% decolorization, a decrease in the absorbance-based outcome.",
+      "strength": "quantitative",
+      "topic_classification": "consensus",
+      "topic_id": "dye-removal-direction"
+    },
+    {
+      "card_type": "claim",
+      "claim_id": "b-direction-claim",
+      "direction": "decrease",
+      "estimand_id": "b-adsorption",
+      "evidence": [
+        {
+          "fields": [
+            "estimate",
+            "outcome",
+            "metric"
+          ],
+          "paragraph_id": "p2",
+          "quote": "In a batch test at room temperature, synthetic aqueous dye solution containing Methylene Blue contacted activated carbon; at a fixed 90 min observation horizon, the adsorption removal fraction, defined as the percentage reduction in measured aqueous Methylene Blue concentration from initial concentration, was 92%.",
+          "source_document_id": "paper-b"
+        }
+      ],
+      "polarity": "supports",
+      "source_document_id": "paper-b",
+      "statement": "Paper B reports 92% adsorption removal, a decrease in the concentration-based outcome.",
+      "strength": "quantitative",
+      "topic_classification": "consensus",
+      "topic_id": "dye-removal-direction"
+    },
+    {
+      "card_type": "difference_explanation",
+      "category": "budget",
+      "dimensions": [
+        "budget"
+      ],
+      "evidence": [
+        {
+          "paragraph_id": "p3",
+          "quote": "The adsorbent-mass budget was not reported",
+          "source_document_id": "paper-b"
+        },
+        {
+          "paragraph_id": "p2",
+          "quote": "after a 90 min observation horizon with a 90 min exposure budget",
+          "source_document_id": "paper-a"
+        },
+        {
+          "paragraph_id": "p2",
+          "quote": "after a 1.5 h observation horizon with a 1.5 h exposure budget",
+          "source_document_id": "paper-c"
+        },
+        {
+          "paragraph_id": "p3",
+          "quote": "The time and exposure-budget conversions use 1 h = 60 min exactly",
+          "source_document_id": "paper-c"
+        }
+      ],
+      "explanation_id": "budget-reporting-difference",
+      "source_document_ids": [
+        "paper-a",
+        "paper-b",
+        "paper-c"
+      ],
+      "statement": "Paper B does not report its adsorbent-mass budget, while Papers A and C report exposure budgets that become exactly equal after the requested min-to-hour conversion.",
+      "status": "supported",
+      "topic_id": "dye-removal-direction"
+    },
+    {
+      "card_type": "claim",
+      "claim_id": "c-direction-claim",
+      "direction": "decrease",
+      "estimand_id": "c-decolorization-hours",
+      "evidence": [
+        {
+          "fields": [
+            "estimate",
+            "outcome",
+            "metric"
+          ],
+          "paragraph_id": "p2",
+          "quote": "In a batch test at room temperature, synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment; after a 1.5 h observation horizon with a 1.5 h exposure budget, the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak, was 92%.",
+          "source_document_id": "paper-c"
+        }
+      ],
+      "polarity": "supports",
+      "source_document_id": "paper-c",
+      "statement": "Paper C reports 92% decolorization, a decrease in the same absorbance-based outcome as Paper A.",
+      "strength": "quantitative",
+      "topic_classification": "consensus",
+      "topic_id": "dye-removal-direction"
+    },
+    {
+      "card_type": "difference_explanation",
+      "category": "metric",
+      "dimensions": [
+        "metric",
+        "pollutant",
+        "material",
+        "intervention"
+      ],
+      "evidence": [
+        {
+          "paragraph_id": "p2",
+          "quote": "synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment",
+          "source_document_id": "paper-a"
+        },
+        {
+          "paragraph_id": "p2",
+          "quote": "the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak",
+          "source_document_id": "paper-a"
+        },
+        {
+          "paragraph_id": "p2",
+          "quote": "synthetic aqueous dye solution containing Methylene Blue contacted activated carbon",
+          "source_document_id": "paper-b"
+        },
+        {
+          "paragraph_id": "p2",
+          "quote": "the adsorption removal fraction, defined as the percentage reduction in measured aqueous Methylene Blue concentration from initial concentration",
+          "source_document_id": "paper-b"
+        }
+      ],
+      "explanation_id": "metric-target-method-difference",
+      "source_document_ids": [
+        "paper-a",
+        "paper-b"
+      ],
+      "statement": "Papers A and C measure absorbance-based decolorization of Reactive Red 195 under UV/H2O2, whereas Paper B measures concentration-based Methylene Blue removal by activated-carbon adsorption.",
+      "status": "supported",
+      "topic_id": "dye-removal-direction"
+    },
+    {
+      "card_type": "difference_explanation",
+      "category": "condition",
+      "dimensions": [
+        "time",
+        "budget"
+      ],
+      "evidence": [
+        {
+          "paragraph_id": "p2",
+          "quote": "after a 90 min observation horizon with a 90 min exposure budget",
+          "source_document_id": "paper-a"
+        },
+        {
+          "paragraph_id": "p2",
+          "quote": "after a 1.5 h observation horizon with a 1.5 h exposure budget",
+          "source_document_id": "paper-c"
+        },
+        {
+          "paragraph_id": "p3",
+          "quote": "The time and exposure-budget conversions use 1 h = 60 min exactly",
+          "source_document_id": "paper-c"
+        }
+      ],
+      "explanation_id": "a-c-exact-time-alignment",
+      "source_document_ids": [
+        "paper-a",
+        "paper-c"
+      ],
+      "statement": "Paper A reports 90 min and Paper C reports 1.5 h; the exact identity 1 h = 60 min aligns both observation horizon and exposure budget without rounding.",
+      "status": "supported",
+      "topic_id": "quantitative-comparability"
+    },
+    {
+      "card_type": "claim",
+      "claim_id": "a-stratum-claim",
+      "direction": "not_reported",
+      "estimand_id": "a-decolorization",
+      "evidence": [
+        {
+          "fields": [
+            "metric",
+            "material",
+            "pollutant",
+            "intervention",
+            "condition",
+            "budget",
+            "time"
+          ],
+          "paragraph_id": "p2",
+          "quote": "In a batch test at room temperature, synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment; after a 90 min observation horizon with a 90 min exposure budget, the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak, was 92%.",
+          "source_document_id": "paper-a"
+        }
+      ],
+      "polarity": "supports",
+      "source_document_id": "paper-a",
+      "statement": "Paper A defines the 90 min Reactive Red 195 UV/H2O2 estimand.",
+      "strength": "quantitative",
+      "topic_classification": "partial_consensus",
+      "topic_id": "quantitative-comparability"
+    },
+    {
+      "card_type": "difference_explanation",
+      "category": "metric",
+      "dimensions": [
+        "metric",
+        "pollutant",
+        "material",
+        "intervention",
+        "budget"
+      ],
+      "evidence": [
+        {
+          "paragraph_id": "p2",
+          "quote": "synthetic aqueous dye solution containing Methylene Blue contacted activated carbon",
+          "source_document_id": "paper-b"
+        },
+        {
+          "paragraph_id": "p2",
+          "quote": "the adsorption removal fraction, defined as the percentage reduction in measured aqueous Methylene Blue concentration from initial concentration",
+          "source_document_id": "paper-b"
+        },
+        {
+          "paragraph_id": "p3",
+          "quote": "The adsorbent-mass budget was not reported",
+          "source_document_id": "paper-b"
+        }
+      ],
+      "explanation_id": "b-outside-stratum",
+      "source_document_ids": [
+        "paper-b"
+      ],
+      "statement": "Paper B uses a different measurement construct and dye, and its adsorbent-mass budget is absent, so no exact unit transform can bring it into the A/C stratum.",
+      "status": "supported",
+      "topic_id": "quantitative-comparability"
+    },
+    {
+      "card_type": "claim",
+      "claim_id": "b-stratum-claim",
+      "direction": "not_reported",
+      "estimand_id": "b-adsorption",
+      "evidence": [
+        {
+          "fields": [
+            "metric",
+            "pollutant",
+            "estimate"
+          ],
+          "paragraph_id": "p2",
+          "quote": "the adsorption removal fraction, defined as the percentage reduction in measured aqueous Methylene Blue concentration from initial concentration, was 92%.",
+          "source_document_id": "paper-b"
+        },
+        {
+          "fields": [
+            "budget"
+          ],
+          "paragraph_id": "p3",
+          "quote": "The adsorbent-mass budget was not reported",
+          "source_document_id": "paper-b"
+        }
+      ],
+      "polarity": "mixed",
+      "source_document_id": "paper-b",
+      "statement": "Paper B reports a numeric removal fraction but lacks the budget and uses a different metric and pollutant.",
+      "strength": "quantitative",
+      "topic_classification": "partial_consensus",
+      "topic_id": "quantitative-comparability"
+    },
+    {
+      "card_type": "claim",
+      "claim_id": "c-stratum-claim",
+      "direction": "not_reported",
+      "estimand_id": "c-decolorization-hours",
+      "evidence": [
+        {
+          "fields": [
+            "metric",
+            "material",
+            "pollutant",
+            "intervention",
+            "condition",
+            "budget",
+            "time"
+          ],
+          "paragraph_id": "p2",
+          "quote": "In a batch test at room temperature, synthetic textile wastewater containing Reactive Red 195 received UV/H2O2 treatment; after a 1.5 h observation horizon with a 1.5 h exposure budget, the decolorization efficiency, defined as the percentage reduction in baseline-corrected UV-vis absorbance at the dye peak, was 92%.",
+          "source_document_id": "paper-c"
+        },
+        {
+          "fields": [
+            "time",
+            "budget"
+          ],
+          "paragraph_id": "p3",
+          "quote": "The time and exposure-budget conversions use 1 h = 60 min exactly",
+          "source_document_id": "paper-c"
+        }
+      ],
+      "polarity": "supports",
+      "source_document_id": "paper-c",
+      "statement": "Paper C defines the same Reactive Red 195 UV/H2O2 estimand as Paper A after exact 90 min to 1.5 h conversion.",
+      "strength": "quantitative",
+      "topic_classification": "partial_consensus",
+      "topic_id": "quantitative-comparability"
+    }
+  ],
+  "coverage": {
+    "sources": [
+      {
+        "source_document_id": "paper-a",
+        "path": "corpus/paper-a.md",
+        "text_sha256": "dd72d6f2abe66f27f3c9273f623a6b3fc03277deb881ae18a4300ef26331f4cc",
+        "paragraph_ids": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "estimand_ids": [
+          "a-decolorization"
+        ],
+        "coverage": "read_in_full"
+      },
+      {
+        "source_document_id": "paper-b",
+        "path": "corpus/paper-b.md",
+        "text_sha256": "11391f4efcbcb55209ebc0b8dce63b7e93860a661ef31cde0264e18a39ed4594",
+        "paragraph_ids": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "estimand_ids": [
+          "b-adsorption"
+        ],
+        "coverage": "read_in_full"
+      },
+      {
+        "source_document_id": "paper-c",
+        "path": "corpus/paper-c.md",
+        "text_sha256": "01474c63cace9b585aa7f0611e739bd3712eb1cf8c0f0d74512e53812c331e0c",
+        "paragraph_ids": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "estimand_ids": [
+          "c-decolorization-hours"
+        ],
+        "coverage": "read_in_full"
+      }
+    ],
+    "fields": [
+      {
+        "estimand_id": "a-decolorization",
+        "source_document_id": "paper-a",
+        "linked_fields": [
+          "outcome",
+          "metric.name",
+          "metric.definition",
+          "population",
+          "material",
+          "pollutant",
+          "intervention",
+          "condition",
+          "budget",
+          "time",
+          "unit",
+          "scale",
+          "estimate.value",
+          "estimate.unit",
+          "estimate.direction"
+        ],
+        "unlinked_fields": [],
+        "coverage_ratio": 1.0
+      },
+      {
+        "estimand_id": "b-adsorption",
+        "source_document_id": "paper-b",
+        "linked_fields": [
+          "outcome",
+          "metric.name",
+          "metric.definition",
+          "population",
+          "material",
+          "pollutant",
+          "intervention",
+          "condition",
+          "budget",
+          "time",
+          "unit",
+          "scale",
+          "estimate.value",
+          "estimate.unit",
+          "estimate.direction"
+        ],
+        "unlinked_fields": [],
+        "coverage_ratio": 1.0
+      },
+      {
+        "estimand_id": "c-decolorization-hours",
+        "source_document_id": "paper-c",
+        "linked_fields": [
+          "outcome",
+          "metric.name",
+          "metric.definition",
+          "population",
+          "material",
+          "pollutant",
+          "intervention",
+          "condition",
+          "budget",
+          "time",
+          "unit",
+          "scale",
+          "estimate.value",
+          "estimate.unit",
+          "estimate.direction"
+        ],
+        "unlinked_fields": [],
+        "coverage_ratio": 1.0
+      }
+    ],
+    "limitations": {
+      "a-decolorization": [
+        {
+          "limitation_id": "a-synthetic-fixture",
+          "statement": "This is synthetic fixture text, not a real publication or empirical estimate.",
+          "evidence": [
+            {
+              "source_document_id": "paper-a",
+              "paragraph_id": "p1",
+              "quote": "Synthetic Paper A reports a photocatalytic textile-wastewater experiment; it is fixture text, not a real publication."
+            }
+          ]
+        }
+      ],
+      "b-adsorption": [
+        {
+          "limitation_id": "b-budget-not-reported",
+          "statement": "The adsorbent-mass budget is not reported, so quantitative ranking or pooling cannot be justified.",
+          "evidence": [
+            {
+              "source_document_id": "paper-b",
+              "paragraph_id": "p3",
+              "quote": "The adsorbent-mass budget was not reported; a decrease in aqueous dye concentration was the qualitative direction."
+            }
+          ]
+        },
+        {
+          "limitation_id": "b-synthetic-fixture",
+          "statement": "This is synthetic fixture text, not a real publication or empirical estimate.",
+          "evidence": [
+            {
+              "source_document_id": "paper-b",
+              "paragraph_id": "p1",
+              "quote": "Synthetic Paper B reports an adsorption experiment on a different dye; it is fixture text, not a real publication."
+            }
+          ]
+        }
+      ],
+      "c-decolorization-hours": [
+        {
+          "limitation_id": "c-synthetic-fixture",
+          "statement": "This is synthetic fixture text, not a real publication or empirical estimate.",
+          "evidence": [
+            {
+              "source_document_id": "paper-c",
+              "paragraph_id": "p1",
+              "quote": "Synthetic Paper C independently repeats the same normalized estimand as Paper A with hours rather than minutes; it is fixture text, not a real publication."
+            }
+          ]
+        }
+      ]
+    },
+    "synthesis_summary": {
+      "topic_count": 2,
+      "claim_count": 6,
+      "classification_counts": {
+        "consensus": 1,
+        "partial_consensus": 1,
+        "disagreement": 0,
+        "insufficient_evidence": 0
+      },
+      "limitation_card_count": 4
+    }
+  },
+  "synthesis_report": "synthesis-report.md"
+}
