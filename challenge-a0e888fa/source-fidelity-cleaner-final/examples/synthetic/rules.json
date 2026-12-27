@@ -1,0 +1,33 @@
+{
+  "case_id": "synthetic-source-fidelity-001",
+  "encoding": "auto",
+  "delimiter": ",",
+  "columns": {
+    "sample_id": {"kind": "text", "normalize": ["strip", "nfkc"]},
+    "analyte": {"kind": "text", "normalize": ["strip", "casefold"]},
+    "value": {
+      "kind": "decimal", "unit_column": "unit", "target_unit": "mg/L",
+      "missing_tokens": {"NA": "not_reported", "-999": "instrument_sentinel"},
+      "blank_missing": true, "lod_prefixes": ["<"],
+      "thousands_separators": [","],
+      "conversions": {
+        "mg/L": {"scale": "1", "offset": "0"},
+        "ug/L": {"scale": "0.001", "offset": "0"}
+      },
+      "qc": {"min": "0", "max": "1000"}
+    },
+    "temp": {
+      "kind": "decimal", "unit_column": "temp_unit", "target_unit": "K",
+      "conversions": {"degC": {"scale": "1", "offset": "273.15"}, "K": {"scale": "1", "offset": "0"}}
+    },
+    "temp_range": {
+      "kind": "decimal", "unit_column": "temp_unit", "target_unit": "K", "quantity_kind": "absolute",
+      "conversions": {"degC": {"scale": "1", "offset": "273.15"}, "K": {"scale": "1", "offset": "0"}}
+    },
+    "temp_error": {
+      "kind": "decimal", "unit_column": "temp_unit", "target_unit": "K", "quantity_kind": "pm",
+      "conversions": {"degC": {"scale": "1", "offset": "273.15"}, "K": {"scale": "1", "offset": "0"}}
+    }
+  },
+  "dedupe": {"key": ["sample_id"], "compare": ["sample_id", "analyte", "value", "unit", "temp", "temp_unit", "temp_range", "temp_error", "group"]}
+}
