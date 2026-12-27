@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "notice": "SYNTHETIC / 合成查询，非正式答案",
+  "queries": [
+    {
+      "id": "Q1_FIND_CALORX",
+      "type": "find",
+      "description": "Find the baseline protocol and its accumulated aliases/evidence.",
+      "match": {"label_contains": "CalorX", "type": "method"},
+      "regression": true
+    },
+    {
+      "id": "Q2_NEIGHBORS_CALORX",
+      "type": "neighbors",
+      "description": "Regression: retain baseline method neighbors while adding secondary assertions.",
+      "node_id": "B_METHOD_CALORX",
+      "direction": "both",
+      "depth": 1,
+      "regression": true
+    },
+    {
+      "id": "Q3_PATH_SAMPLE_PROPERTY",
+      "type": "path",
+      "description": "Regression: follow the baseline sample through treatment to the property.",
+      "start_id": "B_SAMPLE_ABX",
+      "end_id": "B_PROPERTY_DUCTILITY",
+      "direction": "out",
+      "max_depth": 4,
+      "regression": true
+    },
+    {
+      "id": "Q4_NEW_SAMPLE_EVIDENCE",
+      "type": "evidence",
+      "description": "New-node query: baseline zero is expected; release must return the kept-distinct specimen and exact quote.",
+      "incoming_node_id": "I_SAMPLE_ABX",
+      "regression": true
+    }
+  ]
+}
