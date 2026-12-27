@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "notice": "SYNTHETIC / 故意错误：三个可执行查询全部零结果且零证据，预期发布门拒绝，非正式答案",
+  "queries": [
+    {
+      "id": "EMPTY_FIND",
+      "type": "find",
+      "description": "Deliberately matches no node.",
+      "match": {"label_contains": "NO_SUCH_LABEL"},
+      "regression": true
+    },
+    {
+      "id": "EMPTY_EVIDENCE",
+      "type": "evidence",
+      "description": "Deliberately requests an absent node.",
+      "node_id": "NO_SUCH_NODE",
+      "regression": true
+    },
+    {
+      "id": "EMPTY_PATH",
+      "type": "path",
+      "description": "Deliberately requests absent endpoints.",
+      "start_id": "NO_SUCH_A",
+      "end_id": "NO_SUCH_B",
+      "direction": "out",
+      "max_depth": 2,
+      "regression": true
+    }
+  ]
+}
