@@ -1,0 +1,79 @@
+{
+  "example_note": "Synthetic Agent revision: all research, numbers, and quotations are invented.",
+  "case_id": "SYNTHETIC-FULLBODY-001",
+  "status": "success",
+  "decisions": [
+    {
+      "candidate_id": "C0001",
+      "decision": "rewrite",
+      "before": "这并不意味着干预在所有情况下都有效。",
+      "after": "本研究结果不能外推至所有情况。",
+      "rationale": "去掉先设立全称再否认的冗余结构，保留研究记录明确报告的外推边界。",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "结果不能外推至所有情况，也不能确认因果关系。"}
+      ]
+    }
+  ],
+  "additional_changes": [
+    {
+      "before": "尽管如此，我们仍应保持谨慎。",
+      "after": "",
+      "rationale": "该句只有空泛退让，没有新增研究边界；逐处精简以保持正文紧凑。",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "均为空泛退让，没有增加新的研究边界"}
+      ]
+    },
+    {
+      "before": "是否与患者依从性有关，目前仍不明确。",
+      "after": "本研究未测量患者依从性。",
+      "rationale": "规则未命中的无据机制疑虑；按研究记录改为明确、有限的测量事实，不推断机制。",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "本研究未测量患者依从性，因此不能解释依从性相关机制。"}
+      ]
+    },
+    {
+      "before": "这一结果仍需审慎看待。",
+      "occurrence": 1,
+      "after": "",
+      "rationale": "第一处重复空泛退让，没有新增边界，逐处删除。",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "均为空泛退让，没有增加新的研究边界"}
+      ]
+    },
+    {
+      "before": "这一结果仍需审慎看待。",
+      "occurrence": 2,
+      "after": "",
+      "rationale": "第二处重复空泛退让，没有新增边界，逐处删除。",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "均为空泛退让，没有增加新的研究边界"}
+      ]
+    }
+  ],
+  "preservations": [
+    {
+      "original_quote": "干预组8周生活质量评分较常规管理组高4.6分（95% CI 1.2–8.0）。",
+      "rationale": "保留主要数值、比较对象、方向、置信区间和锁定术语。",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "8周生活质量评分较常规管理组高4.6分（95% CI 1.2–8.0）。"}
+      ]
+    },
+    {
+      "original_quote": "由于本研究采用非随机分组，不能据此确认因果关系。",
+      "rationale": "保留真实设计限制和因果边界。",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "单中心观察性研究，干预组与常规管理组比较；未采用随机分组。"}
+      ]
+    },
+    {
+      "original_quote": "两组不良事件发生率分别为7.1%和6.8%，差异无统计学意义（P=0.95）。后续建议开展多中心随机对照研究。",
+      "rationale": "保留完整末段的安全性阴性结果、数值和后续研究建议。",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "两组不良事件发生率分别为7.1%和6.8%，差异无统计学意义（P=0.95）。"},
+        {"source": "materials/research_notes.md", "quote": "后续建议：开展多中心随机对照研究。"}
+      ]
+    }
+  ],
+  "revised_text": "干预组8周生活质量评分较常规管理组高4.6分（95% CI 1.2–8.0）。\n\n本研究结果不能外推至所有情况。本研究未测量患者依从性。\n\n由于本研究采用非随机分组，不能据此确认因果关系。\n\n两组不良事件发生率分别为7.1%和6.8%，差异无统计学意义（P=0.95）。后续建议开展多中心随机对照研究。\n",
+  "uncertainties": []
+}
