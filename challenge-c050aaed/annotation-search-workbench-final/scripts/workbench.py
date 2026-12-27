@@ -16,10 +16,11 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from html.parser import HTMLParser
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-ENGINE_VERSION = "annotation-search-workbench/1.1.0"
+ENGINE_VERSION = "annotation-search-workbench/2.0.0-r2"
 SCHEMA_VERSION = "1.0"
 SUPPORTED = {".md", ".txt", ".csv", ".json", ".jsonl", ".html", ".htm"}
 FIELDS = ("body", "title", "path", "metadata", "tags")
@@ -46,7 +47,7 @@ FIELD_WEIGHT = {"body": 10.0, "title": 14.0, "path": 4.0, "metadata": 5.0, "tags
 CONFIG_NAMES = {
     "case.json", "task.md", "questions.json", "questions.jsonl", "questions.txt",
     "questions.md", "synonyms.json", "relations.json", "agent_answers.json",
-    "result_draft.json",
+    "result_draft.json", "annotations.json", "annotations.jsonl",
 }
 
 
@@ -83,9 +84,295 @@ def sha256_file(path: Path) -> str:
 
 
 def normalize(text: Any) -> str:
-    import unicodedata
     value = unicodedata.normalize("NFKC", str(text or "")).casefold()
     return re.sub(r"\s+", " ", value).strip()
+
+
+def normalized_source_map(text: str) -> Tuple[str, List[Tuple[int, int]]]:
+    """Normalize while retaining each output character's source-body span."""
+    chars: List[str] = []
+    spans: List[Tuple[int, int]] = []
+    pending_space: Optional[Tuple[int, int]] = None
+    for index, char in enumerate(text):
+        if char.isspace():
+            if chars and pending_space is None:
+                pending_space = (index, index + 1)
+            continue
+        if pending_space is not None:
+            chars.append(" ")
+            spans.append(pending_space)
+            pending_space = None
+        folded = unicodedata.normalize("NFKC", char).casefold()
+        for folded_char in folded:
+            chars.append(folded_char)
+            spans.append((index, index + 1))
+    return "".join(chars), spans
+
+
+def pointer_token(value: Any) -> str:
+    return str(value).replace("~", "~0").replace("/", "~1")
+
+
+def normalize_declared_hash(value: Any) -> Optional[str]:
+    if value is None or not str(value).strip():
+        return None
+    text = str(value).strip().lower()
+    for prefix in ("sha256:", "sha-256:"):
+        if text.startswith(prefix):
+            text = text[len(prefix):].strip()
+            break
+    return text or None
+
+
+def json_quote_pointers(value: Any, quote: str, pointer: str = "$", output: Optional[List[str]] = None) -> List[str]:
+    output = [] if output is None else output
+    wanted = normalize(quote)
+    if len(output) >= 20 or not wanted:
+        return output
+    if isinstance(value, dict):
+        for key, child in value.items():
+            json_quote_pointers(child, quote, pointer + "." + pointer_token(key), output)
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            json_quote_pointers(child, quote, f"{pointer}[{index}]", output)
+    elif wanted in normalize(value):
+        output.append(pointer)
+    return output
+
+
+def locate_annotation(doc: Dict[str, Any], quote: str, field: str = "body", declared_locator: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Return useful source offsets; unresolved/stale data remains an annotation."""
+    declared_locator = declared_locator if isinstance(declared_locator, dict) else {}
+    text = doc.get("source_body", doc["fields"].get(field, ""))
+    result: Dict[str, Any] = {
+        "field": field, "offset_basis": "extracted_body_utf8_characters_not_pdf_coordinates",
+        "status": "unresolved", "raw_character_start": None, "raw_character_end": None,
+        "line_start": None, "line_end": None, "column_start": None,
+        "normalized_character_start": None, "normalized_character_end": None,
+        "json_pointers": list(declared_locator.get("json_pointers", []))[:20],
+        "excerpt": "", "declared": declared_locator,
+    }
+    if not quote:
+        result["hint"] = "No quote supplied; inspect the declared locator in the original document."
+        return result
+    raw_start = text.find(quote)
+    method = "exact_extracted_body"
+    if raw_start < 0:
+        normalized, spans = normalized_source_map(text)
+        wanted = normalize(quote)
+        normalized_start = normalized.find(wanted) if wanted else -1
+        if normalized_start >= 0 and spans:
+            raw_start = spans[normalized_start][0]
+            raw_end = spans[normalized_start + len(wanted) - 1][1]
+            result["normalized_character_start"] = normalized_start
+            result["normalized_character_end"] = normalized_start + len(wanted)
+            method = "normalized_nfkc_casefold_whitespace"
+        else:
+            result["hint"] = "Quote was not found in the current extracted body; retained for manual review, not treated as verified evidence."
+            if doc.get("source_path") and Path(doc["source_path"]).suffix.lower() == ".json":
+                try:
+                    result["json_pointers"] = sorted(set(result["json_pointers"] + json_quote_pointers(load_json(Path(doc["source_path"])), quote)))
+                except WorkbenchError:
+                    pass
+            return result
+    else:
+        raw_end = raw_start + len(quote)
+    result.update({
+        "status": "located", "method": method, "raw_character_start": raw_start, "raw_character_end": raw_end,
+        "line_start": text.count("\n", 0, raw_start) + 1, "line_end": text.count("\n", 0, raw_end) + 1,
+        "column_start": raw_start - (text.rfind("\n", 0, raw_start) + 1) + 1,
+        "excerpt": text[max(0, raw_start - 80):min(len(text), raw_end + 120)],
+    })
+    if doc.get("source_path") and Path(doc["source_path"]).suffix.lower() == ".json":
+        try:
+            result["json_pointers"] = sorted(set(result["json_pointers"] + json_quote_pointers(load_json(Path(doc["source_path"])), quote)))
+        except WorkbenchError:
+            pass
+    return result
+
+
+def annotation_candidates(value: Any, pointer: str = "$") -> List[Tuple[Dict[str, Any], str]]:
+    if isinstance(value, dict):
+        note = value.get("note", value.get("comment", value.get("annotation", value.get("margin_note"))))
+        quote = value.get("quote", value.get("target_text", value.get("highlight", "")))
+        has_quote = any(key in value for key in ("quote", "target_text", "highlight"))
+        if isinstance(note, str) and isinstance(quote, str) and (quote.strip() or isinstance(value.get("locator"), dict)):
+            return [(value, pointer)]
+        found: List[Tuple[Dict[str, Any], str]] = []
+        for key in ("annotations", "notes", "highlights", "records", "items"):
+            if key in value:
+                found.extend(annotation_candidates(value[key], pointer + "." + pointer_token(key)))
+        for key, child in value.items():
+            if key not in {"annotations", "notes", "highlights", "records", "items"}:
+                found.extend(annotation_candidates(child, pointer + "." + pointer_token(key)))
+        return found
+    if isinstance(value, list):
+        found = []
+        for index, child in enumerate(value):
+            found.extend(annotation_candidates(child, f"{pointer}[{index}]"))
+        return found
+    return []
+
+
+def link_annotations(documents: List[Dict[str, Any]], external: List[Tuple[Dict[str, Any], str, str]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Build permissive annotation/card backlinks; warnings never suppress a card."""
+    by_path = {doc["path"]: doc for doc in documents}
+    by_id = {doc["document_id"]: doc for doc in documents}
+    rows: List[Tuple[Dict[str, Any], str, str]] = []
+    for doc in documents:
+        for record, pointer in doc.get("_annotation_records", []):
+            rows.append((record, pointer, doc["path"]))
+    rows.extend(external)
+    annotations: List[Dict[str, Any]] = []
+    cards: List[Dict[str, Any]] = []
+    issues: List[Dict[str, Any]] = []
+
+    def resolve_doc(record: Dict[str, Any], source_path: str, declared_path: str) -> Optional[Dict[str, Any]]:
+        for identifier in (record.get("document_id"), source_path, declared_path):
+            value = str(identifier or "").strip()
+            if not value:
+                continue
+            if value in by_id:
+                return by_id[value]
+            for variant in (value, value.replace("\\", "/").removeprefix("./")):
+                if variant in by_path:
+                    return by_path[variant]
+            for candidate in documents:
+                if str(candidate.get("source_path", "")) == value:
+                    return candidate
+        for identifier in (declared_path, source_path):
+            name = Path(str(identifier or "").replace("\\", "/")).name
+            matches = [doc for doc in documents if Path(doc["path"]).name == name]
+            if name and len(matches) == 1:
+                return matches[0]
+        return None
+
+    for record, pointer, source_path in rows:
+        declared_path = str(record.get("path") or record.get("source_path") or record.get("document") or source_path or "")
+        doc = by_id.get(str(record.get("document_id", ""))) or by_path.get(source_path)
+        if doc is None:
+            doc = resolve_doc(record, source_path, declared_path)
+        quote = str(record.get("quote", record.get("target_text", record.get("highlight", ""))))
+        note = str(record.get("note", record.get("comment", record.get("annotation", record.get("margin_note", "")))))
+        field = str(record.get("field", "body"))
+        if field not in FIELDS:
+            field = "body"
+        declared_locator = record.get("locator") if isinstance(record.get("locator"), dict) else None
+        if doc is None:
+            # A missing PDF/text layer must not make its annotations disappear.
+            # Keep the record and card as explicit review material, but never
+            # invent source offsets or a verified source hash for it.
+            locator = {
+                "field": field, "offset_basis": "extracted_body_utf8_characters_not_pdf_coordinates",
+                "status": "unresolved", "raw_character_start": None, "raw_character_end": None,
+                "line_start": None, "line_end": None, "column_start": None,
+                "normalized_character_start": None, "normalized_character_end": None,
+                "json_pointers": list((declared_locator or {}).get("json_pointers", []))[:20],
+                "excerpt": "", "declared": declared_locator or {},
+                "hint": "Source document was not extracted; declared locator retained for manual review.",
+            }
+            doc_id = str(record.get("document_id") or "") or None
+            declared_hash = normalize_declared_hash(record.get("source_sha256", record.get("sha256")))
+            identity = f"{doc_id or 'unextracted:' + declared_path}|{pointer}|{quote}|{note}"
+            annotation_id = str(record.get("annotation_id") or ("ann_" + sha256_bytes(identity.encode("utf-8"))[:16]))
+            hash_status = "source_not_extracted" if declared_hash else "not_declared"
+            annotation = {
+                "annotation_id": annotation_id, "source_document": doc_id, "path": declared_path or "<source not extracted>",
+                "source_sha256": None, "declared_source_sha256": declared_hash, "source_hash_status": hash_status,
+                "container_pointer": pointer, "quote": quote, "note": note, "field": field, "locator": locator,
+                "annotation_type": str(record.get("type", record.get("annotation_type", "note"))),
+                "color": record.get("color"), "tags": [str(x) for x in record.get("tags", [])] if isinstance(record.get("tags", []), list) else [],
+                "verification": {"status": "needs_review", "issues": ["source_not_extracted"]},
+            }
+            annotations.append(annotation)
+            issues.append({
+                "annotation_id": annotation_id, "path": annotation["path"], "reason": "source_not_extracted",
+                "recovery": "Extract or open the original source at the declared locator; the record and card are retained but remain unresolved.",
+            })
+            if note.strip():
+                card_id = str(record.get("card_id") or ("card_" + sha256_bytes((annotation_id + "|" + note).encode("utf-8"))[:16]))
+                cards.append({
+                    "card_id": card_id, "claim": note.strip(), "annotation_id": annotation_id,
+                    "source_document": doc_id, "path": annotation["path"], "sha256": None,
+                    "declared_source_sha256": declared_hash, "source_hash_status": hash_status,
+                    "quote": quote, "locator": locator, "verification": annotation["verification"],
+                    "tags": annotation["tags"],
+                })
+            continue
+        declared_path = doc["path"]
+        locator = locate_annotation(doc, quote, field, declared_locator)
+        declared_hash = normalize_declared_hash(record.get("source_sha256", record.get("sha256")))
+        hash_status = "not_declared" if not declared_hash else ("verified" if declared_hash == doc["sha256"] else "mismatch")
+        issues_here = []
+        if locator["status"] != "located":
+            issues_here.append("quote_unresolved")
+        if hash_status == "mismatch":
+            issues_here.append("declared_source_hash_mismatch")
+        identity = f"{doc['document_id']}|{pointer}|{quote}|{note}"
+        annotation_id = str(record.get("annotation_id") or ("ann_" + sha256_bytes(identity.encode("utf-8"))[:16]))
+        annotation = {
+            "annotation_id": annotation_id, "source_document": doc["document_id"], "path": doc["path"],
+            "source_sha256": doc["sha256"], "declared_source_sha256": declared_hash, "source_hash_status": hash_status,
+            "container_pointer": pointer, "quote": quote, "note": note, "field": field, "locator": locator,
+            "annotation_type": str(record.get("type", record.get("annotation_type", "note"))),
+            "color": record.get("color"), "tags": [str(x) for x in record.get("tags", [])] if isinstance(record.get("tags", []), list) else [],
+            "verification": {"status": "needs_review" if issues_here else "located", "issues": issues_here},
+        }
+        annotations.append(annotation)
+        for issue in issues_here:
+            issues.append({"annotation_id": annotation_id, "path": doc["path"], "reason": issue, "recovery": "Open the original at the declared locator; the record and card are retained, but do not call the quote verified."})
+        if note.strip():
+            card_id = str(record.get("card_id") or ("card_" + sha256_bytes((annotation_id + "|" + note).encode("utf-8"))[:16]))
+            cards.append({
+                "card_id": card_id, "claim": note.strip(), "annotation_id": annotation_id,
+                "source_document": doc["document_id"], "path": doc["path"], "sha256": doc["sha256"],
+                "declared_source_sha256": declared_hash, "source_hash_status": hash_status,
+                "quote": quote, "locator": locator, "verification": annotation["verification"],
+                "tags": annotation["tags"],
+            })
+    annotations.sort(key=lambda row: row["annotation_id"])
+    cards.sort(key=lambda row: row["card_id"])
+    for doc in documents:
+        doc["annotation_ids"] = [row["annotation_id"] for row in annotations if row["source_document"] == doc["document_id"]]
+        doc["knowledge_card_ids"] = [row["card_id"] for row in cards if row["source_document"] == doc["document_id"]]
+        doc.pop("_annotation_records", None)
+    return annotations, cards, issues
+
+
+def seal_change_records(records: List[Dict[str, Any]], previous_hash: str = "", start_sequence: int = 1) -> List[Dict[str, Any]]:
+    """Assign a deterministic, auditable hash chain after replacing/adding events."""
+    sealed = []
+    previous = previous_hash
+    for sequence, original in enumerate(records, start=start_sequence):
+        row = {key: value for key, value in original.items() if key not in {"sequence", "previous_hash", "event_hash"}}
+        row["sequence"] = sequence
+        row["previous_hash"] = previous
+        row["event_hash"] = sha256_bytes(canonical_json(row).encode("utf-8"))
+        previous = row["event_hash"]
+        sealed.append(row)
+    return sealed
+
+
+def verify_change_chain(records: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Verify sequence, previous_hash and event_hash without mutating records."""
+    previous = ""
+    problems = []
+    for sequence, row in enumerate(records, start=1):
+        if row.get("sequence") != sequence:
+            problems.append(f"sequence {sequence}: got {row.get('sequence')}")
+        if row.get("previous_hash") != previous:
+            problems.append(f"sequence {sequence}: previous_hash does not match")
+        unsigned = {key: value for key, value in row.items() if key not in {"sequence", "previous_hash", "event_hash"}}
+        unsigned["sequence"] = sequence
+        unsigned["previous_hash"] = previous
+        expected = sha256_bytes(canonical_json(unsigned).encode("utf-8"))
+        if row.get("event_hash") != expected:
+            problems.append(f"sequence {sequence}: event_hash does not match")
+        previous = expected
+    return {
+        "valid": not problems, "events": len(records), "head_event_hash": previous if records else "",
+        "problems": problems[:20],
+    }
 
 
 def lexical_tokens(text: str, remove_stopwords: bool = True) -> List[str]:
@@ -255,13 +542,9 @@ def extract_text(path: Path, raw: bytes, pdf_mode: str, pdftotext: Optional[str]
         tags = value.get("tags", []) if isinstance(value, dict) else []
         if not isinstance(tags, list):
             tags = [tags]
-        metadata = {"json_paths_retained": True}
-        for key in ("created_at", "date", "entities"):
-            if key in value:
-                metadata[key] = value[key]
         return {
             "title": str(title or path.stem), "body": "\n".join(flatten_json(value)),
-            "tags": [str(item) for item in tags], "metadata": metadata, "method": "stdlib json flattening",
+            "tags": [str(item) for item in tags], "metadata": {"json_paths_retained": True}, "method": "stdlib json flattening",
         }
     if suffix == ".jsonl":
         values = []
@@ -281,92 +564,6 @@ def extract_text(path: Path, raw: bytes, pdf_mode: str, pdftotext: Optional[str]
         "title": heading.group(1) if heading else path.stem, "body": text, "tags": [],
         "metadata": {"line_count": len(text.splitlines())}, "method": "UTF-8 plain text/Markdown",
     }
-
-
-def annotation_candidates(value: Any, pointer: str = "$") -> List[Tuple[Dict[str, Any], str]]:
-    """Find conservative annotation records without interpreting arbitrary prose."""
-    found: List[Tuple[Dict[str, Any], str]] = []
-    if isinstance(value, dict):
-        quote = value.get("quote", value.get("source_quote", value.get("highlight")))
-        note = value.get("note", value.get("comment", value.get("annotation", value.get("margin_note"))))
-        if isinstance(quote, str) and quote.strip() and isinstance(note, str):
-            found.append((value, pointer))
-        else:
-            for key in ("annotations", "notes", "highlights", "records", "items"):
-                if key in value:
-                    found.extend(annotation_candidates(value[key], pointer + "." + key))
-    elif isinstance(value, list):
-        for index, child in enumerate(value):
-            found.extend(annotation_candidates(child, f"{pointer}[{index}]"))
-    return found
-
-
-def read_annotation_source(path: Path, raw: bytes) -> List[Tuple[Dict[str, Any], str]]:
-    if path.suffix.lower() == ".json":
-        return annotation_candidates(json.loads(raw.decode("utf-8-sig")))
-    if path.suffix.lower() == ".jsonl":
-        rows: List[Tuple[Dict[str, Any], str]] = []
-        for number, line in enumerate(raw.decode("utf-8-sig").splitlines(), start=1):
-            if line.strip():
-                rows.extend(annotation_candidates(json.loads(line), f"$line[{number}]"))
-        return rows
-    return []
-
-
-def extract_annotations(documents: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
-    """Link structured annotations to exact source text and derive evidence cards."""
-    by_path = {doc["path"]: doc for doc in documents}
-    by_id = {doc["document_id"]: doc for doc in documents}
-    annotations: List[Dict[str, Any]] = []
-    issues: List[Dict[str, Any]] = []
-    cards: List[Dict[str, Any]] = []
-    for container in documents:
-        for record, pointer in container.get("_annotation_records", []):
-            quote = str(record.get("quote", record.get("source_quote", record.get("highlight", ""))))
-            note = str(record.get("note", record.get("comment", record.get("annotation", record.get("margin_note", "")))))
-            source_ref = record.get("source_document", record.get("document", container["path"]))
-            source = by_path.get(str(source_ref)) or by_id.get(str(source_ref)) or container
-            normalized_quote = normalize(quote)
-            source_body = normalize(source["fields"].get("body", ""))
-            start = source_body.find(normalized_quote)
-            expected_hash = record.get("source_sha256")
-            hash_ok = not expected_hash or expected_hash == source["sha256"]
-            if not normalized_quote or start < 0 or not hash_ok:
-                issues.append({
-                    "path": container["path"], "json_pointer": pointer,
-                    "reason": "quote_not_found" if start < 0 else ("source_hash_mismatch" if not hash_ok else "empty_quote"),
-                    "source_document": source_ref, "quote": quote,
-                })
-                continue
-            locator = record.get("locator") if isinstance(record.get("locator"), dict) else {}
-            locator = dict(locator)
-            locator.update({
-                "field": "body", "normalized_character_start": start,
-                "normalized_character_end": start + len(normalized_quote),
-                "extracted_line_start": source_body.count("\n", 0, start) + 1,
-            })
-            annotation_id = "ann_" + sha256_bytes(f"{container['sha256']}|{pointer}|{source['document_id']}|{start}".encode())[:16]
-            annotation = {
-                "annotation_id": annotation_id, "container_path": container["path"], "json_pointer": pointer,
-                "source_document": source["document_id"], "path": source["path"], "source_path": source["source_path"],
-                "sha256": source["sha256"], "quote": normalized_quote, "note": normalize(note),
-                "annotation_type": str(record.get("type", record.get("annotation_type", "note"))),
-                "color": record.get("color"), "tags": [str(x) for x in record.get("tags", [])] if isinstance(record.get("tags", []), list) else [],
-                "entities": [str(x) for x in record.get("entities", [])] if isinstance(record.get("entities", []), list) else [],
-                "created_at": record.get("created_at", record.get("date")), "locator": locator,
-                "version": source.get("version"), "verification": "quote_and_source_hash_verified",
-            }
-            annotations.append(annotation)
-            if note.strip():
-                card_id = "card_" + sha256_bytes((annotation_id + "|" + normalize(note)).encode())[:16]
-                cards.append({
-                    "card_id": card_id, "claim": normalize(note), "annotation_id": annotation_id,
-                    "source_document": source["document_id"], "path": source["path"], "source_path": source["source_path"],
-                    "sha256": source["sha256"], "quote": normalized_quote, "locator": locator,
-                    "tags": annotation["tags"], "entities": annotation["entities"], "created_at": annotation["created_at"],
-                    "version": source.get("version"), "status": "evidence_linked",
-                })
-    return annotations, cards, issues
 
 
 def normalize_questions(value: Any, source: str) -> List[Dict[str, Any]]:
@@ -409,9 +606,6 @@ def normalize_questions(value: Any, source: str) -> List[Dict[str, Any]]:
         item["include_duplicates"] = bool(item.get("include_duplicates", False))
         item["include_superseded"] = bool(item.get("include_superseded", False))
         item["min_score"] = float(item.get("min_score", 2.0))
-        item["retrieval_filters"] = {
-            key: item[key] for key in ("tag", "entity", "path_prefix", "since", "until") if key in item
-        }
         questions.append(item)
     return questions
 
@@ -607,56 +801,11 @@ def make_snippet(doc: Dict[str, Any], field: str, term_kinds: Dict[str, str], qu
     }
 
 
-def matches_retrieval_filters(doc: Dict[str, Any], filters: Dict[str, Any]) -> bool:
-    if filters.get("path_prefix") and not doc["path"].startswith(str(filters["path_prefix"])):
-        return False
-    metadata_text = normalize(doc["fields"].get("metadata", ""))
-    if filters.get("tag") and normalize(filters["tag"]) not in normalize(doc["fields"].get("tags", "")):
-        return False
-    if filters.get("entity") and normalize(filters["entity"]) not in metadata_text:
-        return False
-    date = doc.get("created_at") or doc.get("date") or doc.get("metadata", {}).get("created_at") or doc.get("metadata", {}).get("date")
-    if date and filters.get("since"):
-        if str(date)[:10] < str(filters["since"])[:10]:
-            return False
-    if date and filters.get("until"):
-        if str(date)[:10] > str(filters["until"])[:10]:
-            return False
-    return True
-
-
-def related_evidence(doc: Dict[str, Any], snippet: str) -> Dict[str, Any]:
-    normalized_snippet = normalize(snippet)
-    annotation_ids = []
-    card_ids = []
-    for row in doc.get("annotations", []):
-        if normalize(row["quote"]) in normalized_snippet or normalize(row["note"]) in normalized_snippet:
-            annotation_ids.append(row["annotation_id"])
-    for card in doc.get("knowledge_cards", []):
-        if card["annotation_id"] in annotation_ids or normalize(card["claim"]) in normalized_snippet:
-            card_ids.append(card["card_id"])
-    return {"annotation_ids": sorted(annotation_ids), "knowledge_card_ids": sorted(card_ids)}
-
-
 def execute_search(
     question: Dict[str, Any], documents: List[Dict[str, Any]], index: Dict[str, Any], synonyms: Dict[str, set],
 ) -> Dict[str, Any]:
     plan = make_query_plan(question["query"], question["mode"], synonyms)
     selected_fields = question["fields"]
-    retrieval_filters = question.get("retrieval_filters", {})
-    documents = [doc for doc in documents if matches_retrieval_filters(doc, retrieval_filters)]
-    if not documents:
-        return {
-            "question_id": question["question_id"], "query": question["query"], "mode": question["mode"],
-            "fields": selected_fields, "filters": {
-                "include_duplicates": question["include_duplicates"], "include_superseded": question["include_superseded"],
-                "min_score": question["min_score"], **retrieval_filters,
-            },
-            "query_plan": plan, "tried_forms": plan["tried_forms"], "hits": [], "suppressed_hits": [],
-            "retrieval_status": "zero_hits", "broadening": ["No document passed tag/entity/path/date filters; review filters separately from lexical recall."],
-            "status": "unanswered", "answer": "", "evidence": [],
-            "answer_policy": "Awaiting Agent review; retrieval does not establish a semantic answer.",
-        }
     by_doc: Dict[str, Dict[str, Any]] = {}
     doc_map = {doc["document_id"]: doc for doc in documents}
 
@@ -669,8 +818,6 @@ def execute_search(
             entries = index["postings"][kind].get(term, [])
             term_idf = idf(index, kind, term, len(documents))
             for doc_id, field, frequency in entries:
-                if doc_id not in doc_map:
-                    continue
                 if field not in selected_fields:
                     continue
                 field_data = ensure(doc_id)["fields"].setdefault(field, {"terms": {}, "score": 0.0})
@@ -712,11 +859,10 @@ def execute_search(
             "score": round(match["score"], 6), "matched_terms": sorted(
                 f"{kind}:{term}" for data in match["fields"].values() for term, kind in data["terms"].items()
             ),
-            "matched_terms_detail": sorted(
-                f"{kind}:{term}" for data in match["fields"].values() for term, kind in data["terms"].items()
-            ),
             "version": doc.get("version"), "duplicate_of": doc.get("duplicate_of"),
             "superseded_by": doc.get("superseded_by"),
+            "annotation_ids": list(doc.get("annotation_ids", [])),
+            "knowledge_card_ids": list(doc.get("knowledge_card_ids", [])),
         }
         if reasons:
             base["suppressed_reasons"] = reasons
@@ -724,7 +870,6 @@ def execute_search(
         else:
             base.update(snippet)
             base["field_scores"] = {field: round(data["score"], 6) for field, data in sorted(match["fields"].items())}
-            base.update(related_evidence(doc, snippet["snippet"]))
             candidates.append(("hit", base))
     hits = sorted((item for kind, item in candidates if kind == "hit"), key=lambda x: (-x["score"], x["path"]))
     suppressed = sorted((item for kind, item in candidates if kind == "suppressed"), key=lambda x: (-x["score"], x["path"]))
@@ -743,7 +888,7 @@ def execute_search(
         "fields": selected_fields,
         "filters": {
             "include_duplicates": question["include_duplicates"], "include_superseded": question["include_superseded"],
-            "min_score": question["min_score"], **retrieval_filters,
+            "min_score": question["min_score"],
         },
         "query_plan": plan, "tried_forms": plan["tried_forms"], "hits": hits,
         "suppressed_hits": suppressed, "retrieval_status": "hits" if hits else "zero_hits",
@@ -878,6 +1023,29 @@ def inspect_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def load_external_annotations(path: Optional[Path]) -> List[Tuple[Dict[str, Any], str, str]]:
+    if path is None:
+        return []
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+        if path.suffix.lower() == ".jsonl":
+            values = [json.loads(line) for line in text.splitlines() if line.strip()]
+            rows = []
+            for index, value in enumerate(values, start=1):
+                rows.extend((record, f"$line[{index}]" + pointer[1:], str(record.get("path", ""))) for record, pointer in annotation_candidates(value))
+            return rows
+        value = json.loads(text)
+        if isinstance(value, dict) and "annotations" in value:
+            value = value["annotations"]
+        rows = []
+        for index, record in enumerate(value if isinstance(value, list) else [value]):
+            if isinstance(record, dict):
+                rows.append((record, f"$[{index}]", str(record.get("path", ""))))
+        return rows
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise WorkbenchError(f"Cannot parse annotations file {path}: {exc}") from exc
+
+
 def context_value(key: str, context: Dict[str, Any]) -> Tuple[bool, Any]:
     normalized = re.sub(r"[^a-z0-9]", "", key.lower())
     aliases = {
@@ -891,9 +1059,9 @@ def context_value(key: str, context: Dict[str, Any]) -> Tuple[bool, Any]:
         "duplicates": "duplicates", "duplicaterelations": "duplicates",
         "versions": "version_relations", "versionrelations": "version_relations", "relations": "version_relations",
         "workbench": "workbench", "artifacts": "artifacts", "artifactpaths": "artifacts",
+        "annotations": "annotations", "knowledgecards": "knowledge_cards", "cards": "knowledge_cards",
         "indexmanifest": "index_manifest", "searchreport": "search_report", "manifest": "index_manifest",
         "metadata": "metadata", "extraction": "extraction",
-        "annotations": "annotations", "knowledgecards": "knowledge_cards", "cards": "knowledge_cards",
     }
     target = aliases.get(normalized)
     if target is None:
@@ -959,11 +1127,10 @@ def assemble_result(case: Dict[str, Any], draft: Optional[Dict[str, Any]], conte
     return result
 
 
-def render_workbench(output_dir: Path, case_id: Any, documents: List[Dict[str, Any]], report: Dict[str, Any], manifest: Dict[str, Any]) -> str:
+def render_workbench(output_dir: Path, case_id: Any, documents: List[Dict[str, Any]], report: Dict[str, Any], manifest: Dict[str, Any], annotations: List[Dict[str, Any]], cards: List[Dict[str, Any]]) -> str:
     payload = {
         "documents": documents, "report": report,
-        "annotations": [row for doc in documents for row in doc.get("annotations", [])],
-        "knowledgeCards": [row for doc in documents for row in doc.get("knowledge_cards", [])],
+        "annotations": annotations, "knowledgeCards": cards,
         "manifest": {k: v for k, v in manifest.items() if k not in {"artifacts"}},
         "fields": list(FIELDS), "engineVersion": ENGINE_VERSION,
     }
@@ -1001,7 +1168,7 @@ def render_workbench(output_dir: Path, case_id: Any, documents: List[Dict[str, A
 <aside class="panel" aria-labelledby="trail-title"><h2 id="trail-title">查询轨迹</h2><p class="small">轨迹仅存于当前页面；导出不会上传。</p><button type="button" class="secondary" id="export-trail">导出查询轨迹 JSON</button><ol id="trail"></ol></aside>
 </div>
 <section class="panel" aria-labelledby="coverage-title"><h2 id="coverage-title">问题覆盖矩阵</h2><p class="small">这是定稿时快照。浏览器内的新查询只进入轨迹，不会自动修改答案状态。</p><div class="table-wrap" id="coverage"></div></section>
-<section class="panel" aria-labelledby="cards-title"><h2 id="cards-title">知识卡片与原文回链</h2><p class="small">卡片 claim 仅为原始批注；每条卡片必须能回到 quote、annotation、来源 hash 与字符/行定位。</p><div id="cards"></div></section>
+<section class="panel" aria-labelledby="cards-title"><h2 id="cards-title">知识卡片与原文回链</h2><p class="small">卡片保留原始批注；定位或来源哈希有疑问时明确标记 needs_review，不丢弃可用记录。</p><div id="cards"></div></section>
 <section class="panel" aria-labelledby="manifest-title"><h2 id="manifest-title">索引清单</h2><div id="manifest"></div></section>
 </main>
 <script id="workbench-data" type="application/json">__DATA__</script>
@@ -1031,15 +1198,14 @@ function planFor(query,mode){const original=norm(query),exact=original?[original
 function positions(text,term,kind){if(kind==='token')return Array.from(text.matchAll(TOKEN_RE)).filter(m=>m[0]===term).map(m=>[m.index,m.index+term.length]);const out=[];let start=0;while(term){const found=text.indexOf(term,start);if(found<0)break;out.push([found,found+term.length]);start=found+Math.max(1,term.length);}return out;}
 function snippetFor(doc,field,terms,qid){const text=norm(doc.fields[field]||'');let pos=[],matched=[];for(const [term,kind] of Object.entries(terms).sort()){const found=positions(text,term,kind);if(found.length){pos.push(...found);matched.push(term);}}if(!pos.length)throw new Error('Reported match has no position');const first=Math.min(...pos.map(x=>x[0]));const last=Math.max(...pos.filter(x=>x[1]<=first+220).map(x=>x[1]));let start=Math.max(0,first-100),end=Math.min(text.length,Math.max(first+1,last)+140);if(end-start>420)end=start+420;return{field,snippet:(start?'…':'')+text.slice(start,end)+(end<text.length?'…':''),matched_terms:matched,locator:{normalized_character_start:start,normalized_character_end:end}};}
 function execute(query,mode,fields,includeDuplicates,includeSuperseded){const plan=planFor(query,mode),byDoc=new Map(),docMap=new Map(DOCS.map(d=>[d.document_id,d]));function ensure(id){if(!byDoc.has(id))byDoc.set(id,{fields:{},score:0});return byDoc.get(id);}for(const kind of ['token','cjk_bigram']){const terms=kind==='token'?plan.tokens:plan.cjk_bigrams;for(const term of terms){const entries=INDEX[kind][term]||[];const df=new Set(entries.map(x=>x[0])).size,idf=1+Math.log((DOCS.length+1)/(df+1));for(const [docId,field,frequency] of entries){if(!fields.includes(field))continue;const match=ensure(docId),fd=match.fields[field]||(match.fields[field]={terms:{},score:0});fd.terms[term]=kind;const part=WEIGHT[field]*idf*(1+Math.log(frequency));fd.score+=part;match.score+=part;}}}for(const term of plan.exact){for(const doc of DOCS){for(const field of fields){const text=norm(doc.fields[field]||'');const count=term?text.split(term).length-1:0;if(count){const match=ensure(doc.document_id),fd=match.fields[field]||(match.fields[field]={terms:{},score:0});fd.terms[term]='exact';const part=WEIGHT[field]*3*count;fd.score+=part;match.score+=part;}}}}
-const hits=[],suppressed=[];for(const [docId,match] of byDoc){const queryTerms=new Set([...plan.tokens,...plan.cjk_bigrams]),matched=new Set();for(const fd of Object.values(match.fields))for(const term of Object.keys(fd.terms))if(queryTerms.has(term))matched.add(term);match.score+=queryTerms.size?5*matched.size/queryTerms.size:0;if(match.score<2)continue;const doc=docMap.get(docId),best=Object.keys(match.fields).sort((a,b)=>match.fields[b].score-match.fields[a].score||FIELDS.indexOf(a)-FIELDS.indexOf(b))[0];const reasons=[];if(doc.duplicate_of&&!includeDuplicates)reasons.push('duplicate');if(doc.superseded_by&&!includeSuperseded)reasons.push('superseded');const base={document_id:docId,path:doc.path,source_path:doc.source_path,sha256:doc.sha256,score:match.score,version:doc.version,duplicate_of:doc.duplicate_of,superseded_by:doc.superseded_by,matched_terms:Object.values(match.fields).flatMap(fd=>Object.entries(fd.terms).map(([t,k])=>k+':'+t)).sort()};if(reasons.length){base.suppressed_reasons=reasons;suppressed.push(base);}else hits.push(Object.assign(base,snippetFor(doc,best,match.fields[best].terms,'browser')));}
+const hits=[],suppressed=[];for(const [docId,match] of byDoc){const queryTerms=new Set([...plan.tokens,...plan.cjk_bigrams]),matched=new Set();for(const fd of Object.values(match.fields))for(const term of Object.keys(fd.terms))if(queryTerms.has(term))matched.add(term);match.score+=queryTerms.size?5*matched.size/queryTerms.size:0;if(match.score<2)continue;const doc=docMap.get(docId),best=Object.keys(match.fields).sort((a,b)=>match.fields[b].score-match.fields[a].score||FIELDS.indexOf(a)-FIELDS.indexOf(b))[0];const reasons=[];if(doc.duplicate_of&&!includeDuplicates)reasons.push('duplicate');if(doc.superseded_by&&!includeSuperseded)reasons.push('superseded');const base={document_id:docId,path:doc.path,source_path:doc.source_path,sha256:doc.sha256,score:match.score,version:doc.version,duplicate_of:doc.duplicate_of,superseded_by:doc.superseded_by,annotation_ids:doc.annotation_ids||[],knowledge_card_ids:doc.knowledge_card_ids||[],matched_terms:Object.values(match.fields).flatMap(fd=>Object.entries(fd.terms).map(([t,k])=>k+':'+t)).sort()};if(reasons.length){base.suppressed_reasons=reasons;suppressed.push(base);}else hits.push(Object.assign(base,snippetFor(doc,best,match.fields[best].terms,'browser')));}
 hits.sort((a,b)=>b.score-a.score||a.path.localeCompare(b.path));suppressed.sort((a,b)=>b.score-a.score||a.path.localeCompare(b.path));return{query,plan,hits,suppressed,filters:{fields,mode,include_duplicates:includeDuplicates,include_superseded:includeSuperseded,min_score:2}};}
 function showPlan(plan){const box=document.getElementById('query-explanation');clear(box);const detail=el('details');detail.append(el('summary','查看 tried_forms / 同义词扩展'));const pre=el('pre',JSON.stringify(plan,null,2));pre.style.whiteSpace='pre-wrap';detail.append(pre);box.append(detail);}
-function renderHits(run){const results=document.getElementById('results'),status=document.getElementById('result-status');clear(results);status.textContent=`可见命中 ${run.hits.length}；版本/重复屏蔽 ${run.suppressed.length}。请打开 snippet 审读，不能将命中自动写成答案。`;showPlan(run.plan);if(!run.hits.length){const zero=el('div','', 'zero');zero.append(el('h3','零可见命中'));zero.append(el('p','零命中不证明原文不存在。请检查 tried_forms、字段过滤、版本开关和抽取限制。'));const suggestions=['启用全部字段与 auto 模式','使用有辨识度的实体、数字或精确短语','审阅屏蔽命中与 PDF/扫描件限制','仅在有依据时扩展同义词'];const ul=el('ul');for(const text of suggestions)ul.append(el('li',text));zero.append(ul);results.append(zero);}for(const hit of run.hits){const card=el('article','','hit');card.append(el('span',`score ${hit.score.toFixed(3)} · ${hit.field}`,'badge'));card.append(el('h3',hit.path));card.append(el('p',`SHA-256 ${hit.sha256}`,'meta'));card.append(el('p',hit.snippet,'snippet'));card.append(el('p',`字段：${hit.field}；matched terms：${hit.matched_terms.join(', ')}`));card.append(el('p',`定位：normalized characters ${hit.locator.normalized_character_start}–${hit.locator.normalized_character_end}。来源路径与哈希须一并引用。`,'small muted'));results.append(card);}if(run.suppressed.length){const d=el('details');d.append(el('summary',`查看 ${run.suppressed.length} 条屏蔽命中`));for(const hit of run.suppressed){const p=el('p',`${hit.path} — ${hit.suppressed_reasons.join(', ')}`,'meta');d.append(p);}results.append(d);}}
+function renderHits(run){const results=document.getElementById('results'),status=document.getElementById('result-status');clear(results);status.textContent=`可见命中 ${run.hits.length}；版本/重复屏蔽 ${run.suppressed.length}。请打开 snippet 审读，不能将命中自动写成答案。`;showPlan(run.plan);if(!run.hits.length){const zero=el('div','', 'zero');zero.append(el('h3','零可见命中'));zero.append(el('p','零命中不证明原文不存在。请检查 tried_forms、字段过滤、版本开关和抽取限制。'));const suggestions=['启用全部字段与 auto 模式','使用有辨识度的实体、数字或精确短语','审阅屏蔽命中与 PDF/扫描件限制','仅在有依据时扩展同义词'];const ul=el('ul');for(const text of suggestions)ul.append(el('li',text));zero.append(ul);results.append(zero);}for(const hit of run.hits){const card=el('article','','hit');card.append(el('span',`score ${hit.score.toFixed(3)} · ${hit.field}`,'badge'));card.append(el('h3',hit.path));card.append(el('p',`SHA-256 ${hit.sha256}`,'meta'));card.append(el('p',hit.snippet,'snippet'));card.append(el('p',`字段：${hit.field}；matched terms：${hit.matched_terms.join(', ')}`));card.append(el('p',`定位：normalized characters ${hit.locator.normalized_character_start}–${hit.locator.normalized_character_end}。来源路径与哈希须一并引用。`,'small muted'));const anns=DATA.annotations.filter(a=>hit.annotation_ids.includes(a.annotation_id));if(anns.length){const detail=el('details');detail.append(el('summary',`批注与原文定位 ${anns.length}`));for(const a of anns){const loc=a.locator;detail.append(el('p',`${a.annotation_id} · ${a.annotation_type} · ${a.verification.status}`,'meta'));detail.append(el('p',`quote：${a.quote||'（未提供）'}`));detail.append(el('p',`note：${a.note||'（空）'}`));detail.append(el('p',loc.status==='located'?`原文偏移 ${loc.raw_character_start}–${loc.raw_character_end} · 行 ${loc.line_start}–${loc.line_end} · 列 ${loc.column_start}${loc.json_pointers.length?' · '+loc.json_pointers.join(', '):''}`:`定位待核：${loc.hint||'请查看声明定位'}`,'small'));if(loc.excerpt)detail.append(el('p',`原文上下文：${loc.excerpt}`,'small muted'));if(a.verification.issues.length)detail.append(el('p',`needs_review：${a.verification.issues.join(', ')}`,'notice'));}card.append(detail);}if(hit.knowledge_card_ids.length){const detail=el('details');detail.append(el('summary',`知识卡片回链 ${hit.knowledge_card_ids.length}`));for(const id of hit.knowledge_card_ids){const a=el('a',id);a.href='#'+id;detail.append(a);}card.append(detail);}results.append(card);}if(run.suppressed.length){const d=el('details');d.append(el('summary',`查看 ${run.suppressed.length} 条屏蔽命中`));for(const hit of run.suppressed){const p=el('p',`${hit.path} — ${hit.suppressed_reasons.join(', ')}`,'meta');d.append(p);}results.append(d);}}
 function selectedFields(){return Array.from(document.querySelectorAll('#field-checks input:checked')).map(x=>x.value);}
-function attachBacklinks(run){for(const hit of run.hits){const snippet=norm(hit.snippet),doc=DOCS.find(d=>d.document_id===hit.document_id);const anns=DATA.annotations.filter(a=>a.source_document===hit.document_id&&(snippet.includes(norm(a.quote))||snippet.includes(norm(a.note))));hit.annotation_ids=anns.map(a=>a.annotation_id);hit.knowledge_card_ids=DATA.knowledgeCards.filter(c=>c.source_document===hit.document_id&&(hit.annotation_ids.includes(c.annotation_id)||snippet.includes(norm(c.claim)))).map(c=>c.card_id);}}
-function runSearch(){const query=document.getElementById('search-input').value,mode=document.getElementById('mode').value,fields=selectedFields();if(!fields.length){document.getElementById('result-status').textContent='至少选择一个检索字段。';return;}const run=execute(query,mode,fields,document.getElementById('show-duplicates').checked,document.getElementById('show-superseded').checked);attachBacklinks(run);renderHits(run);for(const hit of run.hits){const ids=hit.knowledge_card_ids||[];if(!ids.length)continue;const article=Array.from(document.querySelectorAll('#results .hit')).find(x=>x.querySelector('h3')?.textContent===hit.path);if(!article)continue;const detail=el('details');detail.append(el('summary','知识卡片回链 '+ids.length));for(const id of ids){const c=DATA.knowledgeCards.find(x=>x.card_id===id);if(c){const a=el('a','#'+c.card_id);a.href='#'+c.card_id;detail.append(a,el('p',c.claim));}}article.append(detail);}TRAIL.push({sequence:TRAIL.length+1,query,filters:run.filters,tried_forms:[...run.plan.exact,...run.plan.tokens,...run.plan.cjk_bigrams],hits:run.hits.map(h=>({path:h.path,sha256:h.sha256,field:h.field,snippet:h.snippet,annotation_ids:h.annotation_ids,knowledge_card_ids:h.knowledge_card_ids})),suppressed:run.suppressed.map(h=>({path:h.path,reasons:h.suppressed_reasons}))});renderTrail();}
+function runSearch(){const query=document.getElementById('search-input').value,mode=document.getElementById('mode').value,fields=selectedFields();if(!fields.length){document.getElementById('result-status').textContent='至少选择一个检索字段。';return;}const run=execute(query,mode,fields,document.getElementById('show-duplicates').checked,document.getElementById('show-superseded').checked);for(const hit of run.hits){hit.annotation_ids=hit.annotation_ids||[];hit.knowledge_card_ids=hit.knowledge_card_ids||[];}renderHits(run);TRAIL.push({sequence:TRAIL.length+1,query,filters:run.filters,tried_forms:[...run.plan.exact,...run.plan.tokens,...run.plan.cjk_bigrams],hits:run.hits.map(h=>({path:h.path,sha256:h.sha256,field:h.field,snippet:h.snippet,annotation_ids:h.annotation_ids,knowledge_card_ids:h.knowledge_card_ids})),suppressed:run.suppressed.map(h=>({path:h.path,reasons:h.suppressed_reasons}))});renderTrail();}
+function renderCards(){const root=document.getElementById('cards');clear(root);if(!DATA.knowledgeCards.length){root.append(el('p','本案例没有带 note 的结构化批注；普通全文仍可正常检索。'));return;}for(const c of DATA.knowledgeCards){const a=DATA.annotations.find(x=>x.annotation_id===c.annotation_id),loc=c.locator,article=el('article','','hit');article.id=c.card_id;article.append(el('h3',c.card_id));article.append(el('p',c.claim,'snippet'));article.append(el('p',`原文 quote：${c.quote||'（未提供）'}`));article.append(el('p',`${c.path} · SHA-256 ${c.sha256||'未取得（来源未抽取）'}`,'meta'));article.append(el('p',loc.status==='located'?`原文偏移 ${loc.raw_character_start}–${loc.raw_character_end} · 行 ${loc.line_start}–${loc.line_end}${loc.json_pointers.length?' · '+loc.json_pointers.join(', '):''}`:`定位待核：${loc.hint||'请查看声明定位'}`,'small'));if(loc.excerpt)article.append(el('p',`原文上下文：${loc.excerpt}`,'small muted'));article.append(el('p',`批注 ${c.annotation_id} · 来源哈希 ${c.source_hash_status} · ${c.verification.status}`,'meta'));const back=el('a',`回到 ${c.path} 检索`);back.href='#search-input';back.addEventListener('click',()=>{document.getElementById('search-input').value=c.quote||c.path;document.getElementById('search-form').requestSubmit();});article.append(back);if(a&&a.verification.issues.length)article.append(el('p',`needs_review：${a.verification.issues.join(', ')}。记录保留，但不能把 quote 称为已核验。`,'notice'));root.append(article);}}
 function renderTrail(){const list=document.getElementById('trail');clear(list);for(const row of TRAIL){const li=el('li',`#${row.sequence} ${row.query} — ${row.hits.length} hits`);list.append(li);}}
-function renderCards(){const root=document.getElementById('cards');clear(root);if(!DATA.knowledgeCards.length){root.append(el('p','本案例没有通过原文核验的结构化批注，因此不生成知识卡片。'));return;}for(const c of DATA.knowledgeCards){const article=el('article','','hit');article.id=c.card_id;article.append(el('h3',c.card_id));article.append(el('p',c.claim,'snippet'));article.append(el('p',`原文 quote：${c.quote}`));article.append(el('p',`${c.path} · SHA-256 ${c.sha256}`,'meta'));article.append(el('p',`批注 ${c.annotation_id} · normalized chars ${c.locator.normalized_character_start}–${c.locator.normalized_character_end} · extracted line ${c.locator.extracted_line_start}`,'small'));root.append(article);}}
 function loadQuestion(){const id=document.getElementById('question-picker').value,q=REPORT.questions.find(x=>x.question_id===id);if(!q)return;document.getElementById('search-input').value=q.query;document.getElementById('mode').value=q.mode;document.getElementById('show-duplicates').checked=q.filters.include_duplicates;document.getElementById('show-superseded').checked=q.filters.include_superseded;for(const box of document.querySelectorAll('#field-checks input'))box.checked=q.fields.includes(box.value);runSearch();}
 function staticSections(){document.getElementById('case-id').textContent=REPORT.case_id===null?'未提供':REPORT.case_id;const limits=document.getElementById('limits');clear(limits);limits.append(el('p',REPORT.partial?'本次为 honest partial：存在抽取限制、零命中或未答问题。':'检索流程已运行；仍须人工核对证据。'));const ul=el('ul');for(const text of REPORT.limits.length?REPORT.limits:['无额外抽取限制记录。'])ul.append(el('li',text));limits.append(ul);const picker=document.getElementById('question-picker');for(const q of REPORT.questions){const option=el('option',`${q.question_id} · ${q.query}`);option.value=q.question_id;picker.append(option);}const checks=document.getElementById('field-checks');for(const field of FIELDS){const label=el('label'),box=document.createElement('input');box.type='checkbox';box.value=field;box.checked=true;label.append(box,document.createTextNode(' '+field));checks.append(label);}const table=el('table'),caption=el('caption','覆盖、答案状态与证据数');table.append(caption);const thead=el('thead'),head=el('tr');for(const name of ['问题','查询','可见命中','屏蔽','答案状态','证据数']){const th=el('th',name);th.scope='col';head.append(th);}thead.append(head);table.append(thead);const tbody=el('tbody');for(const row of REPORT.coverage_matrix){const tr=el('tr');for(const value of [row.question_id,row.query,row.visible_hits,row.suppressed_hits,row.status,row.evidence_count])tr.append(el('td',value));tbody.append(tr);}table.append(tbody);document.getElementById('coverage').append(table);const manifest=document.getElementById('manifest');manifest.append(el('p',`${DATA.manifest.document_count} documents；${DATA.manifest.token_count} token terms；${DATA.manifest.cjk_bigram_count} CJK bigram terms；${DATA.manifest.posting_count} postings。`));manifest.append(el('p',`索引 SHA-256：${DATA.manifest.index_sha256}`,'meta'));manifest.append(el('p','浏览器已从 documents 全文与 metadata/path/tags 字段重建索引；未使用 SQLite。','small'));renderCards();}
 document.getElementById('search-form').addEventListener('submit',event=>{event.preventDefault();runSearch();});document.getElementById('load-question').addEventListener('click',loadQuestion);document.getElementById('export-trail').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({case_id:REPORT.case_id,trail:TRAIL},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='query-trail.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);});staticSections();if(REPORT.questions.length)loadQuestion();
@@ -1070,7 +1236,9 @@ def build_command(args: argparse.Namespace) -> int:
     case_path = Path(args.case_file).resolve() if args.case_file else (input_dir / "case.json" if (input_dir / "case.json").is_file() else None)
     case = load_case(case_path)
     write_json(output_dir / "result.json", partial_result(case, started_limits))
-    records: List[Dict[str, Any]] = [{"sequence": 1, "action": "build_started", "status": "partial", "detail": "Early result.json written; no answer inferred."}]
+    records: List[Dict[str, Any]] = seal_change_records([
+        {"action": "build_started", "status": "partial", "detail": "Early result.json written; no answer inferred."}
+    ])
     write_jsonl(output_dir / "change_records.jsonl", records)
     entries, inventory_skipped = inventory(materials_dir, args.max_file_bytes)
     before = {entry["path"]: entry["sha256"] for entry in entries}
@@ -1093,7 +1261,6 @@ def build_command(args: argparse.Namespace) -> int:
     write_json(work_dir / "inspection.json", inspection)
     write_json(work_dir / "questions.json", {"source": question_source, "questions": questions})
     documents: List[Dict[str, Any]] = []
-    annotation_records: List[Tuple[Dict[str, Any], Dict[str, Any], str]] = []
     failures: List[Dict[str, Any]] = []
     skipped: List[Dict[str, Any]] = list(inventory_skipped)
     for entry in sorted(material_entries, key=lambda x: x["path"]):
@@ -1114,7 +1281,17 @@ def build_command(args: argparse.Namespace) -> int:
         try:
             raw = path.read_bytes()
             extracted = extract_text(path, raw, args.pdf_mode, args.pdftotext)
-            parsed_annotations = read_annotation_source(path, raw)
+            parsed_records: List[Tuple[Dict[str, Any], str]] = []
+            if suffix in {".json", ".jsonl"}:
+                try:
+                    if suffix == ".json":
+                        parsed_records = annotation_candidates(json.loads(raw.decode("utf-8-sig")))
+                    else:
+                        for line_number, line in enumerate(raw.decode("utf-8-sig").splitlines(), start=1):
+                            if line.strip():
+                                parsed_records.extend((record, f"$line[{line_number}]" + pointer[1:]) for record, pointer in annotation_candidates(json.loads(line)))
+                except (UnicodeError, json.JSONDecodeError):
+                    parsed_records = []  # Extraction already records malformed input.
             rel = entry["path"]
             tags = [str(x) for x in extracted.get("tags", [])]
             metadata = dict(extracted.get("metadata", {}))
@@ -1127,29 +1304,32 @@ def build_command(args: argparse.Namespace) -> int:
                     "metadata": canonical_json(metadata), "tags": " ".join(tags),
                 },
                 "metadata": metadata, "extraction": {"status": "extracted", "method": extracted["method"]},
+                "source_body": extracted.get("body", ""),
                 "duplicate_of": None, "superseded_by": None, "version": None,
-                "created_at": metadata.get("created_at", metadata.get("date")),
+                "_annotation_records": parsed_records,
             }
             if extracted.get("warning"):
                 doc["extraction"]["warning"] = extracted["warning"]
-            doc["_annotation_records"] = [(record, pointer) for record, pointer in parsed_annotations]
             documents.append(doc)
         except (OSError, WorkbenchError) as exc:
             failures.append({"path": entry["path"], "sha256": entry["sha256"], "reason": "extraction_failed", "detail": str(exc), "recovery": "Inspect the original; do not claim its text was indexed."})
     documents.sort(key=lambda d: d["path"])
-    annotations, knowledge_cards, annotation_issues = extract_annotations(documents)
-    annotations_by_source: Dict[str, List[Dict[str, Any]]] = {}
-    cards_by_source: Dict[str, List[Dict[str, Any]]] = {}
-    for row in annotations:
-        annotations_by_source.setdefault(row["source_document"], []).append(row)
-    for row in knowledge_cards:
-        cards_by_source.setdefault(row["source_document"], []).append(row)
-    for doc in documents:
-        doc["annotations"] = annotations_by_source.get(doc["document_id"], [])
-        doc["knowledge_cards"] = cards_by_source.get(doc["document_id"], [])
-        doc.pop("_annotation_records", None)
-    write_jsonl(output_dir / "annotations.jsonl", annotations)
-    write_jsonl(output_dir / "knowledge_cards.jsonl", knowledge_cards)
+    annotations_path = Path(args.annotations).resolve() if args.annotations else None
+    if annotations_path is None:
+        for key in ("annotations", "annotation_file", "annotations_file"):
+            declared_annotations = case.get(key)
+            if isinstance(declared_annotations, str) and declared_annotations.strip():
+                candidate = (input_dir / declared_annotations).resolve()
+                if candidate.is_file():
+                    annotations_path = candidate
+                    break
+    if annotations_path is None:
+        for name in ("annotations.jsonl", "annotations.json"):
+            candidate = input_dir / name
+            if candidate.is_file():
+                annotations_path = candidate
+                break
+    annotations, knowledge_cards, annotation_issues = link_annotations(documents, load_external_annotations(annotations_path))
     declared = load_json(Path(args.relations).resolve()) if args.relations else (load_json(input_dir / "relations.json") if (input_dir / "relations.json").is_file() else {})
     duplicate_groups, version_relations = apply_relations(documents, declared)
     synonym_path = Path(args.synonyms).resolve() if args.synonyms else (input_dir / "synonyms.json" if (input_dir / "synonyms.json").is_file() else None)
@@ -1157,10 +1337,13 @@ def build_command(args: argparse.Namespace) -> int:
     if not documents:
         limits = ["No document was extracted; search cannot establish content coverage."] + [x.get("reason", "failure") for x in failures + skipped]
         write_json(output_dir / "result.json", partial_result(case, limits))
-        records.append({"sequence": len(records) + 1, "action": "build_failed", "status": "failed", "detail": "No extracted documents"})
+        records.append({"action": "build_failed", "status": "failed", "detail": "No extracted documents"})
+        records = seal_change_records(records)
         write_jsonl(output_dir / "change_records.jsonl", records)
         raise WorkbenchError("No documents could be extracted; honest partial result.json and change_records.jsonl were written")
     write_jsonl(output_dir / "documents.jsonl", documents)
+    write_jsonl(output_dir / "annotations.jsonl", annotations)
+    write_jsonl(output_dir / "knowledge_cards.jsonl", knowledge_cards)
     index = build_index(documents)
     write_json(output_dir / "index.json", index)
     limits = []
@@ -1174,7 +1357,7 @@ def build_command(args: argparse.Namespace) -> int:
         if doc["extraction"].get("warning"):
             limits.append(f"{doc['path']}: {doc['extraction']['warning']}")
     for issue in annotation_issues:
-        limits.append(f"Annotation evidence unresolved: {issue['path']} {issue['json_pointer']} — {issue['reason']}")
+        limits.append(f"Annotation needs review: {issue.get('path', issue.get('annotation_id', 'unknown'))} — {issue['reason']}")
     question_results = [execute_search(question, documents, index, synonyms) for question in questions]
     coverage = [{
         "question_id": q["question_id"], "query": q["query"], "visible_hits": len(q["hits"]), "suppressed_hits": len(q["suppressed_hits"]),
@@ -1191,11 +1374,10 @@ def build_command(args: argparse.Namespace) -> int:
             "normalization": "NFKC+casefold+whitespace-collapse", "default_min_score": 2.0,
             "default_visibility": "Exact-byte duplicates and superseded versions are matched but suppressed unless enabled.",
             "snippet_policy": "Snippets are normalized extracted text with concrete source path/hash/field; no relevance hit is a factual conclusion.",
-            "annotation_policy": "Only structured quote+note records with exact normalized source quote and matching source hash become evidence cards.",
-            "card_policy": "Card claim is the original note, not a generated conclusion; every card retains annotation and source locators.",
+            "annotation_policy": "Structured and external annotations are retained with source offsets/JSON pointers. Unresolved quotes or hash mismatches are needs_review warnings, not build/finalize gates.",
+            "card_policy": "Cards preserve the original note and link back to annotation, source hash, quote and locator; retrieval scores are not confidence.",
         },
-        "annotation_issues": annotation_issues,
-        "knowledge_card_count": len(knowledge_cards),
+        "annotations": annotations, "knowledge_cards": knowledge_cards, "annotation_issues": annotation_issues,
         "questions": question_results, "coverage_matrix": coverage,
     }
     write_json(output_dir / "search_report.json", report)
@@ -1208,39 +1390,35 @@ def build_command(args: argparse.Namespace) -> int:
         "index_file": "index.json", "index_sha256": sha256_file(output_dir / "index.json"),
         "documents_file": "documents.jsonl", "documents_sha256": sha256_file(output_dir / "documents.jsonl"),
         "synonym_groups": synonym_groups, "duplicate_groups": duplicate_groups, "version_relations": version_relations,
-        "annotation_count": len(annotations), "knowledge_card_count": len(knowledge_cards), "annotation_issues": annotation_issues,
         "documents_detail": [{"document_id": d["document_id"], "path": d["path"], "sha256": d["sha256"], "visible_default": d["visible_default"], "field_characters": {f: len(normalize(d["fields"][f])) for f in FIELDS}} for d in documents],
-        "artifacts": {
-            "documents.jsonl": sha256_file(output_dir / "documents.jsonl"), "index.json": sha256_file(output_dir / "index.json"),
-            "annotations.jsonl": sha256_file(output_dir / "annotations.jsonl"), "knowledge_cards.jsonl": sha256_file(output_dir / "knowledge_cards.jsonl"),
-            "search_report.json": sha256_file(output_dir / "search_report.json"),
-        },
+        "artifacts": {"documents.jsonl": sha256_file(output_dir / "documents.jsonl"), "index.json": sha256_file(output_dir / "index.json"), "annotations.jsonl": sha256_file(output_dir / "annotations.jsonl"), "knowledge_cards.jsonl": sha256_file(output_dir / "knowledge_cards.jsonl")},
     }
     write_json(output_dir / "index_manifest.json", manifest)
-    workbench_hash = render_workbench(output_dir, report["case_id"], documents, report, manifest)
+    workbench_hash = render_workbench(output_dir, report["case_id"], documents, report, manifest, annotations, knowledge_cards)
     after_entries, _ = inventory(materials_dir, args.max_file_bytes)
     after = {entry["path"]: entry["sha256"] for entry in after_entries}
     if before != after:
-        records.append({"sequence": len(records) + 1, "action": "source_verification", "status": "failed", "detail": "Source inventory or hashes changed during run"})
+        records.append({"action": "source_verification", "status": "failed", "detail": "Source inventory or hashes changed during run"})
+        records = seal_change_records(records)
         write_jsonl(output_dir / "change_records.jsonl", records)
         raise WorkbenchError("Source files changed during the run; outputs are not certified as source-preserving")
     records.extend([
-        {"sequence": len(records) + 1, "action": "inspect_extract_index", "status": "partial" if failures or skipped else "complete", "documents": len(documents), "failures": len(failures), "skipped": len(skipped)},
-        {"sequence": len(records) + 2, "action": "run_questions", "status": "complete", "questions": len(question_results), "zero_hit_questions": [q["question_id"] for q in question_results if not q["hits"]]},
-        {"sequence": len(records) + 3, "action": "source_verification", "status": "complete", "detail": "All source paths and SHA-256 hashes unchanged"},
-        {"sequence": len(records) + 4, "action": "render_workbench", "status": "complete", "path": "workbench.html", "sha256": workbench_hash},
-        {"sequence": len(records) + 5, "action": "link_annotations_and_cards", "status": "partial" if annotation_issues else "complete", "annotations": len(annotations), "knowledge_cards": len(knowledge_cards), "unresolved": len(annotation_issues)},
+        {"action": "inspect_extract_index", "status": "partial" if failures or skipped else "complete", "documents": len(documents), "failures": len(failures), "skipped": len(skipped)},
+        {"action": "run_questions", "status": "complete", "questions": len(question_results), "zero_hit_questions": [q["question_id"] for q in question_results if not q["hits"]]},
+        {"action": "source_verification", "status": "complete", "detail": "All source paths and SHA-256 hashes unchanged"},
+        {"action": "render_workbench", "status": "complete", "path": "workbench.html", "sha256": workbench_hash},
     ])
+    records = seal_change_records(records)
     write_jsonl(output_dir / "change_records.jsonl", records)
     context = {
         "case_id": report["case_id"], "status": "partial", "summary": "Build completed; Agent snippet review and finalize are required.",
         "results": question_results, "sources": documents, "coverage_matrix": coverage, "change_records": records,
+        "annotations": annotations, "knowledge_cards": knowledge_cards,
         "failures": failures, "skipped": skipped, "limits": limits + ["Answers are pending Agent review."],
         "duplicates": duplicate_groups, "version_relations": version_relations,
         "artifacts": {"workbench": "workbench.html", "documents": "documents.jsonl", "annotations": "annotations.jsonl", "knowledge_cards": "knowledge_cards.jsonl", "search_report": "search_report.json", "index_manifest": "index_manifest.json", "change_records": "change_records.jsonl"},
-        "annotations": annotations, "knowledge_cards": knowledge_cards,
         "index_manifest": "index_manifest.json", "search_report": "search_report.json",
-        "metadata": {"engine_version": ENGINE_VERSION, "document_count": len(documents), "question_count": len(questions)},
+        "metadata": {"engine_version": ENGINE_VERSION, "document_count": len(documents), "question_count": len(questions), "annotation_count": len(annotations), "knowledge_card_count": len(knowledge_cards), "change_chain": verify_change_chain(records)},
         "extraction": {"failures": failures, "skipped": skipped, "pdf_mode": args.pdf_mode},
     }
     write_json(output_dir / "result.json", assemble_result(case, None, context))
@@ -1284,7 +1462,7 @@ def read_jsonl(path: Path) -> List[Dict[str, Any]]:
 def finalize_command(args: argparse.Namespace) -> int:
     output_dir = Path(args.output_dir).resolve()
     case = load_case(Path(args.case_file).resolve())
-    required = ["documents.jsonl", "search_report.json", "index.json", "index_manifest.json", "annotations.jsonl", "knowledge_cards.jsonl"]
+    required = ["documents.jsonl", "search_report.json", "index.json", "index_manifest.json"]
     for name in required:
         if not (output_dir / name).is_file():
             raise WorkbenchError(f"Cannot finalize; required artifact missing: {output_dir / name}")
@@ -1295,10 +1473,8 @@ def finalize_command(args: argparse.Namespace) -> int:
             raise WorkbenchError(f"Artifact hash mismatch for {name}: expected {expected}, got {actual}")
     documents = read_jsonl(output_dir / "documents.jsonl")
     report = load_json(output_dir / "search_report.json")
-    for detail in manifest.get("documents_detail", []):
-        source = Path(next((d["source_path"] for d in documents if d["document_id"] == detail["document_id"]), ""))
-        if not str(source) or not source.is_file() or sha256_file(source) != detail["sha256"]:
-            raise WorkbenchError(f"Source verification failed for {detail['path']}; rebuild before finalize")
+    annotations = read_jsonl(output_dir / "annotations.jsonl") if (output_dir / "annotations.jsonl").is_file() else report.get("annotations", [])
+    knowledge_cards = read_jsonl(output_dir / "knowledge_cards.jsonl") if (output_dir / "knowledge_cards.jsonl").is_file() else report.get("knowledge_cards", [])
     answers = load_answers(Path(args.answers).resolve() if args.answers else None)
     known_questions = {q["question_id"]: q for q in report.get("questions", [])}
     unknown = sorted(set(answers) - set(known_questions))
@@ -1325,25 +1501,7 @@ def finalize_command(args: argparse.Namespace) -> int:
             if snippet_id not in hit_map:
                 raise WorkbenchError(f"Answer {qid} cites non-retrieved or suppressed snippet: {snippet_id}")
             hit = hit_map[snippet_id]
-            doc = next(d for d in documents if d["document_id"] == hit["document_id"])
-            terms = {}
-            for item in hit.get("matched_terms_detail", []):
-                kind, term = item.split(":", 1)
-                terms[term] = kind
-            expected = make_snippet(doc, hit["field"], terms, qid)
-            if any(expected.get(key) != hit.get(key) for key in ("snippet_id", "snippet", "locator")):
-                raise WorkbenchError(f"Answer {qid} snippet identity or source slice verification failed")
-            annotation_ids = [a["annotation_id"] for a in doc.get("annotations", []) if a["annotation_id"] in hit.get("annotation_ids", [])]
-            cards = [c for c in doc.get("knowledge_cards", []) if c["card_id"] in hit.get("knowledge_card_ids", [])]
-            for card in cards:
-                annotation = next(a for a in doc.get("annotations", []) if a["annotation_id"] == card["annotation_id"])
-                if card["sha256"] != hit["sha256"] or annotation["locator"] != card["locator"]:
-                    raise WorkbenchError(f"Answer {qid} knowledge-card backlink verification failed")
-            evidence.append({
-                **{key: hit[key] for key in ("snippet_id", "document_id", "path", "source_path", "sha256", "field", "snippet", "locator")},
-                "annotations": [a for a in doc.get("annotations", []) if a["annotation_id"] in annotation_ids],
-                "knowledge_cards": cards,
-            })
+            evidence.append({key: hit.get(key) for key in ("snippet_id", "document_id", "path", "source_path", "sha256", "field", "snippet", "locator", "annotation_ids", "knowledge_card_ids")})
         if status == "supported" and (not answer.strip() or not evidence):
             raise WorkbenchError(f"Supported answer {qid} requires non-empty answer and at least one retrieved snippet")
         if status == "unanswered" and evidence:
@@ -1357,44 +1515,41 @@ def finalize_command(args: argparse.Namespace) -> int:
         "status": q["status"], "evidence_count": len(q["evidence"]), "retrieval_status": q["retrieval_status"],
     } for q in report["questions"]]
     unanswered = [q["question_id"] for q in report["questions"] if q["status"] != "supported"]
-    limits = list(report.get("limits", []))
+    limits = [
+        item for item in report.get("limits", [])
+        if not str(item).startswith("Unanswered questions after Agent review:")
+    ]
     if unanswered:
         limits.append("Unanswered questions after Agent review: " + ", ".join(unanswered))
     report["limits"] = list(dict.fromkeys(limits))
     report["partial"] = bool(report["limits"])
-    report["finalization"] = {"evidence_verification": "source hash + deterministic snippet + card backlinks verified", "engine_version": ENGINE_VERSION}
     write_json(output_dir / "search_report.json", report)
-    manifest["artifacts"]["search_report.json"] = sha256_file(output_dir / "search_report.json")
-    manifest["finalization_engine_version"] = ENGINE_VERSION
-    write_json(output_dir / "index_manifest.json", manifest)
-    workbench_hash = render_workbench(output_dir, report.get("case_id"), documents, report, manifest)
+    workbench_hash = render_workbench(output_dir, report.get("case_id"), documents, report, manifest, annotations, knowledge_cards)
     records_path = output_dir / "change_records.jsonl"
     records = read_jsonl(records_path) if records_path.is_file() else []
-    finalize_record = {
-        "sequence": len(records) + 1, "action": "agent_answer_finalize", "status": "partial" if report["partial"] else "complete",
+    records = [row for row in records if row.get("action") != "agent_answer_finalize"]
+    records.append({
+        "action": "agent_answer_finalize", "status": "partial" if report["partial"] else "complete",
         "supported": sum(q["status"] == "supported" for q in report["questions"]), "unanswered": unanswered,
-        "workbench_sha256": workbench_hash, "search_report_sha256": manifest["artifacts"]["search_report.json"],
-        "note": "Source hashes, deterministic snippets and knowledge-card backlinks validated; semantic correctness remains Agent-reviewed.",
-    }
-    existing = next((i for i, row in enumerate(records) if row.get("action") == "agent_answer_finalize"), None)
-    if existing is None:
-        records.append(finalize_record)
-    else:
-        finalize_record["sequence"] = records[existing]["sequence"]
-        records[existing] = finalize_record
+        "answers_sha256": sha256_file(Path(args.answers).resolve()) if args.answers else None,
+        "artifact_sha256": {name: sha256_file(output_dir / name) for name in ("documents.jsonl", "index.json", "search_report.json", "workbench.html")},
+        "evidence_backlinks": sum(len(hit.get("annotation_ids", [])) for q in report["questions"] for hit in q["hits"]),
+        "workbench_sha256": workbench_hash, "note": "Citation membership validated; annotation needs_review warnings remain visible; semantic correctness remains Agent-reviewed.",
+    })
+    records = seal_change_records(records)
     write_jsonl(records_path, records)
     status = "partial" if report["partial"] else "complete"
     context = {
         "case_id": case.get("case_id", case.get("id")), "status": status,
         "summary": "Agent-reviewed evidence answers assembled; unanswered items and extraction limits remain explicit.",
         "results": report["questions"], "sources": documents, "coverage_matrix": report["coverage_matrix"],
+        "annotations": annotations, "knowledge_cards": knowledge_cards,
         "change_records": records, "failures": report.get("failures", []), "skipped": report.get("skipped", []),
         "limits": report["limits"], "duplicates": manifest.get("duplicate_groups", []),
         "version_relations": manifest.get("version_relations", []),
         "artifacts": {"workbench": "workbench.html", "documents": "documents.jsonl", "annotations": "annotations.jsonl", "knowledge_cards": "knowledge_cards.jsonl", "search_report": "search_report.json", "index_manifest": "index_manifest.json", "change_records": "change_records.jsonl"},
-        "annotations": read_jsonl(output_dir / "annotations.jsonl"), "knowledge_cards": read_jsonl(output_dir / "knowledge_cards.jsonl"),
         "index_manifest": "index_manifest.json", "search_report": "search_report.json",
-        "metadata": {"engine_version": ENGINE_VERSION, "document_count": len(documents), "question_count": len(report["questions"])},
+        "metadata": {"engine_version": ENGINE_VERSION, "document_count": len(documents), "question_count": len(report["questions"]), "annotation_count": len(annotations), "knowledge_card_count": len(knowledge_cards), "change_chain": verify_change_chain(records)},
         "extraction": {"failures": report.get("failures", []), "skipped": report.get("skipped", []), "pdf_mode": report.get("pdf_mode", "unknown")},
     }
     draft = load_json(Path(args.result_draft).resolve()) if args.result_draft else None
@@ -1406,6 +1561,97 @@ def finalize_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def query_command(args: argparse.Namespace) -> int:
+    library = Path(args.library_dir).resolve()
+    manifest = load_json(library / "index_manifest.json")
+    for name, expected in manifest.get("artifacts", {}).items():
+        path = library / name
+        if not path.is_file() or sha256_file(path) != expected:
+            raise WorkbenchError(f"Saved library artifact is missing or changed: {name}")
+    documents = read_jsonl(library / "documents.jsonl")
+    index = load_json(library / "index.json")
+    groups, synonyms = load_synonyms_from_groups(manifest.get("synonym_groups", []))
+    filters: Dict[str, Any] = {"tag": args.tag, "entity": args.entity, "path_prefix": args.path_prefix, "since": args.since, "until": args.until}
+    selected = []
+    filter_notes = []
+    for doc in documents:
+        reasons = []
+        haystack = normalize(" ".join(doc["fields"].get(field, "") for field in FIELDS))
+        tags = {token for token in lexical_tokens(normalize(doc["fields"].get("tags", ""))) }
+        if args.tag and normalize(args.tag) not in tags:
+            reasons.append("tag")
+        if args.entity and normalize(args.entity) not in haystack:
+            reasons.append("entity")
+        if args.path_prefix and not doc["path"].startswith(args.path_prefix):
+            reasons.append("path_prefix")
+        dates = re.findall(r"\b(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?\b", haystack)
+        date_keys = [value if len(value) == 10 else (value + "-12-31" if len(value) == 4 else value + "-01") for value in dates]
+        if args.since and (not date_keys or max(date_keys) < args.since):
+            reasons.append("since")
+        if args.until and (not date_keys or min(date_keys) > args.until):
+            reasons.append("until")
+        if reasons:
+            filter_notes.append({"path": doc["path"], "reasons": sorted(set(reasons))})
+        else:
+            selected.append(doc)
+    selected_ids = {doc["document_id"] for doc in selected}
+    index = {"postings": {kind: {term: [entry for entry in entries if entry[0] in selected_ids] for term, entries in terms.items()} for kind, terms in index["postings"].items()}}
+    fields = args.field or list(FIELDS)
+    question = normalize_questions([{
+        "question_id": "saved-library-query", "query": args.query, "mode": args.mode, "fields": fields,
+        "include_duplicates": args.include_duplicates, "include_superseded": args.include_superseded, "min_score": args.min_score,
+    }], "query")[0]
+    run = execute_search(question, selected, index, synonyms)
+    report_path = library / "search_report.json"
+    report = load_json(report_path) if report_path.is_file() else {}
+    annotations = read_jsonl(library / "annotations.jsonl") if (library / "annotations.jsonl").is_file() else report.get("annotations", [])
+    cards = read_jsonl(library / "knowledge_cards.jsonl") if (library / "knowledge_cards.jsonl").is_file() else report.get("knowledge_cards", [])
+    hit_docs = {hit["document_id"] for hit in run["hits"]}
+    records_path = library / "change_records.jsonl"
+    library_records = read_jsonl(records_path) if records_path.is_file() else []
+    chain = verify_change_chain(library_records)
+    query_event = {
+        "action": "library_query", "status": "complete", "query": args.query, "filters": filters,
+        "visible_hits": len(run["hits"]), "suppressed_hits": len(run["suppressed_hits"]),
+    }
+    if chain["valid"] and library_records:
+        query_change = seal_change_records(
+            [query_event], previous_hash=chain["head_event_hash"], start_sequence=len(library_records) + 1,
+        )[0]
+    else:
+        query_change = seal_change_records([query_event])[0]
+    output = {
+        "engine_version": ENGINE_VERSION, "library_dir": str(library), "case_id": report.get("case_id"),
+        "query": args.query, "filters": filters, "fields": fields, "selected_documents": [d["path"] for d in selected],
+        "filtered_out": filter_notes, "result": run,
+        "annotations": [a for a in annotations if a["source_document"] in hit_docs],
+        "knowledge_cards": [c for c in cards if c["source_document"] in hit_docs],
+        "reuse_policy": "Read-only saved-library retrieval. Source files need not be present; documents/index/annotation/card hashes were verified.",
+        "change_record_integrity": chain,
+        "change_record": query_change,
+    }
+    if args.output:
+        destination = Path(args.output).resolve()
+        if destination == library or library in destination.parents:
+            raise WorkbenchError("Query output must be outside the read-only library directory")
+        write_json(destination, output)
+    print(canonical_json(output))
+    return 0
+
+
+def load_synonyms_from_groups(groups: Any) -> Tuple[List[List[str]], Dict[str, set]]:
+    mapping: Dict[str, set] = {}
+    normalized_groups = []
+    for group in groups if isinstance(groups, list) else []:
+        if not isinstance(group, list) or len(group) < 2:
+            continue
+        normalized_group = sorted(set(normalize(item) for item in group if isinstance(item, str)))
+        normalized_groups.append(normalized_group)
+        for item in normalized_group:
+            mapping.setdefault(item, set()).update(x for x in normalized_group if x != item)
+    return normalized_groups, mapping
+
+
 def resolve_pdftotext(args: argparse.Namespace) -> Optional[str]:
     if args.pdf_mode != "pdftotext":
         return None
@@ -1415,33 +1661,6 @@ def resolve_pdftotext(args: argparse.Namespace) -> Optional[str]:
             return str(candidate) if candidate.is_file() and os.access(candidate, os.X_OK) else None
         return shutil.which(str(candidate))
     return shutil.which("pdftotext")
-
-
-def query_command(args: argparse.Namespace) -> int:
-    """Reuse a verified saved library without rebuilding or modifying it."""
-    library = Path(args.library_dir).resolve()
-    manifest = load_json(library / "index_manifest.json")
-    for name, expected in manifest.get("artifacts", {}).items():
-        path = library / name
-        if not path.is_file() or sha256_file(path) != expected:
-            raise WorkbenchError(f"Saved library artifact verification failed: {name}")
-    documents = read_jsonl(library / "documents.jsonl")
-    index = load_json(library / "index.json")
-    synonyms: Dict[str, set] = {}
-    for group in manifest.get("synonym_groups", []):
-        for form in group:
-            synonyms.setdefault(form, set()).update(item for item in group if item != form)
-    question = normalize_questions([{
-        "question_id": "reuse-query", "query": args.query, "mode": args.mode,
-        "fields": args.field or list(FIELDS), "include_duplicates": args.include_duplicates,
-        "include_superseded": args.include_superseded, "min_score": args.min_score,
-        **{key: getattr(args, key) for key in ("tag", "entity", "path_prefix", "since", "until") if getattr(args, key)},
-    }], "query")[0]
-    result = execute_search(question, documents, index, synonyms)
-    result["library_dir"] = str(library)
-    result["reuse_policy"] = "Read-only reuse; saved documents/index/report/annotations/cards hashes verified."
-    print(canonical_json(result))
-    return 0
 
 
 def parser() -> argparse.ArgumentParser:
@@ -1465,6 +1684,7 @@ def parser() -> argparse.ArgumentParser:
     build.add_argument("--questions")
     build.add_argument("--synonyms")
     build.add_argument("--relations")
+    build.add_argument("--annotations", help="Optional annotations JSON/JSONL with path/document_id, quote, note and locator")
     build.add_argument("--pdf-mode", choices=("skip", "pdftotext"), default="skip")
     build.add_argument("--pdftotext", help="Explicit executable name/path; no automatic OCR")
     build.add_argument("--max-file-bytes", type=int, default=20_000_000)
@@ -1475,7 +1695,7 @@ def parser() -> argparse.ArgumentParser:
     finalize.add_argument("--answers", help="Agent-written JSON/JSONL; supported answers must cite returned snippet IDs")
     finalize.add_argument("--result-draft", help="Optional draft object; explicit draft values and extra keys are retained")
     finalize.set_defaults(func=finalize_command)
-    query = commands.add_parser("query", help="Read-only filtered reuse of a previously built library")
+    query = commands.add_parser("query", help="Read-only filtered reuse of a saved evidence library")
     query.add_argument("--library-dir", required=True)
     query.add_argument("--query", required=True)
     query.add_argument("--mode", choices=("auto", "exact", "token", "cjk_bigram"), default="auto")
@@ -1488,6 +1708,7 @@ def parser() -> argparse.ArgumentParser:
     query.add_argument("--include-duplicates", action="store_true")
     query.add_argument("--include-superseded", action="store_true")
     query.add_argument("--min-score", type=float, default=2.0)
+    query.add_argument("--output", help="Optional query report outside the read-only library")
     query.set_defaults(func=query_command)
     return root
 

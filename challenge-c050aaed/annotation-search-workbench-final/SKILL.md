@@ -45,13 +45,15 @@ PYTHONDONTWRITEBYTECODE=1 python3 /skills/weekly-skill/scripts/workbench.py buil
 Build 实际生成：
 
 - `workbench.html`：内嵌 CSS/JS/真实数据，双击离线打开；无外链、无 CDN、无 SQLite。
-- `documents.jsonl`：全文、元数据、来源绝对路径、SHA-256、版本/重复关系和该来源通过核验的批注/卡片回链。
-- `annotations.jsonl` + `knowledge_cards.jsonl`：结构化批注的原文精确 quote、标准化字符/行定位、批注类型/颜色、来源 hash；卡片 claim 只复用原始短批注，不自动生成结论。
+- `documents.jsonl`：全文、元数据、来源绝对路径、SHA-256、版本/重复关系，以及 `annotation_ids` / `knowledge_card_ids` 回链。
+- `annotations.jsonl` + `knowledge_cards.jsonl`：从输入 JSON/JSONL 中的 `note + quote/locator` 或可选外部批注（`--annotations`、case 的 `annotations` 相对路径、`/input/annotations.json` 或 `/input/annotations.jsonl`）生成。批注保留类型、颜色、标签、原文 quote、定位和来源哈希；卡片 claim 只复用原始短批注，不自动生成结论。
 - `index.json` + `index_manifest.json`：真实 token/CJK bigram postings、文档字段长度、索引哈希与同义词组。
 - `search_report.json`：每题查询计划、字段过滤、tried forms、命中/屏蔽、path/hash/field/matched terms/snippet、broadening、覆盖矩阵；初始答案全部为 `unanswered`。
-- `change_records.jsonl` 和 early-partial `result.json`；源路径与哈希在 build 前后必须一致，否则非零。
+- `change_records.jsonl` 和 early-partial `result.json`；变更记录以 `sequence`、`previous_hash`、`event_hash` 形成确定性哈希链（对去掉这三个封装字段后的事件做 canonical JSON SHA-256）。源路径与哈希在 build 前后必须一致，否则非零。
 
 规则与门槛见 [references/search.md](references/search.md)。字段过滤和开关不会删除原文，只改变可见命中；被版本/重复策略屏蔽的候选另列。
+
+批注定位优先取源抽取文本中的原样 quote，再尝试 NFKC+casefold+空白折叠后的匹配，并保留字符/行/列或 JSON pointer。**定位失败、声明的来源哈希不符或来源文件未抽取，只写入 `annotation_issues`/`limits` 并把批注/卡片标为 `needs_review`，不丢弃记录，也不阻断 build 或 finalize；** 此时不得把位置或 quote 声称为已核验。PDF 失败、未抽取来源的批注卡片仍可供人工排查。`located` 只表示在当前抽取文本中找到 quote，不等于语义正确或原始视觉坐标已修复。
 
 ### 3. Agent 必须实际打开 snippet 审读
 
@@ -76,7 +78,9 @@ Build 实际生成：
 }
 ```
 
-`supported` 必须有非空答案和该题**可见** hit 的 snippet ID；引用其他问题的、被屏蔽的或伪造 ID 都会使 finalize 非零。finalize 还重新计算确定性 snippet、核对源文件 SHA-256、精确源切片和卡片→批注→原文回链；任何不一致均非零。语义正确性仍由 Agent 负责。即使某题有 hit，只要它只是在共享一个词（例如问扫描手写内容却命中普通 annotation），仍须 `unanswered`。零命中时阅读并保留 `tried_forms` 与 `broadening`，可在 work 中修改问题配置后重跑；不能把零命中解释为“不存在”。
+`supported` 必须有非空答案和该题**可见** hit 的 snippet ID；引用其他问题的、被屏蔽的或伪造 ID 都会使 finalize 非零。脚本只验证引用成员关系，语义正确性由 Agent 负责。即使某题有 hit，只要它只是在共享一个词（例如问扫描手写内容却命中普通 annotation），仍须 `unanswered`。零命中时阅读并保留 `tried_forms` 与 `broadening`，可在 work 中修改问题配置后重跑；不能把零命中解释为“不存在”。
+
+同时检查 `search_report.json.annotation_issues`、`annotations.jsonl` 和 `knowledge_cards.jsonl`：答案 evidence 会带上 hit 的 `annotation_ids` / `knowledge_card_ids`。在 HTML 的命中卡片展开“批注与原文定位”和“知识卡片回链”，核对 quote、原文上下文、声明的页码/section、来源 path/hash；卡片区可反向回到原 quote 检索。`needs_review` 记录保留，但引用时应说明疑问，不能称为已核验。
 
 ### 4. 动态合同装配与定稿
 
@@ -90,27 +94,23 @@ python3 /skills/weekly-skill/scripts/workbench.py finalize \
 
 最终 `result.json` 至少反映实际 case_id、状态、来源、逐题结果、证据、覆盖、变更、失败/跳过和不确定性；具体键由合同决定。只有所有问题均 supported 且无限制时总体才是 `complete`；否则保持 `partial` 并列出原因。
 
-### 5. 复用已沉淀资料库（只读）
-
-对已有 build/finalize 产物运行 `query`，先核验 documents/index/search_report/annotations/knowledge_cards 哈希，再执行同一检索规则；不修改原资料库：
+### 5. 可选：对已沉淀库做只读复用
 
 ```bash
 python3 /skills/weekly-skill/scripts/workbench.py query \
   --library-dir /app/output --query "opaque envelopes" \
-  --field body --tag allocation --entity "opaque envelopes" \
-  --since 2025-01-01 --until 2025-12-31
+  --tag methods --since 2025-01-01 --output /app/work/query.json
 ```
 
-`tag/entity/path_prefix/since/until` 可同时用于问题 JSON；过滤无候选与词法零命中分别保留原因，不能把过滤 miss 说成原文不存在。
+`query` 先核验 manifest 中的 documents/index/annotations/knowledge_cards 哈希，再按同一检索规则支持 `--field`、`--tag`、`--entity`、`--path-prefix`、`--since/--until` 和版本/重复开关；原始来源文件此时不必存在。它**不写库内文件**，查询记录在输出的 `change_record` 中，若库内哈希链有效则延续 `previous_hash`/`sequence`，并附 `change_record_integrity`；链损坏只报告 warning，不阻止检索。`--output` 必须在库目录之外，否则非零。配置/失败/模型边界见 [references/result-schema.md](references/result-schema.md) 与 [references/limitations.md](references/limitations.md)。
 
 ### 6. 验收
 
-- 确认六类输出存在且 JSON/JSONL 可解析，合同所有字段齐全，draft 值未被覆盖。
+- 确认全部输出（workbench、documents、annotations、knowledge_cards、index、index_manifest、search_report、change_records、result）存在且 JSON/JSONL 可解析，合同所有字段齐全，draft 值未被覆盖。
 - 每题核对 visible/suppressed 数、答案状态和 evidence 数；覆盖矩阵必须与实际报告一致。
-- 检查 HTML 无外部资源，输入中的 `<script>` 等仅作为转义文本，渲染使用 `textContent`；打开页面运行至少一个精确、一个分词和一个 CJK 查询。
+- 检查批注定位、卡片回链与 `needs_review`：在 HTML 展开批注上下文与知识卡片，核对 quote、来源 hash、原文偏移/声明 locator，以及卡片回链到原文；警告不应变成虚假核验。
+- 检查 HTML 无外部资源，输入中的 `<script>` 等仅作为转义文本，渲染使用 `textContent`；打开页面运行至少一个精确、一个分词和一个 CJK 查询，并点击一个知识卡片回链。
 - 检查零命中没有被伪造为答案，PDF 没有虚假提取声明，source verification 为 complete。
-- 抽查 `annotations.jsonl` quote 在对应 documents body 的标准化切片中逐字出现，卡片 claim、annotation_id、来源 hash、locator 与答案 evidence 回链一致；找不到 quote 或 hash 不符的记录不得生成卡片。
-- 用 `query` 对同一资料库做 tag/entity/时间/路径过滤复用，并确认库文件哈希不变。
-- 同输入重复运行应产生相同文件内容；路径移动会合理改变绝对来源路径，但相对内容、索引与排序规则不变。
+- 复算 `change_records` 每行的 sequence / previous_hash / event_hash；重复运行、重复 finalize（传相同 answers 与 result-draft）应产生相同文件内容。对只读 query 另核对库目录前后快照不变，查询记录延续哈希链。路径移动会合理改变绝对来源路径，但相对内容、索引与排序规则不变。
 
 本地合成验收见 `examples/README.md`；接口和无障碍见 [references/interface.md](references/interface.md)，限制见 [references/limitations.md](references/limitations.md)。任何命令失败均返回非零；不要为了得到成功码而删除失败记录。

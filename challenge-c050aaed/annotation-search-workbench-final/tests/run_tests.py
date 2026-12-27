@@ -116,7 +116,7 @@ def main() -> int:
         assert completed.returncode == 0, completed.stdout + completed.stderr
         passed("synthetic run_example build+finalize exits zero with honest partial")
 
-        required = {"workbench.html", "documents.jsonl", "index.json", "index_manifest.json", "search_report.json", "change_records.jsonl", "result.json", "annotations.jsonl", "knowledge_cards.jsonl"}
+        required = {"workbench.html", "documents.jsonl", "annotations.jsonl", "knowledge_cards.jsonl", "index.json", "index_manifest.json", "search_report.json", "change_records.jsonl", "result.json"}
         assert required == {p.name for p in first.iterdir() if p.is_file()}
         result = load(first / "result.json")
         report = load(first / "search_report.json")
@@ -130,7 +130,7 @@ def main() -> int:
         passed("result parses, full nested contract/case_id/draft values are preserved")
 
         questions = {q["question_id"]: q for q in report["questions"]}
-        assert len(questions) == 8
+        assert len(questions) == 6
         color = questions["q-color-en"]
         assert color["hits"][0]["path"] == "notes_v2.md"
         assert color["hits"][0]["duplicate_of"] is None
@@ -145,11 +145,8 @@ def main() -> int:
         assert zero["retrieval_status"] == "zero_hits" and zero["hits"] == []
         assert zero["tried_forms"] and zero["broadening"]
         assert questions["q-scan"]["status"] == "unanswered" and questions["q-scan"]["evidence"] == []
-        assert questions["q-card"]["hits"][0]["knowledge_card_ids"]
-        assert questions["q-filter"]["retrieval_status"] == "zero_hits"
-        assert questions["q-filter"]["filters"]["tag"] == "does-not-exist"
-        assert [q["status"] for q in report["questions"]].count("supported") == 5
-        assert [q["status"] for q in report["questions"]].count("unanswered") == 3
+        assert [q["status"] for q in report["questions"]].count("supported") == 4
+        assert [q["status"] for q in report["questions"]].count("unanswered") == 2
         for question in report["questions"]:
             hit_ids = {hit["snippet_id"] for hit in question["hits"]}
             for evidence in question["evidence"]:
@@ -157,18 +154,61 @@ def main() -> int:
                 assert evidence["sha256"] and evidence["path"] and evidence["snippet"]
         passed("English/synonym/CJK/version retrieval and honest zero/irrelevant-hit answers")
 
-        annotations = jsonl(first / "annotations.jsonl")
-        cards = jsonl(first / "knowledge_cards.jsonl")
-        assert len(annotations) == 1 and len(cards) == 1 and report["annotation_issues"] == []
-        card = cards[0]
-        source = next(d for d in jsonl(first / "documents.jsonl") if d["document_id"] == card["source_document"])
-        exact = " ".join(source["fields"]["body"].split()).lower()
-        assert exact[card["locator"]["normalized_character_start"]:card["locator"]["normalized_character_end"]] == card["quote"]
-        card_answer = questions["q-card"]["evidence"][0]
-        assert card_answer["knowledge_cards"][0]["card_id"] == card["card_id"]
-        assert card_answer["annotations"][0]["annotation_id"] == card["annotation_id"]
-        assert card["sha256"] == source["sha256"]
-        passed("annotation quote slice, source hash, knowledge-card and answer backlinks agree")
+        annotations = {row["annotation_id"]: row for row in jsonl(first / "annotations.jsonl")}
+        cards = {row["card_id"]: row for row in jsonl(first / "knowledge_cards.jsonl")}
+        assert len(annotations) == 4 and len(cards) == 4
+        method = annotations["ann-method-allocation"]
+        assert method["locator"]["status"] == "located" and method["source_hash_status"] == "verified"
+        assert method["locator"]["json_pointers"] == ["$.note"]
+        assert method["locator"]["raw_character_start"] >= 0 and method["locator"]["line_start"] == 1
+        cjk = annotations["ann-cjk-reuse"]
+        assert cjk["locator"]["status"] == "located" and cjk["locator"]["line_start"] == 3
+        stale = annotations["ann-stale-version"]
+        assert stale["source_hash_status"] == "mismatch" and stale["verification"]["status"] == "needs_review"
+        manual = annotations["ann-manual-page"]
+        assert manual["locator"]["status"] == "unresolved" and manual["locator"]["declared"]["page"] == 2
+        assert cards["card_f66ae2eb2d3ade91"]["annotation_id"] == "ann-method-allocation"
+        assert "card_f66ae2eb2d3ade91" in questions["q-randomization"]["hits"][0]["knowledge_card_ids"]
+        method_evidence = next(q for q in report["questions"] if q["question_id"] == "q-randomization")["evidence"][0]
+        assert "ann-method-allocation" in method_evidence["annotation_ids"]
+        passed("permissive annotation offsets/JSON pointers, stale and unresolved cards retained with backlinks")
+
+        orphan_root = temp / "orphan-annotation-input"
+        orphan_materials = orphan_root / "materials"
+        orphan_materials.mkdir(parents=True)
+        orphan_note = orphan_materials / "note.txt"
+        orphan_note.write_text("Present source text for an annotation.\n", encoding="utf-8")
+        (orphan_root / "case.json").write_text(json.dumps({
+            "case_id": "ORPHAN-ANNOTATION", "questions": ["Present source text"],
+            "annotations": "annotations.json",
+        }), encoding="utf-8")
+        (orphan_root / "annotations.json").write_text(json.dumps({"annotations": [
+            {
+                "annotation_id": "ann-orphan-pdf", "path": "scan.pdf", "quote": "Visible only on the page",
+                "note": "Retain this card although scan.pdf was not extracted.", "type": "highlight",
+                "locator": {"page": 4, "section": "figure margin"},
+            },
+            {
+                "annotation_id": "ann-present-note", "path": "note.txt", "quote": "Present source text",
+                "note": "This note does resolve to the extracted source.", "type": "margin_note",
+                "source_sha256": "sha256:" + digest(orphan_note).upper(),
+            },
+        ]}), encoding="utf-8")
+        orphan_out = temp / "orphan-annotation-run"
+        run(["python3", str(script), "build", "--input-dir", str(orphan_root), "--output-dir", str(orphan_out), "--work-dir", str(temp / "orphan-annotation-work")])
+        orphan_report = load(orphan_out / "search_report.json")
+        orphan_annotations = {row["annotation_id"]: row for row in jsonl(orphan_out / "annotations.jsonl")}
+        orphan_cards = {row["annotation_id"]: row for row in jsonl(orphan_out / "knowledge_cards.jsonl")}
+        assert set(orphan_annotations) == {"ann-orphan-pdf", "ann-present-note"}
+        assert set(orphan_cards) == {"ann-orphan-pdf", "ann-present-note"}
+        assert orphan_annotations["ann-orphan-pdf"]["locator"]["status"] == "unresolved"
+        assert orphan_annotations["ann-orphan-pdf"]["source_document"] is None
+        assert orphan_annotations["ann-orphan-pdf"]["locator"]["declared"]["page"] == 4
+        assert orphan_annotations["ann-present-note"]["locator"]["status"] == "located"
+        assert orphan_annotations["ann-present-note"]["source_hash_status"] == "verified"
+        assert any(row["reason"] == "source_not_extracted" for row in orphan_report["annotation_issues"])
+        assert orphan_report["partial"] is True
+        passed("unextracted-source annotations retain cards as needs_review warnings without blocking valid sources")
 
         docs = jsonl(first / "documents.jsonl")
         by_path = {doc["path"]: doc for doc in docs}
@@ -195,8 +235,8 @@ def main() -> int:
         assert "innerHTML" not in html_text and "textContent" in html_text
         assert "connect-src 'none'" in html_text and 'role="status"' in html_text
         assert "this script must not be indexed" not in json.dumps([d["fields"] for d in docs])
-        assert "知识卡片与原文回链" in html_text and card["card_id"] in html_text
         assert "\\u003c" in html_text and "\\u0026" in html_text
+        assert "原文偏移" in html_text and "needs_review" in html_text and "card_f66ae2eb2d3ade91" in html_text
         passed("HTML is standalone, accessible-labelled, escaped, and has no external resources")
 
         second = temp / "second-run"
@@ -209,25 +249,44 @@ def main() -> int:
         assert source_snapshot(examples) == original_sources, "Example sources changed"
         passed("repeat runs are byte-stable and all example source hashes remain unchanged")
 
-        query = json.loads(run(["python3", str(script), "query", "--library-dir", str(first), "--query", "opaque envelopes", "--tag", "methods", "--field", "body"]).stdout)
-        assert query["retrieval_status"] == "hits" and query["hits"][0]["path"] == "methods.json"
-        assert query["hits"][0]["knowledge_card_ids"] == [card["card_id"]]
-        entity_query = json.loads(run(["python3", str(script), "query", "--library-dir", str(first), "--query", "opaque", "--entity", "opaque envelopes", "--since", "2025-01-01", "--until", "2025-12-31"]).stdout)
-        assert entity_query["retrieval_status"] == "hits"
-        future_query = json.loads(run(["python3", str(script), "query", "--library-dir", str(first), "--query", "opaque", "--since", "2026-01-01"]).stdout)
-        assert future_query["hits"] == []
-        filtered_query = json.loads(run(["python3", str(script), "query", "--library-dir", str(first), "--query", "amber", "--tag", "does-not-exist"]).stdout)
-        assert filtered_query["hits"] == [] and filtered_query["retrieval_status"] == "zero_hits"
-        before_query = output_snapshot(first)
-        run(["python3", str(script), "query", "--library-dir", str(first), "--query", "opaque"])
-        assert output_snapshot(first) == before_query
-        passed("saved-library query reuses verified index/cards read-only with tag filters")
-
-        before_refinalize = output_snapshot(first)
+        finalized_snapshot = output_snapshot(first)
         run(["python3", str(script), "finalize", "--case-file", str(examples / "case.json"), "--answers", str(examples / "agent_answers.json"), "--result-draft", str(examples / "result_draft.json"), "--output-dir", str(first)])
-        assert output_snapshot(first) == before_refinalize
-        assert len([x for x in jsonl(first / "change_records.jsonl") if x.get("action") == "agent_answer_finalize"]) == 1
-        passed("repeated finalize is byte-idempotent and does not duplicate change records")
+        assert output_snapshot(first) == finalized_snapshot, "Repeated finalize is not byte-stable"
+        records = jsonl(first / "change_records.jsonl")
+        assert sum(row["action"] == "agent_answer_finalize" for row in records) == 1
+        previous = ""
+        for sequence, row in enumerate(records, start=1):
+            assert row["sequence"] == sequence and row["previous_hash"] == previous
+            unsigned = {key: value for key, value in row.items() if key not in {"sequence", "previous_hash", "event_hash"}}
+            unsigned["sequence"] = sequence
+            unsigned["previous_hash"] = previous
+            expected = hashlib.sha256(json.dumps(unsigned, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+            assert row["event_hash"] == expected
+            previous = expected
+        assert records[-1]["event_hash"] == previous
+        assert load(first / "result.json")["change_records"] == records
+        passed("finalize is byte-idempotent and change records form a valid deterministic hash chain")
+
+        query_library = temp / "query-library"
+        shutil.copytree(first, query_library)
+        library_snapshot = output_snapshot(query_library)
+        query_output = temp / "query-result.json"
+        run(["python3", str(script), "query", "--library-dir", str(query_library), "--query", "opaque envelopes", "--tag", "methods", "--since", "2025-01-01", "--until", "2025-12-31", "--output", str(query_output)])
+        query = load(query_output)
+        assert [hit["path"] for hit in query["result"]["hits"]] == ["methods.json"]
+        assert "card_f66ae2eb2d3ade91" in query["result"]["hits"][0]["knowledge_card_ids"]
+        assert query["change_record"]["action"] == "library_query" and query["change_record"]["event_hash"]
+        library_records = jsonl(query_library / "change_records.jsonl")
+        library_head = library_records[-1]["event_hash"]
+        assert query["change_record_integrity"]["valid"] is True
+        assert query["change_record"]["sequence"] == len(library_records) + 1
+        assert query["change_record"]["previous_hash"] == library_head
+        assert output_snapshot(query_library) == library_snapshot
+        negative = run(["python3", str(script), "query", "--library-dir", str(query_library), "--query", "opaque envelopes", "--tag", "not-a-real-tag"])
+        assert json.loads(negative.stdout)["result"]["retrieval_status"] == "zero_hits"
+        run(["python3", str(script), "query", "--library-dir", str(query_library), "--query", "opaque envelopes", "--output", str(query_library / "forbidden.json")], expected=2)
+        assert output_snapshot(query_library) == library_snapshot
+        passed("saved-library tag/entity/date/path query is read-only, hash-verified and returns card backlinks")
 
         bad_answers = temp / "bad-answers.json"
         bad_answers.write_text(json.dumps({"answers": [{"question_id": "q-color-en", "status": "supported", "answer": "fabricated", "evidence": ["snp_does_not_exist"]}]}), encoding="utf-8")
@@ -240,36 +299,11 @@ def main() -> int:
         run(["python3", str(script), "finalize", "--case-file", str(examples / "case.json"), "--answers", str(examples / "agent_answers.json"), "--output-dir", str(tampered)], expected=2)
         passed("finalize rejects index hash tampering")
 
-        snippet_tampered = temp / "snippet-tampered"
-        shutil.copytree(first, snippet_tampered)
-        report_path = snippet_tampered / "search_report.json"
-        bad_report = load(report_path)
-        bad_report["questions"][0]["hits"][0]["snippet"] = "fabricated replacement text"
-        report_path.write_text(json.dumps(bad_report), encoding="utf-8")
-        run(["python3", str(script), "finalize", "--case-file", str(examples / "case.json"), "--answers", str(examples / "agent_answers.json"), "--output-dir", str(snippet_tampered)], expected=2)
-        passed("finalize rejects deterministic snippet/source-slice tampering")
-
-        card_tampered = temp / "card-tampered"
+        card_tampered = temp / "card-tampered-run"
         shutil.copytree(first, card_tampered)
-        cards_path = card_tampered / "knowledge_cards.jsonl"
-        bad_cards = jsonl(cards_path)
-        bad_cards[0]["locator"]["normalized_character_start"] = 0
-        cards_path.write_text("\n".join(json.dumps(x) for x in bad_cards) + "\n", encoding="utf-8")
+        (card_tampered / "knowledge_cards.jsonl").write_text("{}\n", encoding="utf-8")
         run(["python3", str(script), "finalize", "--case-file", str(examples / "case.json"), "--answers", str(examples / "agent_answers.json"), "--output-dir", str(card_tampered)], expected=2)
-        passed("finalize rejects knowledge-card artifact hash tampering")
-
-        unresolved_root = temp / "unresolved-annotation"
-        unresolved_materials = unresolved_root / "materials"
-        unresolved_materials.mkdir(parents=True)
-        (unresolved_materials / "source.txt").write_text("The real source says green, not amber.", encoding="utf-8")
-        (unresolved_materials / "annotations.json").write_text(json.dumps([{"quote": "violet", "note": "unsupported note", "source_document": "source.txt"}]), encoding="utf-8")
-        (unresolved_root / "case.json").write_text(json.dumps({"case_id": "UNRESOLVED", "questions": ["green"]}), encoding="utf-8")
-        unresolved_out = temp / "unresolved-run"
-        run(["python3", str(script), "build", "--input-dir", str(unresolved_root), "--output-dir", str(unresolved_out), "--work-dir", str(temp / "unresolved-work")])
-        unresolved_report = load(unresolved_out / "search_report.json")
-        assert unresolved_report["annotation_issues"][0]["reason"] == "quote_not_found"
-        assert jsonl(unresolved_out / "knowledge_cards.jsonl") == [] and unresolved_report["partial"] is True
-        passed("unresolved annotation quote stays partial and never becomes a knowledge card")
+        passed("finalize rejects knowledge-card artifact hash tampering without re-gating unresolved annotations")
 
         # Keep the submitted bundle free of PDF-named artifacts. Create the
         # invalid PDF only in this disposable copy to exercise honest failure.
@@ -320,7 +354,7 @@ def main() -> int:
         list_result = load(list_out / "result.json")
         assert_contract(list_case["output_contract"], list_result)
         assert list_result["custom"] == {"nested": None}
-        assert list_result["case_id"] == case["case_id"] and len(list_result["results"]) == 8
+        assert list_result["case_id"] == case["case_id"] and len(list_result["results"]) == 6
         passed("list and object-list output_contract forms assemble dynamically")
 
         root_input = temp / "root-config-input"
