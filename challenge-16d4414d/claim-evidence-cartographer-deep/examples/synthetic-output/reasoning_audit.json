@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.1",
+  "rows": [
+    {
+      "chain_id": "R001",
+      "claim_id": "C001",
+      "premise_link_ids": [
+        "L001",
+        "L002",
+        "L003"
+      ],
+      "bridge_assumptions": [
+        {
+          "assumption_id": "A001",
+          "text": "12周CRP变化可以作为疾病预防的替代终点。",
+          "status": "refuted",
+          "basis_link_ids": [
+            "L002"
+          ]
+        },
+        {
+          "assumption_id": "A002",
+          "text": "既有治疗暴露的比较足以识别治疗对CRP的因果效应。",
+          "status": "unresolved",
+          "basis_link_ids": [
+            "L003"
+          ]
+        },
+        {
+          "assumption_id": "A003",
+          "text": "单中心60–65岁样本可外推到所有成人。",
+          "status": "refuted",
+          "basis_link_ids": [
+            "L003"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "alternative_id": "X001",
+          "explanation": "自然病程、回归均值或共同干预可能解释CRP变化，而非治疗效应。",
+          "disposition": "open",
+          "basis_link_ids": [
+            "L003"
+          ],
+          "exclusion_basis": "材料未报告随机化或足以排除这些替代解释的调整。"
+        },
+        {
+          "alternative_id": "X002",
+          "explanation": "CRP变化可能只反映短期biomarker波动，并不对应疾病被预防。",
+          "disposition": "open",
+          "basis_link_ids": [
+            "L001",
+            "L002"
+          ],
+          "exclusion_basis": "没有临床疾病终点，无法排除这一解释。"
+        }
+      ],
+      "scope_transfer": {
+        "kinds": [
+          "causal",
+          "endpoint",
+          "population"
+        ],
+        "status": "unjustified",
+        "justification": "观察性短程biomarker结果未提供因果识别、临床终点或外部效度依据。"
+      },
+      "verdict": "unsupported",
+      "finding_ids": [
+        "F001"
+      ],
+      "summary": "前提只支持样本内CRP描述；因果、预防和全成人三项迁移均未闭合。"
+    },
+    {
+      "chain_id": "R002",
+      "claim_id": "C005",
+      "premise_link_ids": [
+        "L004"
+      ],
+      "bridge_assumptions": [],
+      "alternative_explanations": [],
+      "scope_transfer": {
+        "kinds": [
+          "none"
+        ],
+        "status": "justified",
+        "justification": "主张保留治疗组、12周、个体内均值变化和95% CI，与结果同范围。"
+      },
+      "verdict": "adequate",
+      "finding_ids": [],
+      "summary": "描述性主张由同范围结果直接支撑，不发生强度或范围迁移。"
+    }
+  ],
+  "summary": {
+    "adequate": 1,
+    "pending": 0,
+    "qualified": 0,
+    "unsupported": 1
+  },
+  "case_id": "synthetic-claim-map-001",
+  "synthetic": true,
+  "generated_at": "2026-12-27T12:00:00+00:00",
+  "validation_errors": []
+}
