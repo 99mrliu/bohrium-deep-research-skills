@@ -1,0 +1,58 @@
+{
+  "conflict_policy": "Never overwrite. Identical content is already_committed_identical; different content uses a deterministic full-content-hash-derived alternate and remains an unresolved conflict.",
+  "directory_policy": "Explicit work/task_policy.json path_map first; otherwise preserve source-relative paths.",
+  "format": "transactional-research-archive/v1/plan",
+  "next_step": "Build and independently verify handoff.zip; package status is recorded outside this portable plan snapshot.",
+  "planned_operations": [
+    {
+      "action": "stage_verify_commit",
+      "destination": "archive/project-A/admin notes.md",
+      "sha256": "9028ac44ea61ec7c7826076c3a6c03bbe7821aa26e2e023402f861635a58be38",
+      "source_path": "project-A/admin notes.md"
+    },
+    {
+      "action": "stage_verify_commit",
+      "destination": "archive/project-A/deep/d01/d02/d03/d04/d05/d06/d07/d08/d09/d10/d11/d12/d13/d14/d15/d16/d17/d18/d19/d20/d21/d22/d23/d24/d25/d26/d27/d28/d29/d30/d31/d32/d33/d34/reading #01 & alpha.txt",
+      "sha256": "a2e5909c29a9cf944f6ac8c41209b507e57f9bfb01a74fd10c18062461cde2e9",
+      "source_path": "project-A/deep/d01/d02/d03/d04/d05/d06/d07/d08/d09/d10/d11/d12/d13/d14/d15/d16/d17/d18/d19/d20/d21/d22/d23/d24/d25/d26/d27/d28/d29/d30/d31/d32/d33/d34/reading #01 & alpha.txt"
+    },
+    {
+      "action": "stage_verify_commit",
+      "destination": "archive/project-A/metadata.csv",
+      "sha256": "8b648f15ca70083c2fa778a35633bd8a8ffc6cb268ed35631cbe91ca2187ea74",
+      "source_path": "project-A/metadata.csv"
+    },
+    {
+      "action": "stage_verify_commit",
+      "destination": "archive/project-A/report v1.txt",
+      "sha256": "9504b6220740eafe69180c140aa08d071bf6368c023ba43b713db34ad7599f5d",
+      "source_path": "project-A/report v1.txt"
+    },
+    {
+      "action": "stage_verify_commit",
+      "destination": "archive/project-A/report v2 copy.txt",
+      "sha256": "36843bd4f531e9286ded53d1e5b8f4667b27de283d8dffa1721de45be3a19c41",
+      "source_path": "project-A/report v2 copy.txt"
+    },
+    {
+      "action": "stage_verify_commit",
+      "destination": "archive/project-A/report v2 final.txt",
+      "sha256": "36843bd4f531e9286ded53d1e5b8f4667b27de283d8dffa1721de45be3a19c41",
+      "source_path": "project-A/report v2 final.txt"
+    },
+    {
+      "action": "stage_verify_commit",
+      "destination": "archive/project-A/temperature-alpha & data.txt",
+      "sha256": "580a5c2dd22177b44cd4a9a00e974ce2d42ecc6d80858a6542d8412815716ec3",
+      "source_path": "project-A/temperature-alpha & data.txt"
+    }
+  ],
+  "rollback_policy": "On transaction failure remove only files newly committed by this run with the expected hash; never remove pre-existing identical content.",
+  "root_notation": "Logical runtime roles only; absolute host paths are not embedded so clean handoff packages remain deterministic.",
+  "runtime_roots": {
+    "input": "/input",
+    "output": "/app/output",
+    "work": "/app/work"
+  },
+  "state": "sources_committed"
+}
