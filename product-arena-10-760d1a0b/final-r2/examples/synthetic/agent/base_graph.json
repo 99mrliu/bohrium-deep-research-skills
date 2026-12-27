@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "graph_role": "baseline",
+  "notice": "SYNTHETIC / 合成首篇基线，非正式答案",
+  "nodes": [
+    {
+      "id": "B_METHOD_CALORX",
+      "label": "CalorX",
+      "type": "method",
+      "aliases": ["CX-9"],
+      "evidence": [{"source_id": "SYN-PAPER-A", "paragraph_id": "A-P1", "quote": "CalorX (CX-9) is the shared protocol identifier"}],
+      "source_attributes": [{"source_id": "SYN-PAPER-A", "paragraph_id": "A-P1", "attributes": {"protocol_id": "CX-9"}}]
+    },
+    {
+      "id": "B_PROPERTY_DUCTILITY",
+      "label": "ductility",
+      "type": "property",
+      "aliases": [],
+      "evidence": [{"source_id": "SYN-PAPER-A", "paragraph_id": "A-P2", "quote": "increased ductility in the synthetic baseline experiment"}],
+      "source_attributes": []
+    },
+    {
+      "id": "B_SAMPLE_ABX",
+      "label": "ABX",
+      "type": "material_sample",
+      "aliases": [],
+      "evidence": [{"source_id": "SYN-PAPER-A", "paragraph_id": "A-P3", "quote": "Physical sample ABX, specimen A-17"}],
+      "source_attributes": [{"source_id": "SYN-PAPER-A", "paragraph_id": "A-P3", "attributes": {"sample_id": "A-17", "conditions": "300 K"}}]
+    }
+  ],
+  "edges": [
+    {
+      "id": "B_EDGE_EFFECT",
+      "source": "B_METHOD_CALORX",
+      "target": "B_PROPERTY_DUCTILITY",
+      "type": "reports_effect",
+      "conditions": "CX-9 protocol at 300 K; synthetic baseline experiment",
+      "assertion": {"effect": "increased"},
+      "evidence": [{"source_id": "SYN-PAPER-A", "paragraph_id": "A-P2", "quote": "At 300 K, CalorX increased ductility"}],
+      "source_attributes": [{"source_id": "SYN-PAPER-A", "paragraph_id": "A-P2", "attributes": {"experiment": "baseline"}}]
+    },
+    {
+      "id": "B_EDGE_SAMPLE_TREATMENT",
+      "source": "B_SAMPLE_ABX",
+      "target": "B_METHOD_CALORX",
+      "type": "treated_with",
+      "conditions": "specimen A-17 at 300 K",
+      "assertion": {"treatment": "CalorX"},
+      "evidence": [{"source_id": "SYN-PAPER-A", "paragraph_id": "A-P3", "quote": "specimen A-17, received CalorX at 300 K"}],
+      "source_attributes": [{"source_id": "SYN-PAPER-A", "paragraph_id": "A-P3", "attributes": {"sample_id": "A-17"}}]
+    }
+  ],
+  "conflicts": []
+}

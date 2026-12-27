@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "graph_role": "incoming",
+  "notice": "SYNTHETIC / 合成次篇增量，非正式答案",
+  "nodes": [
+    {
+      "id": "I_METHOD_CALORX",
+      "label": "CalorX",
+      "type": "method",
+      "aliases": ["CX-9"],
+      "evidence": [{"source_id": "SYN-PAPER-B", "paragraph_id": "B-P1", "quote": "identifies protocol CX-9 as CalorX"}],
+      "source_attributes": [{"source_id": "SYN-PAPER-B", "paragraph_id": "B-P1", "attributes": {"protocol_id": "CX-9"}}]
+    },
+    {
+      "id": "I_PROPERTY_DUCTILITY",
+      "label": "ductility",
+      "type": "property",
+      "aliases": [],
+      "evidence": [{"source_id": "SYN-PAPER-B", "paragraph_id": "B-P2", "quote": "left ductility unchanged"}],
+      "source_attributes": []
+    },
+    {
+      "id": "I_SAMPLE_ABX",
+      "label": "ABX",
+      "type": "material_sample",
+      "aliases": [],
+      "evidence": [{"source_id": "SYN-PAPER-B", "paragraph_id": "B-P3", "quote": "different physical sample named ABX, specimen B-04"}],
+      "source_attributes": [{"source_id": "SYN-PAPER-B", "paragraph_id": "B-P3", "attributes": {"sample_id": "B-04", "conditions": "300 K"}}]
+    }
+  ],
+  "edges": [
+    {
+      "id": "I_EDGE_EFFECT",
+      "source": "I_METHOD_CALORX",
+      "target": "I_PROPERTY_DUCTILITY",
+      "type": "reports_effect",
+      "conditions": "CX-9 protocol at 300 K; synthetic secondary experiment",
+      "assertion": {"effect": "unchanged"},
+      "conflicts_with": ["B_EDGE_EFFECT"],
+      "conflict_rationale": "The two synthetic reports assert increased versus unchanged ductility; both conditioned source-specific claims must survive.",
+      "evidence": [{"source_id": "SYN-PAPER-B", "paragraph_id": "B-P2", "quote": "At 300 K, CalorX left ductility unchanged"}],
+      "source_attributes": [{"source_id": "SYN-PAPER-B", "paragraph_id": "B-P2", "attributes": {"experiment": "secondary"}}]
+    },
+    {
+      "id": "I_EDGE_SAMPLE_TREATMENT",
+      "source": "I_SAMPLE_ABX",
+      "target": "I_METHOD_CALORX",
+      "type": "treated_with",
+      "conditions": "specimen B-04 at 300 K",
+      "assertion": {"treatment": "CalorX"},
+      "evidence": [{"source_id": "SYN-PAPER-B", "paragraph_id": "B-P3", "quote": "specimen B-04, received CalorX at 300 K"}],
+      "source_attributes": [{"source_id": "SYN-PAPER-B", "paragraph_id": "B-P3", "attributes": {"sample_id": "B-04"}}]
+    }
+  ],
+  "conflicts": []
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "graph-release-gate transaction schemas",
+  "type": "object",
+  "required": ["evidence", "node", "edge", "graph", "decisions", "queries"],
+  "properties": {
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "paragraph_id", "quote"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1},
+          "paragraph_id": {"type": "string", "minLength": 1},
+          "quote": {"type": "string", "minLength": 1, "maxLength": 500, "description": "Exact substring of actual material text; validated by engine."}
+        }
+      }
+    },
+    "source_attributes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "paragraph_id", "attributes"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "paragraph_id": {"type": "string"},
+          "attributes": {"type": "object", "description": "Source-specific values; never overwrite another source."}
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "label", "type", "aliases", "evidence", "source_attributes"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "evidence": {"$ref": "#/properties/evidence"},
+        "source_attributes": {"$ref": "#/properties/source_attributes"},
+        "attributes": {"type": "object", "description": "Optional; on incoming merge this is quarantined into source_attributes."}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "source", "target", "type", "conditions", "assertion", "evidence", "source_attributes"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "source": {"type": "string", "description": "Directed source node local ID."},
+        "target": {"type": "string", "description": "Directed target node local ID."},
+        "type": {"type": "string", "minLength": 1},
+        "conditions": {"type": "string", "minLength": 1, "description": "Preserve applicability; use 未报告 when genuinely unknown rather than inventing."},
+        "assertion": {"type": "object", "description": "Source-specific claim/value; no cross-source aggregation."},
+        "evidence": {"$ref": "#/properties/evidence"},
+        "source_attributes": {"$ref": "#/properties/source_attributes"},
+        "conflicts_with": {"type": "array", "items": {"type": "string"}},
+        "conflict_rationale": {"type": "string"}
+      }
+    },
+    "graph": {
+      "type": "object",
+      "required": ["schema_version", "graph_role", "nodes", "edges", "conflicts"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "graph_role": {"enum": ["baseline", "incoming", "release"]},
+        "nodes": {"type": "array", "items": {"$ref": "#/properties/node"}},
+        "edges": {"type": "array", "items": {"$ref": "#/properties/edge"}},
+        "conflicts": {"type": "array", "items": {"$ref": "#/properties/conflict"}}
+      }
+    },
+    "conflict": {
+      "type": "object",
+      "required": ["id", "edge_a", "edge_b", "status", "rationale", "evidence"],
+      "properties": {
+        "id": {"type": "string"},
+        "edge_a": {"type": "string"},
+        "edge_b": {"type": "string"},
+        "status": {"const": "coexisting_unresolved"},
+        "rationale": {"type": "string"},
+        "evidence": {"$ref": "#/properties/evidence"}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": ["incoming_node_id", "action", "rationale", "evidence"],
+      "properties": {
+        "incoming_node_id": {"type": "string"},
+        "action": {"enum": ["add", "merge", "keep_distinct", "defer"]},
+        "target_id": {"type": ["string", "null"], "description": "Required and baseline-existing only for merge."},
+        "rationale": {"type": "string", "minLength": 1},
+        "evidence": {"type": "array", "items": {"$ref": "#/properties/evidence/items"}, "description": "Merge requires non-empty exact evidence covering both identities."}
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "required": ["schema_version", "decisions"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "decisions": {"type": "array", "items": {"$ref": "#/properties/decision"}},
+        "result_overrides": {"type": "object", "description": "Optional task-specific values for additional output_contract fields; protected runtime fields cannot be overridden."}
+      }
+    },
+    "query": {
+      "type": "object",
+      "required": ["id", "type", "description", "regression"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"enum": ["find", "neighbors", "path", "evidence"]},
+        "description": {"type": "string"},
+        "regression": {"type": "boolean"},
+        "match": {"type": "object"},
+        "node_id": {"type": "string"},
+        "incoming_node_id": {"type": "string"},
+        "edge_id": {"type": "string"},
+        "start_id": {"type": "string"},
+        "end_id": {"type": "string"},
+        "incoming_start_id": {"type": "string"},
+        "incoming_end_id": {"type": "string"},
+        "direction": {"enum": ["in", "out", "both"]},
+        "depth": {"type": "integer", "minimum": 1, "maximum": 8},
+        "max_depth": {"type": "integer", "minimum": 1, "maximum": 10}
+      }
+    },
+    "queries": {
+      "type": "object",
+      "required": ["schema_version", "queries"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "queries": {"type": "array", "minItems": 3, "items": {"$ref": "#/properties/query"}}
+      }
+    }
+  }
+}
