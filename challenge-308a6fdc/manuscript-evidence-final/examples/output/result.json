@@ -1,0 +1,98 @@
+{
+  "case_id": "synthetic-evidence-ledger-002",
+  "manuscript_path": "examples/output/manuscript.md",
+  "evidence_ledger_path": "examples/output/claims.json",
+  "structure_contract_path": "examples/output/structure.json",
+  "audit_markdown_path": "examples/output/audit.md",
+  "audit_json_path": "examples/output/audit.json",
+  "sources": [
+    "examples/materials/observations.txt",
+    "examples/structure.json"
+  ],
+  "uncertainty": [
+    {
+      "id": "U-SAMPLE-SIZE",
+      "type": "conflict",
+      "description": "Synthetic line 5 records n=12 while line 7 records an unentered notebook value n=11; the conflict remains open and neither value is promoted into the manuscript.",
+      "related_claims": [
+        "C-METHOD"
+      ],
+      "status": "open",
+      "origin": "ledger"
+    },
+    {
+      "id": "U-CITATION-SYNTHETIC",
+      "type": "semantic_review",
+      "description": "R1 is fabricated metadata for software testing and must never be cited as a real publication.",
+      "related_claims": [
+        "C-BACKGROUND"
+      ],
+      "status": "open",
+      "origin": "ledger"
+    }
+  ],
+  "change_records": [
+    {
+      "change_type": "revision",
+      "location": "Discussion > design limitation",
+      "before": "Temperature drives the response.",
+      "after": "Temperature and response were associated; the observational design cannot identify causation.",
+      "reason": "Remove causal wording unsupported by the observational log and state the identification boundary.",
+      "claim_ids": [
+        "C-INTERP",
+        "C-LIMIT"
+      ]
+    },
+    {
+      "change_type": "revision",
+      "location": "Methods > recorded measurements",
+      "before": "The study included 12 participants.",
+      "after": "The sample-size entries conflict, so no sample size is reported as a settled result.",
+      "reason": "Avoid choosing between n=12 and n=11 without adjudication.",
+      "claim_ids": [
+        "C-METHOD"
+      ]
+    }
+  ],
+  "status": "complete",
+  "partial": false,
+  "_audit": {
+    "status": "pass",
+    "partial": false,
+    "audit_json": "examples/output/audit.json",
+    "audit_markdown": "examples/output/audit.md",
+    "summary": {
+      "claims_total": 6,
+      "claims_passed": 6,
+      "errors": 0,
+      "warnings": 0,
+      "missing_result_fields": 0,
+      "required_sections": 7,
+      "registered_citations": 1,
+      "change_records": 2
+    },
+    "uncertainty": [
+      {
+        "id": "U-SAMPLE-SIZE",
+        "type": "conflict",
+        "description": "Synthetic line 5 records n=12 while line 7 records an unentered notebook value n=11; the conflict remains open and neither value is promoted into the manuscript.",
+        "related_claims": [
+          "C-METHOD"
+        ],
+        "status": "open",
+        "origin": "ledger"
+      },
+      {
+        "id": "U-CITATION-SYNTHETIC",
+        "type": "semantic_review",
+        "description": "R1 is fabricated metadata for software testing and must never be cited as a real publication.",
+        "related_claims": [
+          "C-BACKGROUND"
+        ],
+        "status": "open",
+        "origin": "ledger"
+      }
+    ],
+    "semantic_entailment": "not_proven_by_mechanical_audit"
+  }
+}
