@@ -1,0 +1,423 @@
+{
+  "schema_version": "changes/1.0",
+  "case_id": "PUBLIC-POROUS-MAINTENANCE-004",
+  "changes": [
+    {
+      "change_id": "CH-MR-01-TOTAL",
+      "request_id": "MR-01",
+      "term_id": "T-TOTAL-PORE-VOLUME",
+      "action": "corrected_mapping_and_new",
+      "before": {
+        "term_id": "OLD-PORE-VOLUME",
+        "zh": "微孔体积",
+        "en": "total pore volume"
+      },
+      "after": {
+        "zh": "总孔体积",
+        "en": "total pore volume",
+        "status": "collected"
+      },
+      "reason": "保留旧行英文所指的总孔体积概念，纠正中文对应；不再声称其等同于微孔体积。",
+      "evidence_ids": [
+        "E-TOTALPV-IUPAC",
+        "E-MICROVOL-ZH"
+      ],
+      "subject_ids": [
+        "OLD-PORE-VOLUME",
+        "T-TOTAL-PORE-VOLUME"
+      ]
+    },
+    {
+      "change_id": "CH-MR-01-MICRO",
+      "request_id": "MR-01",
+      "term_id": "T-MICROPORE-VOLUME",
+      "action": "split_concept",
+      "before": {
+        "term_id": "OLD-PORE-VOLUME",
+        "zh": "微孔体积",
+        "en": "total pore volume",
+        "definition": "由高压吸附量换算的孔体积，也就是微孔体积。"
+      },
+      "after": {
+        "zh": "微孔体积",
+        "en": "micropore volume",
+        "status": "collected"
+      },
+      "reason": "将微孔体积拆为独立概念，以 IUPAC 微孔容量/Gurvich 规则和中文摘要中的微孔容—总孔容区分支持。",
+      "evidence_ids": [
+        "E-MICROVOL-IUPAC",
+        "E-MICROVOL-BOUND",
+        "E-MICROVOL-ZH"
+      ],
+      "subject_ids": [
+        "OLD-PORE-VOLUME",
+        "T-MICROPORE-VOLUME"
+      ]
+    },
+    {
+      "change_id": "CH-MR-02",
+      "request_id": "MR-02",
+      "term_id": "T-MESOPORE",
+      "action": "merged",
+      "before": {
+        "term_ids": [
+          "OLD-MESO-A",
+          "OLD-MESO-B"
+        ],
+        "labels": [
+          "介孔/mesopore",
+          "中孔/mesopores"
+        ]
+      },
+      "after": {
+        "term_id": "T-MESOPORE",
+        "zh": "介孔",
+        "en": "mesopore",
+        "aliases": [
+          "中孔",
+          "mesopores"
+        ]
+      },
+      "reason": "两行具有相同孔宽定义和共享证据，是同一概念的重复表达；merged_from=OLD-MESO-A,OLD-MESO-B，target=T-MESOPORE。",
+      "evidence_ids": [
+        "E-PORE-IUPAC",
+        "E-PORE-ZH"
+      ],
+      "subject_ids": [
+        "OLD-MESO-A",
+        "OLD-MESO-B",
+        "T-MESOPORE"
+      ],
+      "lineage": {
+        "merged_from": [
+          "OLD-MESO-A",
+          "OLD-MESO-B"
+        ],
+        "target": "T-MESOPORE"
+      }
+    },
+    {
+      "change_id": "CH-MR-03",
+      "request_id": "MR-03",
+      "term_id": "SRC-LIU-2021",
+      "action": "source_deduplicated",
+      "before": {
+        "entries": [
+          "SRC-LIU-2021",
+          "SRC-LIU-2021-DOI-ENTRY"
+        ],
+        "independent_count": 2
+      },
+      "after": {
+        "canonical_source_id": "SRC-LIU-2021",
+        "alternate_entry": "SRC-LIU-2021-DOI-ENTRY",
+        "independent_count": 1
+      },
+      "reason": "规范化 DOI 相同，DOI 入口只保留同作品关系，不增加独立论文数。",
+      "evidence_ids": [],
+      "subject_ids": [
+        "SRC-LIU-2021",
+        "SRC-LIU-2021-DOI-ENTRY"
+      ]
+    },
+    {
+      "change_id": "CH-MR-04-MICRO",
+      "request_id": "MR-04",
+      "term_id": "T-MICROPORE",
+      "action": "update",
+      "before": {
+        "term_id": "T-MICROPORE",
+        "definition": "孔径小于 2 nm 的孔。"
+      },
+      "after": {
+        "definition": "在 IUPAC 物理吸附分类语境中，孔宽不超过约 2 nm 的孔。"
+      },
+      "reason": "分类定义直接采用 IUPAC pore width，不再由具体论文的 pore diameter 代替。",
+      "evidence_ids": [
+        "E-PORE-IUPAC"
+      ],
+      "subject_ids": [
+        "T-MICROPORE"
+      ]
+    },
+    {
+      "change_id": "CH-MR-04-MESO",
+      "request_id": "MR-04",
+      "term_id": "T-MESOPORE",
+      "action": "update",
+      "before": {
+        "term_id": "OLD-MESO-A",
+        "definition": "孔径 2–50 nm 的孔。"
+      },
+      "after": {
+        "definition": "在 IUPAC 物理吸附分类语境中，孔宽为 2–50 nm 的孔。"
+      },
+      "reason": "统一分类口径为孔宽，同时保留已合并的中文变体。",
+      "evidence_ids": [
+        "E-PORE-IUPAC"
+      ],
+      "subject_ids": [
+        "T-MESOPORE"
+      ]
+    },
+    {
+      "change_id": "CH-MR-04-MACRO",
+      "request_id": "MR-04",
+      "term_id": "T-MACROPORE",
+      "action": "update",
+      "before": {
+        "term_id": "T-MACROPORE",
+        "definition": "孔径大于 50 nm 的孔。"
+      },
+      "after": {
+        "definition": "在 IUPAC 物理吸附分类语境中，孔宽超过约 50 nm 的孔。"
+      },
+      "reason": "统一分类口径为孔宽，不改变分类阈值。",
+      "evidence_ids": [
+        "E-PORE-IUPAC"
+      ],
+      "subject_ids": [
+        "T-MACROPORE"
+      ]
+    },
+    {
+      "change_id": "CH-MR-05",
+      "request_id": "MR-05",
+      "term_id": "T-HYSTERESIS-LOOP",
+      "action": "new",
+      "before": null,
+      "after": {
+        "zh": "回滞环",
+        "en": "adsorption hysteresis loop",
+        "status": "collected"
+      },
+      "reason": "旧表确无回滞环；实际新增通用概念，并将 H1 作为类型而非同义词。",
+      "evidence_ids": [
+        "E-HYSTERESIS-IUPAC",
+        "E-HYSTERESIS-H1",
+        "E-HGXB-ZH"
+      ],
+      "subject_ids": [
+        "T-HYSTERESIS-LOOP"
+      ]
+    },
+    {
+      "change_id": "CH-MR-06",
+      "request_id": "MR-06",
+      "term_id": "T-MONOLAYER-CAPACITY",
+      "action": "corrected_zh_en_mapping",
+      "before": {
+        "zh": "单层面积",
+        "en": "monolayer capacity"
+      },
+      "after": {
+        "zh": "单分子层饱和吸附量",
+        "en": "monolayer capacity",
+        "aliases": [
+          "monolayer adsorption capacity",
+          "单层容量",
+          "单层吸附容量"
+        ]
+      },
+      "reason": "旧中文把容量误写为面积；IUPAC 定义容量概念，中文讲义实际使用单分子层饱和吸附量。",
+      "evidence_ids": [
+        "E-MONOLAYER-IUPAC",
+        "E-MONOLAYER-ZH"
+      ],
+      "subject_ids": [
+        "T-MONOLAYER-CAPACITY"
+      ]
+    },
+    {
+      "change_id": "CH-MR-07",
+      "request_id": "MR-07",
+      "term_id": "T-MP-METHOD",
+      "action": "new_pending",
+      "before": null,
+      "after": {
+        "status": "pending",
+        "reading_scope": "Chinese abstract only",
+        "full_text_read": false,
+        "comparison_limit": "MP 不必然比凝聚机理方法准确，各有优点"
+      },
+      "reason": "旧表无 MP 候选；本次新增审核后，因摘要缺少完整定义和计算步骤而加入 pending，并保留摘要明确给出的机理比较限制。",
+      "evidence_ids": [
+        "E-MP-ZH"
+      ],
+      "subject_ids": [
+        "T-MP-METHOD"
+      ]
+    },
+    {
+      "change_id": "CH-MR-08-BET",
+      "request_id": "MR-08",
+      "term_id": "T-BET-SURFACE",
+      "action": "semantic_evidence_update",
+      "before": {},
+      "after": {},
+      "reason": "删除原引文未支持的几何/Langmuir 对比，改用直接定义和边界证据。",
+      "evidence_ids": [
+        "E-BET-IUPAC-DEF",
+        "E-BET-IUPAC-DEP",
+        "E-BET-IUPAC-MICRO"
+      ],
+      "subject_ids": [
+        "T-BET-SURFACE"
+      ]
+    },
+    {
+      "change_id": "CH-MR-08-BJH",
+      "request_id": "MR-08",
+      "term_id": "T-BJH-PSD",
+      "action": "semantic_evidence_update",
+      "before": {
+        "definition": "BJH 法得到的孔径分布。"
+      },
+      "after": {
+        "definition": "采用 Barrett–Joyner–Halenda 方法，由修正 Kelvin 方程并结合标准等温线计算的介孔孔径分布。"
+      },
+      "reason": "补齐方法定义和窄介孔限制，不再让 these effects 的截断句承担未引出的因果解释。",
+      "evidence_ids": [
+        "E-BJH-IUPAC-DEF",
+        "E-BJH-IUPAC-LIMIT",
+        "E-BJH-02",
+        "E-BJH-ZH"
+      ],
+      "subject_ids": [
+        "T-BJH-PSD"
+      ]
+    },
+    {
+      "change_id": "CH-MR-08-CAPILLARY",
+      "request_id": "MR-08",
+      "term_id": "T-CAPILLARY-CONDENSATION",
+      "action": "semantic_evidence_update",
+      "before": {},
+      "after": {},
+      "reason": "一般定义和边界改由定义性原文支持，材料特定观察不再被外推为通用定义。",
+      "evidence_ids": [
+        "E-CAPILLARY-IUPAC",
+        "E-HGXB-ZH"
+      ],
+      "subject_ids": [
+        "T-CAPILLARY-CONDENSATION"
+      ]
+    },
+    {
+      "change_id": "CH-MR-09",
+      "request_id": "MR-09",
+      "term_id": "T-TPLT-METHOD",
+      "action": "promoted_from_pending",
+      "before": {
+        "related_term_id": "T-TPLT-METHOD",
+        "reason": "只有应用句，缺少方法定义。",
+        "evidence_ids": [
+          "E-TPLT-01"
+        ]
+      },
+      "after": {
+        "zh": "t-图法",
+        "en": "t-plot method",
+        "status": "collected"
+      },
+      "reason": "完整 IUPAC 方法段提供参比、多层厚度曲线和 BET 依赖边界，中文摘要提供 t-图法用法，原 pending 缺口已实际补齐。",
+      "evidence_ids": [
+        "E-TPLT-IUPAC",
+        "E-TPLT-ZH",
+        "E-TPLT-01"
+      ],
+      "subject_ids": [
+        "T-TPLT-METHOD"
+      ]
+    },
+    {
+      "change_id": "CH-NEW-T-PORE",
+      "subject_ids": [
+        "T-PORE"
+      ],
+      "term_id": "T-PORE",
+      "action": "new",
+      "before": null,
+      "after": {
+        "zh": "孔",
+        "en": "pore",
+        "status": "collected"
+      },
+      "reason": "从已冻结来源卡中的一般定义或分类关系建条；中文名为整理者规范名时不声称逐字出自中文原文。",
+      "evidence_ids": [
+        "E-PORE-IUPAC",
+        "E-PORE-ZH"
+      ]
+    },
+    {
+      "change_id": "CH-NEW-T-PORE-WIDTH",
+      "subject_ids": [
+        "T-PORE-WIDTH"
+      ],
+      "term_id": "T-PORE-WIDTH",
+      "action": "new",
+      "before": null,
+      "after": {
+        "zh": "孔宽",
+        "en": "pore width",
+        "status": "collected"
+      },
+      "reason": "从已冻结来源卡中的一般定义或分类关系建条；中文名为整理者规范名时不声称逐字出自中文原文。",
+      "evidence_ids": [
+        "E-PORE-IUPAC"
+      ]
+    },
+    {
+      "change_id": "CH-NEW-T-H1-LOOP",
+      "subject_ids": [
+        "T-H1-LOOP"
+      ],
+      "term_id": "T-H1-LOOP",
+      "action": "new",
+      "before": null,
+      "after": {
+        "zh": "H1 型回滞环",
+        "en": "Type H1 hysteresis loop",
+        "status": "collected"
+      },
+      "reason": "从已冻结来源卡中的一般定义或分类关系建条；中文名为整理者规范名时不声称逐字出自中文原文。",
+      "evidence_ids": [
+        "E-HYSTERESIS-H1"
+      ]
+    },
+    {
+      "change_id": "CH-NEW-T-SURFACE-COVERAGE",
+      "subject_ids": [
+        "T-SURFACE-COVERAGE"
+      ],
+      "term_id": "T-SURFACE-COVERAGE",
+      "action": "new",
+      "before": null,
+      "after": {
+        "zh": "表面覆盖度",
+        "en": "surface coverage",
+        "status": "collected"
+      },
+      "reason": "从已冻结来源卡中的一般定义或分类关系建条；中文名为整理者规范名时不声称逐字出自中文原文。",
+      "evidence_ids": [
+        "E-MONOLAYER-IUPAC"
+      ]
+    },
+    {
+      "change_id": "CH-NEW-PENDING-PSD",
+      "subject_ids": [
+        "T-PORE-SIZE-DISTRIBUTION"
+      ],
+      "term_id": "T-PORE-SIZE-DISTRIBUTION",
+      "action": "new_pending",
+      "before": null,
+      "after": {
+        "status": "pending"
+      },
+      "reason": "definition_not_established_from_available_scope: 现有原文只展示特定 BJH 分析所得 pore size distribution 及分支依赖性，未提供通用定义、统计维度与适用边界；不以词形出现替代定义。",
+      "evidence_ids": [
+        "E-BJH-02"
+      ]
+    }
+  ]
+}

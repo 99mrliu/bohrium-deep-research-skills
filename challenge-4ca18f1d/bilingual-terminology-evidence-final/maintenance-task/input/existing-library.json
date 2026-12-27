@@ -1,0 +1,225 @@
+{
+  "case_id": "PUBLIC-POROUS-MAINTENANCE-004",
+  "old_table_status": "simulated_dirty_table_for_audit",
+  "provenance": "Derived from the real 2026-12-20 public terminology table; documented defects were deliberately reintroduced for a C01/C03-style audit. Sources and review decisions are real; this is not represented as an official or accumulated user table.",
+  "terms": [
+    {
+      "term_id": "T-BET-SURFACE",
+      "zh": "BET 比表面积",
+      "en": "BET surface area",
+      "definition": "BET 模型拟合得到的比表面积。",
+      "usage_boundary": "不等同于几何表面积或 Langmuir 模型结果。",
+      "evidence_ids": [
+        "E-BET-01"
+      ],
+      "defect": "boundary_not_supported_by_linked_quote"
+    },
+    {
+      "term_id": "T-BJH-PSD",
+      "zh": "BJH 孔径分布",
+      "en": "BJH pore size distribution",
+      "definition": "BJH 法得到的孔径分布。",
+      "usage_boundary": "孔网络和孔堵塞导致分支差异。",
+      "evidence_ids": [
+        "E-BJH-02"
+      ],
+      "defect": "definition_and_causal_boundary_underreferenced"
+    },
+    {
+      "term_id": "T-MICROPORE",
+      "zh": "微孔",
+      "en": "micropore",
+      "definition": "孔径小于 2 nm 的孔。",
+      "evidence_ids": [
+        "E-PORE-CLASS-01"
+      ],
+      "defect": "width_diameter_conflation"
+    },
+    {
+      "term_id": "OLD-MESO-A",
+      "zh": "介孔",
+      "en": "mesopore",
+      "definition": "孔径 2–50 nm 的孔。",
+      "evidence_ids": [
+        "E-PORE-CLASS-01"
+      ],
+      "defect": "duplicate_concept"
+    },
+    {
+      "term_id": "OLD-MESO-B",
+      "zh": "中孔",
+      "en": "mesopores",
+      "definition": "孔径 2–50 nm 的孔。",
+      "evidence_ids": [
+        "E-PORE-CLASS-01"
+      ],
+      "defect": "duplicate_concept_and_variant"
+    },
+    {
+      "term_id": "T-MACROPORE",
+      "zh": "大孔",
+      "en": "macropore",
+      "definition": "孔径大于 50 nm 的孔。",
+      "evidence_ids": [
+        "E-PORE-CLASS-01"
+      ],
+      "defect": "width_diameter_conflation"
+    },
+    {
+      "term_id": "T-MONOLAYER-CAPACITY",
+      "zh": "单层面积",
+      "en": "monolayer capacity",
+      "definition": "形成单层所对应的容量。",
+      "evidence_ids": [
+        "E-MONOLAYER-01"
+      ],
+      "defect": "incorrect_zh_en_mapping"
+    },
+    {
+      "term_id": "T-CAPILLARY-CONDENSATION",
+      "zh": "毛细凝聚",
+      "en": "capillary condensation",
+      "definition": "孔内吸附质低于饱和蒸气压时凝聚。",
+      "usage_boundary": "需结合孔径与分支语境。",
+      "evidence_ids": [
+        "E-CAPILLARY-01"
+      ],
+      "defect": "general_definition_inferred_from_material_specific_example"
+    },
+    {
+      "term_id": "OLD-PORE-VOLUME",
+      "zh": "微孔体积",
+      "en": "total pore volume",
+      "definition": "由高压吸附量换算的孔体积，也就是微孔体积。",
+      "evidence_ids": [
+        "E-TPLT-01"
+      ],
+      "defect": "concept_mismatch_and_false_equivalence"
+    }
+  ],
+  "pending": [
+    {
+      "candidate_id": "OLD-P-TPLT",
+      "related_term_id": "T-TPLT-METHOD",
+      "zh": "t-plot 法",
+      "en": "t-plot method",
+      "reason": "只有应用句，缺少方法定义。",
+      "evidence_ids": [
+        "E-TPLT-01"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-LIU-2021",
+      "title": "Effect of Pore Size Distribution and Amination on Adsorption Capacities of Polymeric Adsorbents",
+      "doi": "10.3390/molecules26175267"
+    },
+    {
+      "source_id": "SRC-LIU-2021-DOI-ENTRY",
+      "title": "Effect of Pore Size Distribution and Amination on Adsorption Capacities of Polymeric Adsorbents",
+      "doi": "https://doi.org/10.3390/molecules26175267",
+      "defect": "same_work_counted_twice"
+    },
+    {
+      "source_id": "SRC-IUPAC-2015",
+      "title": "Physisorption of gases (IUPAC Technical Report)",
+      "doi": "10.1515/pac-2014-1117"
+    },
+    {
+      "source_id": "SRC-TAN-2012",
+      "title": "Surface area and pore size characteristics of nanoporous gold",
+      "doi": "10.1039/c2jm16633j"
+    }
+  ],
+  "old_evidence": [
+    {
+      "evidence_id": "E-BET-01",
+      "term_ids": [
+        "T-BET-SURFACE"
+      ],
+      "source_id": "SRC-IUPAC-2015",
+      "quote": "The calculated value of the BET area is dependent on (i) the adsorptive and operational temperature and (ii) the procedure used to locate the pressure range in applying the BET equation.",
+      "locator": "Section 5.2, p. 1062",
+      "quote_span": {
+        "start_line": 32,
+        "end_line": 32
+      },
+      "reading_scope": "IUPAC short excerpt card"
+    },
+    {
+      "evidence_id": "E-BJH-02",
+      "term_ids": [
+        "T-BJH-PSD"
+      ],
+      "source_id": "SRC-TAN-2012",
+      "quote": "A consequence of these effects is that the calculated pore size distributions can differ drastically depending on whether they are obtained by analysis of the adsorption branch or desorption branch of the isotherm.",
+      "locator": "Results and discussion, BJH limitations paragraph",
+      "quote_span": {
+        "start_line": 27,
+        "end_line": 27
+      },
+      "reading_scope": "Tan short excerpt card"
+    },
+    {
+      "evidence_id": "E-PORE-CLASS-01",
+      "term_ids": [
+        "T-MICROPORE",
+        "OLD-MESO-A",
+        "OLD-MESO-B",
+        "T-MACROPORE"
+      ],
+      "source_id": "SRC-LIU-2021",
+      "quote": "Macropores, mesopores and micropores are typically categorized by pore diameters greater than 50 nm, 2–50 nm, and less than 2 nm, respectively.",
+      "locator": "Results and Discussion, pore-size paragraph",
+      "quote_span": {
+        "start_line": 15,
+        "end_line": 15
+      },
+      "reading_scope": "Liu short excerpt card; uses pore diameters, not IUPAC pore widths"
+    },
+    {
+      "evidence_id": "E-MONOLAYER-01",
+      "term_ids": [
+        "T-MONOLAYER-CAPACITY"
+      ],
+      "source_id": "SRC-IUPAC-2015",
+      "quote": "For physisorption, the monolayer capacity (n am) is usually defined as the amount of adsorbate sufficient to cover the surface with a complete monolayer of molecules.",
+      "locator": "Section 2, p. 1055",
+      "quote_span": {
+        "start_line": 14,
+        "end_line": 14
+      },
+      "reading_scope": "IUPAC short excerpt card"
+    },
+    {
+      "evidence_id": "E-CAPILLARY-01",
+      "term_ids": [
+        "T-CAPILLARY-CONDENSATION"
+      ],
+      "source_id": "SRC-TAN-2012",
+      "quote": "The steep increase in the isotherm slope at high Ps/Po above 0.95, can be explained as due to capillary condensation within the pores followed by saturation as the pores become filled with liquid.",
+      "locator": "Results and discussion, isotherm paragraph",
+      "quote_span": {
+        "start_line": 19,
+        "end_line": 19
+      },
+      "reading_scope": "Tan material-specific observation, not a general definition"
+    },
+    {
+      "evidence_id": "E-TPLT-01",
+      "term_ids": [
+        "OLD-PORE-VOLUME",
+        "T-TPLT-METHOD"
+      ],
+      "source_id": "SRC-LIU-2021",
+      "quote": "The micropore volume (Vmicro) and the micropore area (Smicro) were determined by the t-plot method.",
+      "locator": "Materials and Methods, characterization paragraph",
+      "quote_span": {
+        "start_line": 11,
+        "end_line": 11
+      },
+      "reading_scope": "Liu application sentence only"
+    }
+  ]
+}

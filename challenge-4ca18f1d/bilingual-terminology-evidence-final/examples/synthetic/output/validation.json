@@ -1,0 +1,62 @@
+{
+  "case_id": "SYNTH-C03-EVIDENCE-001",
+  "status": "partial",
+  "collected_input": 2,
+  "collected_output": 1,
+  "pending_output": 1,
+  "demoted": [
+    "OLD-PM"
+  ],
+  "initial_errors": [
+    {
+      "code": "quote_not_at_source",
+      "evidence_id": "SYN-E2",
+      "source_id": "SYN-SRC-A"
+    },
+    {
+      "code": "quote_not_at_declared_span",
+      "evidence_id": "SYN-E2",
+      "source_id": "SYN-SRC-A",
+      "quote_span": {
+        "start_line": 1,
+        "end_line": 11
+      }
+    },
+    {
+      "code": "evidence_failed_gate",
+      "evidence_id": "SYN-E2",
+      "causes": [
+        "quote_not_at_declared_span",
+        "quote_not_at_source"
+      ],
+      "term_id": "OLD-PM"
+    }
+  ],
+  "warnings": [],
+  "change_request_coverage": {
+    "expected": 0,
+    "covered": 0,
+    "missing": [],
+    "extra": [],
+    "target_missing": {},
+    "baseline_missing": [],
+    "closed": true
+  },
+  "relations": {
+    "count": 0,
+    "hierarchy_cycle": false
+  },
+  "maintenance_closure": {
+    "applicable": true,
+    "target_missing": {},
+    "baseline_missing": [],
+    "legacy_evidence": {
+      "expected": 0,
+      "verified": 0,
+      "failed": []
+    }
+  },
+  "remaining_collected_errors": 0,
+  "quote_rule": "Unicode NFKC and whitespace-normalized verbatim substring in both the declared source card and the declared 1-based quote_span",
+  "structural_pass_not_semantic_certification": true
+}
