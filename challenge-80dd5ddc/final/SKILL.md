@@ -1,6 +1,6 @@
 ---
 name: format-native-evidence
-description: 将异构本地科研资料规范化为可精确复核的原生证据坐标，并审计答案到论断、来源和版本的逐项回链；适用于多文件检索、跨格式引用、证据覆盖检查、冲突与缺证提示的科研知识库问答任务。
+description: 将异构本地科研资料规范化为可精确复核的原生证据坐标，并审计问题覆盖、答案到论断/来源/版本的逐项回链；适用于多文件检索、跨格式引用、证据覆盖检查、冲突与缺证提示的科研知识库问答任务。
 ---
 
 # Format Native Evidence：格式原生证据规范化
@@ -37,8 +37,9 @@ description: 将异构本地科研资料规范化为可精确复核的原生证�
 7. **错误不掩盖**：单文件失败不能中止其他文件；最终必须保留错误、跳过和恢复建议。无证据时明确“没有检索到足够依据”，不得补造。
 8. **审计不冒充语义证明**：通过只表示引文字符串、定位与哈希检查通过，不表示证据在语义上支持答案。
 9. **原始字段不丢**：最终 `result.json` 必须含 `case_id` 和原始 `output_contract` 的每个字段；缺失字段保留为 `null`，并降为 `partial`。
-10. **论断回链**：多论断答案必须写 `claims[].citation_indices`，引文可写 `claim_ids`；两者若同时出现必须一致。每个 claim 至少有一条通过审计的来源。
-11. **冲突并列**：冲突必须在 `conflicts` 中保留双方文本和引用。已解决要有明确规则与选中方；未解决要写 uncertainty，不能静默选版本。
+10. **论断回链**：每个 evidence 型 answer 都必须保留非空 `question`、`answer` 和 `claims`；claims 写 `citation_indices`，引文可写 `claim_ids`，两者若同时出现必须一致。每个 claim 至少有一条通过审计的来源。
+11. **冲突并列**：冲突必须在 `conflicts` 中保留双方文本和引用。已解决要有明确规则与选中方；未解决的 `resolution` 自身要写具体的 `reason` 或 `uncertainty`，并在 answer/顶层 uncertainty 明示，不能静默选版本。
+12. **逐题覆盖**：若 `case.json` 显式声明 `questions`（或在 metadata/task/workorder/input 中声明 `questions`/`requested_questions`/`queries`），保留其 `id` 与原文；answer 用 `question_ids` 或 `question_id` 回指并在 `question` 复述。不得遗漏声明的问题、伪造未知 question ID，或从 task 自由文本猜题。
 
 ## 3. 固定运行契约
 
@@ -97,6 +98,7 @@ python3 /skills/weekly-skill/scripts/native_index.py \
 
 - `case.metadata`、`case.output_contract`、`case.task_text`；
 - `inventory[*].path/type/size/permissions/read_status/sha256/extraction_status/skip_reason`；
+- 目录容器同样进入 inventory（`kind: directory`、`skip_reason: directory_container`）并计入 `stats.directories`，不生成证据单元；
 - `errors`、`stats`、`duplicates`；
 - `units[*].evidence_id/text/locator/sha256`。
 
@@ -114,6 +116,7 @@ python3 /skills/weekly-skill/scripts/evidence_search.py \
   --query "明确的行政版本关键词" \
   --query "问题中的实体或精确短语" \
   --limit 20 \
+  --per-path-limit 3 \
   --output /app/work/search-main.json
 ```
 
@@ -129,7 +132,9 @@ python3 /skills/weekly-skill/scripts/evidence_search.py \
   --output /app/work/search-filtered.json
 ```
 
-每个命中都带 `locator` 和原始 `text`。检索额外使用与 quote 分离的 `search_context`（标题栈、CSV 行上下文、JSON 祖先字段、DOCX 表格行、XLSX 工作表/行上下文）以及原生字段名，因此查询表头、JSON 字段名或中文短语也能发现候选；`text` 仍保持可逐字引用。`matched_fields` 说明命中了哪些检索字段。
+`--per-path-limit N` 用于避免同一文件或历史副本占满 `--limit`，让高排名结果覆盖更多文件；`selection` 会记录返回路径计数和“匹配但未返回”的数量。输出保留 `total_matching_units`，因此限额不等于隐藏其他匹配。
+
+每个命中都带 `locator` 和原始 `text`。检索额外使用与 quote 分离的 `search_context`（标题栈、CSV 行上下文、JSON 祖先字段、DOCX 表格行、XLSX 工作表/行上下文）以及原生字段名，因此查询表头、JSON 字段名或中文短语也能发现候选；`text` 仍保持可逐字引用。`matched_fields` 说明命中了哪些检索字段；文档侧与查询侧使用一致的中文 bigram 形式，`matched_cjk_bigrams` 解释非字面短语命中的中文二元组。bigram 只帮助候选排序和召回，不能作为逐字引文。
 
 召回不足时依次使用：精确短语、实体同义词/缩写、`--match all` 要求全部词项、`--exclude-path` 排除明确无关目录。英文保守词形与中文 bigram 只用于候选发现，不放宽 quote 审计。`status: empty`、`results: []` 是诚实结果，不是命令错误；换一个由资料内容支持的查询词，仍为空则说明缺什么。不得把词法得分当作置信度、语义相似度或正确答案概率。
 
@@ -143,6 +148,7 @@ python3 /skills/weekly-skill/scripts/evidence_search.py \
   "summary": "由实际证据支持的简要结论；缺证时明确说明",
   "answers": [
     {
+      "question_ids": ["可选：声明问题的 id；单题也可用 question_id"],
       "question": "原始问题",
       "answer": "只写证据允许的论断",
       "citations": [
@@ -170,7 +176,7 @@ python3 /skills/weekly-skill/scripts/evidence_search.py \
 
 每条关键论断至少有一条直接原文引用；一条引用不要强行支撑多个不同论断。引用版本规则时，给出行政说明材料的 evidence ID 和逐字 quote。若案例根元数据本身规定版本，可另加 `case_metadata_refs`，每项含 `path: "case.json"`、RFC 6901 `pointer` 和精确 `quote`；它不是材料 evidence ID，不能冒充材料引文。
 
-发现冲突时不要只留有利版本。在 answer 的 `conflicts` 中为每方写 `id/text/citation_indices`，`resolution.status` 为 `resolved` 时还要写 `rule`、`selected_side_id` 与 `rule_citation_indices`，用有效引文支持裁决规则；`unresolved` 时保留 uncertainty。审计检查双方引用、回链和解决规则，最终生成 `conflict_report`。没有依据时，答案写“在已索引且可读的资料中未找到依据”，并使用 `status: "no_evidence"`、`citations: []` 和 `evidence_gap`。`evidence_gap.missing` 说明缺哪类材料或字段，`evidence_gap.searched` 列出已查范围或空检索记录；不得为满足引文数量而伪造 citation。也可用 `insufficient_evidence`、`unanswerable` 或 `abstained` 表示同类状态。空白缺口/检索说明、或缺证状态同时带 citations，审计均失败。
+发现冲突时不要只留有利版本。在 answer 的 `conflicts` 中为每方写 `id/text/citation_indices`，`resolution.status` 为 `resolved` 时还要写 `rule`、`selected_side_id` 与 `rule_citation_indices`，用有效引文支持裁决规则；`unresolved` 时在 `resolution` 中写具体 `reason` 或 `uncertainty`，并保留 answer/顶层 uncertainty。只有无关的全局免责声明而没有冲突专属原因会被拒绝。审计检查双方引用、回链和解决规则，最终生成 `conflict_report`。没有依据时，答案写“在已索引且可读的资料中未找到依据”，并使用 `status: "no_evidence"`、`citations: []` 和 `evidence_gap`。`evidence_gap.missing` 说明缺哪类材料或字段，`evidence_gap.searched` 列出已查范围或空检索记录；不得为满足引文数量而伪造 citation。也可用 `insufficient_evidence`、`unanswerable` 或 `abstained` 表示同类状态。空白缺口/检索说明、缺证却带 citations、或 evidence 型 answer 缺 question/answer/claims，审计均失败。
 
 ### 步骤 E：逐字、定位与陈旧性审计
 
@@ -197,7 +203,7 @@ python3 /skills/weekly-skill/scripts/evidence_audit.py finalize \
   --audit-report /app/work/audit-final.json
 ```
 
-finalize 会重新审计、附加原生 locator 与字符跨度，生成 `sources`/`verified_sources`、`claim_source_links`、`conflict_report`、`coverage_report` 和 `case_metadata_ref_report`，并保留合同字段。coverage 报告逐文件列出证据单元数、已引用单元数和抽取状态；未引用文件只表示覆盖观察，不自动推断为遗漏。
+finalize 会重新审计、附加原生 locator 与字符跨度，生成 `sources`/`verified_sources`、`claim_source_links`、`conflict_report`、`coverage_report`、`question_coverage_report` 和 `case_metadata_ref_report`，并保留合同字段。coverage 报告逐文件列出证据单元数、已引用单元数和抽取状态，并给出目录清单、逐 answer 的 `answer_coverage`、冲突/证据缺口计数和显式问题覆盖；保留整数 `answers` 计数以兼容既有读取方。未引用文件只表示覆盖观察，不自动推断为遗漏。
 
 - 返回 0 且 `status: complete`：合同字段非空、审计通过、索引无错误且没有空/不可读的支持格式材料。
 - 返回 1 且 `status: partial`：缺字段、无效/陈旧引文、草稿错误、空证据、支持格式材料不可读或抽取不完整等；结果仍已落盘，应读取 `finalization_issues` 修复后重跑。
@@ -231,7 +237,7 @@ finalize 会重新审计、附加原生 locator 与字符跨度，生成 `source
 | DOCX | 正文 `paragraph`，或 `table/row/column/paragraphs` | 仅主 document.xml；不覆盖页眉、脚注、批注和修订 |
 | XLSX | `sheet`、`cell`、行/列 | 读取存储值/共享或内联字符串；不重算公式、不还原显示格式 |
 
-完整定义见 `references/native_locators.md`。不支持类型仍在 inventory 中有大小、权限和 SHA-256，但 `extraction_status: skipped`；符号链接不跟随。空文件、JSONL 部分失败、PDF 无文本和工具缺失各有显式记录。
+完整定义见 `references/native_locators.md`。目录容器也在 inventory 中记录路径、权限和 `directory_container` 跳过原因，但不产生引文；不支持类型仍有大小、权限和 SHA-256，但 `extraction_status: skipped`；符号链接不跟随。空文件、JSONL 部分失败、PDF 无文本和工具缺失各有显式记录。
 
 ## 7. 权限、不确定性与恢复
 
@@ -254,8 +260,9 @@ finalize 会重新审计、附加原生 locator 与字符跨度，生成 `source
 - [ ] inventory 覆盖所有常规材料；不支持、符号链接、权限和解析失败均有状态。
 - [ ] 根 `case.json`、`task.md` 未混入材料 units，但元数据和任务已阅读。
 - [ ] 关键答案都有精确 quote、evidence ID、原生 locator 和文件 SHA-256。
-- [ ] 每条 claim 都有 `citation_indices`，回链与引用一致；quote 字符跨度可复核。
-- [ ] 冲突双方均保留引用；已解决冲突有规则和选中方，未解决冲突有 uncertainty。
+- [ ] 每个 evidence 型 answer 保留非空 question/answer 与 claims；每条 claim 都有 `citation_indices`，回链与引用一致；quote 字符跨度可复核。
+- [ ] 冲突双方均保留引用；已解决冲突有规则和选中方，未解决的 `resolution` 有具体原因且 answer/顶层 uncertainty 明示。
+- [ ] 显式声明的问题全部回答，`question_ids`/`question_id` 只引用已有问题；`question_coverage_report` 无 missing/unknown。
 - [ ] 根元数据版本规则使用 `case_metadata_refs` 且 quote 与目标标量完全一致。
 - [ ] 行政版本说明已作为证据引用；没有用 mtime 或“final”文件名推断版本。
 - [ ] 无效、陈旧、缺失引文已修复或使状态保持 `partial`。
@@ -279,4 +286,4 @@ sh /skills/weekly-skill/examples/run_example.sh /app/work/format-native-evidence
 python3 /skills/weekly-skill/scripts/selfcheck.py --root /app/work/format-native-evidence-selfcheck
 ```
 
-该入口实际调用示例和全部 CLI，验证字段/中文召回、claim 与元数据回链、未解决冲突、空白引文和检索范围、字符跨度、陈旧哈希恢复、重复文件、TSV、真实文本 PDF、坏 JSON/JSONL 与权限失败隔离，并比较重复运行的索引/结果 SHA-256。目标根保留 `verification_summary.json`、逐用例日志和 SYNTHETIC 产物。它不声称官方案例结果或语义正确性。
+该入口实际调用示例和全部 CLI，验证字段/中文 bigram 召回排序、每路径限额、目录 inventory、显式逐题覆盖、answer 正文/claim 必填、冲突专属原因、claim 与元数据回链、空白引文和检索范围、字符跨度、陈旧哈希恢复、重复文件、TSV、真实文本 PDF、坏 JSON/JSONL 与权限失败隔离，并比较重复运行的索引/结果 SHA-256。目标根保留 `verification_summary.json`、逐用例日志和 SYNTHETIC 产物。它不声称官方案例结果或语义正确性。

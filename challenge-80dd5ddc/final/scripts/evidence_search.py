@@ -51,6 +51,18 @@ def term_forms(text):
     return sorted(forms)
 
 
+def document_terms(text):
+    """Use the same CJK n-gram inventory for documents as for queries."""
+    forms = set(tokens(text))
+    for run in CJK_RE.findall(text):
+        compact = "".join(run.split())
+        if len(compact) == 1:
+            forms.add(compact)
+        else:
+            forms.update(compact[index:index + 2] for index in range(len(compact) - 1))
+    return forms
+
+
 def unit_fields(unit):
     locator = unit.get("locator") if isinstance(unit.get("locator"), dict) else {}
     fields = {
@@ -75,7 +87,7 @@ def load_index(path):
     return data, hashlib.sha256(raw).hexdigest()
 
 
-def search_one(units, query, limit, path_contains=None, formats=None, match="any", exclude_paths=None):
+def search_one(units, query, limit, path_contains=None, formats=None, match="any", exclude_paths=None, per_path_limit=None):
     folded_query = normalize(query)
     query_tokens = list(dict.fromkeys(term_forms(query)))
     ranked = []
@@ -95,7 +107,7 @@ def search_one(units, query, limit, path_contains=None, formats=None, match="any
         field_matches = sorted(name for name in phrase_fields if name != "text")
         searchable = " ".join(folded_fields.values())
         text_tokens = tokens(searchable)
-        token_set = set(text_tokens)
+        token_set = document_terms(searchable)
         matched = [token for token in query_tokens if token in token_set]
         # Multi-word ASCII queries still require every lexical term in --all
         # mode; CJK bigrams make this useful without single-character noise.
@@ -118,6 +130,7 @@ def search_one(units, query, limit, path_contains=None, formats=None, match="any
                     "literal_substring": phrase,
                     "normalized_substring_fields": phrase_fields,
                     "matched_tokens": matched,
+                    "matched_cjk_bigrams": sorted(token for token in matched if CJK_RE.fullmatch(token) and len(token) == 2),
                     "token_coverage": coverage,
                     "matched_fields": field_matches,
                     "match_mode": match,
@@ -129,6 +142,7 @@ def search_one(units, query, limit, path_contains=None, formats=None, match="any
                 "format": unit.get("format"),
                 "locator": unit.get("locator"),
                 "text": unit["text"],
+                "search_context": unit.get("search_context"),
             }
         )
     ranked.sort(
@@ -139,7 +153,16 @@ def search_one(units, query, limit, path_contains=None, formats=None, match="any
             item.get("evidence_id") or "",
         )
     )
-    selected = ranked[:limit]
+    selected = []
+    path_counts = {}
+    for item in ranked:
+        path = item.get("path") or ""
+        if per_path_limit is not None and path_counts.get(path, 0) >= per_path_limit:
+            continue
+        selected.append(item)
+        path_counts[path] = path_counts.get(path, 0) + 1
+        if len(selected) >= limit:
+            break
     return {
         "query": query,
         "status": "ok" if selected else "empty",
@@ -150,6 +173,13 @@ def search_one(units, query, limit, path_contains=None, formats=None, match="any
             "exclude_paths": exclude_paths or [],
             "formats": formats or [],
             "match": match,
+            "per_path_limit": per_path_limit,
+        },
+        "selection": {
+            "limit": limit,
+            "returned": len(selected),
+            "matching_but_not_returned": max(0, len(ranked) - len(selected)),
+            "returned_paths": path_counts,
         },
         "message": None if selected else "No indexed evidence unit matched this lexical query.",
         "results": selected,
@@ -168,6 +198,7 @@ def main(argv=None):
         help="literal/lexical query; repeat for independent searches",
     )
     parser.add_argument("--limit", type=int, default=20, help="maximum hits per query")
+    parser.add_argument("--per-path-limit", type=int, help="optional cap per file to avoid duplicate/version crowding")
     parser.add_argument("--path-contains", help="optional case-insensitive relative-path substring filter")
     parser.add_argument("--exclude-path", action="append", help="exclude paths containing this text; repeatable")
     parser.add_argument("--match", choices=("any", "all"), default="any", help="require any or all query terms")
@@ -181,6 +212,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.limit <= 0:
         parser.error("--limit must be positive")
+    if args.per_path_limit is not None and args.per_path_limit <= 0:
+        parser.error("--per-path-limit must be positive")
     if any(not query.strip() for query in args.query):
         parser.error("every --query must contain non-whitespace text")
     try:
@@ -188,12 +221,12 @@ def main(argv=None):
         searches = [
             search_one(
                 index["units"], query, args.limit, args.path_contains,
-                args.formats, args.match, args.exclude_path,
+                args.formats, args.match, args.exclude_path, args.per_path_limit,
             )
             for query in args.query
         ]
         report = {
-            "schema_version": "2.0",
+            "schema_version": "2.1",
             "method": "deterministic_lexical_candidate_discovery",
             "semantic_answer_claimed": False,
             "index_sha256": index_sha,

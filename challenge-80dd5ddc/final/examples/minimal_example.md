@@ -63,7 +63,7 @@ DEMO_ROOT/
   output/invalid_result.json   partial
 ```
 
-有效输出中的 Markdown 引用带行范围与标题上下文，DOCX 引用带表格/行/列；`claim_source_links` 将每条论断连回 quote、字符跨度、路径、哈希与 locator；`coverage_report` 公开逐文件覆盖。无效输出在 `finalization_issues` 中含 `citation_audit_failed`。所有结果的语义蕴含字段都明确为未检查。
+有效输出中的 Markdown 引用带行范围与标题上下文，DOCX 引用带表格/行/列；`claim_source_links` 将每条论断连回 quote、字符跨度、路径、哈希与 locator；`coverage_report` 公开逐文件、目录和逐 answer 覆盖及 `question_coverage`，`question_coverage_report` 单列显式问题状态。无效输出在 `finalization_issues` 中含 `citation_audit_failed`。所有结果的语义蕴含字段都明确为未检查。
 
 ## 单独调用
 
@@ -78,7 +78,7 @@ python3 scripts/native_index.py \
 
 若本机没有 `pdftotext`，此最小示例不受影响，因为示例不伪造 PDF 成功结果。PDF 的 `tool_unavailable`、`no_text` 和 `tool_error` 行为见原生定位文档。
 
-完整回归（含真实文本 PDF、TSV、重复、损坏文件、权限、陈旧恢复和确定性）：
+完整回归（含中文 bigram 排序、每路径限额、目录 inventory、逐题覆盖、answer/claim 必填、冲突专属原因、真实文本 PDF、TSV、重复、损坏文件、权限、陈旧恢复和确定性）：
 
 ```bash
 python3 scripts/selfcheck.py --root /tmp/format-native-evidence-selfcheck

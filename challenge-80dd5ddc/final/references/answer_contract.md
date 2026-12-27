@@ -41,7 +41,9 @@
 
 `locator` 可以省略，审计会从 evidence ID 复制；若提供则必须完整相等。`char_start`/`char_end` 也可以省略，由审计计算；若提供则必须与 quote 在单元中的首个精确位置一致。最终 `sources`/`verified_sources` 自动保留 path、SHA-256、locator 和字符跨度。
 
-多论断答案必须显式拆分 `claims`，不能只在段尾堆放引文。`claim.citation_indices` 是必需的正整数列表；`citation.claim_ids` 可选，但若出现必须指向已声明 claim，并与 `citation_indices` 双向一致。没有 claim 的旧草稿仍兼容，但无法提供论断级回链。
+每个 evidence 型 answer 都必须保留非空 `question`、`answer` 与 `claims`，不能只在段尾堆放引文。`claim.citation_indices` 是必需的正整数列表；`citation.claim_ids` 可选，但若出现必须指向已声明 claim，并与 `citation_indices` 双向一致。只有 `no_evidence`/`insufficient_evidence`/`unanswerable`/`abstained` 且无有效引文的缺证回答不要求 claims。
+
+若 `case.json` 显式声明问题（根或 `metadata`/`task`/`workorder`/`input` 中的 `questions`、`requested_questions` 或 `queries`），answer 保留 `question` 原文，并用 `question_ids` 列表或单数 `question_id` 回指声明 ID。审计拒绝遗漏问题或未知 ID；不会从 task 自由文本猜测问题。
 
 ## 3. 冲突合同
 
@@ -63,7 +65,7 @@
 ```
 
 - `resolved` 必须有非空 `rule`、存在的 `selected_side_id` 和有效 `rule_citation_indices`；规则本身必须由通过审计的材料引文支持。
-- `unresolved` 必须在 answer.uncertainty 或顶层 uncertainty 中明确说明缺口。
+- `unresolved` 的 `resolution` 自身必须有非空 `reason` 或 `uncertainty`，说明该冲突的专属缺口；同时在 answer.uncertainty 或顶层 uncertainty 中明示。只有无关的全局免责声明会被拒绝。
 - 双方 side 都至少有一条通过 quote/locator/hash 审计的来源。
 - 机械审计不判断冲突是否真实，只检查结构、引用与回链；Agent 必须读取原文判断是否存在矛盾。
 
@@ -101,11 +103,13 @@ pointer 按 RFC 6901 解析，quote 必须精确等于目标标量（字符串�
 
 ### 论断、冲突与覆盖
 
+- evidence 型 answer 缺非空 `question`/`answer`/`claims`；
 - claim ID/文本/索引无效、重复、越界或映射不一致；
 - claim 没有任何有效来源；
-- 冲突 side 不足、无有效来源、resolution 无效或未解决冲突缺少 uncertainty；
+- 冲突 side 不足、无有效来源、resolution 无效，或未解决冲突缺少专属 reason/uncertainty/全局 uncertainty；
+- 显式声明的问题未回答，或 answer 的 `question_id`/`question_ids` 指向未知 ID；
 - 根元数据引用路径、pointer 或 quote 无效；
-- coverage 报告逐文件公开证据单元数、已引用单元数、抽取状态和未引用文件。未引用只表示覆盖观察，不自动推断遗漏。
+- coverage 报告逐文件公开证据单元数、已引用单元数、抽取状态和未引用文件，并公开目录清单、逐 answer 的 `answer_coverage`、证据缺口及显式问题覆盖；保留整数 `answers` 计数以兼容既有读取方。未引用只表示覆盖观察，不自动推断遗漏。
 
 `semantic_entailment.checked` 永远为 `false`。`status: pass` 只表示机械证据完整性检查通过。
 

@@ -14,7 +14,7 @@ import os
 import sys
 from pathlib import Path
 
-SCHEMA_VERSION = "2.0"
+SCHEMA_VERSION = "2.1"
 NO_EVIDENCE_STATUSES = {"no_evidence", "insufficient_evidence", "unanswerable", "abstained"}
 
 
@@ -200,6 +200,106 @@ def _valid_source(check):
     }
 
 
+def _normalized_question(value):
+    return " ".join(value.casefold().split()) if isinstance(value, str) else ""
+
+
+def declared_questions(case_context):
+    """Read only explicit question declarations, never infer them from prose."""
+    case_data = case_context.get("metadata") if isinstance(case_context, dict) else None
+    if not isinstance(case_data, dict):
+        case_data = case_context if isinstance(case_context, dict) else {}
+    containers = [("case.json", case_data)]
+    for key in ("metadata", "task", "workorder", "input"):
+        nested = case_data.get(key)
+        if isinstance(nested, dict):
+            containers.append(("case.json/" + key, nested))
+    specs = []
+    seen = set()
+    for source, container in containers:
+        for key in ("questions", "requested_questions", "queries"):
+            raw = container.get(key)
+            if isinstance(raw, dict):
+                items = []
+                for question_id, value in raw.items():
+                    if isinstance(value, dict):
+                        item = dict(value)
+                        item.setdefault("id", str(question_id))
+                    else:
+                        item = {"id": str(question_id), "question": value}
+                    items.append(item)
+            elif isinstance(raw, list):
+                items = raw
+            else:
+                continue
+            for position, item in enumerate(items):
+                if isinstance(item, str):
+                    item = {"question": item}
+                if not isinstance(item, dict):
+                    continue
+                question = item.get("question", item.get("text", item.get("query")))
+                if not _nonblank(question):
+                    continue
+                question_id = item.get("id", item.get("question_id"))
+                identity = (str(question_id) if question_id is not None else None, _normalized_question(question))
+                if identity in seen:
+                    continue
+                seen.add(identity)
+                specs.append({
+                    "id": str(question_id) if question_id is not None else None,
+                    "question": question,
+                    "source": source + "/" + key + "/" + str(position),
+                })
+    return specs
+
+
+def audit_question_coverage(index, answers, issues):
+    specs = declared_questions(index.get("case", {}))
+    entries = []
+    for spec in specs:
+        matches = []
+        for answer_index, answer in enumerate(answers):
+            if not isinstance(answer, dict):
+                continue
+            answer_ids = answer.get("question_ids")
+            if not isinstance(answer_ids, list):
+                answer_ids = [answer.get("question_id")] if answer.get("question_id") is not None else []
+            id_match = spec["id"] is not None and spec["id"] in [str(item) for item in answer_ids]
+            text_match = _normalized_question(answer.get("question")) == _normalized_question(spec["question"])
+            if id_match or text_match:
+                matches.append(answer_index)
+        if not matches:
+            issues.append(issue(
+                "requested_question_missing",
+                "a question explicitly declared by the case has no corresponding answer",
+                question_id=spec["id"], question=spec["question"], source=spec["source"],
+            ))
+        entries.append({**copy.deepcopy(spec), "answer_indices": matches, "status": "answered" if matches else "missing"})
+
+    known_ids = {spec["id"] for spec in specs if spec["id"] is not None}
+    for answer_index, answer in enumerate(answers):
+        if not isinstance(answer, dict):
+            continue
+        raw_ids = answer.get("question_ids")
+        if not isinstance(raw_ids, list):
+            raw_ids = [answer.get("question_id")] if answer.get("question_id") is not None else []
+        for question_id in raw_ids:
+            if str(question_id) not in known_ids:
+                issues.append(issue(
+                    "answer_question_id_unknown",
+                    "answer refers to a question id not declared by the case",
+                    answer_index=answer_index, question_id=question_id,
+                ))
+    return {
+        "status": "checked" if specs else "not_declared",
+        "declared_question_count": len(specs),
+        "answered_question_count": sum(1 for item in entries if item["status"] == "answered"),
+        "missing_question_count": sum(1 for item in entries if item["status"] == "missing"),
+        "questions": entries,
+        "note": "Only explicit case question declarations are checked; free-text task prose is not guessed or parsed.",
+    }
+
+
 def audit_claim_links(answers, checks, issues):
     """Enforce explicit claim -> citation -> source backlinks when claims exist."""
     checks_by_answer = {}
@@ -353,6 +453,12 @@ def audit_conflicts(answers, checks, issues, draft_uncertainty):
                 if selected not in side_ids or not _nonblank(resolution.get("rule")):
                     issues.append(issue("conflict_resolution_unsupported", "resolved conflicts need an explicit rule and an existing selected_side_id", answer_index=answer_index, conflict_id=conflict_id))
             else:
+                if not (_nonblank(resolution.get("reason")) or _nonblank(resolution.get("uncertainty"))):
+                    issues.append(issue(
+                        "unresolved_conflict_reason_missing",
+                        "an unresolved conflict needs a conflict-specific reason or uncertainty; unrelated global text is insufficient",
+                        answer_index=answer_index, conflict_id=conflict_id,
+                    ))
                 answer_uncertainty = answer.get("uncertainty")
                 uncertainty = answer_uncertainty if isinstance(answer_uncertainty, list) else []
                 if not any(_nonblank(item) for item in uncertainty) and not any(_nonblank(item) for item in draft_uncertainty):
@@ -368,7 +474,7 @@ def audit_conflicts(answers, checks, issues, draft_uncertainty):
     return report
 
 
-def coverage_report(index, checks, answers, claim_links, conflicts):
+def coverage_report(index, checks, answers, claim_links, conflicts, question_coverage):
     cited_ids = {check.get("evidence_id") for check in checks if check.get("valid")}
     units_by_path = {}
     for unit in index.get("units", []):
@@ -390,6 +496,41 @@ def coverage_report(index, checks, answers, claim_links, conflicts):
             "cited_units": cited_units,
             "cited": cited_units > 0,
         })
+    checks_by_answer = {}
+    for check in checks:
+        if check.get("answer_index") is not None:
+            checks_by_answer.setdefault(check["answer_index"], []).append(check)
+    claims_by_answer = {}
+    for link in claim_links:
+        claims_by_answer.setdefault(link["answer_index"], []).append(link)
+    conflicts_by_answer = {}
+    for conflict in conflicts:
+        conflicts_by_answer.setdefault(conflict["answer_index"], []).append(conflict)
+    answer_reports = []
+    for answer_index, answer in enumerate(answers):
+        if not isinstance(answer, dict):
+            continue
+        answer_checks = checks_by_answer.get(answer_index, [])
+        answer_claims = claims_by_answer.get(answer_index, [])
+        answer_conflicts = conflicts_by_answer.get(answer_index, [])
+        answer_reports.append({
+            "answer_index": answer_index,
+            "question_id": answer.get("question_id", answer.get("question_ids")),
+            "question": answer.get("question"),
+            "status": answer.get("status", answer.get("answer_status", "evidence" if answer_checks else "unspecified")),
+            "citation_count": len(answer_checks),
+            "valid_citation_count": sum(1 for check in answer_checks if check.get("valid")),
+            "claim_count": len(answer_claims),
+            "claims_with_valid_source": sum(1 for claim in answer_claims if claim.get("sources")),
+            "source_paths": sorted({check.get("path") for check in answer_checks if check.get("valid") and check.get("path")}),
+            "conflict_count": len(answer_conflicts),
+            "unresolved_conflict_count": sum(1 for conflict in answer_conflicts if conflict["resolution"].get("status") == "unresolved"),
+            "evidence_gap_recorded": isinstance(answer.get("evidence_gap"), dict),
+        })
+    directories = [
+        {"path": item.get("path"), "permissions": item.get("permissions"), "read_status": item.get("read_status")}
+        for item in index.get("inventory", []) if isinstance(item, dict) and item.get("kind") == "directory"
+    ]
     return {
         "files": files,
         "file_count": len(files),
@@ -402,6 +543,12 @@ def coverage_report(index, checks, answers, claim_links, conflicts):
         "claims_with_valid_source": sum(1 for item in claim_links if item["sources"]),
         "conflicts": len(conflicts),
         "unresolved_conflicts": sum(1 for item in conflicts if item["resolution"].get("status") == "unresolved"),
+        "directories": directories,
+        "directory_count": len(directories),
+        "answer_coverage": answer_reports,
+        "answer_count": len(answer_reports),
+        "answers_without_valid_citation": sum(1 for item in answer_reports if item["status"] not in NO_EVIDENCE_STATUSES and item["valid_citation_count"] == 0),
+        "question_coverage": question_coverage,
         "note": "Uncited files can be irrelevant or out of scope; this report exposes coverage but does not infer omission.",
     }
 
@@ -489,6 +636,10 @@ def audit_draft(index, draft, index_sha256=None):
                 issue("answer_not_object", "answer must be an object", answer_index=answer_index)
             )
             continue
+        if not _nonblank(answer.get("question")):
+            issues.append(issue("answer_question_missing", "each answer must retain the question text", answer_index=answer_index))
+        if not _nonblank(answer.get("answer")):
+            issues.append(issue("answer_text_missing", "each answer must contain non-blank answer text", answer_index=answer_index))
         citations = answer.get("citations")
         if not isinstance(citations, list):
             issues.append(
@@ -535,6 +686,14 @@ def audit_draft(index, draft, index_sha256=None):
                 )
             )
             continue
+        if answer_status not in NO_EVIDENCE_STATUSES and not (
+            isinstance(answer.get("claims"), list) and answer.get("claims")
+        ):
+            issues.append(issue(
+                "answer_claims_missing",
+                "an evidence-supported answer must declare claims for claim-to-source backlinks",
+                answer_index=answer_index,
+            ))
         groups.append((answer_index, citations))
     if "citations" in draft:
         if isinstance(draft["citations"], list):
@@ -648,7 +807,8 @@ def audit_draft(index, draft, index_sha256=None):
     claim_links = audit_claim_links(answers, checks, issues)
     conflicts = audit_conflicts(answers, checks, issues, draft_uncertainty)
     metadata_refs = audit_case_metadata_refs(index, draft, issues)
-    coverage = coverage_report(index, checks, answers, claim_links, conflicts)
+    question_coverage = audit_question_coverage(index, answers, issues)
+    coverage = coverage_report(index, checks, answers, claim_links, conflicts, question_coverage)
     status = "pass" if not issues and invalid_count == 0 and (checks or abstained_answers) else "fail"
     return {
         "schema_version": SCHEMA_VERSION,
@@ -679,6 +839,7 @@ def audit_draft(index, draft, index_sha256=None):
         "claim_source_links": claim_links,
         "conflict_report": conflicts,
         "coverage_report": coverage,
+        "question_coverage_report": question_coverage,
         "case_metadata_ref_report": metadata_refs,
     }
 
@@ -745,6 +906,7 @@ def finalize(index, draft, index_sha256, draft_load_error=None):
     result["claim_source_links"] = report.get("claim_source_links", [])
     result["conflict_report"] = report.get("conflict_report", [])
     result["coverage_report"] = report.get("coverage_report", {})
+    result["question_coverage_report"] = report.get("question_coverage_report", {})
     result["case_metadata_ref_report"] = report.get("case_metadata_ref_report", [])
     result["evidence_index"] = {
         "sha256": index_sha256,

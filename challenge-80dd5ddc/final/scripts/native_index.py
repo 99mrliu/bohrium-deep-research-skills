@@ -20,8 +20,8 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-SCHEMA_VERSION = "2.0"
-TOOL_VERSION = "format-native-evidence/2.0"
+SCHEMA_VERSION = "2.1"
+TOOL_VERSION = "format-native-evidence/2.1"
 SUPPORTED = {
     ".txt": "text",
     ".md": "markdown",
@@ -652,6 +652,21 @@ def walk_input(root):
                         }
                     )
                 elif entry.is_dir(follow_symlinks=False):
+                    directory_permissions = dict(permissions)
+                    directory_permissions["readable_by_current_user"] = os.access(str(path), os.R_OK | os.X_OK)
+                    other.append(
+                        {
+                            "path": relative,
+                            "kind": "directory",
+                            "type": "directory",
+                            "size": None,
+                            "permissions": directory_permissions,
+                            "read_status": "ok" if directory_permissions["readable_by_current_user"] else "permission_denied",
+                            "sha256": None,
+                            "extraction_status": "skipped",
+                            "skip_reason": "directory_container",
+                        }
+                    )
                     visit(path, relative)
                 elif entry.is_file(follow_symlinks=False):
                     permissions["readable_by_current_user"] = os.access(str(path), os.R_OK)
@@ -857,6 +872,7 @@ def build_index(args):
         "stats": {
             "inventory_entries": len(inventory),
             "regular_material_files": len(regular),
+            "directories": sum(1 for item in inventory if item["kind"] == "directory"),
             "symlinks_skipped": sum(1 for item in inventory if item["kind"] == "symlink"),
             "unsupported_files": sum(
                 1 for item in regular if item["type"] == "unsupported"

@@ -36,6 +36,8 @@
 
 符号链接作为 `kind: symlink` 记录并跳过，不读取目标。特殊文件也跳过。目录扫描和 `stat` 错误进入顶层 `errors`。不支持类型仍会先计算 SHA-256，再以 `unsupported_type` 跳过抽取。
 
+目录容器也进入 inventory，记录 `kind/type: directory`、`size: null`、权限、`read_status`、`skip_reason: directory_container` 与 `extraction_status: skipped`，并计入 `stats.directories`；目录不产生证据单元或 SHA-256。
+
 `duplicates` 仅将整文件哈希相同的路径分组，`version_inference` 固定为 `not_attempted`。mtime 不进入版本判断。
 
 ## 3. TXT 与 Markdown

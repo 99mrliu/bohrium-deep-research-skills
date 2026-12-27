@@ -256,6 +256,88 @@ def main(argv=None):
     all_hits = load(root / "work/search-all.json")
     runner.check("all_terms_and_exclusion", all_hits["status"] == "ok" and all(not item["path"].endswith("old-copy.txt") for item in all_hits["searches"][0]["results"]), all_hits["searches"][0]["results"])
 
+    runner.run("search_per_path_limit", [sys.executable, skill / "scripts/evidence_search.py", "--index", demo_index, "--query", "release", "--per-path-limit", "1", "--limit", "20", "--output", root / "work/search-diverse.json"], 0)
+    diverse = load(root / "work/search-diverse.json")["searches"][0]
+    returned_paths = [item["path"] for item in diverse["results"]]
+    runner.check("per_path_limit_prevents_crowding", len(returned_paths) == len(set(returned_paths)) and diverse["scope"]["per_path_limit"] == 1, diverse["selection"])
+
+    recall_input = root / "recall-input"
+    recall_input.mkdir(exist_ok=True)
+    write_json(recall_input / "case.json", {"case_id": "synthetic-cjk-ranking", "output_contract": {"answers": "test"}})
+    (recall_input / "task.md").write_text("SYNTHETIC non-literal Chinese ranking test\n", encoding="utf-8")
+    (recall_input / "a-noise.txt").write_text("前；版；本；当；前；版；本；当\n", encoding="utf-8")
+    (recall_input / "z-relevant.txt").write_text("当前采用乙版本；前版为甲版本。\n", encoding="utf-8")
+    recall_index = root / "work/recall-index.json"
+    runner.run("index_cjk_recall_fixture", [sys.executable, skill / "scripts/native_index.py", "--input", recall_input, "--output", recall_index], 0)
+    runner.run("search_cjk_bigram_ranking", [sys.executable, skill / "scripts/evidence_search.py", "--index", recall_index, "--query", "当前版本", "--match", "all", "--output", root / "work/search-cjk-ranking.json"], 0)
+    cjk_ranked = load(root / "work/search-cjk-ranking.json")["searches"][0]
+    runner.check("cjk_bigrams_rank_nonliteral_source", cjk_ranked["status"] == "ok" and cjk_ranked["results"][0]["path"] == "z-relevant.txt" and "当前" in cjk_ranked["results"][0]["match"]["matched_cjk_bigrams"], cjk_ranked["results"])
+
+    runner.check("directory_inventory_present", load(demo_index)["stats"].get("directories", 0) >= 1 and any(item.get("kind") == "directory" and item.get("path") == "materials" for item in load(demo_index)["inventory"]), [item for item in load(demo_index)["inventory"] if item.get("kind") == "directory"])
+
+    question_index = copy.deepcopy(load(demo_index))
+    question_index["case"]["metadata"]["questions"] = [
+        {"id": "q-release", "question": "Which release is active?"},
+        {"id": "q-alpha", "question": "What is alpha?"},
+    ]
+    question_index_path = root / "work/questions-index.json"
+    write_json(question_index_path, question_index)
+    question_draft = copy.deepcopy(load(valid_draft))
+    question_draft["answers"][0]["question_ids"] = ["q-release", "q-alpha"]
+    question_draft_path = root / "work/draft_questions_complete.json"
+    write_json(question_draft_path, question_draft)
+    report = audit(runner, "audit_questions_complete", question_index_path, question_draft_path, 0)
+    coverage = report.get("coverage_report", {})
+    runner.check(
+        "declared_questions_all_answered",
+        report.get("question_coverage_report", {}).get("answered_question_count") == 2
+        and coverage.get("answer_count") == 1
+        and coverage.get("answers") == 1
+        and coverage.get("answer_coverage", [{}])[0].get("claims_with_valid_source") == 2,
+        {"question_coverage": report.get("question_coverage_report"), "coverage": coverage},
+    )
+
+    question_missing = copy.deepcopy(question_draft)
+    question_missing["answers"][0]["question_ids"] = ["q-release"]
+    question_missing["answers"][0]["question"] = "Which release is active?"
+    question_missing_path = root / "work/draft_questions_missing.json"
+    write_json(question_missing_path, question_missing)
+    report = audit(runner, "audit_questions_missing", question_index_path, question_missing_path, 1)
+    runner.check("declared_question_omission_rejected", any(error["code"] == "requested_question_missing" and error.get("question_id") == "q-alpha" for error in report.get("issues", [])), report.get("issues"))
+
+    question_unknown = copy.deepcopy(question_draft)
+    question_unknown["answers"][0]["question_ids"].append("q-unknown")
+    question_unknown_path = root / "work/draft_questions_unknown.json"
+    write_json(question_unknown_path, question_unknown)
+    report = audit(runner, "audit_questions_unknown", question_index_path, question_unknown_path, 1)
+    runner.check("unknown_question_id_rejected", any(error["code"] == "answer_question_id_unknown" for error in report.get("issues", [])), report.get("issues"))
+
+    answer_missing = copy.deepcopy(load(valid_draft))
+    answer_missing["answers"][0].pop("question", None)
+    answer_missing["answers"][0].pop("answer", None)
+    answer_missing_path = root / "work/draft_answer_text_missing.json"
+    write_json(answer_missing_path, answer_missing)
+    report = audit(runner, "audit_answer_text_missing", demo_index, answer_missing_path, 1)
+    runner.check("answer_question_and_text_required", {"answer_question_missing", "answer_text_missing"} <= {error["code"] for error in report.get("issues", [])}, report.get("issues"))
+
+    claims_missing = copy.deepcopy(load(valid_draft))
+    claims_missing["answers"][0].pop("claims", None)
+    for citation in claims_missing["answers"][0]["citations"]:
+        citation.pop("claim_ids", None)
+    claims_missing_path = root / "work/draft_claims_missing.json"
+    write_json(claims_missing_path, claims_missing)
+    report = audit(runner, "audit_claims_missing", demo_index, claims_missing_path, 1)
+    runner.check("evidence_answer_requires_claims", any(error["code"] == "answer_claims_missing" for error in report.get("issues", [])), report.get("issues"))
+
+    conflict_vague = copy.deepcopy(load(demo / "work/draft_conflict.json"))
+    conflict_vague["answers"][0]["conflicts"][0]["resolution"].pop("reason", None)
+    conflict_vague["answers"][0].pop("uncertainty", None)
+    conflict_vague["uncertainty"] = ["SYNTHETIC unrelated global limitation."]
+    conflict_vague_path = root / "work/draft_conflict_vague.json"
+    write_json(conflict_vague_path, conflict_vague)
+    report = audit(runner, "audit_conflict_vague_uncertainty", demo_index, conflict_vague_path, 1)
+    runner.check("unresolved_conflict_requires_specific_reason", any(error["code"] == "unresolved_conflict_reason_missing" for error in report.get("issues", [])), report.get("issues"))
+
     runner.run("index_determinism_repeat", [sys.executable, skill / "scripts/native_index.py", "--input", demo / "input", "--output", root / "work/native_index_repeat.json"], 0)
     runner.check("deterministic_index_bytes", sha256(demo_index) == sha256(root / "work/native_index_repeat.json"), {"first": sha256(demo_index), "second": sha256(root / "work/native_index_repeat.json")})
 
