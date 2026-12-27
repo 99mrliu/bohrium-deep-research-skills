@@ -1,0 +1,28 @@
+{
+  "case_id": "SYNTHETIC-MATERIALS-MULTI-001",
+  "synthetic": true,
+  "analysis": {
+    "data": "synthetic_multivariate.csv",
+    "group_column": "surface_treatment",
+    "value_columns": ["hardness_hv", "surface_roughness_um"],
+    "design": {"structure": "between_subjects", "independence": "unverified"},
+    "multiplicity_family": "endpoint_specific",
+    "test": "auto",
+    "alpha": 0.05,
+    "group_order": ["annealed", "as_cast", "quenched"]
+  },
+  "output_contract": {
+    "fields": [
+      {"name": "cleaned_data", "path": "analysis_data.csv"},
+      {"name": "statistics", "path": "statistics.json"},
+      {"name": "figures", "type": "array"},
+      {"name": "figure_manifest", "path": "figure_manifest.json"},
+      {"name": "report", "path": "report.md"},
+      {"name": "quality_evidence", "type": "array"},
+      {"name": "exceptions", "path": "excluded_rows.csv"},
+      {"name": "run_log", "path": "run_log.json"},
+      {"name": "result", "path": "result.json"},
+      {"name": "seal", "path": "seal.json"}
+    ]
+  }
+}
