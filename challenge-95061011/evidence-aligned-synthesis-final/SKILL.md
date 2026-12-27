@@ -20,7 +20,7 @@ Use this Skill when a multi-document task asks for a common-field comparison and
    PYTHONDONTWRITEBYTECODE=1 python3 scripts/compare_estimands.py --input /input --work /app/work --output /app/output
    ```
 
-7. Deliver `/app/output/comparison-matrix.md`, `/app/output/comparison-operations.md`, `/app/output/synthesis-report.md`, `/app/output/evidence-cards.jsonl`, and `/app/output/result.json`. Verify exact `case_id`, all original dynamic `output_contract` keys and their list/dict types, all-document matrix coverage, field-level evidence coverage, claim/explanation cards, and actual `sources`, `uncertainty`, and `change_records`.
+7. Deliver `/app/output/comparison-matrix.md`, `/app/output/comparison-operations.md`, `/app/output/synthesis-report.md`, `/app/output/evidence-cards.jsonl.txt`, and `/app/output/result.json`. Verify exact `case_id`, all original dynamic `output_contract` keys and their list/dict types, all-document matrix coverage, field-level evidence coverage, claim/explanation cards, and actual `sources`, `uncertainty`, and `change_records`.
 
 ## Decision discipline
 

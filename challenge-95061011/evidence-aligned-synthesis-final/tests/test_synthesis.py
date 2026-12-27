@@ -153,7 +153,7 @@ class SynthesisTests(unittest.TestCase):
         second = self.execute("second")
         self.assertEqual(first, second)
         names = ["comparison-matrix.md", "comparison-operations.md", "synthesis-report.md",
-                 "evidence-cards.jsonl", "result.json"]
+                 "evidence-cards.jsonl.txt", "result.json"]
         for name in names:
             first_bytes = (self.root / "first" / name).read_bytes()
             second_bytes = (self.root / "second" / name).read_bytes()

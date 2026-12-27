@@ -234,7 +234,7 @@ def render_operations(case_id: str, status: str, requests: Sequence[Mapping[str,
                   f"Topics: **{synthesis['summary']['topic_count']}**; claims: **{synthesis['summary']['claim_count']}**; "
                   f"limitation cards: **{synthesis['summary']['limitation_card_count']}**.", "",
                   "The detailed conclusions, exact claim evidence, and difference explanations are in `synthesis-report.md`; "
-                  "machine-readable cards are in `evidence-cards.jsonl`.", ""])
+                  "machine-readable cards are in `evidence-cards.jsonl.txt`.", ""])
     if synthesis["topics"]:
         lines.extend(table(["topic_id", "classification", "scope", "quantitative scope", "sources"],
                            [[topic["topic_id"], topic["classification"], topic["scope"],
@@ -374,7 +374,7 @@ def run(input_root: Path, work: Path, output: Path, strict_operations: bool = Fa
     matrix_path = output / "comparison-matrix.md"
     operations_path = output / "comparison-operations.md"
     synthesis_report_path = output / "synthesis-report.md"
-    evidence_cards_path = output / "evidence-cards.jsonl"
+    evidence_cards_path = output / "evidence-cards.jsonl.txt"
     result_path = output / "result.json"
     matrix_path.write_text(matrix, encoding="utf-8")
     operations_path.write_text(operations, encoding="utf-8")

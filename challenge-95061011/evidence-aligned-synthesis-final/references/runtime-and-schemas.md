@@ -9,7 +9,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/compare_estimands.py \
   --input /input --work /app/work --output /app/output
 ```
 
-The agent reads `/input/case.json`, `/input/task.md`, `/input/comparison-workorder.json`, and every file under `/input/corpus/`. It writes the evidence-backed normalized records, limitation cards, and synthesis topics to `/app/work/estimands.json`, then runs the script. The script rejects corpus declaration mismatches, so an unlisted corpus file cannot be silently ignored. Final artifacts are `/app/output/comparison-matrix.md`, `/app/output/comparison-operations.md`, `/app/output/synthesis-report.md`, `/app/output/evidence-cards.jsonl`, and `/app/output/result.json`.
+The agent reads `/input/case.json`, `/input/task.md`, `/input/comparison-workorder.json`, and every file under `/input/corpus/`. It writes the evidence-backed normalized records, limitation cards, and synthesis topics to `/app/work/estimands.json`, then runs the script. The script rejects corpus declaration mismatches, so an unlisted corpus file cannot be silently ignored. Final artifacts are `/app/output/comparison-matrix.md`, `/app/output/comparison-operations.md`, `/app/output/synthesis-report.md`, `/app/output/evidence-cards.jsonl.txt`, and `/app/output/result.json`.
 
 Only the Python standard library is used. No service, upload, credential, installation, or network access is needed.
 

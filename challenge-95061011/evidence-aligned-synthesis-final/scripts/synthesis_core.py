@@ -484,7 +484,7 @@ def render_synthesis_report(case_id: str, task_id: str, synthesis: Mapping[str, 
         "2. Recompute field coverage from `evidence[].fields`; unlinked fields are visible, not silently assumed.",
         "3. Recompute topic classes from claim polarity/direction/strength and confirm the stated scope.",
         "4. Recheck every difference explanation against its exact evidence; `unresolved` remains unresolved.",
-        "5. Re-run `scripts/compare_estimands.py` and compare `evidence-cards.jsonl`, this report, and `result.json`.",
+        "5. Re-run `scripts/compare_estimands.py` and compare `evidence-cards.jsonl.txt`, this report, and `result.json`.",
         "",
     ])
     return "\n".join(lines)

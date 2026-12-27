@@ -141,7 +141,7 @@ Exact transform audit (in-memory copies; source records and quotes are unchanged
 
 Topics: **2**; claims: **6**; limitation cards: **4**.
 
-The detailed conclusions, exact claim evidence, and difference explanations are in `synthesis-report.md`; machine-readable cards are in `evidence-cards.jsonl`.
+The detailed conclusions, exact claim evidence, and difference explanations are in `synthesis-report.md`; machine-readable cards are in `evidence-cards.jsonl.txt`.
 
 | topic_id | classification | scope | quantitative scope | sources |
 | --- | --- | --- | --- | --- |

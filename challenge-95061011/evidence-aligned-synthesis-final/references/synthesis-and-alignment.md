@@ -107,7 +107,7 @@ A disagreement with no explanation makes the overall status `partial`. A disagre
 - `comparison-matrix.md`: normalized cells, field coverage, topic alignment, difference explanations, limitations, and exact evidence.
 - `comparison-operations.md`: original operation gates plus synthesis verifiability summary.
 - `synthesis-report.md`: executive synthesis and detailed claim/explanation evidence cards.
-- `evidence-cards.jsonl`: one machine-readable card per claim or difference explanation.
+- `evidence-cards.jsonl.txt`: one machine-readable card per claim or difference explanation.
 - `result.json`: exact `case_id` plus the original dynamic `output_contract`; recognized synthesis fields are populated only when requested.
 
 To audit a conclusion, follow `topic_id → claim_id/explanation_id → source_document_id/paragraph_id → exact quote`, then recompute the topic class and inspect `uncertainty` for unresolved or unlinked items.

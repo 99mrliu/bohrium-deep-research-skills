@@ -17,7 +17,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/compare_estimands.py --input /input --
 - `comparison-matrix.md`：全语料覆盖、共同字段、字段证据覆盖、主题对齐、差异解释、限制与精确引文；
 - `comparison-operations.md`：DESCRIBE/DIRECTION/RANK/TRANSFORM/POOL 的允许或阻断理由，以及综合可核验性摘要；
 - `synthesis-report.md`：限定范围内的共识、部分共识、分歧和未解决边界；
-- `evidence-cards.jsonl`：每条 claim 和差异解释的机器可读证据卡；
+- `evidence-cards.jsonl.txt`：每条 claim 和差异解释的机器可读证据卡；
 - `result.json`：精确 `case_id` 加原始动态 `output_contract`，诚实保留 `success/partial`、来源、不确定性与变更记录。
 
 该实现只使用 Python 标准库，不联网、不安装依赖。精确引文、来源文档、段落 ID 和字段路径都会被校验；未知值不会被补造，数值相同不会自动变成可比，POOL 仍须额外证明强可交换性。

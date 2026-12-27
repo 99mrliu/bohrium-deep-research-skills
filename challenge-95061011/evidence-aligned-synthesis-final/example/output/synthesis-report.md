@@ -222,4 +222,4 @@ Source: `paper-c`; paragraph: `p3`; fields: `time`, `budget`
 2. Recompute field coverage from `evidence[].fields`; unlinked fields are visible, not silently assumed.
 3. Recompute topic classes from claim polarity/direction/strength and confirm the stated scope.
 4. Recheck every difference explanation against its exact evidence; `unresolved` remains unresolved.
-5. Re-run `scripts/compare_estimands.py` and compare `evidence-cards.jsonl`, this report, and `result.json`.
+5. Re-run `scripts/compare_estimands.py` and compare `evidence-cards.jsonl.txt`, this report, and `result.json`.

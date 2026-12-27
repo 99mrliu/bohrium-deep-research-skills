@@ -40,7 +40,7 @@ def main() -> int:
     output = ROOT / "example" / "output"
     matrix = (output / "comparison-matrix.md").read_text(encoding="utf-8")
     synthesis_report = (output / "synthesis-report.md").read_text(encoding="utf-8")
-    evidence_cards = (output / "evidence-cards.jsonl").read_text(encoding="utf-8")
+    evidence_cards = (output / "evidence-cards.jsonl.txt").read_text(encoding="utf-8")
     assert "paper-a" in matrix and "paper-b" in matrix and "paper-c" in matrix
     assert "not_reported" in matrix
     assert "Cross-document topic alignment" in matrix
