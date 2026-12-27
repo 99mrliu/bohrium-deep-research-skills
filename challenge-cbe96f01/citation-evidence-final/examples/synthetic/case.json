@@ -1,0 +1,94 @@
+{
+  "case_id": "synthetic-cbe96f01",
+  "synthetic": true,
+  "title": "SYNTHETIC citation-evidence graph demonstration — not real literature",
+  "materials": [
+    {
+      "material_id": "MANUSCRIPT",
+      "path": "manuscript.md",
+      "role": "manuscript"
+    },
+    {
+      "material_id": "S1",
+      "path": "cited_source_S1.txt",
+      "role": "cited_source",
+      "source_id": "S1"
+    },
+    {
+      "material_id": "S2",
+      "path": "cited_source_S2.txt",
+      "role": "cited_source",
+      "source_id": "S2"
+    },
+    {
+      "material_id": "S3",
+      "path": "cited_source_S3.txt",
+      "role": "cited_source",
+      "source_id": "S3"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "SYNTHETIC mouse slow-breathing experiment — not a real publication",
+      "url": "https://example.invalid/synthetic/S1",
+      "retrieval_date": "2026-12-06",
+      "identity_version_status": "verified",
+      "version_or_retraction_status": "current"
+    },
+    {
+      "source_id": "S2",
+      "title": "SYNTHETIC hourly-rounding ward report — not a real publication",
+      "url": "https://example.invalid/synthetic/S2",
+      "retrieval_date": "2026-12-06",
+      "identity_version_status": "pending_review",
+      "version_or_retraction_status": "pending_review"
+    },
+    {
+      "source_id": "S3",
+      "title": "SYNTHETIC adult slow-breathing randomized trial — not a real publication",
+      "url": "https://example.invalid/synthetic/S3",
+      "retrieval_date": "2026-12-06",
+      "identity_version_status": "verified",
+      "version_or_retraction_status": "current"
+    }
+  ],
+  "output_contract": {
+    "findings": {
+      "type": "array",
+      "required": true
+    },
+    "citation_assessments": {
+      "type": "array",
+      "required": true
+    },
+    "sources": {
+      "type": "array",
+      "required": true
+    },
+    "uncertainties": {
+      "type": "array",
+      "required": true
+    },
+    "change_records": {
+      "type": "array",
+      "required": true
+    },
+    "claim_graph_summary": {
+      "type": "object",
+      "required": true
+    },
+    "overall_conclusion": {
+      "type": "string",
+      "required": true
+    },
+    "recommendations": {
+      "type": "array",
+      "required": false
+    },
+    "custom_audit_note": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
