@@ -1,0 +1,34 @@
+{
+  "synthetic_example": true,
+  "case_id": "synthetic-ad3e9357-001",
+  "database": "SYNTHETIC-CORPUS-v1",
+  "source_version": "synthetic-v1",
+  "query_date": "2026-01-15",
+  "access_class": "green",
+  "coverage_requirements": [
+    {"coverage_id": "COV1", "requirement": "主题关键词检索专利", "required": true},
+    {"coverage_id": "COV2", "requirement": "主题关键词检索非专利技术文献", "required": true},
+    {"coverage_id": "COV3", "requirement": "目标公开号精确定位", "required": true},
+    {"coverage_id": "COV4", "requirement": "IPC/CPC 分类路径", "required": true},
+    {"coverage_id": "COV5", "requirement": "引证关系发现", "required": true},
+    {"coverage_id": "COV6", "requirement": "可选同义词召回探针", "required": false},
+    {"coverage_id": "COV7", "requirement": "广泛候选与排除留痕", "required": true}
+  ],
+  "records": [
+    {"path": "materials/corpus.txt", "document_id": "P1", "document_kind": "patent", "title": "Porous ceramic coating for thermal management", "char_start": 47, "char_end": 429, "identifiers": [{"raw": "US 2024/0123456 A1", "role": "publication"}], "metadata": {"ipc": ["C04B 41/00"], "cpc": ["C04B 41/00"]}, "source_role": "official_facsimile", "source_version": "synthetic-publication-v1", "screening": {"decision": "include", "reason": "技术对象和用途均匹配合成研究问题。"}, "relevance": {"rationale": "标题、摘要和权利要求覆盖多孔陶瓷涂层、传热与连通通道。"}},
+    {"path": "materials/corpus.txt", "document_id": "P2", "document_kind": "patent", "title": "Ceramic coating with interconnected cooling channels", "char_start": 429, "char_end": 680, "identifiers": [{"raw": "US 2024/0765432 A1", "role": "publication"}], "metadata": {"ipc": ["F28F 1/00"], "cpc": ["F28F 1/00"]}, "source_role": "official_facsimile", "source_version": "synthetic-publication-v1", "screening": {"decision": "include", "reason": "技术对象与传热结构相关；不据此推断完整族。"}, "relevance": {"rationale": "标题直接涉及陶瓷涂层与连通冷却通道。"}},
+    {"path": "materials/corpus.txt", "document_id": "N1", "document_kind": "patent", "title": "Dense cosmetic pigment composition", "char_start": 680, "char_end": 826, "identifiers": [], "metadata": {}, "source_role": "user_material", "screening": {"decision": "exclude", "reason": "用途和结构均不满足目标技术概念。"}, "relevance": {"rationale": "仅属于广义组合物，摘要明确不具有热管理功能。"}},
+    {"path": "materials/corpus.txt", "document_id": "L1", "document_kind": "paper", "title": "Heat transfer in porous ceramic coatings", "char_start": 826, "char_end": 1025, "identifiers": [], "metadata": {"doi": "10.0000/synthetic.thermal.001"}, "source_role": "publisher", "source_version": "synthetic-paper-v1", "screening": {"decision": "include", "reason": "作为同主题非专利技术文献纳入。"}, "relevance": {"rationale": "合成摘要同时覆盖传热、多孔陶瓷涂层与连通通道。"}},
+    {"path": "materials/classifications.txt", "document_id": "P1-CLASS", "document_kind": "patent", "title": "Porous ceramic coating for thermal management", "char_start": 51, "char_end": 124, "identifiers": [{"raw": "US20240123456A1", "role": "publication"}], "metadata": {"ipc": ["C04B 41/00"], "cpc": ["C04B 41/00"]}, "source_role": "index", "source_version": "synthetic-index-v1"},
+    {"path": "materials/classifications.txt", "document_id": "P2-CLASS", "document_kind": "patent", "title": "Ceramic coating with interconnected cooling channels", "char_start": 124, "char_end": 195, "identifiers": [{"raw": "US20240765432A1", "role": "publication"}], "metadata": {"ipc": ["F28F 1/00"], "cpc": ["F28F 1/00"]}, "source_role": "index", "source_version": "synthetic-index-v1"}
+  ],
+  "queries": [
+    {"query_id": "Q1", "track": "topic_keyword", "coverage_ids": ["COV1", "COV2"], "blocks": [["porous ceramic coating"], ["heat transfer", "thermal management"]], "fields": ["title", "abstract", "claim"], "filters": {"document_kind": ["patent", "paper"]}},
+    {"query_id": "Q2", "track": "topic_phrase", "coverage_ids": ["COV1", "COV2"], "terms": ["interconnected channels"], "fields": ["title", "abstract", "claim"]},
+    {"query_id": "Q3", "track": "number", "coverage_ids": ["COV3"], "identifiers": [{"raw": "US 2024/0123456 A1", "role": "publication"}], "fields": ["all"]},
+    {"query_id": "Q4", "track": "classification", "coverage_ids": ["COV4"], "terms": ["C04B"], "fields": ["metadata.ipc", "metadata.cpc"], "filters": {"document_kind": ["patent"]}},
+    {"query_id": "Q5", "track": "citation", "coverage_ids": ["COV5"], "blocks": [["P2"]], "fields": ["references", "citations"]},
+    {"query_id": "Q6", "track": "synonym_probe", "coverage_ids": ["COV6"], "terms": ["aerogel"], "fields": ["title", "abstract", "claim"], "coverage_limit": "可选合成同义词探针零命中；不改变必需覆盖结论。"},
+    {"query_id": "Q7", "track": "broad_screening", "coverage_ids": ["COV7"], "terms": ["composition"], "fields": ["title", "abstract"]}
+  ]
+}
