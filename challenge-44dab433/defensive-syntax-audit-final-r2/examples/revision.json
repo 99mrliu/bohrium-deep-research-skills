@@ -1,0 +1,33 @@
+{
+  "case_id": "synthetic-defensive-syntax-001",
+  "status": "success",
+  "decisions": [
+    {
+      "candidate_id": "C0001",
+      "decision": "rewrite",
+      "before": "Treatment A is always superior to Treatment B. Of course, this is not universally true.",
+      "after": "Treatment A was compared with Treatment B in this cohort.",
+      "rationale": "The synthetic record supports a cohort comparison, not a universal superiority claim followed by its retraction.",
+      "evidence": [
+        {
+          "source": "materials/research_notes.md",
+          "quote": "This single-centre study compared Treatment A with Treatment B and cannot establish universal superiority."
+        }
+      ]
+    },
+    {
+      "candidate_id": "C0002",
+      "decision": "rewrite",
+      "before": "The observed benefit may potentially suggest better adherence.",
+      "after": "Treatment A was associated with better adherence in this cohort.",
+      "rationale": "The two hedges add no separate qualification; the synthetic record supports an exploratory association, not a causal claim.",
+      "evidence": [
+        {
+          "source": "materials/research_notes.md",
+          "quote": "Adherence was higher in the Treatment A group, but the analysis was exploratory and no causal claim is supported."
+        }
+      ]
+    }
+  ],
+  "uncertainties": []
+}

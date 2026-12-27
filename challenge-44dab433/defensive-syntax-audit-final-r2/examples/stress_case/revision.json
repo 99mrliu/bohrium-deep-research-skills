@@ -1,0 +1,70 @@
+{
+  "example_note": "Synthetic Agent revision; all facts and quotations are invented.",
+  "case_id": "SYNTHETIC-COVERAGE-002",
+  "status": "success",
+  "decisions": [
+    {
+      "candidate_id": "C0001",
+      "decision": "rewrite",
+      "before": "The intervention is always effective in every patient. This is not universally true.",
+      "after": "The observed benefit was limited to this cohort.",
+      "rationale": "Replace the unsupported universal claim and its denial with the recorded scope; do not imply universal efficacy.",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "The observed result applies to this cohort; it is not a universal treatment effect."}
+      ]
+    },
+    {
+      "candidate_id": "C0002",
+      "decision": "rewrite",
+      "before": "The association may possibly warrant caution.",
+      "after": "The association was observed in this cohort.",
+      "rationale": "The two hedges add no distinct calibration; retain only the observed association without strengthening causation.",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "The observed result applies to this cohort; it is not a universal treatment effect."}
+      ]
+    }
+  ],
+  "additional_changes": [
+    {
+      "before": "It bears mentioning that adherence was not measured.",
+      "after": "Adherence was not measured.",
+      "rationale": "Remove an unmatched empty meta frame while preserving the measurement limitation.",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "Adherence was not measured, so adherence-related mechanisms cannot be inferred."}
+      ]
+    },
+    {
+      "before": "This result still calls for a cautious reading.",
+      "after": "",
+      "rationale": "The unmatched caution sentence adds no scientific boundary beyond the separately retained observational limitation.",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "The sentence calling for a cautious reading adds no boundary beyond the recorded observational design."}
+      ]
+    }
+  ],
+  "preservations": [
+    {
+      "original_quote": "At 12 weeks, the symptom score was 2.8 points lower with the intervention than with usual care (95% CI 1.1–4.5).",
+      "rationale": "Preserve the comparison, direction, values, confidence interval, and locked term.",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "At 12 weeks, the symptom score was 2.8 points lower with the intervention than with usual care (95% CI 1.1–4.5)."}
+      ]
+    },
+    {
+      "original_quote": "Because this was an observational study, the association does not establish causation.",
+      "rationale": "Preserve the real design and causal boundary.",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "The study was observational and does not establish causation."}
+      ]
+    },
+    {
+      "original_quote": "No significant difference in adverse events was observed (P=0.61). Future studies should validate these findings.",
+      "rationale": "Preserve the null result and the future-validation recommendation together.",
+      "evidence": [
+        {"source": "materials/research_notes.md", "quote": "No significant difference in adverse events was observed (P=0.61). Future validation was recommended."}
+      ]
+    }
+  ],
+  "revised_text": "At 12 weeks, the symptom score was 2.8 points lower with the intervention than with usual care (95% CI 1.1–4.5).\n\nThe observed benefit was limited to this cohort. The association was observed in this cohort.\n\nAdherence was not measured.\n\nBecause this was an observational study, the association does not establish causation.\n\nNo significant difference in adverse events was observed (P=0.61). Future studies should validate these findings.\n",
+  "uncertainties": []
+}
