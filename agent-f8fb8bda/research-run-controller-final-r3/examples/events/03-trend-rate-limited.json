@@ -1,0 +1,15 @@
+{
+  "event_id": "evt-003-rate-limited",
+  "action_id": "a-trend",
+  "occurred_at": "RUNTIME",
+  "tool": "synthetic_local_catalog",
+  "status": "rate_limited",
+  "parameters": {"query": "cache retrieval trend 2024 2025", "source": "synthetic_index", "query_family": "trend_scan", "limit": 10},
+  "attempt": 1,
+  "sq_ids": ["sq-baseline", "sq-comparison"],
+  "result": {"artifact_path": null, "sha256": null, "record_count": 0},
+  "eligible_records": [],
+  "error": {"type": "synthetic_http_429", "message": "Synthetic rate limit for recovery test", "retryable": true},
+  "retry_after_seconds": 0,
+  "synthetic": true
+}

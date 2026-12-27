@@ -1,0 +1,17 @@
+{
+  "event_id": "evt-004-trend-retry",
+  "action_id": "a-trend",
+  "occurred_at": "RUNTIME",
+  "tool": "synthetic_local_catalog",
+  "status": "success",
+  "parameters": {"query": "cache retrieval trend 2024 2025", "source": "synthetic_index", "query_family": "trend_scan", "limit": 10},
+  "attempt": 2,
+  "retry_reason": "synthetic 429 cleared after required exponential backoff",
+  "sq_ids": ["sq-baseline", "sq-comparison"],
+  "result": {"artifact_path": "artifacts/a-trend.json", "sha256": "RUNTIME", "record_count": 1},
+  "eligible_records": [
+    {"record_id": "R2", "source": "synthetic_index", "title": "Synthetic comparator: normalized query cache", "locator": "catalog.json#records/1", "mappings": [{"sq_id": "sq-comparison", "roles": ["comparator_outcome"]}]}
+  ],
+  "error": null,
+  "synthetic": true
+}
