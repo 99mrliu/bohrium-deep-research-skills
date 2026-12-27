@@ -1,0 +1,27 @@
+{
+  "manuscript_path": "examples/output/manuscript.md",
+  "evidence_ledger_path": "examples/output/claims.json",
+  "structure_contract_path": "examples/output/structure.json",
+  "audit_markdown_path": "examples/output/audit.md",
+  "audit_json_path": "examples/output/audit.json",
+  "sources": ["examples/materials/observations.txt", "examples/structure.json"],
+  "uncertainty": [],
+  "change_records": [
+    {
+      "change_type": "revision",
+      "location": "Results > association",
+      "before": "Temperature drives the response.",
+      "after": "Higher temperature was associated with higher response in this synthetic observational log; this wording does not assert causation.",
+      "reason": "Remove causal wording unsupported by the observational log and state the identification boundary.",
+      "claim_ids": ["C-INTERP"]
+    },
+    {
+      "change_type": "revision",
+      "location": "Methods > recorded measurements",
+      "before": "The study included 12 participants.",
+      "after": "The two sample-size entries conflict, so no sample size is reported as a settled result.",
+      "reason": "Avoid choosing between n=12 and n=11 without adjudication.",
+      "claim_ids": ["C-METHOD"]
+    }
+  ]
+}

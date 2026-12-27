@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-evidence-ledger-002",
+  "status": "pass",
+  "partial": false,
+  "strict": true,
+  "summary": {
+    "claims_total": 6,
+    "claims_passed": 6,
+    "errors": 0,
+    "warnings": 0,
+    "missing_result_fields": 0,
+    "required_sections": 7,
+    "registered_citations": 1,
+    "change_records": 2
+  },
+  "claims": [
+    {
+      "claim_id": "C-BACKGROUND",
+      "support_type": "background",
+      "strength": "descriptive",
+      "scope": "Only the synthetic background note; it does not report an effect estimate.",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "semantic_entailment": "not_proven_by_mechanical_audit"
+    },
+    {
+      "claim_id": "C-METHOD",
+      "support_type": "direct",
+      "strength": "descriptive",
+      "scope": "Synthetic Group A log only; no inference to other populations.",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "semantic_entailment": "not_proven_by_mechanical_audit"
+    },
+    {
+      "claim_id": "C-DIRECT",
+      "support_type": "direct",
+      "strength": "descriptive",
+      "scope": {
+        "population": "Synthetic Group A",
+        "conditions": "Recorded post-period value only; no generalization."
+      },
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "semantic_entailment": "not_proven_by_mechanical_audit"
+    },
+    {
+      "claim_id": "C-DERIVED",
+      "support_type": "derived",
+      "strength": "descriptive",
+      "scope": {
+        "population": "Synthetic Group A",
+        "formula": "(after-before)/before*100",
+        "limits": "Relative change, not absolute change or causal effect."
+      },
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "semantic_entailment": "not_proven_by_mechanical_audit"
+    },
+    {
+      "claim_id": "C-INTERP",
+      "support_type": "interpretation",
+      "strength": "associational",
+      "scope": "Only the synthetic log; no causal identification or population estimate.",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "semantic_entailment": "not_proven_by_mechanical_audit"
+    },
+    {
+      "claim_id": "C-LIMIT",
+      "support_type": "interpretation",
+      "strength": "speculative",
+      "scope": "Methodological limitation of the synthetic design; not an empirical effect estimate.",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "semantic_entailment": "not_proven_by_mechanical_audit"
+    }
+  ],
+  "coverage": {
+    "section_claims": {
+      "Abstract": [
+        "C-DIRECT",
+        "C-DERIVED",
+        "C-INTERP"
+      ],
+      "Introduction": [
+        "C-BACKGROUND"
+      ],
+      "Methods": [
+        "C-METHOD"
+      ],
+      "Results": [
+        "C-DIRECT",
+        "C-DERIVED",
+        "C-INTERP"
+      ],
+      "Discussion": [
+        "C-LIMIT"
+      ],
+      "Data availability": [],
+      "References": []
+    },
+    "citation_keys": [
+      "R1"
+    ],
+    "semantic_review": "required per claim; not replaced by mechanical checks"
+  },
+  "issues": [],
+  "uncertainty": [
+    {
+      "id": "U-SAMPLE-SIZE",
+      "type": "conflict",
+      "description": "Synthetic line 5 records n=12 while line 7 records an unentered notebook value n=11; the conflict remains open and neither value is promoted into the manuscript.",
+      "related_claims": [
+        "C-METHOD"
+      ],
+      "status": "open",
+      "origin": "ledger"
+    },
+    {
+      "id": "U-CITATION-SYNTHETIC",
+      "type": "semantic_review",
+      "description": "R1 is fabricated metadata for software testing and must never be cited as a real publication.",
+      "related_claims": [
+        "C-BACKGROUND"
+      ],
+      "status": "open",
+      "origin": "ledger"
+    }
+  ],
+  "result_fields": {
+    "missing": [],
+    "extra_not_inserted": []
+  },
+  "inputs": {
+    "case": "examples/case.json",
+    "claims": "examples/claims.json",
+    "structure": "examples/structure.json",
+    "manuscript": "examples/manuscript.md",
+    "fields": "examples/result_fields.json",
+    "materials_root": "examples"
+  },
+  "limitations": [
+    "Exact quote and line matching do not prove semantic entailment.",
+    "Numeric agreement and safe recomputation do not validate study design or dimensional correctness.",
+    "Causal wording detection is a conservative lexical heuristic, not a causal inference test.",
+    "Section coverage counts actual claim markers/texts, not semantic completeness.",
+    "Reference metadata text matching does not verify publication authenticity or replace author-format conversion."
+  ]
+}

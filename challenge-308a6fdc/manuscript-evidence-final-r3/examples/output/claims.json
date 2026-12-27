@@ -1,0 +1,148 @@
+{
+  "schema_version": "2.0",
+  "claims": [
+    {
+      "id": "C-BACKGROUND",
+      "text": "Prior observational work motivates a descriptive temperature-response analysis.",
+      "manuscript": {"locator": "Introduction > research context", "match": "claim_id", "min_occurrences": 1, "max_occurrences": 1},
+      "source": {"path": "materials/observations.txt", "quote": "Background note: prior observational work motivates a descriptive temperature-response analysis.", "line_start": 8, "line_end": 8},
+      "support_type": "background",
+      "strength": "descriptive",
+      "scope": "Only the synthetic background note; it does not report an effect estimate.",
+      "evidence_mode": "observational",
+      "citation_keys": ["R1"],
+      "alignment": {
+        "claim_component": "Prior work motivates the research question.",
+        "evidence_component": "The supplied background note states that prior observational work motivates the analysis.",
+        "inference": "direct_transcription",
+        "limitations": "The fictional reference is metadata for testing only; no external literature claim is made."
+      },
+      "support_rationale": "The sentence restates the supplied background note and attaches the registered example citation; semantic support still requires review."
+    },
+    {
+      "id": "C-METHOD",
+      "text": "The synthetic log records before and after measurements of 16.0 mg/L and 18.0 mg/L without randomization.",
+      "manuscript": {"locator": "Methods > recorded measurements", "match": "claim_id", "min_occurrences": 1, "max_occurrences": 1},
+      "source": {"path": "materials/observations.txt", "quote": "Design: observational comparison; no randomization.\nGroup A before=16.0 mg/L\nGroup A after=18.0 mg/L", "line_start": 2, "line_end": 4},
+      "support_type": "direct",
+      "strength": "descriptive",
+      "scope": "Synthetic Group A log only; no inference to other populations.",
+      "evidence_mode": "observational",
+      "citation_keys": [],
+      "alignment": {
+        "claim_component": "Two recorded concentrations and a non-randomized design.",
+        "evidence_component": "Lines 2–4 explicitly give the design and both concentrations.",
+        "inference": "direct_transcription",
+        "limitations": "The method sentence does not establish timing comparability beyond the labels before/after."
+      },
+      "support_rationale": "All method facts are directly present in the quoted log lines.",
+      "numeric_checks": [
+        {"source_number": "16.0", "manuscript_number": "16.0", "source_unit": "mg/L", "manuscript_unit": "mg/L", "tolerance": {"absolute": "0", "relative": "0"}},
+        {"source_number": "18.0", "manuscript_number": "18.0", "source_unit": "mg/L", "manuscript_unit": "mg/L", "tolerance": {"absolute": "0", "relative": "0"}}
+      ]
+    },
+    {
+      "id": "C-DIRECT",
+      "text": "Group A after was 18.0 mg/L in the synthetic log.",
+      "manuscript": {"locator": "Results > post-period concentration", "match": "claim_id", "min_occurrences": 2, "max_occurrences": 2},
+      "source": {"path": "materials/observations.txt", "quote": "Group A after=18.0 mg/L", "line_start": 4, "line_end": 4},
+      "support_type": "direct",
+      "strength": "descriptive",
+      "scope": {"population": "Synthetic Group A", "conditions": "Recorded post-period value only; no generalization."},
+      "evidence_mode": "observational",
+      "citation_keys": [],
+      "alignment": {
+        "claim_component": "The post-period concentration is 18.0 mg/L.",
+        "evidence_component": "The exact source line labels Group A after as 18.0 mg/L.",
+        "inference": "direct_transcription",
+        "limitations": "The value is transcribed, not independently measured or externally validated."
+      },
+      "support_rationale": "The claim preserves the source value, unit, group and period label.",
+      "numeric_checks": [
+        {"source_number": "18.0", "manuscript_number": "18.0", "source_unit": "mg/L", "manuscript_unit": "mg/L", "tolerance": {"absolute": "0", "relative": "0"}}
+      ]
+    },
+    {
+      "id": "C-DERIVED",
+      "text": "The relative increase was 12.5% from the two recorded values.",
+      "manuscript": {"locator": "Results > relative change", "match": "claim_id", "min_occurrences": 2, "max_occurrences": 2},
+      "source": {"path": "materials/observations.txt", "quote": "Group A before=16.0 mg/L\nGroup A after=18.0 mg/L", "line_start": 3, "line_end": 4},
+      "support_type": "derived",
+      "strength": "descriptive",
+      "scope": {"population": "Synthetic Group A", "formula": "(after-before)/before*100", "limits": "Relative change, not absolute change or causal effect."},
+      "evidence_mode": "observational",
+      "citation_keys": [],
+      "alignment": {
+        "claim_component": "Relative change between the two recorded concentrations is 12.5%.",
+        "evidence_component": "The source supplies both input concentrations with identical units.",
+        "inference": "arithmetic_derivation",
+        "limitations": "Arithmetic agreement does not show that the two measurements are otherwise comparable."
+      },
+      "support_rationale": "The formula is explicit, each input has an exact anchor, and the script recomputes with Decimal.",
+      "derivation": {
+        "expression": "(after - before) / before * 100",
+        "inputs": {
+          "before": {"value": "16.0", "unit": "mg/L", "source": {"path": "materials/observations.txt", "quote": "Group A before=16.0 mg/L", "line_start": 3, "line_end": 3}},
+          "after": {"value": "18.0", "unit": "mg/L", "source": {"path": "materials/observations.txt", "quote": "Group A after=18.0 mg/L", "line_start": 4, "line_end": 4}}
+        },
+        "expected": "12.5",
+        "manuscript_number": "12.5",
+        "result_unit": "%",
+        "manuscript_unit": "%",
+        "tolerance": {"absolute": "0.000001", "relative": "0"}
+      }
+    },
+    {
+      "id": "C-INTERP",
+      "text": "Higher temperature was associated with higher response in this synthetic observational log.",
+      "manuscript": {"locator": "Results > association", "match": "claim_id", "min_occurrences": 2, "max_occurrences": 2},
+      "source": {"path": "materials/observations.txt", "quote": "Correlation note: higher temperature was associated with higher response; no causal assignment.", "line_start": 6, "line_end": 6},
+      "support_type": "interpretation",
+      "strength": "associational",
+      "scope": "Only the synthetic log; no causal identification or population estimate.",
+      "evidence_mode": "correlational",
+      "citation_keys": [],
+      "alignment": {
+        "claim_component": "Temperature and response have a positive association.",
+        "evidence_component": "The source note explicitly says higher temperature was associated with higher response and denies causal assignment.",
+        "inference": "conservative_restatement",
+        "limitations": "No correlation coefficient, uncertainty interval or confounder adjustment is supplied."
+      },
+      "support_rationale": "The wording remains associational and carries forward the source's no-causal-assignment qualification."
+    },
+    {
+      "id": "C-LIMIT",
+      "text": "The observational design without a control group cannot distinguish a temperature effect from confounding or selection.",
+      "manuscript": {"locator": "Discussion > design limitation", "match": "claim_id", "min_occurrences": 1, "max_occurrences": 1},
+      "source": {"path": "materials/observations.txt", "quote": "Limit note: randomization and a control group were not used; confounding remains possible.", "line_start": 9, "line_end": 9},
+      "support_type": "interpretation",
+      "strength": "speculative",
+      "scope": "Methodological limitation of the synthetic design; not an empirical effect estimate.",
+      "evidence_mode": "observational",
+      "citation_keys": [],
+      "alignment": {
+        "claim_component": "Causal attribution is not identified by this design.",
+        "evidence_component": "The log states no randomization, no control group and possible confounding.",
+        "inference": "design_based_limitation",
+        "limitations": "This is a methodological inference, not proof that confounding occurred in a particular direction."
+      },
+      "support_rationale": "The limitation follows from the stated design features and is explicitly framed as an identification boundary."
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "U-SAMPLE-SIZE",
+      "type": "conflict",
+      "description": "Synthetic line 5 records n=12 while line 7 records an unentered notebook value n=11; the conflict remains open and neither value is promoted into the manuscript.",
+      "related_claims": ["C-METHOD"],
+      "status": "open"
+    },
+    {
+      "id": "U-CITATION-SYNTHETIC",
+      "type": "semantic_review",
+      "description": "R1 is fabricated metadata for software testing and must never be cited as a real publication.",
+      "related_claims": ["C-BACKGROUND"],
+      "status": "open"
+    }
+  ]
+}
