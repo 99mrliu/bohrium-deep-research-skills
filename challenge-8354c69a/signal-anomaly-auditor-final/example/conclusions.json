@@ -1,0 +1,128 @@
+{
+  "status": "success",
+  "conclusions": [
+    {
+      "id": "curve-d-middle-shift",
+      "text": "curve_D 在 x=4、5、6 各比 curve_A 的对应值高 5 个 response_unit；留一包络在 x=4 的最大绝对偏离为 5，超过 3×MAD=3，scaled deviation=5，包络[15,21]、观测 23、留一 median=18、MAD=1，flag_kind=scaled_outlier。这只是合成曲线偏移描述，不推断原因。",
+      "evidence": [
+        {
+          "source": "observations.csv",
+          "columns": ["series_id", "x", "y", "group_id", "unit"],
+          "series_id": "curve_D",
+          "x": 4,
+          "threshold": {
+            "rule": "absolute deviation > 3 * leave-one-out MAD",
+            "mad_multiplier": 3.0,
+            "leave_one_out_mad": 1.0,
+            "leave_one_out_median": 18.0,
+            "envelope_lower": 15.0,
+            "envelope_upper": 21.0,
+            "absolute_deviation": 5.0,
+            "scaled_deviation": 5.0,
+            "flag_kind": "scaled_outlier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zero-mad-endpoint-artifact",
+      "text": "curve_B 在 x=0 的最大绝对偏离为 1，但该点留一 MAD=0（其余曲线在该 x 重合），scaled deviation 无定义，flag_kind=zero_mad_only；这是零 MAD 筛查标记，不是有尺度意义的真实异常，不得与 curve_D 的 scaled_outlier 同等排序。",
+      "evidence": [
+        {
+          "source": "observations.csv",
+          "columns": ["series_id", "x", "y", "group_id"],
+          "series_id": "curve_B",
+          "x": 0,
+          "threshold": {
+            "rule": "absolute deviation > 3 * leave-one-out MAD (MAD=0)",
+            "mad_multiplier": 3.0,
+            "leave_one_out_mad": 0.0,
+            "leave_one_out_median": 10.0,
+            "absolute_deviation": 1.0,
+            "scaled_deviation": null,
+            "flag_kind": "zero_mad_only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "paired-resolution",
+      "text": "estimator_a 减 estimator_b 的五个 split 差值为 0.06、0.06、0.03、0.06、0.04，均值差 0.05；双侧精确符号翻转 p=0.0625（32 个翻转中 2 个同样极端）。n=5 时最小非零双侧 p 就是 0.0625，因此不能报告 p<0.05。",
+      "evidence": [
+        {
+          "source": "paired.csv",
+          "columns": ["split", "estimator", "metric"],
+          "split": ["split_1", "split_2", "split_3", "split_4", "split_5"],
+          "threshold": {
+            "test": "two-sided exact paired sign-flip",
+            "alpha": 0.05,
+            "p_value": 0.0625,
+            "extreme_count_including_observed": 2,
+            "enumerated_sign_flip_count": 32,
+            "minimum_nonzero_two_sided_p": 0.0625
+          }
+        }
+      ]
+    }
+  ],
+  "contract_fields": {
+    "summary": "合成示例，非正式案例结果：curve_D 的人为中段偏移被共同网格留一包络定位为 scaled_outlier（x=4 偏离 5=5×MAD）；curve_B/C 的端点越界是零 MAD 筛查伪影，分开表述；五个 split 的配对检验受离散分辨率限制（p=0.0625，不能 p<0.05）。",
+    "paired_interpretation": "均值差为 0.05，逐 split 差值 0.06/0.06/0.03/0.06/0.04，双侧精确 p=0.0625（2/32）；不能声称 p<0.05，也不把该合成差异解释为真实 estimator 的普遍优劣。",
+    "trends": [
+      {"statement": "curve_A/B/C 方向均为 increasing，OLS 斜率均 2 response_unit/x、R²=1（近完美线性），区间 x∈[0,10]，起止 10→30 / 11→31 / 9→29，变化均 20（+200%/+181.8%/+222.2%），峰值均在 x=10，梯形面积 200/210/190。", "evidence": ["observations.csv::series_id/x/y; analysis.json::series_summary[*].trend_text"]},
+      {"statement": "curve_D 全段 OLS 斜率仍 2、起止 10→30、变化 20，但 R²≈0.8897（中等线性），提示中段偏移破坏全段线性、单一全局线掩盖分段；峰值 30@x=10，面积 215。不据此归因。", "evidence": ["observations.csv::curve_D; analysis.json::series_summary curve_D"]},
+      {"statement": "estimator_a 减 estimator_b 的五对均值差 0.05，精确双侧 p=0.0625；仅报告该五次划分的描述与分辨率，不外推普遍优劣。", "evidence": ["paired.csv::split/estimator/metric; analysis.json::paired_test"]}
+    ],
+    "anomalies": {
+      "status": "detected_in_synthetic_screen",
+      "items": [
+        {"series_id": "curve_D", "x": [4, 5, 6], "flag_kind": "scaled_outlier", "absolute_deviation_at_x4": 5.0, "scaled_deviation_at_x4": 5.0, "leave_one_out_median_at_x4": 18.0, "leave_one_out_mad_at_x4": 1.0, "envelope_at_x4": [15.0, 21.0], "threshold": "3 × leave-one-out MAD = 3"},
+        {"series_id": "curve_B", "x": [0, 1, 2, 3, 7, 8, 9, 10], "flag_kind": "zero_mad_only", "absolute_deviation_at_x0": 1.0, "scaled_deviation_at_x0": null, "note": "MAD=0 端点筛查伪影，非真实异常，需回查而非断言测错"}
+      ],
+      "evidence": ["observations.csv::curve_D/curve_B; analysis.json::curve_envelope.groups[0].held_out_series"]
+    },
+    "cause_candidates": [
+      {"statement": "候选 1（合成构造的人为中段偏移）：curve_D 在 x=4/5/6 被人为 +5。这只是示例生成机制，不是真实设备或材料原因。", "support": ["task.md 明确声明人为偏移", "observations.csv::curve_D x=4/5/6 y=23/25/27", "analysis.json::curve_D scaled_outlier 偏离 5"], "opposition": ["无真实设备/批次信息支持任何物理机理"], "causal_risk": "不得迁移到正式案例；合成构造不是因果证据。", "evidence": ["task.md::合成声明; observations.csv::curve_D"]},
+      {"statement": "候选 2（零 MAD 端点伪影而非异常）：curve_B/C 端点越界源于其余曲线在该 x 重合使 MAD=0，属筛查分辨率伪影。", "support": ["analysis.json::curve_B zero_mad_only, MAD=0, scaled=null", "observations.csv::x=0 处 A=10/C=9/D=10 重合"], "opposition": ["curve_B 全段 R²=1、斜率 2，与 A/C 平行，无中段偏移"], "causal_risk": "把零 MAD 标记当真实异常会误归因到错误曲线。", "evidence": ["observations.csv::curve_B; analysis.json::curve_envelope"]}
+    ],
+    "recheck_steps": [
+      {"action": "用同一 observations.csv 重跑 analyze，核对 curve_D 在 x=4 的留一 median=18、MAD=1、绝对偏离=5、包络[15,21]、scaled=5。", "decision_criterion": "复算值不一致则检查输入版本与网格；一致仍只确认描述性偏离，不升级因果。", "evidence": ["observations.csv::curve_D x=4; analysis.json::curve_envelope"]},
+      {"action": "核对 curve_B 在 x=0 的留一 MAD 是否为 0、scaled_deviation 是否为 null，确认其 flag_kind=zero_mad_only。", "decision_criterion": "若 MAD=0 且 scaled=null，则判为端点筛查伪影，不与 curve_D 同等排序。", "evidence": ["observations.csv::curve_B x=0; analysis.json::curve_envelope"]},
+      {"action": "重算 paired.csv 的五对差值与 32 个符号翻转，核对极端计数=2、双侧 p=0.0625。", "decision_criterion": "枚举计数或 p 不一致则检查差值方向与配对完整性；一致则确认分辨率限制。", "evidence": ["paired.csv::5 splits; analysis.json::paired_test"]}
+    ],
+    "next_experiments": [
+      {"change": "若要把合成计算演示扩展为估计器稳定性研究，预先增加独立 split 并保持配对（如 n≥10）。", "distinguishes": "提高符号翻转检验分辨率与划分覆盖（n=5 最小非零 p=0.0625），而非证明普遍因果优劣。", "evidence": ["paired.csv::5 splits; minimum nonzero two-sided p=0.0625"]},
+      {"change": "在 curve_D 偏移区间 x=4–6 附近加密采样点并补平行重复。", "distinguishes": "区分真实中段偏移与单点操作误差；本合成示例不执行该湿实验。", "evidence": ["observations.csv::curve_D x=4/5/6; analysis.json::curve_D scaled_outlier"]},
+      {"change": "为端点零 MAD 情形引入显式重复或对照，使 MAD 可估。", "distinguishes": "区分零 MAD 筛查伪影与真实端点偏离，避免误归因。", "evidence": ["observations.csv::curve_B x=0; analysis.json::zero_mad_only"]}
+    ],
+    "experimental_plan": {
+      "hypothesis": "合成曲线 D 的中段观测偏离其他三条曲线；估计器比较仅限五个配对 split。",
+      "variables": ["series_id", "x", "y", "split", "estimator", "metric"],
+      "controls": ["共同 x 网格", "留一参考曲线", "同一 split 配对"],
+      "parameters": {"mad_multiplier": 3.0, "minimum_series_for_loo": 4, "paired_exact_max_splits": 16, "saturation": "未配置，不评估"},
+      "resources": "Python 3 标准库；合成示例无湿实验资源、无设备/材料/时间成本。",
+      "steps": ["复核输入版本与 SHA256", "重算 LOO 包络与特征筛查", "枚举 32 个符号翻转", "按 flag_kind 区分真偏移与零 MAD 伪影"],
+      "criteria": "复算值与 analysis.json 一致；scaled_outlier 与 zero_mad_only 分开；配对 p 不小于 0.0625；五段与 plan/evidence/confirmations 非空且一致。"
+    },
+    "evidence_and_risks": {
+      "assumptions": ["四条曲线共享完全相同 x 网格", "五个 split 各自配对完整", "合成偏移为人为构造，非真实机理"],
+      "thresholds": {"mad_multiplier": 3.0, "paired_test": "two-sided exact sign-flip", "minimum_nonzero_two_sided_p": 0.0625},
+      "risks": ["LOO 越界不等于设备故障", "n=5 不能得到 p<0.05", "零 MAD 时不得报告无穷 z", "把零 MAD 伪影当真实异常会误归因", "合成结论不得迁移正式案例"],
+      "qc": ["saturation_not_assessed", "replication_not_assessable"]
+    },
+    "confirmations": {"items": [], "note": "合成示例无真实专家确认、安全或伦理审批、设备可用性确认；脚本不生成许可，未经确认的建议不写成可执行事实。"}
+  },
+  "sources": [],
+  "uncertainty": [
+    "人为偏移的原因就是合成数据构造；该示例不提供任何真实设备、实验机制或因果信息。",
+    "零 MAD 端点标记的真实意义需真实重复/对照才能判定，本示例仅演示区分方法。"
+  ],
+  "limitations": [
+    "合成示例，非正式案例结果。只有四条曲线和五个 split，不用于领域阈值或普遍性能判断。"
+  ],
+  "change_records": [
+    "核对了合成 observations.csv 的 curve_D 在 x=4、5、6 的人为 +5 偏移及 analysis.json 的留一结果（median=18/MAD=1/偏离5/包络[15,21]）。",
+    "核对了 curve_B 端点零 MAD（MAD=0/scaled=null/flag_kind=zero_mad_only）与 curve_D scaled_outlier 的区分。",
+    "核对了 paired.csv 的五对差值（0.06/0.06/0.03/0.06/0.04）和 32 个符号翻转的精确计数（2/32，p=0.0625）。"
+  ]
+}
