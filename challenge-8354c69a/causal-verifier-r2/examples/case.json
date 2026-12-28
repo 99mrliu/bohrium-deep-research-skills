@@ -1,0 +1,77 @@
+{
+  "case_id": "synthetic-causal-verification-001",
+  "task": "合成示例，非正式案例结果。判断一个虚拟响应偏移更像仪器参考漂移还是批次混杂，并设计复核与后续实验。示例中的材料均为虚构文本数据，不对应任何官方答案。",
+  "output_contract": {
+    "required_fields": [
+      "trends",
+      "anomalies",
+      "cause_candidates",
+      "recheck_steps",
+      "next_experiments",
+      "experimental_plan",
+      "evidence_and_risks",
+      "confirmations",
+      "sources",
+      "uncertainty",
+      "change_records",
+      "limitations"
+    ],
+    "format": "json",
+    "language": "zh-CN"
+  },
+  "materials": {
+    "run_log": [
+      {
+        "run": "R1",
+        "batch": "B1",
+        "run_order": 1,
+        "reference_delta_mm": 0.02,
+        "response_shift_mm": 0.05
+      },
+      {
+        "run": "R2",
+        "batch": "B2",
+        "run_order": 2,
+        "reference_delta_mm": 0.05,
+        "response_shift_mm": 0.19
+      },
+      {
+        "run": "R3",
+        "batch": "B1",
+        "run_order": 3,
+        "reference_delta_mm": 0.09,
+        "response_shift_mm": 0.08
+      },
+      {
+        "run": "R4",
+        "batch": "B2",
+        "run_order": 4,
+        "reference_delta_mm": 0.12,
+        "response_shift_mm": 0.22
+      }
+    ],
+    "batch_manifest": [
+      {
+        "batch": "B1",
+        "received_day": 1,
+        "runs": ["R1", "R3"]
+      },
+      {
+        "batch": "B2",
+        "received_day": 2,
+        "runs": ["R2", "R4"]
+      }
+    ],
+    "reference_protocol": {
+      "artifact": "virtual retained reference coupon",
+      "repeatability_band_mm": 0.03,
+      "steps": [
+        "Measure the retained reference coupon in one fixed batch.",
+        "Leave material and fixture unchanged for the stated interval.",
+        "Measure the same coupon again on the same channel.",
+        "Compare the before/after reference_delta with repeatability_band_mm."
+      ],
+      "note": "Synthetic protocol; no real instrument, coupon, log, or approval exists."
+    }
+  }
+}

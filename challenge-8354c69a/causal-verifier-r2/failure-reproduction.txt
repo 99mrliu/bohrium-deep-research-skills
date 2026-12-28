@@ -1,0 +1,69 @@
+test_broken_review_is_unable (__main__.CausalVerifierTests.test_broken_review_is_unable) ... ok
+test_candidate_without_test_is_flagged (__main__.CausalVerifierTests.test_candidate_without_test_is_flagged) ... FAIL
+test_missing_cost_and_confirmation_fail_closed (__main__.CausalVerifierTests.test_missing_cost_and_confirmation_fail_closed) ... ok
+test_no_discriminating_action_fails_closed (__main__.CausalVerifierTests.test_no_discriminating_action_fails_closed) ... ok
+test_nonexistent_json_pointer_rejected (__main__.CausalVerifierTests.test_nonexistent_json_pointer_rejected) ... FAIL
+test_prediction_without_observable_content_rejected (__main__.CausalVerifierTests.test_prediction_without_observable_content_rejected) ... FAIL
+test_source_hash_verified_for_nested_pointer (__main__.CausalVerifierTests.test_source_hash_verified_for_nested_pointer) ... ERROR
+test_stale_source_hash_rejected (__main__.CausalVerifierTests.test_stale_source_hash_rejected) ... FAIL
+test_success_and_stable_hashes (__main__.CausalVerifierTests.test_success_and_stable_hashes) ... FAIL
+test_unsupported_contract_shape_is_partial (__main__.CausalVerifierTests.test_unsupported_contract_shape_is_partial) ... ok
+
+======================================================================
+ERROR: test_source_hash_verified_for_nested_pointer (__main__.CausalVerifierTests.test_source_hash_verified_for_nested_pointer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/causal-verifier-r2/skill/tests/test_adjudicate.py", line 79, in test_source_hash_verified_for_nested_pointer
+    self.assertEqual(source_row["locator_semantics"], "json_pointer_resolved")
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'locator_semantics'
+
+======================================================================
+FAIL: test_candidate_without_test_is_flagged (__main__.CausalVerifierTests.test_candidate_without_test_is_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/causal-verifier-r2/skill/tests/test_adjudicate.py", line 98, in test_candidate_without_test_is_flagged
+    self.assertFalse(h3["has_discriminating_test"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_nonexistent_json_pointer_rejected (__main__.CausalVerifierTests.test_nonexistent_json_pointer_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/causal-verifier-r2/skill/tests/test_adjudicate.py", line 69, in test_nonexistent_json_pointer_rejected
+    self.assertEqual(proc.returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_prediction_without_observable_content_rejected (__main__.CausalVerifierTests.test_prediction_without_observable_content_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/causal-verifier-r2/skill/tests/test_adjudicate.py", line 84, in test_prediction_without_observable_content_rejected
+    self.assertEqual(proc.returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_stale_source_hash_rejected (__main__.CausalVerifierTests.test_stale_source_hash_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/causal-verifier-r2/skill/tests/test_adjudicate.py", line 61, in test_stale_source_hash_rejected
+    self.assertEqual(proc.returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_success_and_stable_hashes (__main__.CausalVerifierTests.test_success_and_stable_hashes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/causal-verifier-r2/skill/tests/test_adjudicate.py", line 55, in test_success_and_stable_hashes
+    self.assertTrue(all(item.get("sha256") for item in a["sources"]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.395s
+
+FAILED (failures=5, errors=1)
