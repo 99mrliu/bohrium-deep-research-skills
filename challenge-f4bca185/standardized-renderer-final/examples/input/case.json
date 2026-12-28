@@ -1,0 +1,90 @@
+{
+  "case_id": "synthetic-standardized-renderer-v1",
+  "notice": "合成示例，非官方答案",
+  "sources": [
+    {
+      "source_id": "SYN-DOC",
+      "citation": "Synthetic extraction fixture only; not a real paper."
+    }
+  ],
+  "records": [
+    {
+      "record_id": "r1",
+      "source_id": "SYN-DOC",
+      "material_name": "Alloy A",
+      "metric": "Temp",
+      "measurement": "25 °C",
+      "conditions": "ambient",
+      "technique": "DSC",
+      "source_locator": "Table S1"
+    }
+  ],
+  "nested": {
+    "rows": [
+      {
+        "row_id": "r2",
+        "source_id": "SYN-DOC",
+        "entity": "Alloy A",
+        "property": "temperature",
+        "value": "298.15 K",
+        "context": "ambient",
+        "method": "DSC",
+        "source_locator": "Table S1"
+      },
+      {
+        "row_id": "r3",
+        "source_id": "SYN-DOC",
+        "entity": "Alloy A",
+        "property": "temperature",
+        "value": "25 °C",
+        "context": "10 bar",
+        "pressure": "10 bar",
+        "method": "DSC",
+        "source_locator": "Table S1"
+      },
+      {
+        "row_id": "r4",
+        "source_id": "SYN-DOC",
+        "entity": "Alloy B",
+        "property": "temperature",
+        "value": "20–30 °C",
+        "context": "ambient",
+        "method": "DSC",
+        "source_locator": "Table S2"
+      },
+      {
+        "row_id": "r5",
+        "source_id": "SYN-DOC",
+        "entity": "Catalyst C",
+        "property": "reaction yield",
+        "value": "N/A",
+        "unit": "%",
+        "context": "ambient",
+        "source_locator": "Table S3"
+      },
+      {
+        "row_id": "r6",
+        "source_id": "SYN-DOC",
+        "entity": "Sample D",
+        "property": "ratio",
+        "value": "12 furlong",
+        "context": "ambient",
+        "source_locator": "Table S4"
+      }
+    ]
+  },
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string"},
+      "answer": {"type": "string"},
+      "cleaned_rows": {"type": "list"},
+      "sources": {"type": "list"},
+      "uncertainty": {"type": "list"},
+      "change_records": {"type": "list"},
+      "artifacts": {"type": "list"}
+    },
+    "required": ["case_id", "status", "answer", "cleaned_rows", "sources", "uncertainty", "change_records", "artifacts"]
+  }
+}
