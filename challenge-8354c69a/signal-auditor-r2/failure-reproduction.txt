@@ -1,0 +1,93 @@
+test_duplicate_paired_rows_block_success (__main__.SignalAuditorTests.test_duplicate_paired_rows_block_success) ... FAIL
+test_group_conflict_blocks_success (__main__.SignalAuditorTests.test_group_conflict_blocks_success) ... /Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/signal-auditor-r2/skill/tests/test_signal_audit.py:86: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/tmpt9y8xx77/input/observations.csv' mode='r' encoding='utf-8'>
+  rows = list(csv.DictReader(path.open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_invalid_contract_default_cannot_hide_bad_config (__main__.SignalAuditorTests.test_invalid_contract_default_cannot_hide_bad_config) ... FAIL
+test_missing_summary_rejected_without_stale_reuse (__main__.SignalAuditorTests.test_missing_summary_rejected_without_stale_reuse) ... ok
+test_quantitative_claim_mismatch_rejected (__main__.SignalAuditorTests.test_quantitative_claim_mismatch_rejected) ... FAIL
+test_saturation_is_explicit_and_detected (__main__.SignalAuditorTests.test_saturation_is_explicit_and_detected) ... ok
+test_success_and_determinism (__main__.SignalAuditorTests.test_success_and_determinism) ... ERROR
+test_unit_conflict_blocks_success (__main__.SignalAuditorTests.test_unit_conflict_blocks_success) ... /Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/signal-auditor-r2/skill/tests/test_signal_audit.py:97: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/7r/mnfbx0px1j14kpqsr2bp7nyc0000gn/T/tmptygnm6mu/input/observations.csv' mode='r' encoding='utf-8'>
+  rows = list(csv.DictReader(path.open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_unknown_claim_kind_rejected (__main__.SignalAuditorTests.test_unknown_claim_kind_rejected) ... FAIL
+test_valid_quantitative_claim_verified (__main__.SignalAuditorTests.test_valid_quantitative_claim_verified) ... ERROR
+
+======================================================================
+ERROR: test_success_and_determinism (__main__.SignalAuditorTests.test_success_and_determinism)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/signal-auditor-r2/skill/tests/test_signal_audit.py", line 59, in test_success_and_determinism
+    self.assertTrue(result["verification"]["checked_claim_count"] >= 1)
+                    ~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'verification'
+
+======================================================================
+ERROR: test_valid_quantitative_claim_verified (__main__.SignalAuditorTests.test_valid_quantitative_claim_verified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/signal-auditor-r2/skill/tests/test_signal_audit.py", line 80, in test_valid_quantitative_claim_verified
+    verification = self.result()["verification"]
+                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'verification'
+
+======================================================================
+FAIL: test_duplicate_paired_rows_block_success (__main__.SignalAuditorTests.test_duplicate_paired_rows_block_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/signal-auditor-r2/skill/tests/test_signal_audit.py", line 135, in test_duplicate_paired_rows_block_success
+    self.assertEqual(proc.returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_group_conflict_blocks_success (__main__.SignalAuditorTests.test_group_conflict_blocks_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/signal-auditor-r2/skill/tests/test_signal_audit.py", line 92, in test_group_conflict_blocks_success
+    self.assertEqual(proc.returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_invalid_contract_default_cannot_hide_bad_config (__main__.SignalAuditorTests.test_invalid_contract_default_cannot_hide_bad_config)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/signal-auditor-r2/skill/tests/test_signal_audit.py", line 111, in test_invalid_contract_default_cannot_hide_bad_config
+    self.assertEqual(proc.returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_quantitative_claim_mismatch_rejected (__main__.SignalAuditorTests.test_quantitative_claim_mismatch_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/signal-auditor-r2/skill/tests/test_signal_audit.py", line 68, in test_quantitative_claim_mismatch_rejected
+    self.assertEqual(proc.returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_unit_conflict_blocks_success (__main__.SignalAuditorTests.test_unit_conflict_blocks_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/signal-auditor-r2/skill/tests/test_signal_audit.py", line 103, in test_unit_conflict_blocks_success
+    self.assertEqual(proc.returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_unknown_claim_kind_rejected (__main__.SignalAuditorTests.test_unknown_claim_kind_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/liuhengshen/Desktop/bhr_product/work/8354c69a-dual/signal-auditor-r2/skill/tests/test_signal_audit.py", line 142, in test_unknown_claim_kind_rejected
+    self.assertEqual(proc.returncode, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.343s
+
+FAILED (failures=6, errors=2)
