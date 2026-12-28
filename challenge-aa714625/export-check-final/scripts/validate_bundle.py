@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Validate the text-only Skill bundle contract and emit a hash manifest."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ALLOWED = {".md", ".txt", ".json", ".yaml", ".yml", ".toml", ".csv", ".tex",
+           ".py", ".sh", ".js", ".html", ".css", ".svg"}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    root = args.root.resolve()
+    errors, files = [], []
+    for path in sorted(root.rglob("*")):
+        if path.is_symlink():
+            errors.append(f"symlink forbidden: {path.relative_to(root)}")
+            continue
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root).as_posix()
+        raw = path.read_bytes()
+        if path.suffix.lower() not in ALLOWED and path.name != "LICENSE":
+            errors.append(f"unsupported extension: {rel}")
+        if b"\x00" in raw:
+            errors.append(f"binary NUL byte: {rel}")
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            errors.append(f"not UTF-8: {rel}")
+            continue
+        if re.search(r"(?i)(api[_-]?key|access[_-]?token|password)\s*[:=]\s*['\"][^'\"]+['\"]", text):
+            errors.append(f"possible credential literal: {rel}")
+        files.append({"path": rel, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
+    if len(files) > 50:
+        errors.append(f"file count {len(files)} exceeds 50")
+    total = sum(item["bytes"] for item in files)
+    if total > 2_000_000:
+        errors.append(f"total bytes {total} exceeds 2000000")
+    if total and max(item["bytes"] for item in files) > 500_000:
+        errors.append("a file exceeds 500000 bytes")
+    for required in ("SKILL.md", "SUBMISSION.md", "export_artwork.py", "artwork_core.py", "GITHUB_URL.txt"):
+        if not (root / required).is_file():
+            errors.append(f"missing required file: {required}")
+    skill = (root / "SKILL.md").read_text(encoding="utf-8") if (root / "SKILL.md").is_file() else ""
+    front = skill.split("\n---", 2)[0] if skill.startswith("---\n") else ""
+    if not front or "\nname:" not in front or "\ndescription:" not in front:
+        errors.append("SKILL.md lacks name/description frontmatter")
+    submission = (root / "SUBMISSION.md").read_text(encoding="utf-8") if (root / "SUBMISSION.md").is_file() else ""
+    for heading in ("# 好任务", "# 好作品", "# 好效果"):
+        if heading not in submission:
+            errors.append(f"SUBMISSION.md missing {heading}")
+    url = (root / "GITHUB_URL.txt").read_text(encoding="utf-8").splitlines() if (root / "GITHUB_URL.txt").is_file() else []
+    if not url or url[0] != "https://github.com/99mrliu/bohrium-deep-research-skills/tree/main/challenge-aa714625/export-check-final" or (len(url) > 1 and url[1] != "SKILL.md"):
+        errors.append("GITHUB_URL.txt does not match assigned URL/path")
+    report = {"status": "passed" if not errors else "failed", "file_count": len(files),
+              "total_bytes": total, "errors": errors, "files": files,
+              "bundle_sha256": hashlib.sha256(json.dumps(files, ensure_ascii=False, sort_keys=True).encode()).hexdigest()}
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({k: report[k] for k in ("status", "file_count", "total_bytes", "bundle_sha256", "errors")}, ensure_ascii=False, indent=2))
+    return 0 if not errors else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
