@@ -1,0 +1,243 @@
+{
+  "assumptions": [
+    {
+      "id": "A1",
+      "kind": "explicit",
+      "source": {
+        "formula_id": "F1",
+        "page": "1",
+        "section": "paragraph 3"
+      },
+      "statement": "K+S != 0"
+    }
+  ],
+  "case_id": "synthetic-formula-source-forensics",
+  "overall_status": "complete",
+  "source_binding_errors": [],
+  "steps": [
+    {
+      "depends_on": [],
+      "expression": "v - V*S/(K+S)",
+      "guards": [
+        {
+          "guard": "A1",
+          "kind": "explicit",
+          "sample_results": [
+            {
+              "left": "4",
+              "name": "synthetic-base",
+              "passed": true,
+              "right": "0"
+            }
+          ],
+          "statement": "K+S != 0",
+          "status": "assumed_explicit"
+        }
+      ],
+      "id": "s1",
+      "normalized_expression": "(K*v - S*V + S*v)/(K + S)",
+      "operation": "given",
+      "reasons": [
+        "source-declared zero-form; transcription is not independently proved"
+      ],
+      "samples": [
+        {
+          "assignment": {
+            "K": "3",
+            "S": "1",
+            "V": "2",
+            "v": "1/2"
+          },
+          "name": "synthetic-base",
+          "numeric_match": null,
+          "value": "0"
+        }
+      ],
+      "source": {
+        "formula_id": "F1",
+        "page": "1",
+        "section": "equation (3)"
+      },
+      "verdict": "exact_verified"
+    },
+    {
+      "depends_on": [
+        "s1"
+      ],
+      "expression": "v*(K+S) - V*S",
+      "factor": "K+S",
+      "guards": [
+        {
+          "guard": "A1",
+          "kind": "explicit",
+          "sample_results": [
+            {
+              "left": "4",
+              "name": "synthetic-base",
+              "passed": true,
+              "right": "0"
+            }
+          ],
+          "statement": "K+S != 0",
+          "status": "assumed_explicit"
+        }
+      ],
+      "id": "s2",
+      "normalized_expression": "K*v - S*V + S*v",
+      "operation": "multiply_nonzero",
+      "reasons": [
+        "requested exact transformation matches target"
+      ],
+      "samples": [
+        {
+          "assignment": {
+            "K": "3",
+            "S": "1",
+            "V": "2",
+            "v": "1/2"
+          },
+          "name": "synthetic-base",
+          "reference_value": "0",
+          "relative_distance": 0.0,
+          "value": "0"
+        }
+      ],
+      "source": {
+        "formula_id": "F1",
+        "page": "1",
+        "section": "exact multiplication"
+      },
+      "verdict": "exact_verified"
+    },
+    {
+      "depends_on": [
+        "s2"
+      ],
+      "expression": "v*K + v*S - V*S",
+      "guards": [],
+      "id": "s3",
+      "normalized_expression": "K*v - S*V + S*v",
+      "operation": "expand",
+      "reasons": [
+        "exact sparse-polynomial/rational equality"
+      ],
+      "samples": [
+        {
+          "assignment": {
+            "K": "3",
+            "S": "1",
+            "V": "2",
+            "v": "1/2"
+          },
+          "name": "synthetic-base",
+          "reference_value": "0",
+          "relative_distance": 0.0,
+          "value": "0"
+        }
+      ],
+      "source": {
+        "formula_id": "F1",
+        "page": "1",
+        "section": "exact expansion"
+      },
+      "verdict": "exact_verified"
+    },
+    {
+      "depends_on": [
+        "s3"
+      ],
+      "expression": "1/2*3 + 1/2*1 - 2*1",
+      "guards": [],
+      "id": "s4",
+      "normalized_expression": "0",
+      "operation": "substitute",
+      "reasons": [
+        "simultaneous substitution is exactly equal"
+      ],
+      "samples": [
+        {
+          "assignment": {
+            "K": "3",
+            "S": "1",
+            "V": "2",
+            "v": "1/2"
+          },
+          "name": "synthetic-base",
+          "reference_value": "0",
+          "relative_distance": 0.0,
+          "value": "0"
+        }
+      ],
+      "source": {
+        "formula_id": "F1",
+        "page": "1",
+        "section": "synthetic substitution"
+      },
+      "substitutions": {
+        "K": "3",
+        "S": "1",
+        "V": "2",
+        "v": "1/2"
+      },
+      "verdict": "exact_verified"
+    }
+  ],
+  "synthetic": true,
+  "uncertainty": [],
+  "variables": [
+    {
+      "definition": "fictional limiting rate",
+      "name": "V",
+      "origin": "explicit",
+      "range": "not_reported",
+      "source": {
+        "formula_id": "F1",
+        "page": "1",
+        "section": "paragraph 3"
+      },
+      "unit": "not_reported"
+    },
+    {
+      "definition": "fictional positive constant",
+      "name": "K",
+      "origin": "explicit",
+      "range": "K > 0",
+      "source": {
+        "formula_id": "F1",
+        "page": "1",
+        "section": "paragraph 3"
+      },
+      "unit": "not_reported"
+    },
+    {
+      "definition": "fictional substrate variable",
+      "name": "S",
+      "origin": "explicit",
+      "range": "S >= 0",
+      "source": {
+        "formula_id": "F1",
+        "page": "1",
+        "section": "paragraph 3"
+      },
+      "unit": "not_reported"
+    },
+    {
+      "definition": "corresponding rate",
+      "name": "v",
+      "origin": "explicit",
+      "range": "not_reported",
+      "source": {
+        "formula_id": "F1",
+        "page": "1",
+        "section": "paragraph 3"
+      },
+      "unit": "not_reported"
+    }
+  ],
+  "verdict_counts": {
+    "blocked": 0,
+    "exact_verified": 4,
+    "numeric_witness": 0,
+    "violated": 0
+  }
+}
