@@ -1,0 +1,42 @@
+{
+  "case_id": "synthetic-standardized-renderer-r2",
+  "notice": "Synthetic regression fixture only; not a real paper or official answer.",
+  "sources": [{"source_id": "SYN-R2", "citation": "Synthetic fixture; no scientific source claimed."}],
+  "rules": {
+    "property_rules": [
+      {"id": "P-STATUS-R2", "priority": 110, "canonical": "status", "aliases": ["status"], "value_type": "categorical", "allowed_values": {"accepted": ["pass", "passed", "accepted"], "rejected": ["fail", "failed", "rejected"]}},
+      {"id": "P-VALIDATED-R2", "priority": 120, "canonical": "validated", "aliases": ["validated"], "value_type": "boolean"}
+    ]
+  },
+  "records": [
+    {"row_id": "c1", "source_id": "SYN-R2", "entity": "Synthetic solution", "property": "concentration", "value": "2 μg/L", "context": "ambient", "source_locator": "Synthetic Table A"},
+    {"row_id": "e1", "source_id": "SYN-R2", "entity": "Synthetic catalyst", "property": "molar energy", "value": "1.5 kJ mol⁻¹", "context": "ambient", "source_locator": "Synthetic Table A"},
+    {"row_id": "t1", "source_id": "SYN-R2", "entity": "Synthetic alloy", "property": "temperature", "value": "-20–-10 °C", "context": "ambient", "source_locator": "Synthetic Table B"},
+    {"row_id": "s1", "source_id": "SYN-R2", "entity": "Synthetic assay", "property": "status", "value": "PASSED", "verified": "yes", "source_locator": "Synthetic Table C"},
+    {"row_id": "s2", "source_id": "SYN-R2", "entity": "Synthetic assay", "property": "status", "value": "rejected", "verified": "no", "source_locator": "Synthetic Table C"},
+    {"row_id": "s3", "source_id": "SYN-R2", "entity": "Synthetic assay", "property": "status", "value": "maybe", "verified": "perhaps", "source_locator": "Synthetic Table C"},
+    {"row_id": "m1", "source_id": "SYN-R2", "entity": "Synthetic sample", "property": "mass", "value": "250 mg", "source_locator": "Synthetic Table D"},
+    {"row_id": "b1", "source_id": "SYN-R2", "entity": "Synthetic check", "property": "validated", "value": "yes", "source_locator": "Synthetic Table D"},
+    {"row_id": "c2", "source_id": "SYN-R2", "entity": "Synthetic solution", "property": "concentration", "value": "0.002 mg/L", "context": "ambient", "source_locator": "Synthetic Table A"},
+    {"row_id": "c3", "source_id": "SYN-R2", "entity": "Synthetic solution", "property": "concentration", "value": "3 mg/L", "context": "heated", "source_locator": "Synthetic Table A"},
+    {"row_id": "y1", "source_id": "SYN-R2", "entity": "Synthetic reaction", "property": "yield", "value": "120 %", "source_locator": "Synthetic Table E"},
+    {"row_id": "q1", "source_id": "SYN-R2", "entity": "Synthetic measurement", "property": "temperature", "value": "≈25 °C", "source_locator": "Synthetic Table F"}
+  ],
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string"},
+      "answer": {"type": "string"},
+      "cleaned_rows": {"type": "array"},
+      "row_count": {"type": "integer"},
+      "change_count": {"type": "integer"},
+      "source_coverage": {"type": "object"},
+      "sources": {"type": "array"},
+      "uncertainty": {"type": "array"},
+      "change_records": {"type": "array"},
+      "artifacts": {"type": "array"}
+    },
+    "required": ["case_id", "status", "answer", "cleaned_rows", "row_count", "change_count", "source_coverage", "sources", "uncertainty", "change_records", "artifacts"]
+  }
+}

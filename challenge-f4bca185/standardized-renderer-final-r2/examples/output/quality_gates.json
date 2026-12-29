@@ -1,0 +1,186 @@
+{
+  "gates": [
+    {
+      "details": {
+        "input_rows": 8,
+        "output_rows": 8,
+        "postcondition": "one output row per discovered input row; no merge or deletion",
+        "unique_row_ids": 8
+      },
+      "name": "row_conservation",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "checked_rows": 8,
+        "errors": [],
+        "postcondition": "canonical_json(raw_input) and raw_sha256 equal the untouched input record"
+      },
+      "name": "raw_immutable",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "checked_changes": 6,
+        "errors": [],
+        "postcondition": "ROUND_HALF_UP(raw * scale + offset, decimal_places) equals every stored endpoint and numeric value"
+      },
+      "name": "conversion_recompute",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "errors": [],
+        "postcondition": "duplicate_of targets share exact_key and context_key; every exact_key has one context; all rows remain",
+        "same_core_different_context_rows": 3
+      },
+      "name": "no_cross_context_merge",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "checked_rows": 8,
+        "columns": 45,
+        "errors": [],
+        "postcondition": "every CSV cell is the deterministic scalar/JSON rendering of the same final row object"
+      },
+      "name": "csv_json_consistency",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "contract_fields": [
+          "answer",
+          "artifacts",
+          "case_id",
+          "change_records",
+          "cleaned_rows",
+          "sources",
+          "status",
+          "uncertainty"
+        ],
+        "errors": [],
+        "postcondition": "all contract fields exist and satisfy scalar/container types including number/integer/boolean; unknowns are null and unresolved",
+        "required_standard_fields": [
+          "artifacts",
+          "case_id",
+          "change_records",
+          "sources",
+          "status",
+          "uncertainty"
+        ],
+        "unknown_null_fields": []
+      },
+      "name": "output_contract_coverage",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "case_override_applied": false,
+        "postcondition": "unique rule IDs/aliases; finite scales/offsets; defined target units; typed allowed values; duplicate keys present",
+        "rule_counts": {
+          "field_rules": 16,
+          "property_rules": 10,
+          "unit_rules": 27
+        },
+        "schema_version": "2.0"
+      },
+      "name": "rulebook_integrity",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "coverage": {
+          "covered_rows": 8,
+          "data_type_counts": {
+            "number": 8
+          },
+          "entries": [
+            {
+              "converted_rows": 4,
+              "encoding": "utf-8",
+              "kind": "case_json",
+              "row_ids": [
+                "R000001",
+                "R000002",
+                "R000003",
+                "R000004",
+                "R000005",
+                "R000006"
+              ],
+              "rows": 6,
+              "sha256": "6b52ecd281fbb987963e06650e56c38a0f0a3afa97d979cb58d17fadd30860d5",
+              "source_ids": [
+                "SYN-DOC",
+                "SYN-DOC",
+                "SYN-DOC",
+                "SYN-DOC",
+                "SYN-DOC",
+                "SYN-DOC"
+              ],
+              "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r2/skill/examples/input/case.json"
+            },
+            {
+              "converted_rows": 1,
+              "encoding": "utf-8-sig",
+              "kind": "delimited_material",
+              "row_ids": [
+                "R000007"
+              ],
+              "rows": 1,
+              "sha256": "33ddb7932d888f926be4d47947221a9d56a4e6d0907b01bfa0ad34cbfa6f1b83",
+              "source_ids": [
+                "SYN-DOC"
+              ],
+              "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r2/skill/examples/input/material.csv"
+            },
+            {
+              "converted_rows": 1,
+              "encoding": "utf-8-sig",
+              "kind": "delimited_material",
+              "row_ids": [
+                "R000008"
+              ],
+              "rows": 1,
+              "sha256": "2f652b13583a34b96cae46698e441086ae2c85ae444e76e17203c58a1f0eb3f8",
+              "source_ids": [
+                "SYN-DOC"
+              ],
+              "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r2/skill/examples/input/material.txt"
+            }
+          ],
+          "files": 3,
+          "numeric_status_counts": {
+            "converted": 5,
+            "converted_interval": 1,
+            "missing": 1,
+            "unknown_unit": 1
+          },
+          "rows_without_source_id": 0,
+          "total_rows": 8
+        },
+        "errors": [],
+        "postcondition": "every row has an immutable source pointer; discovered source bytes still match; all rows are covered"
+      },
+      "name": "source_coverage",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "algorithm": "sha256",
+        "core_manifest": {
+          "change_records.json": "01918da729c2dcfa1b3977dc812f601749abcb32d47be4fb143fc079a874a4a8",
+          "cleaned_rows.csv": "528358f8182bf803319432764b1872838c9984fad1d05db45b0a23b7d2b077d0",
+          "cleaned_rows.json": "1fb16a576726fd92c6a6a9713375cfc97d437e5b4e029d98d34426246717d96f",
+          "review_queue.json": "82c6baf4507d161e119b4a41aff692af9b46514008b45bee040f2188abbbda75"
+        },
+        "errors": [],
+        "postcondition": "core files equal independently serialized final objects and their SHA-256; final result.json lists hashes for all six non-self artifacts; result.json self-hash excluded"
+      },
+      "name": "artifact_hash",
+      "status": "pass"
+    }
+  ],
+  "schema_version": "1.0",
+  "status": "pass"
+}
