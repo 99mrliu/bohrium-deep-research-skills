@@ -1,0 +1,60 @@
+{
+  "allowed_changes": [
+    {
+      "kind": "documentclass",
+      "before": "article",
+      "after": null,
+      "reason": "合成任务要求迁出 article 文档类",
+      "source": "task.md:L5"
+    },
+    {
+      "kind": "documentclass",
+      "before": null,
+      "after": "synthconf",
+      "reason": "合成任务要求使用随案本地会议模板",
+      "source": "task.md:L5"
+    },
+    {
+      "kind": "package",
+      "before": "booktabs",
+      "after": null,
+      "reason": "本地模板已加载 booktabs，移除导言区重复加载",
+      "source": "revised/synthconf.cls.txt:L4"
+    },
+    {
+      "kind": "environment",
+      "before": null,
+      "after": "begin:abstract",
+      "reason": "会议模板要求补充摘要环境",
+      "source": "task.md:L5"
+    },
+    {
+      "kind": "environment",
+      "before": null,
+      "after": "end:abstract",
+      "reason": "会议模板要求补充摘要环境",
+      "source": "task.md:L5"
+    },
+    {
+      "kind": "math",
+      "before": "\\alpha+\\beta=1\\label{eq:balance}",
+      "after": "\\alpha+\\gamma=1\\label{eq:balance}",
+      "reason": "合成任务要求修正公式第二项符号",
+      "source": "task.md:L6"
+    },
+    {
+      "kind": "table_cell",
+      "before": "0.41",
+      "after": "0.42",
+      "reason": "合成任务要求修正表格单元格",
+      "source": "task.md:L7"
+    },
+    {
+      "kind": "table_layout",
+      "before": "{lcc}",
+      "after": "{p{2.2cm}cc}",
+      "reason": "合成任务要求调整第一列宽",
+      "source": "task.md:L7"
+    }
+  ]
+}

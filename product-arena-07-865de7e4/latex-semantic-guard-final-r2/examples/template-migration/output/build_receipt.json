@@ -1,0 +1,114 @@
+{
+  "schema": "latex-semantic-guard/build-receipt-v2",
+  "status": "complete",
+  "converged": true,
+  "source_tree_sha256": "5cf9a3e70c833ac1c145c67bb84be3d81d8236d54bd356e074a04a77c9639a5f",
+  "engine": "tectonic",
+  "engine_executable": "/opt/homebrew/bin/tectonic",
+  "engine_version": "Tectonic 0.17.0",
+  "platform": "macOS-15.7.4-arm64-arm-64bit-Mach-O",
+  "main": "main.tex",
+  "passes": [
+    {
+      "pass": 1,
+      "command": [
+        "/opt/homebrew/bin/tectonic",
+        "main.tex",
+        "--outdir",
+        "../build",
+        "--keep-intermediates",
+        "--keep-logs"
+      ],
+      "returncode": 0,
+      "duration_seconds": 0.235622,
+      "state_converged": false,
+      "state_sha256": {
+        "main.aux": "719f0c1bc03f8c11a5fa82853b888f6cce49dfa65f65c40e9a816ab1ed9b0c0f",
+        "main.bbl": "ddcb9eaecd1ea60c59c1c1d6be01a238c83d3893c5e67a1c45c9027a695f5e56"
+      },
+      "stdout": "note: Running TeX ...\nnote: Running BibTeX on main.aux ...\nnote: Rerunning TeX because bibtex was run ...\nnote: Rerunning TeX because \"main.aux\" changed ...\nnote: Running xdvipdfmx ...\nnote: Writing `../build/main.bbl` (186 B)\nnote: Writing `../build/main.log` (4.5185546875 KiB)\nnote: Writing `../build/main.aux` (390 B)\nnote: Writing `../build/main.blg` (185 B)\nnote: Writing `../build/main.pdf` (25.880859375 KiB)\n",
+      "stderr": "",
+      "undefined_references": [],
+      "undefined_citations": [],
+      "diagnostics": {
+        "errors": [],
+        "warnings": [],
+        "root_cause": null,
+        "cascade_error_count": 0
+      }
+    },
+    {
+      "pass": 2,
+      "command": [
+        "/opt/homebrew/bin/tectonic",
+        "main.tex",
+        "--outdir",
+        "../build",
+        "--keep-intermediates",
+        "--keep-logs"
+      ],
+      "returncode": 0,
+      "duration_seconds": 0.234552,
+      "state_converged": true,
+      "state_sha256": {
+        "main.aux": "719f0c1bc03f8c11a5fa82853b888f6cce49dfa65f65c40e9a816ab1ed9b0c0f",
+        "main.bbl": "ddcb9eaecd1ea60c59c1c1d6be01a238c83d3893c5e67a1c45c9027a695f5e56"
+      },
+      "stdout": "note: Running TeX ...\nnote: Running BibTeX on main.aux ...\nnote: Rerunning TeX because bibtex was run ...\nnote: Rerunning TeX because \"main.aux\" changed ...\nnote: Running xdvipdfmx ...\nnote: Writing `../build/main.blg` (185 B)\nnote: Writing `../build/main.pdf` (25.880859375 KiB)\nnote: Writing `../build/main.bbl` (186 B)\nnote: Writing `../build/main.log` (4.5185546875 KiB)\nnote: Writing `../build/main.aux` (390 B)\n",
+      "stderr": "",
+      "undefined_references": [],
+      "undefined_citations": [],
+      "diagnostics": {
+        "errors": [],
+        "warnings": [],
+        "root_cause": null,
+        "cascade_error_count": 0
+      }
+    }
+  ],
+  "pdf_present": true,
+  "undefined_references": [],
+  "undefined_citations": [],
+  "fatal_diagnostics": false,
+  "artifact_sha256": {
+    "build_report.json": "b8d77566f5b19835b7185373c5e719b3a1e8f00989f38a19eabd4b9493d3459c",
+    "build.log.txt": "5f8a1e8847a1826eb886bb98f5b16da57166f06019eefbcd626e3886e202df49",
+    "build_stdout.txt": "42b8f8b7ca1926c41e583fb9de4f89fdc15e72698bf71ce44ddc4a12f0dd3654",
+    "build_stderr.txt": "34cceb2a70ab7d21a0fbd845bf96d1849379823ed5ac271dc29a458280b51dff",
+    "environment.json": "847b5c54b563ffb85b3bdcc2b0564fefa2a1f6f2724401c0859e7a9e8bce4a00",
+    "diagnostics.json": "650e9a5de2c9ba2cca4db565ddb0773692b5bd7540a34e6563c22213c929cc69",
+    "build_report.md": "b5d97414fd302e81bf480f1a3148b38a941971295fff853f0775af3f0e4978a0",
+    "preview_inspection.md": "898bf850d9f4ef9af8fb2236ee24f1a332c8d4f1203551a5a733e478e7edbfc1",
+    "main.pdf": "5eeff56508f1691ab7fd40f6481f5d0017dce61b1d284ca086daa33ef3abe5ae",
+    "preview.png": "6ac88e70d517e290cb81e0ce5c368a77dacc147bf5adbe90912a6c72529c1daa"
+  },
+  "preflight": {
+    "errors": [],
+    "checks": [
+      {
+        "kind": "required_command",
+        "value": "\\title",
+        "present": true
+      },
+      {
+        "kind": "required_command",
+        "value": "\\author",
+        "present": true
+      },
+      {
+        "kind": "expected_class",
+        "value": "synthconf",
+        "present": true
+      }
+    ],
+    "dependencies": [
+      {
+        "command": "bibliography",
+        "value": "refs",
+        "file": "main.tex",
+        "resolved": true
+      }
+    ],
+    "status": "passed"
+  }
+}
