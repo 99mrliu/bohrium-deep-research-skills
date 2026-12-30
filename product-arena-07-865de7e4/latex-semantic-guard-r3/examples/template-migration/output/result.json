@@ -1,0 +1,128 @@
+{
+  "case_id": "SYNTHETIC-TEMPLATE-002",
+  "main_tex_path": "main.tex",
+  "project_path": "project/",
+  "audit_json_path": "change_records.json",
+  "audit_markdown_path": "semantic_report.md",
+  "build_receipt_path": "build_receipt.json",
+  "sources": [
+    {
+      "source": "task.md:L6",
+      "reason": "合成任务要求修正公式第二项符号"
+    },
+    {
+      "source": "task.md:L7",
+      "reason": "合成任务要求修正表格单元格"
+    },
+    {
+      "source": "task.md:L7",
+      "reason": "合成任务要求调整第一列宽"
+    },
+    {
+      "source": "task.md:L5",
+      "reason": "会议模板要求补充摘要环境"
+    },
+    {
+      "source": "task.md:L5",
+      "reason": "会议模板要求补充摘要环境"
+    },
+    {
+      "source": "task.md:L5",
+      "reason": "合成任务要求迁出 article 文档类"
+    },
+    {
+      "source": "task.md:L5",
+      "reason": "合成任务要求使用随案本地会议模板"
+    },
+    {
+      "source": "revised/synthconf.cls.txt:L4",
+      "reason": "本地模板已加载 booktabs，移除导言区重复加载"
+    }
+  ],
+  "uncertainty": [
+    "Structural comparison does not prove scientific truth or compilation success"
+  ],
+  "change_records": [
+    {
+      "kind": "math",
+      "before": "\\alpha+\\beta=1\\label{eq:balance}",
+      "after": "\\alpha+\\gamma=1\\label{eq:balance}",
+      "location": "main.tex:M001",
+      "reason": "合成任务要求修正公式第二项符号",
+      "source": "task.md:L6"
+    },
+    {
+      "kind": "table_cell",
+      "before": "0.41",
+      "after": "0.42",
+      "location": "main.tex:T01R02C02",
+      "reason": "合成任务要求修正表格单元格",
+      "source": "task.md:L7"
+    },
+    {
+      "kind": "table_layout",
+      "before": "{lcc}",
+      "after": "{p{2.2cm}cc}",
+      "location": "main.tex:T01",
+      "reason": "合成任务要求调整第一列宽",
+      "source": "task.md:L7"
+    },
+    {
+      "kind": "environment",
+      "before": null,
+      "after": "begin:abstract",
+      "location": "environment",
+      "reason": "会议模板要求补充摘要环境",
+      "source": "task.md:L5"
+    },
+    {
+      "kind": "environment",
+      "before": null,
+      "after": "end:abstract",
+      "location": "environment",
+      "reason": "会议模板要求补充摘要环境",
+      "source": "task.md:L5"
+    },
+    {
+      "kind": "documentclass",
+      "before": "article",
+      "after": null,
+      "location": "documentclass",
+      "reason": "合成任务要求迁出 article 文档类",
+      "source": "task.md:L5"
+    },
+    {
+      "kind": "documentclass",
+      "before": null,
+      "after": "synthconf",
+      "location": "documentclass",
+      "reason": "合成任务要求使用随案本地会议模板",
+      "source": "task.md:L5"
+    },
+    {
+      "kind": "package",
+      "before": "booktabs",
+      "after": null,
+      "location": "package",
+      "reason": "本地模板已加载 booktabs，移除导言区重复加载",
+      "source": "revised/synthconf.cls.txt:L4"
+    }
+  ],
+  "status": "complete",
+  "semantic_audit": {
+    "approved": 8,
+    "unauthorized": 0,
+    "unused_declarations": 0,
+    "broken_references": [],
+    "duplicate_labels": [],
+    "missing_citations": []
+  },
+  "compilation": {
+    "status": "passed",
+    "evidence": "build_receipt.json"
+  },
+  "deliverable": "main.tex",
+  "output_contract_pending": [],
+  "completion_blockers": [],
+  "note": "Synthetic template migration; not an official case result"
+}
