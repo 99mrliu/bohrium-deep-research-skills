@@ -1,0 +1,26 @@
+{
+  "case_id": "synthetic-public-contract-01",
+  "source_note": "Synthetic output-contract wrapper for the real public Wenyon XRD example; not an official hidden case.",
+  "output_contract": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "case_id",
+      "figure_svg",
+      "figure_png",
+      "issues_json",
+      "status",
+      "complete",
+      "errors"
+    ],
+    "properties": {
+      "case_id": {"type": "string"},
+      "figure_svg": {"type": "string", "path": "figure.svg"},
+      "figure_png": {"type": "string", "path": "figure.png"},
+      "issues_json": {"type": "string", "path": "issues.json"},
+      "status": {"type": "string", "enum": ["complete", "partial"]},
+      "complete": {"type": "boolean"},
+      "errors": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}
