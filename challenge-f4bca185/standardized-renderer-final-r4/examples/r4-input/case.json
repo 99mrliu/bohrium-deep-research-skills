@@ -1,0 +1,38 @@
+{
+  "case_id": "synthetic-standardized-renderer-r4",
+  "notice": "Synthetic R4 regression fixture only; not a real paper or official answer.",
+  "payload": {
+    "measurements": [
+      {"material": "A", "property": "time", "value": "1 ks"}
+    ]
+  },
+  "table": {
+    "columns": ["material", "property", "value"],
+    "rows": [["B", "time", "2 min"]]
+  },
+  "records": [
+    {"Metric": "band gap", "Value_kJ": "0.05"},
+    {"property": "band gap", "value": "1 eV"},
+    {"property": "time", "value": "250 ms"},
+    {"property": "pressure", "value": "2 MPa"}
+  ],
+  "output_contract": {
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string"},
+      "cleaned_rows": {"type": "array"},
+      "cleaned_csv": {"type": "string"},
+      "audit_report": {"type": "string"},
+      "sources": {"type": "array"},
+      "uncertainty": {"type": "array"},
+      "change_records": {"type": "array"},
+      "artifacts": {"type": "array"},
+      "anomalies": {"type": "array"},
+      "partial": {"type": "boolean"},
+      "unresolved_contract_fields": {"type": "array"},
+      "input_fingerprint": {"type": "string"},
+      "row_count": {"type": "integer"},
+      "change_count": {"type": "integer"}
+    }
+  }
+}

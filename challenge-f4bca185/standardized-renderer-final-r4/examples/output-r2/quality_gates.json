@@ -1,0 +1,176 @@
+{
+  "gates": [
+    {
+      "details": {
+        "input_rows": 12,
+        "output_rows": 12,
+        "postcondition": "one output row per discovered input row; no merge or deletion",
+        "unique_row_ids": 12
+      },
+      "name": "row_conservation",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "checked_rows": 12,
+        "errors": [],
+        "postcondition": "canonical_json(raw_input) and raw_sha256 equal the untouched input record"
+      },
+      "name": "raw_immutable",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "checked_changes": 8,
+        "errors": [],
+        "postcondition": "ROUND_HALF_UP(raw * scale + offset, decimal_places) equals every stored endpoint and numeric value"
+      },
+      "name": "conversion_recompute",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "errors": [],
+        "postcondition": "duplicate_of targets share exact_key and context_key; every exact_key has one context; all rows remain",
+        "same_core_different_context_rows": 0
+      },
+      "name": "no_cross_context_merge",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "checked_rows": 12,
+        "columns": 47,
+        "errors": [],
+        "postcondition": "every CSV cell is the deterministic scalar/JSON rendering of the same final row object"
+      },
+      "name": "csv_json_consistency",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "contract_fields": [
+          "answer",
+          "artifacts",
+          "case_id",
+          "change_count",
+          "change_records",
+          "cleaned_rows",
+          "row_count",
+          "source_coverage",
+          "sources",
+          "status",
+          "uncertainty"
+        ],
+        "errors": [],
+        "postcondition": "all contract fields exist and satisfy scalar/container types including number/integer/boolean; unknowns are null and unresolved",
+        "required_standard_fields": [
+          "artifacts",
+          "case_id",
+          "change_records",
+          "sources",
+          "status",
+          "uncertainty"
+        ],
+        "unknown_null_fields": []
+      },
+      "name": "output_contract_coverage",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "case_override_applied": true,
+        "postcondition": "unique rule IDs/aliases; finite scales/offsets; defined target units; typed allowed values; duplicate keys present",
+        "rule_counts": {
+          "field_rules": 16,
+          "property_rules": 14,
+          "unit_rules": 34
+        },
+        "schema_version": "2.2"
+      },
+      "name": "rulebook_integrity",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "coverage": {
+          "covered_rows": 12,
+          "data_type_counts": {
+            "boolean": 1,
+            "categorical": 3,
+            "number": 8
+          },
+          "entries": [
+            {
+              "converted_rows": 8,
+              "encoding": "utf-8",
+              "kind": "case_json",
+              "row_ids": [
+                "R000001",
+                "R000002",
+                "R000003",
+                "R000004",
+                "R000005",
+                "R000006",
+                "R000007",
+                "R000008",
+                "R000009",
+                "R000010",
+                "R000011",
+                "R000012"
+              ],
+              "rows": 12,
+              "sha256": "906566374bdb48721eca1e7ae18e096cfbd34af95274c71cafa51ae74729756b",
+              "source_ids": [
+                "SYN-R2",
+                "SYN-R2",
+                "SYN-R2",
+                "SYN-R2",
+                "SYN-R2",
+                "SYN-R2",
+                "SYN-R2",
+                "SYN-R2",
+                "SYN-R2",
+                "SYN-R2",
+                "SYN-R2",
+                "SYN-R2"
+              ],
+              "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/input/r2/case.json"
+            }
+          ],
+          "files": 1,
+          "numeric_status_counts": {
+            "converted": 7,
+            "converted_interval": 1,
+            "missing_value": 1,
+            "typed_boolean": 1,
+            "typed_categorical": 2
+          },
+          "rows_without_source_id": 0,
+          "total_rows": 12
+        },
+        "errors": [],
+        "postcondition": "every row has an immutable source pointer; discovered source bytes still match; all rows are covered"
+      },
+      "name": "source_coverage",
+      "status": "pass"
+    },
+    {
+      "details": {
+        "algorithm": "sha256",
+        "core_manifest": {
+          "change_records.json": "8410e927e7168ca11c34caefda1ef23a85e4031962ac7ec397f6f6720a5c50c3",
+          "cleaned_rows.csv": "4af733d2108e6e818b47ebadd8fb1055ee8cbec85fa446ab2c9d28960e4b8b75",
+          "cleaned_rows.json": "cc53d69dc08c949be2116520cbcb74455c2772cad4427d4283c5a418a9ea1634",
+          "review_queue.json": "292498cc63d9fe2c5f719841a058cb058c99152efa4b820001aaca3495e20d0d"
+        },
+        "errors": [],
+        "postcondition": "core files equal independently serialized final objects and their SHA-256; final result.json lists hashes for all six non-self artifacts; result.json self-hash excluded"
+      },
+      "name": "artifact_hash",
+      "status": "pass"
+    }
+  ],
+  "schema_version": "1.0",
+  "status": "pass"
+}

@@ -1,0 +1,1609 @@
+{
+  "anomalies": [
+    {
+      "code": "EXACT_DUPLICATE_CANDIDATE",
+      "field": "duplicate_status",
+      "input_index": 7,
+      "message": "Same normalized core and full context. Row is retained; this is a candidate, not a merge.",
+      "raw_value": {
+        "duplicate_of": "R000007",
+        "exact_key": "6be4f56896b26ec7877415bdf49feca7acc57f76663740107dd8e06fef895181"
+      },
+      "review_id": "Q000001",
+      "row_id": "R000008",
+      "severity": "info",
+      "source": {
+        "input_index": 7,
+        "json_path": null,
+        "row_id": "R000008",
+        "source_locator": "line 2",
+        "source_name": "b.csv",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+      },
+      "status": "unresolved"
+    }
+  ],
+  "artifacts": [
+    {
+      "bytes": 6754,
+      "name": "cleaned_rows.csv",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/output-r4/cleaned_rows.csv",
+      "sha256": "6420c171b773cad1516edb74b808494939c08fb259b443dda89976c3c517efd1"
+    },
+    {
+      "bytes": 14690,
+      "name": "cleaned_rows.json",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/output-r4/cleaned_rows.json",
+      "sha256": "dda56034a5ee8287cb928c35855ba753e7670c7769abd46e5b699a2b0be2da7a"
+    },
+    {
+      "bytes": 18302,
+      "name": "change_records.json",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/output-r4/change_records.json",
+      "sha256": "5d9e1e3f7933ee47934912ef3d0670ad009d79f763a1b15dfa0c75d9f9fb0b98"
+    },
+    {
+      "bytes": 751,
+      "name": "review_queue.json",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/output-r4/review_queue.json",
+      "sha256": "0cdd3b108fec19a36ed563089fbe35695c57e9687a07ac28b016e2b156188c0c"
+    },
+    {
+      "bytes": 6031,
+      "name": "quality_gates.json",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/output-r4/quality_gates.json",
+      "sha256": "7fb61899700f91e0a4b047b29142e4554aedffbf1f03b5d4d374ad9d57f8d1d2"
+    },
+    {
+      "bytes": 3167,
+      "name": "quality_report.md",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/output-r4/quality_report.md",
+      "sha256": "a1e794dea641f7305fa9c308bc8d10ee4b0fcac168f3ffab00041d63417601de"
+    }
+  ],
+  "audit_report": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/output-r4/quality_report.md",
+  "case_id": "synthetic-standardized-renderer-r4",
+  "change_count": 24,
+  "change_records": [
+    {
+      "change_id": "C000001",
+      "field": "entity",
+      "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+      "input_index": 0,
+      "new_value": "A",
+      "raw_value": {
+        "material": "A"
+      },
+      "row_id": "R000001",
+      "rule_id": "F-ENTITY",
+      "source": {
+        "input_index": 0,
+        "json_path": "$.payload.measurements[0]",
+        "row_id": "R000001",
+        "source_locator": "$.payload.measurements",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000002",
+      "field": "value",
+      "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+      "input_index": 0,
+      "new_value": {
+        "decimal_endpoints": [
+          "1"
+        ],
+        "interval": false
+      },
+      "raw_value": "1 ks",
+      "row_id": "R000001",
+      "rule_id": "N-NUMBER",
+      "source": {
+        "input_index": 0,
+        "json_path": "$.payload.measurements[0]",
+        "row_id": "R000001",
+        "source_locator": "$.payload.measurements",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000003",
+      "conversion": {
+        "components": [
+          {
+            "raw_decimal": "1",
+            "result_exact": "1000",
+            "role": "value"
+          }
+        ],
+        "decimal_places": 12,
+        "offset": "0",
+        "rounding": "ROUND_HALF_UP",
+        "scale": "1000"
+      },
+      "field": "value",
+      "formula": "s = ks * 1000 + 0",
+      "input_index": 0,
+      "new_value": {
+        "unit": "s",
+        "value_exact": "1000",
+        "value_max_exact": null,
+        "value_min_exact": null
+      },
+      "raw_value": {
+        "unit": "ks",
+        "value": "1 ks"
+      },
+      "row_id": "R000001",
+      "rule_id": "U-KILOSECOND",
+      "source": {
+        "input_index": 0,
+        "json_path": "$.payload.measurements[0]",
+        "row_id": "R000001",
+        "source_locator": "$.payload.measurements",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000004",
+      "field": "entity",
+      "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+      "input_index": 1,
+      "new_value": "B",
+      "raw_value": {
+        "material": "B"
+      },
+      "row_id": "R000002",
+      "rule_id": "F-ENTITY",
+      "source": {
+        "input_index": 1,
+        "json_path": "$.table.rows[0]",
+        "row_id": "R000002",
+        "source_locator": "$.table.rows",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000005",
+      "field": "value",
+      "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+      "input_index": 1,
+      "new_value": {
+        "decimal_endpoints": [
+          "2"
+        ],
+        "interval": false
+      },
+      "raw_value": "2 min",
+      "row_id": "R000002",
+      "rule_id": "N-NUMBER",
+      "source": {
+        "input_index": 1,
+        "json_path": "$.table.rows[0]",
+        "row_id": "R000002",
+        "source_locator": "$.table.rows",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000006",
+      "conversion": {
+        "components": [
+          {
+            "raw_decimal": "2",
+            "result_exact": "120",
+            "role": "value"
+          }
+        ],
+        "decimal_places": 12,
+        "offset": "0",
+        "rounding": "ROUND_HALF_UP",
+        "scale": "60"
+      },
+      "field": "value",
+      "formula": "s = min * 60 + 0",
+      "input_index": 1,
+      "new_value": {
+        "unit": "s",
+        "value_exact": "120",
+        "value_max_exact": null,
+        "value_min_exact": null
+      },
+      "raw_value": {
+        "unit": "min",
+        "value": "2 min"
+      },
+      "row_id": "R000002",
+      "rule_id": "U-MINUTE",
+      "source": {
+        "input_index": 1,
+        "json_path": "$.table.rows[0]",
+        "row_id": "R000002",
+        "source_locator": "$.table.rows",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000007",
+      "field": "property",
+      "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+      "input_index": 2,
+      "new_value": "band gap",
+      "raw_value": {
+        "Metric": "band gap"
+      },
+      "row_id": "R000003",
+      "rule_id": "F-PROPERTY",
+      "source": {
+        "input_index": 2,
+        "json_path": "$.records[0]",
+        "row_id": "R000003",
+        "source_locator": "$.records",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000008",
+      "field": "value",
+      "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+      "input_index": 2,
+      "new_value": "0.05",
+      "raw_value": {
+        "Value_kJ": "0.05"
+      },
+      "row_id": "R000003",
+      "rule_id": "F-VALUE",
+      "source": {
+        "input_index": 2,
+        "json_path": "$.records[0]",
+        "row_id": "R000003",
+        "source_locator": "$.records",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000009",
+      "field": "value",
+      "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+      "input_index": 2,
+      "new_value": {
+        "decimal_endpoints": [
+          "0.05"
+        ],
+        "interval": false
+      },
+      "raw_value": "0.05",
+      "row_id": "R000003",
+      "rule_id": "N-NUMBER",
+      "source": {
+        "input_index": 2,
+        "json_path": "$.records[0]",
+        "row_id": "R000003",
+        "source_locator": "$.records",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000010",
+      "conversion": {
+        "components": [
+          {
+            "raw_decimal": "0.05",
+            "result_exact": "50",
+            "role": "value"
+          }
+        ],
+        "decimal_places": 30,
+        "offset": "0",
+        "rounding": "ROUND_HALF_UP",
+        "scale": "1000"
+      },
+      "field": "value",
+      "formula": "J = kJ * 1000 + 0",
+      "input_index": 2,
+      "new_value": {
+        "unit": "J",
+        "value_exact": "50",
+        "value_max_exact": null,
+        "value_min_exact": null
+      },
+      "raw_value": {
+        "unit": "kJ",
+        "value": "0.05"
+      },
+      "row_id": "R000003",
+      "rule_id": "U-KILOJOULE",
+      "source": {
+        "input_index": 2,
+        "json_path": "$.records[0]",
+        "row_id": "R000003",
+        "source_locator": "$.records",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000011",
+      "field": "value",
+      "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+      "input_index": 3,
+      "new_value": {
+        "decimal_endpoints": [
+          "1"
+        ],
+        "interval": false
+      },
+      "raw_value": "1 eV",
+      "row_id": "R000004",
+      "rule_id": "N-NUMBER",
+      "source": {
+        "input_index": 3,
+        "json_path": "$.records[1]",
+        "row_id": "R000004",
+        "source_locator": "$.records",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000012",
+      "conversion": {
+        "components": [
+          {
+            "raw_decimal": "1",
+            "result_exact": "0.0000000000000000001602176634",
+            "role": "value"
+          }
+        ],
+        "decimal_places": 30,
+        "offset": "0",
+        "rounding": "ROUND_HALF_UP",
+        "scale": "0.0000000000000000001602176634"
+      },
+      "field": "value",
+      "formula": "J = eV * 1.602176634e-19 + 0 (SI exact)",
+      "input_index": 3,
+      "new_value": {
+        "unit": "J",
+        "value_exact": "0.0000000000000000001602176634",
+        "value_max_exact": null,
+        "value_min_exact": null
+      },
+      "raw_value": {
+        "unit": "eV",
+        "value": "1 eV"
+      },
+      "row_id": "R000004",
+      "rule_id": "U-ELECTRONVOLT",
+      "source": {
+        "input_index": 3,
+        "json_path": "$.records[1]",
+        "row_id": "R000004",
+        "source_locator": "$.records",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000013",
+      "field": "value",
+      "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+      "input_index": 4,
+      "new_value": {
+        "decimal_endpoints": [
+          "250"
+        ],
+        "interval": false
+      },
+      "raw_value": "250 ms",
+      "row_id": "R000005",
+      "rule_id": "N-NUMBER",
+      "source": {
+        "input_index": 4,
+        "json_path": "$.records[2]",
+        "row_id": "R000005",
+        "source_locator": "$.records",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000014",
+      "conversion": {
+        "components": [
+          {
+            "raw_decimal": "250",
+            "result_exact": "0.25",
+            "role": "value"
+          }
+        ],
+        "decimal_places": 12,
+        "offset": "0",
+        "rounding": "ROUND_HALF_UP",
+        "scale": "0.001"
+      },
+      "field": "value",
+      "formula": "s = ms * 0.001 + 0",
+      "input_index": 4,
+      "new_value": {
+        "unit": "s",
+        "value_exact": "0.25",
+        "value_max_exact": null,
+        "value_min_exact": null
+      },
+      "raw_value": {
+        "unit": "ms",
+        "value": "250 ms"
+      },
+      "row_id": "R000005",
+      "rule_id": "U-MILLISECOND",
+      "source": {
+        "input_index": 4,
+        "json_path": "$.records[2]",
+        "row_id": "R000005",
+        "source_locator": "$.records",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000015",
+      "field": "value",
+      "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+      "input_index": 5,
+      "new_value": {
+        "decimal_endpoints": [
+          "2"
+        ],
+        "interval": false
+      },
+      "raw_value": "2 MPa",
+      "row_id": "R000006",
+      "rule_id": "N-NUMBER",
+      "source": {
+        "input_index": 5,
+        "json_path": "$.records[3]",
+        "row_id": "R000006",
+        "source_locator": "$.records",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000016",
+      "conversion": {
+        "components": [
+          {
+            "raw_decimal": "2",
+            "result_exact": "2000000",
+            "role": "value"
+          }
+        ],
+        "decimal_places": 12,
+        "offset": "0",
+        "rounding": "ROUND_HALF_UP",
+        "scale": "1000000"
+      },
+      "field": "value",
+      "formula": "Pa = MPa * 1000000 + 0",
+      "input_index": 5,
+      "new_value": {
+        "unit": "Pa",
+        "value_exact": "2000000",
+        "value_max_exact": null,
+        "value_min_exact": null
+      },
+      "raw_value": {
+        "unit": "MPa",
+        "value": "2 MPa"
+      },
+      "row_id": "R000006",
+      "rule_id": "U-MEGAPASCAL",
+      "source": {
+        "input_index": 5,
+        "json_path": "$.records[3]",
+        "row_id": "R000006",
+        "source_locator": "$.records",
+        "source_name": "case.json",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    },
+    {
+      "change_id": "C000017",
+      "field": "input_row_id",
+      "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+      "input_index": 6,
+      "new_value": "a1",
+      "raw_value": {
+        "row_id": "a1"
+      },
+      "row_id": "R000007",
+      "rule_id": "F-ROW-ID",
+      "source": {
+        "input_index": 6,
+        "json_path": null,
+        "row_id": "R000007",
+        "source_locator": "line 2",
+        "source_name": "a.csv",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv"
+      }
+    },
+    {
+      "change_id": "C000018",
+      "field": "value",
+      "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+      "input_index": 6,
+      "new_value": {
+        "decimal_endpoints": [
+          "25"
+        ],
+        "interval": false
+      },
+      "raw_value": "25 °C",
+      "row_id": "R000007",
+      "rule_id": "N-NUMBER",
+      "source": {
+        "input_index": 6,
+        "json_path": null,
+        "row_id": "R000007",
+        "source_locator": "line 2",
+        "source_name": "a.csv",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv"
+      }
+    },
+    {
+      "change_id": "C000019",
+      "conversion": {
+        "components": [
+          {
+            "raw_decimal": "25",
+            "result_exact": "298.15",
+            "role": "value"
+          }
+        ],
+        "decimal_places": 12,
+        "offset": "273.15",
+        "rounding": "ROUND_HALF_UP",
+        "scale": "1"
+      },
+      "field": "value",
+      "formula": "K = °C * 1 + 273.15",
+      "input_index": 6,
+      "new_value": {
+        "unit": "K",
+        "value_exact": "298.15",
+        "value_max_exact": null,
+        "value_min_exact": null
+      },
+      "raw_value": {
+        "unit": "°C",
+        "value": "25 °C"
+      },
+      "row_id": "R000007",
+      "rule_id": "U-CELSIUS",
+      "source": {
+        "input_index": 6,
+        "json_path": null,
+        "row_id": "R000007",
+        "source_locator": "line 2",
+        "source_name": "a.csv",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv"
+      }
+    },
+    {
+      "change_id": "C000020",
+      "field": "input_row_id",
+      "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+      "input_index": 7,
+      "new_value": "b1",
+      "raw_value": {
+        "row_id": "b1"
+      },
+      "row_id": "R000008",
+      "rule_id": "F-ROW-ID",
+      "source": {
+        "input_index": 7,
+        "json_path": null,
+        "row_id": "R000008",
+        "source_locator": "line 2",
+        "source_name": "b.csv",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+      }
+    },
+    {
+      "change_id": "C000021",
+      "field": "value",
+      "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+      "input_index": 7,
+      "new_value": {
+        "decimal_endpoints": [
+          "298.15"
+        ],
+        "interval": false
+      },
+      "raw_value": "298.15 K",
+      "row_id": "R000008",
+      "rule_id": "N-NUMBER",
+      "source": {
+        "input_index": 7,
+        "json_path": null,
+        "row_id": "R000008",
+        "source_locator": "line 2",
+        "source_name": "b.csv",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+      }
+    },
+    {
+      "change_id": "C000022",
+      "conversion": {
+        "components": [
+          {
+            "raw_decimal": "298.15",
+            "result_exact": "298.15",
+            "role": "value"
+          }
+        ],
+        "decimal_places": 12,
+        "offset": "0",
+        "rounding": "ROUND_HALF_UP",
+        "scale": "1"
+      },
+      "field": "value",
+      "formula": "K = K * 1 + 0",
+      "input_index": 7,
+      "new_value": {
+        "unit": "K",
+        "value_exact": "298.15",
+        "value_max_exact": null,
+        "value_min_exact": null
+      },
+      "raw_value": {
+        "unit": "K",
+        "value": "298.15 K"
+      },
+      "row_id": "R000008",
+      "rule_id": "U-KELVIN",
+      "source": {
+        "input_index": 7,
+        "json_path": null,
+        "row_id": "R000008",
+        "source_locator": "line 2",
+        "source_name": "b.csv",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+      }
+    },
+    {
+      "change_id": "C000023",
+      "field": "duplicate_status",
+      "formula": "exact_key = SHA256(canonical_json(core_fields + context_fields)); only equal keys are exact duplicate candidates",
+      "input_index": 6,
+      "new_value": {
+        "duplicate_of": null,
+        "exact_key": "6be4f56896b26ec7877415bdf49feca7acc57f76663740107dd8e06fef895181",
+        "status": "exact_group_representative"
+      },
+      "raw_value": null,
+      "row_id": "R000007",
+      "rule_id": "D-EXACT",
+      "source": {
+        "input_index": 6,
+        "json_path": null,
+        "row_id": "R000007",
+        "source_locator": "line 2",
+        "source_name": "a.csv",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv"
+      }
+    },
+    {
+      "change_id": "C000024",
+      "field": "duplicate_status",
+      "formula": "exact_key = SHA256(canonical_json(core_fields + context_fields)); only equal keys are exact duplicate candidates",
+      "input_index": 7,
+      "new_value": {
+        "duplicate_of": "R000007",
+        "exact_key": "6be4f56896b26ec7877415bdf49feca7acc57f76663740107dd8e06fef895181",
+        "status": "exact_duplicate_candidate"
+      },
+      "raw_value": null,
+      "row_id": "R000008",
+      "rule_id": "D-EXACT",
+      "source": {
+        "input_index": 7,
+        "json_path": null,
+        "row_id": "R000008",
+        "source_locator": "line 2",
+        "source_name": "b.csv",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+      }
+    }
+  ],
+  "cleaned_csv": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/output-r4/cleaned_rows.csv",
+  "cleaned_json": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/output-r4/cleaned_rows.json",
+  "cleaned_rows": [
+    {
+      "anomaly_flags": [],
+      "context": null,
+      "context_key": "5a5fa290d0bfc619e0b9b6915d9a26031490fd475f4464a72c0db6146b449532",
+      "core_key": "29fff8a367fca964e60d22d26fb6889a82bb670cd623937eb8d621033769e7ab",
+      "data_type": "number",
+      "duplicate_flags": [],
+      "duplicate_group": null,
+      "duplicate_locator": "$.payload.measurements",
+      "duplicate_of": null,
+      "duplicate_status": "unique",
+      "entity": "A",
+      "exact_key": "b7b965d4f2ac0ab32fdde1d0e92e6c3257ee2e6e8395764fbd820e37f8ecf671",
+      "experiment_id": null,
+      "input_index": 0,
+      "input_row_id": null,
+      "mapped_fields": {
+        "entity": "A",
+        "property": "time",
+        "value": "1 ks"
+      },
+      "method": null,
+      "missing_fields": [],
+      "note": null,
+      "numeric_status": "converted",
+      "pressure": null,
+      "property": "time",
+      "property_raw": "time",
+      "qualifier": null,
+      "raw_input": "{\"material\":\"A\",\"property\":\"time\",\"value\":\"1 ks\"}",
+      "raw_sha256": "34a52abd165706b0bbb8e0911730d9325bf3f1404f332c21f0eff267ce89c255",
+      "replicate": null,
+      "row_id": "R000001",
+      "sample_id": null,
+      "source_id": null,
+      "source_identity": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "source_locator": "$.payload.measurements",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "temperature": null,
+      "unit": "s",
+      "unit_raw": "ks",
+      "unmapped_fields": {},
+      "value": 1000,
+      "value_exact": "1000",
+      "value_max": null,
+      "value_max_exact": null,
+      "value_min": null,
+      "value_min_exact": null,
+      "value_raw": "1 ks",
+      "value_text": null,
+      "verified": null
+    },
+    {
+      "anomaly_flags": [],
+      "context": null,
+      "context_key": "d7af056ce433c3826ae975ec25cdf4d1d7bd30329a2012836f2ad88d7a0578ef",
+      "core_key": "1e917d78fa8f2c96cf0001e97002fa7f90f4ce473193d418e1105ff176ecc00d",
+      "data_type": "number",
+      "duplicate_flags": [],
+      "duplicate_group": null,
+      "duplicate_locator": "$.table.rows",
+      "duplicate_of": null,
+      "duplicate_status": "unique",
+      "entity": "B",
+      "exact_key": "5f1f7aa8a7ba77ddeddc78abb69d11255526eae8734d37a54f2cb7997b7ecc4e",
+      "experiment_id": null,
+      "input_index": 1,
+      "input_row_id": null,
+      "mapped_fields": {
+        "entity": "B",
+        "property": "time",
+        "value": "2 min"
+      },
+      "method": null,
+      "missing_fields": [],
+      "note": null,
+      "numeric_status": "converted",
+      "pressure": null,
+      "property": "time",
+      "property_raw": "time",
+      "qualifier": null,
+      "raw_input": "[\"B\",\"time\",\"2 min\"]",
+      "raw_sha256": "0070045f047f4699a9e3878c60f7aaee10ab1408d4520c999ef315be613966d2",
+      "replicate": null,
+      "row_id": "R000002",
+      "sample_id": null,
+      "source_id": null,
+      "source_identity": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "source_locator": "$.table.rows",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "temperature": null,
+      "unit": "s",
+      "unit_raw": "min",
+      "unmapped_fields": {},
+      "value": 120,
+      "value_exact": "120",
+      "value_max": null,
+      "value_max_exact": null,
+      "value_min": null,
+      "value_min_exact": null,
+      "value_raw": "2 min",
+      "value_text": null,
+      "verified": null
+    },
+    {
+      "anomaly_flags": [],
+      "context": null,
+      "context_key": "4512b0994ce73d12e9b6d55f3add78228c7926c748ac3f8b1d217f862877ace9",
+      "core_key": "f28e25bb10dc45b6eea2985da9c6924fb9dd424760e3686be8a4e045c43ed50e",
+      "data_type": "number",
+      "duplicate_flags": [],
+      "duplicate_group": null,
+      "duplicate_locator": "$.records",
+      "duplicate_of": null,
+      "duplicate_status": "unique",
+      "entity": null,
+      "exact_key": "85656a67110ade5b4ff67121fd0cac05993fac3ee12ad0b8cbff11e294ff3d21",
+      "experiment_id": null,
+      "input_index": 2,
+      "input_row_id": null,
+      "mapped_fields": {
+        "property": "band gap",
+        "value": "0.05"
+      },
+      "method": null,
+      "missing_fields": [],
+      "note": null,
+      "numeric_status": "converted",
+      "pressure": null,
+      "property": "band_gap",
+      "property_raw": "band gap",
+      "qualifier": null,
+      "raw_input": "{\"Metric\":\"band gap\",\"Value_kJ\":\"0.05\"}",
+      "raw_sha256": "a52cf0034ea65360d500771a6f47028045488fcd75ae594729f46168fea3d864",
+      "replicate": null,
+      "row_id": "R000003",
+      "sample_id": null,
+      "source_id": null,
+      "source_identity": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "temperature": null,
+      "unit": "J",
+      "unit_raw": "kJ",
+      "unmapped_fields": {},
+      "value": 50,
+      "value_exact": "50",
+      "value_max": null,
+      "value_max_exact": null,
+      "value_min": null,
+      "value_min_exact": null,
+      "value_raw": "0.05",
+      "value_text": null,
+      "verified": null
+    },
+    {
+      "anomaly_flags": [],
+      "context": null,
+      "context_key": "4512b0994ce73d12e9b6d55f3add78228c7926c748ac3f8b1d217f862877ace9",
+      "core_key": "450e0bf7cb55975123d4b2731df32b44616d62b93e16ef45230ea6f7eb195467",
+      "data_type": "number",
+      "duplicate_flags": [],
+      "duplicate_group": null,
+      "duplicate_locator": "$.records",
+      "duplicate_of": null,
+      "duplicate_status": "unique",
+      "entity": null,
+      "exact_key": "31993707e3c1800b3626c7c655192abe752d52e80d8743c55007c8daf88dd548",
+      "experiment_id": null,
+      "input_index": 3,
+      "input_row_id": null,
+      "mapped_fields": {
+        "property": "band gap",
+        "value": "1 eV"
+      },
+      "method": null,
+      "missing_fields": [],
+      "note": null,
+      "numeric_status": "converted",
+      "pressure": null,
+      "property": "band_gap",
+      "property_raw": "band gap",
+      "qualifier": null,
+      "raw_input": "{\"property\":\"band gap\",\"value\":\"1 eV\"}",
+      "raw_sha256": "af8339d93dc76eef96e6794817d3ff9cea27dc81c86858dcde654841f9cfdeea",
+      "replicate": null,
+      "row_id": "R000004",
+      "sample_id": null,
+      "source_id": null,
+      "source_identity": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "temperature": null,
+      "unit": "J",
+      "unit_raw": "eV",
+      "unmapped_fields": {},
+      "value": 1.602176634e-19,
+      "value_exact": "0.0000000000000000001602176634",
+      "value_max": null,
+      "value_max_exact": null,
+      "value_min": null,
+      "value_min_exact": null,
+      "value_raw": "1 eV",
+      "value_text": null,
+      "verified": null
+    },
+    {
+      "anomaly_flags": [],
+      "context": null,
+      "context_key": "b8f07ed59d6ba3ecaa12e3fd4f178dc40317605dff59695347849fd8a17b3e38",
+      "core_key": "6a606412afda382e529260ad15e08e4a1ad97e19ee434846d4dd8af8fe2b54df",
+      "data_type": "number",
+      "duplicate_flags": [],
+      "duplicate_group": null,
+      "duplicate_locator": "$.records",
+      "duplicate_of": null,
+      "duplicate_status": "unique",
+      "entity": null,
+      "exact_key": "df38772cd75938a674d0be779a31dda85f6de29ca6a6430dad69f4b03e813bcb",
+      "experiment_id": null,
+      "input_index": 4,
+      "input_row_id": null,
+      "mapped_fields": {
+        "property": "time",
+        "value": "250 ms"
+      },
+      "method": null,
+      "missing_fields": [],
+      "note": null,
+      "numeric_status": "converted",
+      "pressure": null,
+      "property": "time",
+      "property_raw": "time",
+      "qualifier": null,
+      "raw_input": "{\"property\":\"time\",\"value\":\"250 ms\"}",
+      "raw_sha256": "7be88bf2bd9c20a6ab1e0acba4caa6f5e00c2176bfb33eddae78c0e912c6a022",
+      "replicate": null,
+      "row_id": "R000005",
+      "sample_id": null,
+      "source_id": null,
+      "source_identity": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "temperature": null,
+      "unit": "s",
+      "unit_raw": "ms",
+      "unmapped_fields": {},
+      "value": 0.25,
+      "value_exact": "0.25",
+      "value_max": null,
+      "value_max_exact": null,
+      "value_min": null,
+      "value_min_exact": null,
+      "value_raw": "250 ms",
+      "value_text": null,
+      "verified": null
+    },
+    {
+      "anomaly_flags": [],
+      "context": null,
+      "context_key": "8e21caefe35f029e181d4cc2338e18ac6a37485b85464cf86a764585d63a4e00",
+      "core_key": "80bcd1d310f4595959fad49ef0ea83f7d6be0306964b40c75bf3c2cae94f18a0",
+      "data_type": "number",
+      "duplicate_flags": [],
+      "duplicate_group": null,
+      "duplicate_locator": "$.records",
+      "duplicate_of": null,
+      "duplicate_status": "unique",
+      "entity": null,
+      "exact_key": "5958c5a1f3fc27181de5636608fed5163e84b4ec6ad9acbdc866773006c747c9",
+      "experiment_id": null,
+      "input_index": 5,
+      "input_row_id": null,
+      "mapped_fields": {
+        "property": "pressure",
+        "value": "2 MPa"
+      },
+      "method": null,
+      "missing_fields": [],
+      "note": null,
+      "numeric_status": "converted",
+      "pressure": null,
+      "property": "pressure",
+      "property_raw": "pressure",
+      "qualifier": null,
+      "raw_input": "{\"property\":\"pressure\",\"value\":\"2 MPa\"}",
+      "raw_sha256": "2984a68ff24df54ca50370ba551dc7fd9f0a3a8c9b13006fd69eb468719db247",
+      "replicate": null,
+      "row_id": "R000006",
+      "sample_id": null,
+      "source_id": null,
+      "source_identity": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "temperature": null,
+      "unit": "Pa",
+      "unit_raw": "MPa",
+      "unmapped_fields": {},
+      "value": 2000000,
+      "value_exact": "2000000",
+      "value_max": null,
+      "value_max_exact": null,
+      "value_min": null,
+      "value_min_exact": null,
+      "value_raw": "2 MPa",
+      "value_text": null,
+      "verified": null
+    },
+    {
+      "anomaly_flags": [],
+      "context": null,
+      "context_key": "4872b3848ecea301b30bb739359984d82d8e5866532c6ee54e95617140805089",
+      "core_key": "b9153f51b95d17a2c2113687866215a021cbac4b3ab4d884ed5fb3223be4fca4",
+      "data_type": "number",
+      "duplicate_flags": [
+        "EXACT_DUPLICATE_GROUP"
+      ],
+      "duplicate_group": "D6be4f56896b26ec7",
+      "duplicate_locator": null,
+      "duplicate_of": null,
+      "duplicate_status": "exact_group_representative",
+      "entity": "A",
+      "exact_key": "6be4f56896b26ec7877415bdf49feca7acc57f76663740107dd8e06fef895181",
+      "experiment_id": "E1",
+      "input_index": 6,
+      "input_row_id": "a1",
+      "mapped_fields": {
+        "entity": "A",
+        "experiment_id": "E1",
+        "input_row_id": "a1",
+        "property": "temperature",
+        "source_id": "10.0000/synthetic",
+        "source_locator": "Table 1",
+        "value": "25 °C"
+      },
+      "method": null,
+      "missing_fields": [],
+      "note": null,
+      "numeric_status": "converted",
+      "pressure": null,
+      "property": "temperature",
+      "property_raw": "temperature",
+      "qualifier": null,
+      "raw_input": "{\"entity\":\"A\",\"experiment_id\":\"E1\",\"property\":\"temperature\",\"row_id\":\"a1\",\"source_id\":\"10.0000/synthetic\",\"source_locator\":\"Table 1\",\"value\":\"25 °C\"}",
+      "raw_sha256": "bfb765b64f16d9ab9ba9e60a331b7bb2c3d0c99744bbca082d884944216d57e7",
+      "replicate": null,
+      "row_id": "R000007",
+      "sample_id": null,
+      "source_id": "10.0000/synthetic",
+      "source_identity": "10.0000/synthetic",
+      "source_locator": "Table 1",
+      "source_name": "a.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv",
+      "temperature": null,
+      "unit": "K",
+      "unit_raw": "°C",
+      "unmapped_fields": {},
+      "value": 298.15,
+      "value_exact": "298.15",
+      "value_max": null,
+      "value_max_exact": null,
+      "value_min": null,
+      "value_min_exact": null,
+      "value_raw": "25 °C",
+      "value_text": null,
+      "verified": null
+    },
+    {
+      "anomaly_flags": [],
+      "context": null,
+      "context_key": "4872b3848ecea301b30bb739359984d82d8e5866532c6ee54e95617140805089",
+      "core_key": "b9153f51b95d17a2c2113687866215a021cbac4b3ab4d884ed5fb3223be4fca4",
+      "data_type": "number",
+      "duplicate_flags": [
+        "EXACT_DUPLICATE_GROUP"
+      ],
+      "duplicate_group": "D6be4f56896b26ec7",
+      "duplicate_locator": null,
+      "duplicate_of": "R000007",
+      "duplicate_status": "exact_duplicate_candidate",
+      "entity": "A",
+      "exact_key": "6be4f56896b26ec7877415bdf49feca7acc57f76663740107dd8e06fef895181",
+      "experiment_id": "E1",
+      "input_index": 7,
+      "input_row_id": "b1",
+      "mapped_fields": {
+        "entity": "A",
+        "experiment_id": "E1",
+        "input_row_id": "b1",
+        "property": "temperature",
+        "source_id": "10.0000/synthetic",
+        "source_locator": "Table 2",
+        "value": "298.15 K"
+      },
+      "method": null,
+      "missing_fields": [],
+      "note": null,
+      "numeric_status": "converted",
+      "pressure": null,
+      "property": "temperature",
+      "property_raw": "temperature",
+      "qualifier": null,
+      "raw_input": "{\"entity\":\"A\",\"experiment_id\":\"E1\",\"property\":\"temperature\",\"row_id\":\"b1\",\"source_id\":\"10.0000/synthetic\",\"source_locator\":\"Table 2\",\"value\":\"298.15 K\"}",
+      "raw_sha256": "e9cf438654678f51e43c05690e5ef1937907b2ea09cfb5f83a1a1589e7b5167c",
+      "replicate": null,
+      "row_id": "R000008",
+      "sample_id": null,
+      "source_id": "10.0000/synthetic",
+      "source_identity": "10.0000/synthetic",
+      "source_locator": "Table 2",
+      "source_name": "b.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv",
+      "temperature": null,
+      "unit": "K",
+      "unit_raw": "K",
+      "unmapped_fields": {},
+      "value": 298.15,
+      "value_exact": "298.15",
+      "value_max": null,
+      "value_max_exact": null,
+      "value_min": null,
+      "value_min_exact": null,
+      "value_raw": "298.15 K",
+      "value_text": null,
+      "verified": null
+    }
+  ],
+  "errors": [],
+  "input_fingerprint": "7ab64a75ea588dde32d22fb9cd8e100be34e2adc734546407a97b1b974bd925a",
+  "notice": "Synthetic R4 regression fixture only; not a real paper or official answer.",
+  "partial": false,
+  "quality_gates": {
+    "gates": [
+      {
+        "details": {
+          "input_rows": 8,
+          "output_rows": 8,
+          "postcondition": "one output row per discovered input row; no merge or deletion",
+          "unique_row_ids": 8
+        },
+        "name": "row_conservation",
+        "status": "pass"
+      },
+      {
+        "details": {
+          "checked_rows": 8,
+          "errors": [],
+          "postcondition": "canonical_json(raw_input) and raw_sha256 equal the untouched input record"
+        },
+        "name": "raw_immutable",
+        "status": "pass"
+      },
+      {
+        "details": {
+          "checked_changes": 8,
+          "errors": [],
+          "postcondition": "ROUND_HALF_UP(raw * scale + offset, decimal_places) equals every stored endpoint and numeric value"
+        },
+        "name": "conversion_recompute",
+        "status": "pass"
+      },
+      {
+        "details": {
+          "errors": [],
+          "postcondition": "duplicate_of targets share exact_key and context_key; every exact_key has one context; all rows remain",
+          "same_core_different_context_rows": 0
+        },
+        "name": "no_cross_context_merge",
+        "status": "pass"
+      },
+      {
+        "details": {
+          "checked_rows": 8,
+          "columns": 47,
+          "errors": [],
+          "postcondition": "every CSV cell is the deterministic scalar/JSON rendering of the same final row object"
+        },
+        "name": "csv_json_consistency",
+        "status": "pass"
+      },
+      {
+        "details": {
+          "contract_fields": [
+            "anomalies",
+            "artifacts",
+            "audit_report",
+            "case_id",
+            "change_count",
+            "change_records",
+            "cleaned_csv",
+            "cleaned_rows",
+            "input_fingerprint",
+            "partial",
+            "row_count",
+            "sources",
+            "status",
+            "uncertainty",
+            "unresolved_contract_fields"
+          ],
+          "errors": [],
+          "postcondition": "all contract fields exist and satisfy scalar/container types including number/integer/boolean; unknowns are null and unresolved",
+          "required_standard_fields": [
+            "artifacts",
+            "case_id",
+            "change_records",
+            "sources",
+            "status",
+            "uncertainty"
+          ],
+          "unknown_null_fields": []
+        },
+        "name": "output_contract_coverage",
+        "status": "pass"
+      },
+      {
+        "details": {
+          "case_override_applied": false,
+          "postcondition": "unique rule IDs/aliases; finite scales/offsets; defined target units; typed allowed values; duplicate keys present",
+          "rule_counts": {
+            "field_rules": 16,
+            "property_rules": 12,
+            "unit_rules": 34
+          },
+          "schema_version": "2.2"
+        },
+        "name": "rulebook_integrity",
+        "status": "pass"
+      },
+      {
+        "details": {
+          "coverage": {
+            "covered_rows": 8,
+            "data_type_counts": {
+              "number": 8
+            },
+            "entries": [
+              {
+                "converted_rows": 1,
+                "encoding": "utf-8-sig",
+                "kind": "delimited_material",
+                "row_ids": [
+                  "R000007"
+                ],
+                "rows": 1,
+                "sha256": "401f35e9bffb1c5c1413ebc1983b057d0f963beee99a321095cb34c6d69c38dd",
+                "source_ids": [
+                  "10.0000/synthetic"
+                ],
+                "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv"
+              },
+              {
+                "converted_rows": 1,
+                "encoding": "utf-8-sig",
+                "kind": "delimited_material",
+                "row_ids": [
+                  "R000008"
+                ],
+                "rows": 1,
+                "sha256": "eb50716d0289554e08957eeae05ff8e4ae01ee02a8e0132e09d5b60e30d11685",
+                "source_ids": [
+                  "10.0000/synthetic"
+                ],
+                "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+              },
+              {
+                "converted_rows": 6,
+                "encoding": "utf-8",
+                "kind": "case_json",
+                "row_ids": [
+                  "R000001",
+                  "R000002",
+                  "R000003",
+                  "R000004",
+                  "R000005",
+                  "R000006"
+                ],
+                "rows": 6,
+                "sha256": "7ab64a75ea588dde32d22fb9cd8e100be34e2adc734546407a97b1b974bd925a",
+                "source_ids": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+              }
+            ],
+            "files": 3,
+            "numeric_status_counts": {
+              "converted": 8
+            },
+            "rows_without_source_id": 6,
+            "total_rows": 8
+          },
+          "errors": [],
+          "postcondition": "every row has an immutable source pointer; discovered source bytes still match; all rows are covered"
+        },
+        "name": "source_coverage",
+        "status": "pass"
+      },
+      {
+        "details": {
+          "algorithm": "sha256",
+          "core_manifest": {
+            "change_records.json": "5d9e1e3f7933ee47934912ef3d0670ad009d79f763a1b15dfa0c75d9f9fb0b98",
+            "cleaned_rows.csv": "6420c171b773cad1516edb74b808494939c08fb259b443dda89976c3c517efd1",
+            "cleaned_rows.json": "dda56034a5ee8287cb928c35855ba753e7670c7769abd46e5b699a2b0be2da7a",
+            "review_queue.json": "0cdd3b108fec19a36ed563089fbe35695c57e9687a07ac28b016e2b156188c0c"
+          },
+          "errors": [],
+          "postcondition": "core files equal independently serialized final objects and their SHA-256; final result.json lists hashes for all six non-self artifacts; result.json self-hash excluded"
+        },
+        "name": "artifact_hash",
+        "status": "pass"
+      }
+    ],
+    "schema_version": "1.0",
+    "status": "pass"
+  },
+  "renderer": {
+    "name": "standardized-renderer",
+    "version": "2.2.0"
+  },
+  "review_queue": [
+    {
+      "code": "EXACT_DUPLICATE_CANDIDATE",
+      "field": "duplicate_status",
+      "input_index": 7,
+      "message": "Same normalized core and full context. Row is retained; this is a candidate, not a merge.",
+      "raw_value": {
+        "duplicate_of": "R000007",
+        "exact_key": "6be4f56896b26ec7877415bdf49feca7acc57f76663740107dd8e06fef895181"
+      },
+      "review_id": "Q000001",
+      "row_id": "R000008",
+      "severity": "info",
+      "source": {
+        "input_index": 7,
+        "json_path": null,
+        "row_id": "R000008",
+        "source_locator": "line 2",
+        "source_name": "b.csv",
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+      },
+      "status": "unresolved"
+    }
+  ],
+  "row_count": 8,
+  "source_coverage": {
+    "covered_rows": 8,
+    "data_type_counts": {
+      "number": 8
+    },
+    "entries": [
+      {
+        "converted_rows": 1,
+        "encoding": "utf-8-sig",
+        "kind": "delimited_material",
+        "row_ids": [
+          "R000007"
+        ],
+        "rows": 1,
+        "sha256": "401f35e9bffb1c5c1413ebc1983b057d0f963beee99a321095cb34c6d69c38dd",
+        "source_ids": [
+          "10.0000/synthetic"
+        ],
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv"
+      },
+      {
+        "converted_rows": 1,
+        "encoding": "utf-8-sig",
+        "kind": "delimited_material",
+        "row_ids": [
+          "R000008"
+        ],
+        "rows": 1,
+        "sha256": "eb50716d0289554e08957eeae05ff8e4ae01ee02a8e0132e09d5b60e30d11685",
+        "source_ids": [
+          "10.0000/synthetic"
+        ],
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+      },
+      {
+        "converted_rows": 6,
+        "encoding": "utf-8",
+        "kind": "case_json",
+        "row_ids": [
+          "R000001",
+          "R000002",
+          "R000003",
+          "R000004",
+          "R000005",
+          "R000006"
+        ],
+        "rows": 6,
+        "sha256": "7ab64a75ea588dde32d22fb9cd8e100be34e2adc734546407a97b1b974bd925a",
+        "source_ids": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+      }
+    ],
+    "files": 3,
+    "numeric_status_counts": {
+      "converted": 8
+    },
+    "rows_without_source_id": 6,
+    "total_rows": 8
+  },
+  "sources": [
+    {
+      "kind": "case_json",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json",
+      "row_groups": [
+        {
+          "columnar": false,
+          "path": "$.payload.measurements",
+          "rows": 1
+        },
+        {
+          "columnar": true,
+          "path": "$.table.rows",
+          "rows": 1
+        },
+        {
+          "columnar": false,
+          "path": "$.records",
+          "rows": 4
+        }
+      ],
+      "sha256": "7ab64a75ea588dde32d22fb9cd8e100be34e2adc734546407a97b1b974bd925a"
+    },
+    {
+      "delimiter": "comma",
+      "encoding": "utf-8-sig",
+      "kind": "delimited_material",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv",
+      "rows": 1,
+      "sha256": "401f35e9bffb1c5c1413ebc1983b057d0f963beee99a321095cb34c6d69c38dd"
+    },
+    {
+      "delimiter": "comma",
+      "encoding": "utf-8-sig",
+      "kind": "delimited_material",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv",
+      "rows": 1,
+      "sha256": "eb50716d0289554e08957eeae05ff8e4ae01ee02a8e0132e09d5b60e30d11685"
+    },
+    {
+      "kind": "row_pointer",
+      "raw_sha256": "34a52abd165706b0bbb8e0911730d9325bf3f1404f332c21f0eff267ce89c255",
+      "row_id": "R000001",
+      "source_id": null,
+      "source_locator": "$.payload.measurements",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    },
+    {
+      "kind": "row_pointer",
+      "raw_sha256": "0070045f047f4699a9e3878c60f7aaee10ab1408d4520c999ef315be613966d2",
+      "row_id": "R000002",
+      "source_id": null,
+      "source_locator": "$.table.rows",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    },
+    {
+      "kind": "row_pointer",
+      "raw_sha256": "a52cf0034ea65360d500771a6f47028045488fcd75ae594729f46168fea3d864",
+      "row_id": "R000003",
+      "source_id": null,
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    },
+    {
+      "kind": "row_pointer",
+      "raw_sha256": "af8339d93dc76eef96e6794817d3ff9cea27dc81c86858dcde654841f9cfdeea",
+      "row_id": "R000004",
+      "source_id": null,
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    },
+    {
+      "kind": "row_pointer",
+      "raw_sha256": "7be88bf2bd9c20a6ab1e0acba4caa6f5e00c2176bfb33eddae78c0e912c6a022",
+      "row_id": "R000005",
+      "source_id": null,
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    },
+    {
+      "kind": "row_pointer",
+      "raw_sha256": "2984a68ff24df54ca50370ba551dc7fd9f0a3a8c9b13006fd69eb468719db247",
+      "row_id": "R000006",
+      "source_id": null,
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    },
+    {
+      "kind": "row_pointer",
+      "raw_sha256": "bfb765b64f16d9ab9ba9e60a331b7bb2c3d0c99744bbca082d884944216d57e7",
+      "row_id": "R000007",
+      "source_id": "10.0000/synthetic",
+      "source_locator": "Table 1",
+      "source_name": "a.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv"
+    },
+    {
+      "kind": "row_pointer",
+      "raw_sha256": "e9cf438654678f51e43c05690e5ef1937907b2ea09cfb5f83a1a1589e7b5167c",
+      "row_id": "R000008",
+      "source_id": "10.0000/synthetic",
+      "source_locator": "Table 2",
+      "source_name": "b.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+    },
+    {
+      "kind": "rules",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/references/rules.json",
+      "sha256": "81735edc4a868ffa614ad70744502b2b18a48461bd76c5ac44aab52026c569c8"
+    },
+    {
+      "kind": "task",
+      "path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/task.md",
+      "sha256": "a69359c0957b65e3769866b0da67e686048b3add4c3595464efbc012a6a7478d"
+    }
+  ],
+  "status": "success",
+  "success": true,
+  "summary": {
+    "changes": 24,
+    "converted_rows": 8,
+    "exact_duplicate_candidates": 1,
+    "review_codes": {
+      "EXACT_DUPLICATE_CANDIDATE": 1
+    },
+    "rows": 8,
+    "same_core_different_context_rows": 0,
+    "status": "success",
+    "unresolved": 1
+  },
+  "uncertainty": [
+    {
+      "code": "EXACT_DUPLICATE_CANDIDATE",
+      "field": "duplicate_status",
+      "review_id": "Q000001",
+      "row_id": "R000008",
+      "status": "unresolved"
+    }
+  ],
+  "unresolved": [
+    {
+      "code": "EXACT_DUPLICATE_CANDIDATE",
+      "field": "duplicate_status",
+      "review_id": "Q000001",
+      "row_id": "R000008",
+      "status": "unresolved"
+    }
+  ],
+  "unresolved_contract_fields": []
+}

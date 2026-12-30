@@ -1,0 +1,662 @@
+[
+  {
+    "change_id": "C000001",
+    "field": "entity",
+    "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+    "input_index": 0,
+    "new_value": "A",
+    "raw_value": {
+      "material": "A"
+    },
+    "row_id": "R000001",
+    "rule_id": "F-ENTITY",
+    "source": {
+      "input_index": 0,
+      "json_path": "$.payload.measurements[0]",
+      "row_id": "R000001",
+      "source_locator": "$.payload.measurements",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000002",
+    "field": "value",
+    "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+    "input_index": 0,
+    "new_value": {
+      "decimal_endpoints": [
+        "1"
+      ],
+      "interval": false
+    },
+    "raw_value": "1 ks",
+    "row_id": "R000001",
+    "rule_id": "N-NUMBER",
+    "source": {
+      "input_index": 0,
+      "json_path": "$.payload.measurements[0]",
+      "row_id": "R000001",
+      "source_locator": "$.payload.measurements",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000003",
+    "conversion": {
+      "components": [
+        {
+          "raw_decimal": "1",
+          "result_exact": "1000",
+          "role": "value"
+        }
+      ],
+      "decimal_places": 12,
+      "offset": "0",
+      "rounding": "ROUND_HALF_UP",
+      "scale": "1000"
+    },
+    "field": "value",
+    "formula": "s = ks * 1000 + 0",
+    "input_index": 0,
+    "new_value": {
+      "unit": "s",
+      "value_exact": "1000",
+      "value_max_exact": null,
+      "value_min_exact": null
+    },
+    "raw_value": {
+      "unit": "ks",
+      "value": "1 ks"
+    },
+    "row_id": "R000001",
+    "rule_id": "U-KILOSECOND",
+    "source": {
+      "input_index": 0,
+      "json_path": "$.payload.measurements[0]",
+      "row_id": "R000001",
+      "source_locator": "$.payload.measurements",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000004",
+    "field": "entity",
+    "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+    "input_index": 1,
+    "new_value": "B",
+    "raw_value": {
+      "material": "B"
+    },
+    "row_id": "R000002",
+    "rule_id": "F-ENTITY",
+    "source": {
+      "input_index": 1,
+      "json_path": "$.table.rows[0]",
+      "row_id": "R000002",
+      "source_locator": "$.table.rows",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000005",
+    "field": "value",
+    "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+    "input_index": 1,
+    "new_value": {
+      "decimal_endpoints": [
+        "2"
+      ],
+      "interval": false
+    },
+    "raw_value": "2 min",
+    "row_id": "R000002",
+    "rule_id": "N-NUMBER",
+    "source": {
+      "input_index": 1,
+      "json_path": "$.table.rows[0]",
+      "row_id": "R000002",
+      "source_locator": "$.table.rows",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000006",
+    "conversion": {
+      "components": [
+        {
+          "raw_decimal": "2",
+          "result_exact": "120",
+          "role": "value"
+        }
+      ],
+      "decimal_places": 12,
+      "offset": "0",
+      "rounding": "ROUND_HALF_UP",
+      "scale": "60"
+    },
+    "field": "value",
+    "formula": "s = min * 60 + 0",
+    "input_index": 1,
+    "new_value": {
+      "unit": "s",
+      "value_exact": "120",
+      "value_max_exact": null,
+      "value_min_exact": null
+    },
+    "raw_value": {
+      "unit": "min",
+      "value": "2 min"
+    },
+    "row_id": "R000002",
+    "rule_id": "U-MINUTE",
+    "source": {
+      "input_index": 1,
+      "json_path": "$.table.rows[0]",
+      "row_id": "R000002",
+      "source_locator": "$.table.rows",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000007",
+    "field": "property",
+    "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+    "input_index": 2,
+    "new_value": "band gap",
+    "raw_value": {
+      "Metric": "band gap"
+    },
+    "row_id": "R000003",
+    "rule_id": "F-PROPERTY",
+    "source": {
+      "input_index": 2,
+      "json_path": "$.records[0]",
+      "row_id": "R000003",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000008",
+    "field": "value",
+    "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+    "input_index": 2,
+    "new_value": "0.05",
+    "raw_value": {
+      "Value_kJ": "0.05"
+    },
+    "row_id": "R000003",
+    "rule_id": "F-VALUE",
+    "source": {
+      "input_index": 2,
+      "json_path": "$.records[0]",
+      "row_id": "R000003",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000009",
+    "field": "value",
+    "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+    "input_index": 2,
+    "new_value": {
+      "decimal_endpoints": [
+        "0.05"
+      ],
+      "interval": false
+    },
+    "raw_value": "0.05",
+    "row_id": "R000003",
+    "rule_id": "N-NUMBER",
+    "source": {
+      "input_index": 2,
+      "json_path": "$.records[0]",
+      "row_id": "R000003",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000010",
+    "conversion": {
+      "components": [
+        {
+          "raw_decimal": "0.05",
+          "result_exact": "50",
+          "role": "value"
+        }
+      ],
+      "decimal_places": 30,
+      "offset": "0",
+      "rounding": "ROUND_HALF_UP",
+      "scale": "1000"
+    },
+    "field": "value",
+    "formula": "J = kJ * 1000 + 0",
+    "input_index": 2,
+    "new_value": {
+      "unit": "J",
+      "value_exact": "50",
+      "value_max_exact": null,
+      "value_min_exact": null
+    },
+    "raw_value": {
+      "unit": "kJ",
+      "value": "0.05"
+    },
+    "row_id": "R000003",
+    "rule_id": "U-KILOJOULE",
+    "source": {
+      "input_index": 2,
+      "json_path": "$.records[0]",
+      "row_id": "R000003",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000011",
+    "field": "value",
+    "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+    "input_index": 3,
+    "new_value": {
+      "decimal_endpoints": [
+        "1"
+      ],
+      "interval": false
+    },
+    "raw_value": "1 eV",
+    "row_id": "R000004",
+    "rule_id": "N-NUMBER",
+    "source": {
+      "input_index": 3,
+      "json_path": "$.records[1]",
+      "row_id": "R000004",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000012",
+    "conversion": {
+      "components": [
+        {
+          "raw_decimal": "1",
+          "result_exact": "0.0000000000000000001602176634",
+          "role": "value"
+        }
+      ],
+      "decimal_places": 30,
+      "offset": "0",
+      "rounding": "ROUND_HALF_UP",
+      "scale": "0.0000000000000000001602176634"
+    },
+    "field": "value",
+    "formula": "J = eV * 1.602176634e-19 + 0 (SI exact)",
+    "input_index": 3,
+    "new_value": {
+      "unit": "J",
+      "value_exact": "0.0000000000000000001602176634",
+      "value_max_exact": null,
+      "value_min_exact": null
+    },
+    "raw_value": {
+      "unit": "eV",
+      "value": "1 eV"
+    },
+    "row_id": "R000004",
+    "rule_id": "U-ELECTRONVOLT",
+    "source": {
+      "input_index": 3,
+      "json_path": "$.records[1]",
+      "row_id": "R000004",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000013",
+    "field": "value",
+    "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+    "input_index": 4,
+    "new_value": {
+      "decimal_endpoints": [
+        "250"
+      ],
+      "interval": false
+    },
+    "raw_value": "250 ms",
+    "row_id": "R000005",
+    "rule_id": "N-NUMBER",
+    "source": {
+      "input_index": 4,
+      "json_path": "$.records[2]",
+      "row_id": "R000005",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000014",
+    "conversion": {
+      "components": [
+        {
+          "raw_decimal": "250",
+          "result_exact": "0.25",
+          "role": "value"
+        }
+      ],
+      "decimal_places": 12,
+      "offset": "0",
+      "rounding": "ROUND_HALF_UP",
+      "scale": "0.001"
+    },
+    "field": "value",
+    "formula": "s = ms * 0.001 + 0",
+    "input_index": 4,
+    "new_value": {
+      "unit": "s",
+      "value_exact": "0.25",
+      "value_max_exact": null,
+      "value_min_exact": null
+    },
+    "raw_value": {
+      "unit": "ms",
+      "value": "250 ms"
+    },
+    "row_id": "R000005",
+    "rule_id": "U-MILLISECOND",
+    "source": {
+      "input_index": 4,
+      "json_path": "$.records[2]",
+      "row_id": "R000005",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000015",
+    "field": "value",
+    "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+    "input_index": 5,
+    "new_value": {
+      "decimal_endpoints": [
+        "2"
+      ],
+      "interval": false
+    },
+    "raw_value": "2 MPa",
+    "row_id": "R000006",
+    "rule_id": "N-NUMBER",
+    "source": {
+      "input_index": 5,
+      "json_path": "$.records[3]",
+      "row_id": "R000006",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000016",
+    "conversion": {
+      "components": [
+        {
+          "raw_decimal": "2",
+          "result_exact": "2000000",
+          "role": "value"
+        }
+      ],
+      "decimal_places": 12,
+      "offset": "0",
+      "rounding": "ROUND_HALF_UP",
+      "scale": "1000000"
+    },
+    "field": "value",
+    "formula": "Pa = MPa * 1000000 + 0",
+    "input_index": 5,
+    "new_value": {
+      "unit": "Pa",
+      "value_exact": "2000000",
+      "value_max_exact": null,
+      "value_min_exact": null
+    },
+    "raw_value": {
+      "unit": "MPa",
+      "value": "2 MPa"
+    },
+    "row_id": "R000006",
+    "rule_id": "U-MEGAPASCAL",
+    "source": {
+      "input_index": 5,
+      "json_path": "$.records[3]",
+      "row_id": "R000006",
+      "source_locator": "$.records",
+      "source_name": "case.json",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/case.json"
+    }
+  },
+  {
+    "change_id": "C000017",
+    "field": "input_row_id",
+    "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+    "input_index": 6,
+    "new_value": "a1",
+    "raw_value": {
+      "row_id": "a1"
+    },
+    "row_id": "R000007",
+    "rule_id": "F-ROW-ID",
+    "source": {
+      "input_index": 6,
+      "json_path": null,
+      "row_id": "R000007",
+      "source_locator": "line 2",
+      "source_name": "a.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv"
+    }
+  },
+  {
+    "change_id": "C000018",
+    "field": "value",
+    "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+    "input_index": 6,
+    "new_value": {
+      "decimal_endpoints": [
+        "25"
+      ],
+      "interval": false
+    },
+    "raw_value": "25 °C",
+    "row_id": "R000007",
+    "rule_id": "N-NUMBER",
+    "source": {
+      "input_index": 6,
+      "json_path": null,
+      "row_id": "R000007",
+      "source_locator": "line 2",
+      "source_name": "a.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv"
+    }
+  },
+  {
+    "change_id": "C000019",
+    "conversion": {
+      "components": [
+        {
+          "raw_decimal": "25",
+          "result_exact": "298.15",
+          "role": "value"
+        }
+      ],
+      "decimal_places": 12,
+      "offset": "273.15",
+      "rounding": "ROUND_HALF_UP",
+      "scale": "1"
+    },
+    "field": "value",
+    "formula": "K = °C * 1 + 273.15",
+    "input_index": 6,
+    "new_value": {
+      "unit": "K",
+      "value_exact": "298.15",
+      "value_max_exact": null,
+      "value_min_exact": null
+    },
+    "raw_value": {
+      "unit": "°C",
+      "value": "25 °C"
+    },
+    "row_id": "R000007",
+    "rule_id": "U-CELSIUS",
+    "source": {
+      "input_index": 6,
+      "json_path": null,
+      "row_id": "R000007",
+      "source_locator": "line 2",
+      "source_name": "a.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv"
+    }
+  },
+  {
+    "change_id": "C000020",
+    "field": "input_row_id",
+    "formula": "canonical_field = field_alias_map(raw_key); raw_input unchanged",
+    "input_index": 7,
+    "new_value": "b1",
+    "raw_value": {
+      "row_id": "b1"
+    },
+    "row_id": "R000008",
+    "rule_id": "F-ROW-ID",
+    "source": {
+      "input_index": 7,
+      "json_path": null,
+      "row_id": "R000008",
+      "source_locator": "line 2",
+      "source_name": "b.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+    }
+  },
+  {
+    "change_id": "C000021",
+    "field": "value",
+    "formula": "Decimal(validated numeric endpoints); ranges retain two endpoints and never create a midpoint",
+    "input_index": 7,
+    "new_value": {
+      "decimal_endpoints": [
+        "298.15"
+      ],
+      "interval": false
+    },
+    "raw_value": "298.15 K",
+    "row_id": "R000008",
+    "rule_id": "N-NUMBER",
+    "source": {
+      "input_index": 7,
+      "json_path": null,
+      "row_id": "R000008",
+      "source_locator": "line 2",
+      "source_name": "b.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+    }
+  },
+  {
+    "change_id": "C000022",
+    "conversion": {
+      "components": [
+        {
+          "raw_decimal": "298.15",
+          "result_exact": "298.15",
+          "role": "value"
+        }
+      ],
+      "decimal_places": 12,
+      "offset": "0",
+      "rounding": "ROUND_HALF_UP",
+      "scale": "1"
+    },
+    "field": "value",
+    "formula": "K = K * 1 + 0",
+    "input_index": 7,
+    "new_value": {
+      "unit": "K",
+      "value_exact": "298.15",
+      "value_max_exact": null,
+      "value_min_exact": null
+    },
+    "raw_value": {
+      "unit": "K",
+      "value": "298.15 K"
+    },
+    "row_id": "R000008",
+    "rule_id": "U-KELVIN",
+    "source": {
+      "input_index": 7,
+      "json_path": null,
+      "row_id": "R000008",
+      "source_locator": "line 2",
+      "source_name": "b.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+    }
+  },
+  {
+    "change_id": "C000023",
+    "field": "duplicate_status",
+    "formula": "exact_key = SHA256(canonical_json(core_fields + context_fields)); only equal keys are exact duplicate candidates",
+    "input_index": 6,
+    "new_value": {
+      "duplicate_of": null,
+      "exact_key": "6be4f56896b26ec7877415bdf49feca7acc57f76663740107dd8e06fef895181",
+      "status": "exact_group_representative"
+    },
+    "raw_value": null,
+    "row_id": "R000007",
+    "rule_id": "D-EXACT",
+    "source": {
+      "input_index": 6,
+      "json_path": null,
+      "row_id": "R000007",
+      "source_locator": "line 2",
+      "source_name": "a.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/a.csv"
+    }
+  },
+  {
+    "change_id": "C000024",
+    "field": "duplicate_status",
+    "formula": "exact_key = SHA256(canonical_json(core_fields + context_fields)); only equal keys are exact duplicate candidates",
+    "input_index": 7,
+    "new_value": {
+      "duplicate_of": "R000007",
+      "exact_key": "6be4f56896b26ec7877415bdf49feca7acc57f76663740107dd8e06fef895181",
+      "status": "exact_duplicate_candidate"
+    },
+    "raw_value": null,
+    "row_id": "R000008",
+    "rule_id": "D-EXACT",
+    "source": {
+      "input_index": 7,
+      "json_path": null,
+      "row_id": "R000008",
+      "source_locator": "line 2",
+      "source_name": "b.csv",
+      "source_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/f4bca185__final-r4/skill/examples/r4-input/b.csv"
+    }
+  }
+]
