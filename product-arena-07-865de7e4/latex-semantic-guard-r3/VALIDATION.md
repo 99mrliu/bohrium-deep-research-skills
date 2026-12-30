@@ -26,7 +26,7 @@
 
 ## 资源约束
 
-最终 Skill 树为 48 个 UTF-8 文本文件，无符号链接、NUL/二进制、凭据标记、缓存目录或不支持扩展名；单文件与总大小均低于 500KB/2MB 限制。随包 `.bib`/`.cls` 夹具使用 `.bib.txt`/`.cls.txt`，由 `materialize.py` 在新的工作目录生成可编译文件；差异文件统一为 `source_diff.txt`。PDF/PNG 仅保留在 `_inbox/865de7e4-latex-semantic-guard-r3/` 供当次目检，不进入提交树。
+最终 Skill 树为 48 个 UTF-8 文本文件，无符号链接、NUL/二进制、凭据标记、缓存目录或不支持扩展名；单文件与总大小均低于 500KB/2MB 限制。随包 `.bib`/`.cls` 夹具使用 `.bib.txt`/`.cls.txt`，由 `materialize.py` 在新的工作目录生成可编译文件；差异文件统一为 `source_diff.txt`。PDF/PNG 在 `_inbox/865de7e4-latex-semantic-guard-r3/` 完成当次目检，提交前随临时目录清理，不进入提交树。
 
 ## 边界
 
