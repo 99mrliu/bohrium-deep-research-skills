@@ -12,6 +12,7 @@ from pathlib import Path
 from lxml import etree
 
 BUNDLE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BUNDLE))
 sys.path.insert(0, str(BUNDLE / "examples"))
 from generate_case import make_case
 
