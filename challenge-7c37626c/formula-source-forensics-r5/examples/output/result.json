@@ -1,0 +1,595 @@
+{
+  "answer": "SYNTHETIC: three publisher formulas were structurally cataloged. source-formulas.xml.txt deliberately omits source ID eq-energy; eq-residual and F1 match by source ID and structure hash. No orphan, duplicate group, or same-ID structure mismatch was found. Delta is not_reported. F1 has four exact_verified derivation steps with final substituted value 0.",
+  "case_id": "synthetic-formula-source-forensics",
+  "catalog_summary": {
+    "comparison_status": "compared",
+    "duplicate_groups": 0,
+    "formula_count": 5,
+    "missing_from_source_formulas": 1,
+    "orphan_source_formulas": 0
+  },
+  "change_records": [
+    {
+      "change": "created_early_partial_result",
+      "detail": "All contract-required fields were initialized before artifact parsing.",
+      "stage": "bootstrap"
+    },
+    {
+      "artifact_count": 2,
+      "change": "resolved_declared_artifacts",
+      "formula_file_count": 2,
+      "parse_error_count": 0,
+      "stage": "bootstrap",
+      "status": "partial"
+    },
+    {
+      "catalog_status": "extracted",
+      "change": "wrote_formula_catalog",
+      "formula_count": 5,
+      "output": "/Users/liuhengshen/Desktop/bhr_product/_inbox/7c37626c-final-r5/final-work/formula_catalog.json",
+      "stage": "extract"
+    },
+    {
+      "change": "authored_synthetic_definitions_formula_explanations_and_derivation",
+      "detail": "Definitions cite paragraphs 1–3; delta remains not_reported; F1 has a source-bound exact zero-form graph.",
+      "stage": "agent_analysis"
+    },
+    {
+      "change": "wrote_report_ledger_and_final_result",
+      "stage": "finalize",
+      "status": "success",
+      "validation_error_count": 0,
+      "validation_issue_count": 0
+    }
+  ],
+  "derivation_check": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/7c37626c__final-r5/outputs/final/derivation_check.json",
+  "derivations": [],
+  "formula_catalog": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/7c37626c__final-r5/outputs/final/formula_catalog.json",
+  "formula_explanations": [
+    {
+      "explanation": "SYNTHETIC equation (1) equates E_k squared to a fraction: m_k squared invisibly multiplied by c to the fourth, divided by the square root of 1 minus beta_k squared. The stated beta range makes the radicand positive; no further physical interpretation is added.",
+      "source_id": "eq-energy",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "page": "1",
+        "source_id": "eq-energy",
+        "xpath": "/article[1]/body[1]/disp-formula[1]/math[1]"
+      }
+    },
+    {
+      "explanation": "SYNTHETIC equation (2) defines Q_i as the square root of x_i squared plus lambda, followed by addition of delta. Delta has no supplied definition, unit, or range; the real-root condition applies only to the radicand.",
+      "source_id": "eq-residual",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "page": "1",
+        "source_id": "eq-residual",
+        "xpath": "/article[1]/body[1]/disp-formula[2]/math[1]"
+      }
+    },
+    {
+      "explanation": "SYNTHETIC equation (3) defines v = V*S/(K+S). The exact derivation multiplies by the explicitly non-zero K+S, expands, and substitutes rational values; it does not infer an approximation from samples.",
+      "source_id": "F1",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "page": "1",
+        "source_id": "F1",
+        "xpath": "/article[1]/body[1]/disp-formula[3]/math[1]"
+      }
+    }
+  ],
+  "formula_report": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/7c37626c__final-r5/outputs/final/formula_report.md",
+  "numeric_check": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/7c37626c__final-r5/outputs/final/numeric_check.json",
+  "numeric_verification": {
+    "checks": [
+      {
+        "absolute_error": "0",
+        "computed_dimension": "1",
+        "equation_residual": "0",
+        "exact_value": "1/2",
+        "expected_dimension": "1",
+        "expected_value": "1/2",
+        "formula_id": "F1",
+        "formula_reference": {
+          "source_id": "F1",
+          "structure_hash": "0bc35fcfd7cb89d120511c9d4abb2825eb73793aac5e7bbeb1d26745c2966eb1",
+          "xpath": "/article[1]/body[1]/disp-formula[3]/math[1]"
+        },
+        "id": "synthetic-F1-substitution",
+        "reasons": [
+          "exact rational substitution and requested dimension checks passed"
+        ],
+        "status": "verified"
+      }
+    ],
+    "counts": {
+      "blocked": 0,
+      "verified": 1,
+      "violated": 0
+    },
+    "status": "complete"
+  },
+  "provenance_ledger": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/7c37626c__final-r5/outputs/final/provenance_ledger.json",
+  "recomputation": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "kind": "explicit",
+        "source": {
+          "formula_id": "F1",
+          "page": "1",
+          "section": "paragraph 3"
+        },
+        "statement": "K+S != 0"
+      }
+    ],
+    "case_id": "synthetic-formula-source-forensics",
+    "overall_status": "complete",
+    "source_binding_errors": [],
+    "steps": [
+      {
+        "depends_on": [],
+        "expression": "v - V*S/(K+S)",
+        "guards": [
+          {
+            "guard": "A1",
+            "kind": "explicit",
+            "sample_results": [
+              {
+                "left": "4",
+                "name": "synthetic-base",
+                "passed": true,
+                "right": "0"
+              }
+            ],
+            "statement": "K+S != 0",
+            "status": "assumed_explicit"
+          }
+        ],
+        "id": "s1",
+        "normalized_expression": "(K*v - S*V + S*v)/(K + S)",
+        "operation": "given",
+        "reasons": [
+          "source-declared zero-form; transcription is not independently proved"
+        ],
+        "samples": [
+          {
+            "assignment": {
+              "K": "3",
+              "S": "1",
+              "V": "2",
+              "v": "1/2"
+            },
+            "name": "synthetic-base",
+            "numeric_match": null,
+            "value": "0"
+          }
+        ],
+        "source": {
+          "formula_id": "F1",
+          "page": "1",
+          "section": "equation (3)"
+        },
+        "verdict": "exact_verified"
+      },
+      {
+        "depends_on": [
+          "s1"
+        ],
+        "expression": "v*(K+S) - V*S",
+        "factor": "K+S",
+        "guards": [
+          {
+            "guard": "A1",
+            "kind": "explicit",
+            "sample_results": [
+              {
+                "left": "4",
+                "name": "synthetic-base",
+                "passed": true,
+                "right": "0"
+              }
+            ],
+            "statement": "K+S != 0",
+            "status": "assumed_explicit"
+          }
+        ],
+        "id": "s2",
+        "normalized_expression": "K*v - S*V + S*v",
+        "operation": "multiply_nonzero",
+        "reasons": [
+          "requested exact transformation matches target"
+        ],
+        "samples": [
+          {
+            "assignment": {
+              "K": "3",
+              "S": "1",
+              "V": "2",
+              "v": "1/2"
+            },
+            "name": "synthetic-base",
+            "reference_value": "0",
+            "relative_distance": 0.0,
+            "value": "0"
+          }
+        ],
+        "source": {
+          "formula_id": "F1",
+          "page": "1",
+          "section": "exact multiplication"
+        },
+        "verdict": "exact_verified"
+      },
+      {
+        "depends_on": [
+          "s2"
+        ],
+        "expression": "v*K + v*S - V*S",
+        "guards": [],
+        "id": "s3",
+        "normalized_expression": "K*v - S*V + S*v",
+        "operation": "expand",
+        "reasons": [
+          "exact sparse-polynomial/rational equality"
+        ],
+        "samples": [
+          {
+            "assignment": {
+              "K": "3",
+              "S": "1",
+              "V": "2",
+              "v": "1/2"
+            },
+            "name": "synthetic-base",
+            "reference_value": "0",
+            "relative_distance": 0.0,
+            "value": "0"
+          }
+        ],
+        "source": {
+          "formula_id": "F1",
+          "page": "1",
+          "section": "exact expansion"
+        },
+        "verdict": "exact_verified"
+      },
+      {
+        "depends_on": [
+          "s3"
+        ],
+        "expression": "1/2*3 + 1/2*1 - 2*1",
+        "guards": [],
+        "id": "s4",
+        "normalized_expression": "0",
+        "operation": "substitute",
+        "reasons": [
+          "simultaneous substitution is exactly equal"
+        ],
+        "samples": [
+          {
+            "assignment": {
+              "K": "3",
+              "S": "1",
+              "V": "2",
+              "v": "1/2"
+            },
+            "name": "synthetic-base",
+            "reference_value": "0",
+            "relative_distance": 0.0,
+            "value": "0"
+          }
+        ],
+        "source": {
+          "formula_id": "F1",
+          "page": "1",
+          "section": "synthetic substitution"
+        },
+        "substitutions": {
+          "K": "3",
+          "S": "1",
+          "V": "2",
+          "v": "1/2"
+        },
+        "verdict": "exact_verified"
+      }
+    ],
+    "synthetic": true,
+    "uncertainty": [],
+    "variables": [
+      {
+        "definition": "fictional limiting rate",
+        "name": "V",
+        "origin": "explicit",
+        "range": "not_reported",
+        "source": {
+          "formula_id": "F1",
+          "page": "1",
+          "section": "paragraph 3"
+        },
+        "unit": "not_reported"
+      },
+      {
+        "definition": "fictional positive constant",
+        "name": "K",
+        "origin": "explicit",
+        "range": "K > 0",
+        "source": {
+          "formula_id": "F1",
+          "page": "1",
+          "section": "paragraph 3"
+        },
+        "unit": "not_reported"
+      },
+      {
+        "definition": "fictional substrate variable",
+        "name": "S",
+        "origin": "explicit",
+        "range": "S >= 0",
+        "source": {
+          "formula_id": "F1",
+          "page": "1",
+          "section": "paragraph 3"
+        },
+        "unit": "not_reported"
+      },
+      {
+        "definition": "corresponding rate",
+        "name": "v",
+        "origin": "explicit",
+        "range": "not_reported",
+        "source": {
+          "formula_id": "F1",
+          "page": "1",
+          "section": "paragraph 3"
+        },
+        "unit": "not_reported"
+      }
+    ],
+    "verdict_counts": {
+      "blocked": 0,
+      "exact_verified": 4,
+      "numeric_witness": 0,
+      "violated": 0
+    }
+  },
+  "sources": [
+    {
+      "actual_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/7c37626c__final-r5/skill/examples/fixture/input/artifacts/publisher-source.xml.txt",
+      "bytes": 2604,
+      "declared_path": "artifacts/publisher-source.xml.txt",
+      "sha256": "7475352ece4ab6b81ba012c20aa9c8f3b954a82938b608fb87fa9c846cd23704"
+    },
+    {
+      "actual_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/7c37626c__final-r5/skill/examples/fixture/input/artifacts/source-formulas.xml.txt",
+      "bytes": 785,
+      "declared_path": "artifacts/source-formulas.xml.txt",
+      "sha256": "d08d281459f38500eeca687dca9fdbddb79b7d47b3a33be19e9a489d7791220b"
+    },
+    {
+      "actual_path": "/Users/liuhengshen/Desktop/bhr_product/5th/reading/7c37626c__final-r5/skill/examples/fixture/input/task.md",
+      "declared_path": "task.md",
+      "sha256": "7bf12af8ab4fb737e9eb62a833f287aade3297370115cafcbd6a8a67652c4034"
+    }
+  ],
+  "status": "success",
+  "synthetic": true,
+  "uncertainties": [
+    "SYNTHETIC delta is intentionally not_reported; its occurrence in equation (2) is not a definition.",
+    "The omitted eq-energy entry is an observed derived-subset completeness defect, not a missing publisher formula.",
+    "No visual rendering or OCR confirmation was performed. Exact derivation checking is limited to the source-bound F1 graph; the separate F1 numeric check verifies rational substitution and dimensionless consistency only."
+  ],
+  "validation": {
+    "automatic_tokens_used_as_definitions": false,
+    "errors": [],
+    "issues": [],
+    "required_fields": [
+      "case_id",
+      "status",
+      "answer",
+      "formula_catalog",
+      "variable_definitions",
+      "formula_explanations",
+      "sources",
+      "uncertainties",
+      "change_records"
+    ],
+    "required_fields_present": true
+  },
+  "variable_definitions": [
+    {
+      "definition": "Synthetic total energy for state k",
+      "evidence_text": "E_k is the synthetic total energy for state k in J",
+      "origin": "source_explicit",
+      "range": "not_reported",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[1]",
+        "page": "1",
+        "paragraph": "1"
+      },
+      "symbol": "E",
+      "unit": "J"
+    },
+    {
+      "definition": "Synthetic positive integer state index",
+      "evidence_text": "k is a positive integer state index",
+      "origin": "source_explicit",
+      "range": "positive integer; upper bound not_reported",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[1]",
+        "page": "1",
+        "paragraph": "1"
+      },
+      "symbol": "k",
+      "unit": "1"
+    },
+    {
+      "definition": "Synthetic rest mass for state k",
+      "evidence_text": "m_k is the synthetic rest mass for state k in kg with m_k > 0",
+      "origin": "source_explicit",
+      "range": "m_k > 0",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[1]",
+        "page": "1",
+        "paragraph": "1"
+      },
+      "symbol": "m",
+      "unit": "kg"
+    },
+    {
+      "definition": "Synthetic speed parameter; no physical identification beyond the fixture is claimed",
+      "evidence_text": "c is a synthetic speed parameter in m s^-1 with c > 0",
+      "origin": "source_explicit",
+      "range": "c > 0",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[1]",
+        "page": "1",
+        "paragraph": "1"
+      },
+      "symbol": "c",
+      "unit": "m s^-1"
+    },
+    {
+      "definition": "Synthetic dimensionless ratio for state k",
+      "evidence_text": "beta_k is a synthetic dimensionless ratio with 0 <= beta_k < 1",
+      "origin": "source_explicit",
+      "range": "0 <= beta_k < 1",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[1]",
+        "page": "1",
+        "paragraph": "1"
+      },
+      "symbol": "β",
+      "unit": "1"
+    },
+    {
+      "definition": "Synthetic auxiliary root quantity",
+      "evidence_text": "Q_i is a synthetic auxiliary root quantity",
+      "origin": "source_explicit",
+      "range": "not_reported",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[2]",
+        "page": "1",
+        "paragraph": "2"
+      },
+      "symbol": "Q",
+      "unit": "not_reported"
+    },
+    {
+      "definition": "Synthetic positive integer state index",
+      "evidence_text": "i is a positive integer state index",
+      "origin": "source_explicit",
+      "range": "positive integer; upper bound not_reported",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[2]",
+        "page": "1",
+        "paragraph": "2"
+      },
+      "symbol": "i",
+      "unit": "1"
+    },
+    {
+      "definition": "Synthetic real input for state i",
+      "evidence_text": "x_i is a synthetic real input; lambda is a synthetic non-negative shift with lambda >= 0; the real-root condition is x_i^2 + lambda >= 0.",
+      "origin": "source_explicit",
+      "range": "real; x_i^2 + lambda >= 0",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[2]",
+        "page": "1",
+        "paragraph": "2"
+      },
+      "symbol": "x",
+      "unit": "not_reported"
+    },
+    {
+      "definition": "Synthetic non-negative shift",
+      "evidence_text": "lambda is a synthetic non-negative shift with lambda >= 0",
+      "origin": "source_explicit",
+      "range": "lambda >= 0",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[2]",
+        "page": "1",
+        "paragraph": "2"
+      },
+      "symbol": "λ",
+      "unit": "not_reported"
+    },
+    {
+      "definition": "not_reported",
+      "origin": "not_reported",
+      "range": "not_reported",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "locator_type": "formula_occurrence_not_a_definition",
+        "source_id": "eq-residual",
+        "xpath": "/article[1]/body[1]/disp-formula[2]/math[1]"
+      },
+      "symbol": "δ",
+      "unit": "not_reported"
+    },
+    {
+      "definition": "SYNTHETIC fictional limiting rate",
+      "evidence_text": "V is a fictional limiting rate",
+      "origin": "source_explicit",
+      "range": "not_reported",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[3]",
+        "page": "1",
+        "paragraph": "3"
+      },
+      "symbol": "V",
+      "unit": "not_reported"
+    },
+    {
+      "definition": "SYNTHETIC fictional positive constant",
+      "evidence_text": "K is a fictional positive constant",
+      "origin": "source_explicit",
+      "range": "K > 0",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[3]",
+        "page": "1",
+        "paragraph": "3"
+      },
+      "symbol": "K",
+      "unit": "not_reported"
+    },
+    {
+      "definition": "SYNTHETIC fictional substrate variable",
+      "evidence_text": "S is a fictional substrate variable with S >= 0",
+      "origin": "source_explicit",
+      "range": "S >= 0",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[3]",
+        "page": "1",
+        "paragraph": "3"
+      },
+      "symbol": "S",
+      "unit": "not_reported"
+    },
+    {
+      "definition": "SYNTHETIC corresponding rate",
+      "evidence_text": "v is the corresponding rate",
+      "origin": "source_explicit",
+      "range": "not_reported",
+      "source_locator": {
+        "artifact_path": "artifacts/publisher-source.xml.txt",
+        "document_xpath": "/article[1]/body[1]/sec[1]/p[3]",
+        "page": "1",
+        "paragraph": "3"
+      },
+      "symbol": "v",
+      "unit": "not_reported"
+    }
+  ]
+}
